@@ -1,0 +1,310 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 21:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_1_incident",
+  "title",
+  "incident_type",
+  "severity",
+  "detected_on",
+  "column_1",
+  "status",
+  "incident_lead",
+  "reported_by",
+  "related_risk",
+  "section_1",
+  "description",
+  "affected_assets",
+  "tab_2_notification",
+  "personal_data_involved",
+  "records_affected",
+  "data_categories",
+  "regulator_notify_required",
+  "notify_deadline",
+  "column_2",
+  "sdaia_notified_on",
+  "nca_notify_required",
+  "nca_notified_on",
+  "subjects_notified_on",
+  "deadline_breached",
+  "tab_3_closure",
+  "contained_on",
+  "closed_on",
+  "root_cause",
+  "lessons_learned"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_1_incident",
+   "fieldtype": "Tab Break",
+   "label": "Incident"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "incident_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Cybersecurity\nPersonal Data Breach\nAvailability\nFraud\nPhysical\nThird Party\nOther",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "severity",
+   "fieldtype": "Select",
+   "label": "Severity",
+   "options": "Critical\nHigh\nMedium\nLow",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "detected_on",
+   "fieldtype": "Datetime",
+   "label": "Detected On",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Reported\nTriaged\nContained\nEradicated\nRecovered\nClosed",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Reported"
+  },
+  {
+   "fieldname": "incident_lead",
+   "fieldtype": "Link",
+   "label": "Incident Lead",
+   "options": "User"
+  },
+  {
+   "fieldname": "reported_by",
+   "fieldtype": "Link",
+   "label": "Reported By",
+   "options": "User",
+   "default": "__user"
+  },
+  {
+   "fieldname": "related_risk",
+   "fieldtype": "Link",
+   "label": "Related Risk",
+   "options": "GRC Risk"
+  },
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "Description"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text",
+   "label": "What happened"
+  },
+  {
+   "fieldname": "affected_assets",
+   "fieldtype": "Table",
+   "label": "Affected Assets",
+   "options": "GRC Risk Asset"
+  },
+  {
+   "fieldname": "tab_2_notification",
+   "fieldtype": "Tab Break",
+   "label": "Notification"
+  },
+  {
+   "fieldname": "personal_data_involved",
+   "fieldtype": "Check",
+   "label": "Personal Data Involved"
+  },
+  {
+   "fieldname": "records_affected",
+   "fieldtype": "Int",
+   "label": "Records Affected",
+   "depends_on": "personal_data_involved"
+  },
+  {
+   "fieldname": "data_categories",
+   "fieldtype": "Small Text",
+   "label": "Data Categories",
+   "depends_on": "personal_data_involved"
+  },
+  {
+   "fieldname": "regulator_notify_required",
+   "fieldtype": "Check",
+   "label": "Regulator Notification Required"
+  },
+  {
+   "fieldname": "notify_deadline",
+   "fieldtype": "Datetime",
+   "label": "Notification Deadline",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sdaia_notified_on",
+   "fieldtype": "Datetime",
+   "label": "SDAIA Notified On",
+   "depends_on": "personal_data_involved"
+  },
+  {
+   "fieldname": "nca_notify_required",
+   "fieldtype": "Check",
+   "label": "NCA Notification Required"
+  },
+  {
+   "fieldname": "nca_notified_on",
+   "fieldtype": "Datetime",
+   "label": "NCA Notified On",
+   "depends_on": "nca_notify_required"
+  },
+  {
+   "fieldname": "subjects_notified_on",
+   "fieldtype": "Datetime",
+   "label": "Data Subjects Notified On",
+   "depends_on": "personal_data_involved"
+  },
+  {
+   "fieldname": "deadline_breached",
+   "fieldtype": "Check",
+   "label": "Deadline Breached",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_3_closure",
+   "fieldtype": "Tab Break",
+   "label": "Closure"
+  },
+  {
+   "fieldname": "contained_on",
+   "fieldtype": "Datetime",
+   "label": "Contained On"
+  },
+  {
+   "fieldname": "closed_on",
+   "fieldtype": "Datetime",
+   "label": "Closed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "root_cause",
+   "fieldtype": "Small Text",
+   "label": "Root Cause"
+  },
+  {
+   "fieldname": "lessons_learned",
+   "fieldtype": "Small Text",
+   "label": "Lessons Learned"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 21:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Privacy",
+ "name": "GRC Incident",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Data Protection Officer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Risk Owner",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "track_changes": 1,
+ "autoname": "format:INC-{#####}",
+ "title_field": "title",
+ "naming_rule": "Expression"
+}

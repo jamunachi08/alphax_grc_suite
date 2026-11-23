@@ -1,0 +1,314 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 21:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_1_process",
+  "process_name",
+  "process_name_ar",
+  "process_owner",
+  "department",
+  "column_1",
+  "status",
+  "criticality",
+  "approved_by",
+  "next_review",
+  "section_1",
+  "mtpd_hours",
+  "rto_hours",
+  "column_2",
+  "rpo_hours",
+  "minimum_staff",
+  "tab_2_impact_over_time",
+  "impact_4h",
+  "impact_24h",
+  "column_3",
+  "impact_72h",
+  "impact_1w",
+  "section_2",
+  "loss_per_day",
+  "regulatory_impact",
+  "workarounds",
+  "tab_3_dependencies",
+  "dependencies",
+  "gap_count"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_1_process",
+   "fieldtype": "Tab Break",
+   "label": "Process"
+  },
+  {
+   "fieldname": "process_name",
+   "fieldtype": "Data",
+   "label": "Business Process",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "process_name_ar",
+   "fieldtype": "Data",
+   "label": "Business Process (Arabic)"
+  },
+  {
+   "fieldname": "process_owner",
+   "fieldtype": "Link",
+   "label": "Owner",
+   "options": "User",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nApproved",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Draft"
+  },
+  {
+   "fieldname": "criticality",
+   "fieldtype": "Select",
+   "label": "Criticality",
+   "options": "Low\nMedium\nHigh\nCritical",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "next_review",
+   "fieldtype": "Date",
+   "label": "Next Review"
+  },
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "Recovery Objectives"
+  },
+  {
+   "fieldname": "mtpd_hours",
+   "fieldtype": "Float",
+   "label": "Maximum Tolerable Period of Disruption (h)",
+   "reqd": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "rto_hours",
+   "fieldtype": "Float",
+   "label": "Recovery Time Objective (h)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rpo_hours",
+   "fieldtype": "Float",
+   "label": "Recovery Point Objective (h)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "minimum_staff",
+   "fieldtype": "Int",
+   "label": "Minimum Staff to Operate"
+  },
+  {
+   "fieldname": "tab_2_impact_over_time",
+   "fieldtype": "Tab Break",
+   "label": "Impact Over Time"
+  },
+  {
+   "fieldname": "impact_4h",
+   "fieldtype": "Link",
+   "label": "Impact after 4 hours",
+   "options": "GRC Impact Level"
+  },
+  {
+   "fieldname": "impact_24h",
+   "fieldtype": "Link",
+   "label": "Impact after 24 hours",
+   "options": "GRC Impact Level"
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "impact_72h",
+   "fieldtype": "Link",
+   "label": "Impact after 72 hours",
+   "options": "GRC Impact Level"
+  },
+  {
+   "fieldname": "impact_1w",
+   "fieldtype": "Link",
+   "label": "Impact after 1 week",
+   "options": "GRC Impact Level"
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Detail"
+  },
+  {
+   "fieldname": "loss_per_day",
+   "fieldtype": "Currency",
+   "label": "Estimated Loss per Day (SAR)"
+  },
+  {
+   "fieldname": "regulatory_impact",
+   "fieldtype": "Small Text",
+   "label": "Regulatory / Contractual Impact"
+  },
+  {
+   "fieldname": "workarounds",
+   "fieldtype": "Small Text",
+   "label": "Manual Workarounds"
+  },
+  {
+   "fieldname": "tab_3_dependencies",
+   "fieldtype": "Tab Break",
+   "label": "Dependencies"
+  },
+  {
+   "fieldname": "dependencies",
+   "fieldtype": "Table",
+   "label": "Dependencies",
+   "options": "GRC BIA Dependency"
+  },
+  {
+   "fieldname": "gap_count",
+   "fieldtype": "Int",
+   "label": "Dependency Gaps",
+   "read_only": 1,
+   "in_list_view": 1,
+   "default": "0"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 21:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Risk",
+ "name": "GRC Business Impact Analysis",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Risk Owner",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Control Owner",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Data Protection Officer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "format:BIA-{####}",
+ "title_field": "process_name",
+ "naming_rule": "Expression",
+ "track_changes": 1
+}

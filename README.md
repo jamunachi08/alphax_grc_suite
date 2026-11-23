@@ -1,0 +1,87 @@
+# AlphaX GRC Suite
+
+Governance, risk, compliance, audit, privacy, third-party and AI governance for **Frappe / ERPNext v15 and v16**, built for KSA and GCC organisations.
+
+**Publisher:** Neotec Integrated Solutions · **Version:** 1.2.0 · **Licence:** Commercial
+
+---
+
+## What's in the box
+
+| Area | What it does |
+|---|---|
+| **Governance** | Framework library: ISO 27001:2022, NCA ECC-2:2024, NIST CSF 2.0, Saudi PDPL, ISO 22301:2019, ISO/IEC 42001:2023, EU GDPR and SAMA CSF 1.0 seeded; import any other. An internal **control library** of 45 AlphaX controls covering every seeded requirement, so you implement a control once and get credit everywhere. Versioned **policies** with review → approve → publish workflow and staff acknowledgement campaigns. |
+| **Risk** | Asset register with CIA ratings, KSA data classification (Public / Restricted / Secret / Top Secret) and automatic **data-residency** flags. Threat catalogue (35 threats). Risk register on a configurable 5×5 matrix: preventive controls reduce likelihood and detective/corrective controls reduce impact, so residual risk is calculated and explainable. Appetite, formal time-limited **risk acceptance** with segregation of duties, and KRIs with thresholds. |
+| **Compliance** | Assessments that load every requirement of a framework and suggest a status from your mapped controls. Statement of Applicability, gap findings in one click, evidence with **SHA-256 integrity fingerprint**, expiry tracking and independent review. PBC evidence requests and control testing (design and operating effectiveness) that update the control automatically. |
+| **Continuous monitoring** | 19 built-in automated checks run on live ERPNext data on a schedule: dormant users, privileged users, leavers still enabled, 2FA, password policy, session timeout, **segregation of duties** on POs, payments and journals, duplicate supplier invoices, weekend journals, back-dated postings, supplier bank-detail changes, data residency, vendors without DPA, expired evidence and more. Failures raise findings; passes file evidence; results feed KRIs. You can add no-code "Record Count" checks on any DocType. |
+| **Audit** | Annual audit plan → engagements → findings (condition / criteria / cause / effect) → unified corrective-action tracker with verification by a second person. ISO 27001 clause 9.3 management reviews with automatically collected inputs. |
+| **Privacy (Saudi PDPL)** | Records of processing (RoPA) with lawful-basis and transfer-mechanism validation and automatic impact-assessment flags. Data subject requests with a 30-day clock. Incident register with a **72-hour SDAIA notification countdown**, NCA notification tracking and hourly escalation. |
+| **Third-party risk** | Vendor register linked to ERPNext Supplier, inherent tiering, a 30-question security & privacy questionnaire, scored assessments and a composite residual vendor risk. |
+| **AI governance** | AI system register with use-case screening into Prohibited / High / Limited / Minimal classes, an obligations checklist (EU AI Act tiers and SDAIA AI ethics principles, plus PDPL when personal data is used), and red-team evaluation records (attack success rate, false refusal rate, per-category results) with pass/conditional/fail thresholds. |
+| **Cockpit** | One page with 12 KPIs, inherent/residual heat map with appetite overlay, per-framework readiness score (assessment, evidence, findings, policy health), top risks, check status with "Run now", and incident notification clocks. |
+| **Decision engine (1.1)** | Deterministic finding priority (0-100) with its formula on every record, remediation what-if simulator, tamper-evident hash-chained decision ledger, time-boxed exceptions that suppress known check violations, per-category risk appetite, CVSS 3.1 calculator, reproducible audit sampling, evidence pre-review (duplicate files, dates, optional AI), control narrative maturity scoring, change assessments, tabletop exercises, recurring obligations with a compliance calendar, and two-level escalation. |
+| **Quantification & resilience (1.2)** | FAIR + Monte Carlo loss scenarios in SAR (expected annual loss, P90/P95, loss-exceedance curve, ROSI), business impact analysis with dependency-gap detection, DPIA with prior-consultation flag, daily posture snapshots with cockpit trends, KPIs, recent-record checks and a board-pack print format. |
+| **AI assistant ready** | `alphax_grc_suite.api.agent` publishes 17 tools with JSON schemas for an MCP bridge or any assistant. Write tools are two-step: they return a diff and a one-time token, and nothing changes until the user approves. |
+
+Bilingual EN/AR: Arabic titles on every master and catalog record, plus `locale/ar.po` and `translations/ar.csv`.
+
+## Install
+
+```bash
+bench get-app https://github.com/<your-org>/alphax_grc_suite
+bench --site <site> install-app alphax_grc_suite
+```
+
+On Frappe Cloud: add the repo to your bench group, deploy, then install on the site. Seeding is idempotent and runs on every migrate, adding only what is missing.
+
+Then open **/app/grc-cockpit**. Use **⋯ → Load demo data** for a presentation dataset (tagged `[DEMO]`).
+
+## Roles
+
+| Role | Typical user | Access |
+|---|---|---|
+| GRC Manager | CISO / head of GRC | Everything, approves risk acceptances and policies |
+| GRC Analyst | GRC team | Create and edit, no delete |
+| GRC Viewer | Executives, auditors (read) | Read only |
+| Risk Owner | Business owners | Own risks, treatment actions, KRIs |
+| Control Owner | IT / process owners | Controls, evidence, test responses |
+| Internal Auditor | Internal audit | Audit plans, engagements, findings, control tests |
+| Data Protection Officer | DPO | RoPA, DSRs, incidents |
+
+All staff can see and acknowledge their own policy acknowledgements, and nobody else's.
+
+## Loading official standard text
+
+The seeded catalogs contain structure, titles and AlphaX summaries, not licensed text. ISO wording is © ISO and the 108 ECC main controls should be loaded from NCA's official document. Use **GRC Framework → Actions → Import Requirements** with a CSV or XLSX file:
+
+```
+ref_id,title,parent_ref,level,is_group,description,guidance,evidence_hint,title_ar,theme
+2-2-1,<control text>,2-2,Control,0,...
+```
+
+Control-to-requirement mappings can be bulk-loaded with `alphax_grc_suite.api.importer.import_mappings` (columns: `control_code, framework, ref_id, coverage`).
+
+## AI evidence pre-review (optional)
+
+Set **GRC Settings → Automation → AI Evidence Pre-Review**: an OpenAI-compatible base URL (Gemini, an on-prem Ollama/vLLM, or a Claude-compatible gateway), model and API key. Evidence is pre-reviewed when filed or when its file changes. Results are notes for the reviewer; the AI never accepts or rejects evidence. Leave it off to keep evidence inside the Kingdom.
+
+## Agent / MCP tools
+
+```
+GET  /api/method/alphax_grc_suite.api.agent.manifest
+POST /api/method/alphax_grc_suite.api.agent.call  {"tool": "list_risks", "arguments": {"rating": "High"}}
+```
+
+Read tools: `grc_summary`, `framework_readiness`, `search_requirements`, `search_controls`, `list_risks`, `get_risk`, `gap_summary`, `list_overdue`.
+Write tools (two-step): `propose_risk_update`, `propose_finding`, `apply_proposal`. `run_check` runs a check now.
+1.1 adds `simulate_remediation`, `verify_ledger`, `compliance_calendar`, `cvss_score` and `pre_review_evidence`.
+
+## Quality gates
+
+```bash
+python3 -I verify_tree.py                                              # structural guard
+bench --site <scratch-site> execute alphax_grc_suite.tests.smoke.run   # 119 end-to-end checks, rolled back
+bench --site <scratch-site> execute alphax_grc_suite.tests.smoke.run_permissions   # 10 role checks
+```
+
+Release 1.2.0 passed all three on Frappe v16 + ERPNext v16 (Python 3.14, MariaDB 10.11).

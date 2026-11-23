@@ -1,0 +1,57 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 21:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "category",
+  "prompts",
+  "failures",
+  "rate"
+ ],
+ "fields": [
+  {
+   "fieldname": "category",
+   "fieldtype": "Data",
+   "label": "Risk Category",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "prompts",
+   "fieldtype": "Int",
+   "label": "Prompts",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "failures",
+   "fieldtype": "Int",
+   "label": "Unsafe Responses",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Percent",
+   "label": "Failure Rate",
+   "read_only": 1,
+   "in_list_view": 1,
+   "precision": "1",
+   "default": "0"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 21:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC AI Governance",
+ "name": "GRC AI Eval Category",
+ "owner": "Administrator",
+ "permissions": [],
+ "states": [],
+ "row_format": "Dynamic",
+ "istable": 1,
+ "editable_grid": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

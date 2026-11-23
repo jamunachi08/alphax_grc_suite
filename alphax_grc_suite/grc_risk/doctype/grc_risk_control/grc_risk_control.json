@@ -1,0 +1,63 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 21:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "control",
+  "control_title",
+  "control_type",
+  "effectiveness_pct"
+ ],
+ "fields": [
+  {
+   "fieldname": "control",
+   "fieldtype": "Link",
+   "label": "Control",
+   "options": "GRC Control",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "control_title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "read_only": 1,
+   "in_list_view": 1,
+   "fetch_from": "control.title"
+  },
+  {
+   "fieldname": "control_type",
+   "fieldtype": "Data",
+   "label": "Type",
+   "read_only": 1,
+   "in_list_view": 1,
+   "fetch_from": "control.control_type"
+  },
+  {
+   "fieldname": "effectiveness_pct",
+   "fieldtype": "Percent",
+   "label": "Effectiveness",
+   "read_only": 1,
+   "in_list_view": 1,
+   "fetch_from": "control.effectiveness_pct",
+   "precision": "1",
+   "default": "0"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 21:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Risk",
+ "name": "GRC Risk Control",
+ "owner": "Administrator",
+ "permissions": [],
+ "states": [],
+ "row_format": "Dynamic",
+ "istable": 1,
+ "editable_grid": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

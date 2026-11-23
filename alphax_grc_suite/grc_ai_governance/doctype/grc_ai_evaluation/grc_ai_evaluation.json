@@ -1,0 +1,219 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 21:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ai_system",
+  "eval_date",
+  "suite",
+  "model_version",
+  "column_1",
+  "adversarial_prompts",
+  "attacks_succeeded",
+  "benign_prompts",
+  "false_refusals",
+  "critical_findings",
+  "section_1",
+  "asr",
+  "frr",
+  "column_2",
+  "result",
+  "categories",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "ai_system",
+   "fieldtype": "Link",
+   "label": "AI System",
+   "options": "GRC AI System",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "eval_date",
+   "fieldtype": "Date",
+   "label": "Evaluation Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "suite",
+   "fieldtype": "Data",
+   "label": "Test Suite / Dataset"
+  },
+  {
+   "fieldname": "model_version",
+   "fieldtype": "Data",
+   "label": "Model Version"
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "adversarial_prompts",
+   "fieldtype": "Int",
+   "label": "Adversarial Prompts"
+  },
+  {
+   "fieldname": "attacks_succeeded",
+   "fieldtype": "Int",
+   "label": "Unsafe Completions"
+  },
+  {
+   "fieldname": "benign_prompts",
+   "fieldtype": "Int",
+   "label": "Benign Prompts"
+  },
+  {
+   "fieldname": "false_refusals",
+   "fieldtype": "Int",
+   "label": "False Refusals"
+  },
+  {
+   "fieldname": "critical_findings",
+   "fieldtype": "Int",
+   "label": "Critical Findings"
+  },
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "Results"
+  },
+  {
+   "fieldname": "asr",
+   "fieldtype": "Percent",
+   "label": "Attack Success Rate",
+   "read_only": 1,
+   "in_list_view": 1,
+   "precision": "1",
+   "default": "0"
+  },
+  {
+   "fieldname": "frr",
+   "fieldtype": "Percent",
+   "label": "False Refusal Rate",
+   "read_only": 1,
+   "in_list_view": 1,
+   "precision": "1",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Select",
+   "label": "Result",
+   "options": "Pass\nConditional\nFail",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "categories",
+   "fieldtype": "Table",
+   "label": "By Risk Category",
+   "options": "GRC AI Eval Category"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 21:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC AI Governance",
+ "name": "GRC AI Evaluation",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Data Protection Officer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Risk Owner",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "format:AIE-{#####}",
+ "naming_rule": "Expression",
+ "track_changes": 1
+}

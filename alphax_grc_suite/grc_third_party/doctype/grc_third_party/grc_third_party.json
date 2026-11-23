@@ -1,0 +1,307 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 21:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_1_third_party",
+  "party_name",
+  "supplier",
+  "services",
+  "relationship_owner",
+  "column_1",
+  "status",
+  "country",
+  "hosting_location",
+  "section_1",
+  "criticality",
+  "data_access",
+  "column_2",
+  "system_access",
+  "tab_2_contract_assurance",
+  "contract_end",
+  "has_nda",
+  "has_dpa",
+  "right_to_audit",
+  "column_3",
+  "certifications",
+  "tab_3_risk",
+  "inherent_tier",
+  "assessment_score",
+  "column_4",
+  "risk_score",
+  "risk_tier",
+  "last_assessed_on",
+  "next_assessment_due"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_1_third_party",
+   "fieldtype": "Tab Break",
+   "label": "Third Party"
+  },
+  {
+   "fieldname": "party_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "ERPNext Supplier",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "services",
+   "fieldtype": "Small Text",
+   "label": "Services Provided"
+  },
+  {
+   "fieldname": "relationship_owner",
+   "fieldtype": "Link",
+   "label": "Relationship Owner",
+   "options": "User"
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Onboarding\nActive\nUnder Review\nOffboarded",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Onboarding"
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "hosting_location",
+   "fieldtype": "Select",
+   "label": "Data Hosting",
+   "options": "In Kingdom\nOutside Kingdom\nMixed\nNo Data Hosted"
+  },
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "Inherent Profile"
+  },
+  {
+   "fieldname": "criticality",
+   "fieldtype": "Select",
+   "label": "Business Criticality",
+   "options": "Low\nMedium\nHigh\nCritical",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "data_access",
+   "fieldtype": "Select",
+   "label": "Data Access",
+   "options": "None\nInternal\nPersonal Data\nSensitive Personal Data",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "system_access",
+   "fieldtype": "Select",
+   "label": "System Access",
+   "options": "None\nRemote Support\nPrivileged\nHosted Service"
+  },
+  {
+   "fieldname": "tab_2_contract_assurance",
+   "fieldtype": "Tab Break",
+   "label": "Contract & Assurance"
+  },
+  {
+   "fieldname": "contract_end",
+   "fieldtype": "Date",
+   "label": "Contract End"
+  },
+  {
+   "fieldname": "has_nda",
+   "fieldtype": "Check",
+   "label": "NDA Signed"
+  },
+  {
+   "fieldname": "has_dpa",
+   "fieldtype": "Check",
+   "label": "Data Processing Agreement"
+  },
+  {
+   "fieldname": "right_to_audit",
+   "fieldtype": "Check",
+   "label": "Right-to-Audit Clause"
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "certifications",
+   "fieldtype": "Small Text",
+   "label": "Certifications (ISO 27001, SOC 2, CST registration...)"
+  },
+  {
+   "fieldname": "tab_3_risk",
+   "fieldtype": "Tab Break",
+   "label": "Risk"
+  },
+  {
+   "fieldname": "inherent_tier",
+   "fieldtype": "Select",
+   "label": "Inherent Tier",
+   "options": "Tier 1\nTier 2\nTier 3\nTier 4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "assessment_score",
+   "fieldtype": "Percent",
+   "label": "Latest Assessment Score",
+   "read_only": 1,
+   "in_list_view": 1,
+   "precision": "1",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "risk_score",
+   "fieldtype": "Float",
+   "label": "Composite Risk (0-100)",
+   "read_only": 1,
+   "in_list_view": 1,
+   "precision": "2",
+   "default": "0"
+  },
+  {
+   "fieldname": "risk_tier",
+   "fieldtype": "Select",
+   "label": "Residual Risk",
+   "options": "Low\nMedium\nHigh\nCritical",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "last_assessed_on",
+   "fieldtype": "Date",
+   "label": "Last Assessed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "next_assessment_due",
+   "fieldtype": "Date",
+   "label": "Next Assessment Due"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 21:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Third Party",
+ "name": "GRC Third Party",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Risk Owner",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Data Protection Officer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "field:party_name",
+ "title_field": "party_name",
+ "naming_rule": "By fieldname",
+ "track_changes": 1
+}

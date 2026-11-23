@@ -1,0 +1,452 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 21:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_1_risk",
+  "title",
+  "title_ar",
+  "category",
+  "company",
+  "column_1",
+  "status",
+  "risk_owner",
+  "department",
+  "section_1",
+  "cause",
+  "event",
+  "consequence",
+  "tab_2_scope",
+  "assets",
+  "threats",
+  "tab_3_assessment",
+  "section_2",
+  "inherent_likelihood",
+  "inherent_impact",
+  "column_2",
+  "inherent_score",
+  "inherent_rating",
+  "section_3",
+  "controls",
+  "preventive_effectiveness",
+  "column_3",
+  "responsive_effectiveness",
+  "section_4",
+  "override_residual",
+  "residual_likelihood",
+  "residual_impact",
+  "override_reason",
+  "column_4",
+  "residual_score",
+  "residual_rating",
+  "within_appetite",
+  "appetite_threshold",
+  "tab_4_treatment",
+  "treatment",
+  "treatment_notes",
+  "target_score",
+  "column_5",
+  "last_reviewed_on",
+  "next_review_date",
+  "open_actions",
+  "acceptance",
+  "annual_loss_expectancy"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_1_risk",
+   "fieldtype": "Tab Break",
+   "label": "Risk"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Risk Title",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_global_search": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "title_ar",
+   "fieldtype": "Data",
+   "label": "Risk Title (Arabic)"
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "label": "Category",
+   "options": "GRC Risk Category",
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Identified\nAssessed\nIn Treatment\nMonitoring\nClosed",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Identified"
+  },
+  {
+   "fieldname": "risk_owner",
+   "fieldtype": "Link",
+   "label": "Risk Owner",
+   "options": "User",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department"
+  },
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "Description"
+  },
+  {
+   "fieldname": "cause",
+   "fieldtype": "Small Text",
+   "label": "Cause (because of...)"
+  },
+  {
+   "fieldname": "event",
+   "fieldtype": "Small Text",
+   "label": "Event (there is a risk that...)"
+  },
+  {
+   "fieldname": "consequence",
+   "fieldtype": "Small Text",
+   "label": "Consequence (which may result in...)"
+  },
+  {
+   "fieldname": "tab_2_scope",
+   "fieldtype": "Tab Break",
+   "label": "Scope"
+  },
+  {
+   "fieldname": "assets",
+   "fieldtype": "Table",
+   "label": "Affected Assets",
+   "options": "GRC Risk Asset"
+  },
+  {
+   "fieldname": "threats",
+   "fieldtype": "Table",
+   "label": "Threats",
+   "options": "GRC Risk Threat"
+  },
+  {
+   "fieldname": "tab_3_assessment",
+   "fieldtype": "Tab Break",
+   "label": "Assessment"
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Inherent"
+  },
+  {
+   "fieldname": "inherent_likelihood",
+   "fieldtype": "Link",
+   "label": "Likelihood",
+   "options": "GRC Likelihood Level",
+   "reqd": 1
+  },
+  {
+   "fieldname": "inherent_impact",
+   "fieldtype": "Link",
+   "label": "Impact",
+   "options": "GRC Impact Level",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "inherent_score",
+   "fieldtype": "Int",
+   "label": "Inherent Score",
+   "read_only": 1,
+   "in_list_view": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "inherent_rating",
+   "fieldtype": "Select",
+   "label": "Inherent Rating",
+   "options": "Low\nMedium\nHigh\nCritical",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "section_3",
+   "fieldtype": "Section Break",
+   "label": "Controls"
+  },
+  {
+   "fieldname": "controls",
+   "fieldtype": "Table",
+   "label": "Mitigating Controls",
+   "options": "GRC Risk Control"
+  },
+  {
+   "fieldname": "preventive_effectiveness",
+   "fieldtype": "Percent",
+   "label": "Preventive Effectiveness",
+   "read_only": 1,
+   "precision": "1",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "responsive_effectiveness",
+   "fieldtype": "Percent",
+   "label": "Detective/Corrective Effectiveness",
+   "read_only": 1,
+   "precision": "1",
+   "default": "0"
+  },
+  {
+   "fieldname": "section_4",
+   "fieldtype": "Section Break",
+   "label": "Residual"
+  },
+  {
+   "fieldname": "override_residual",
+   "fieldtype": "Check",
+   "label": "Override Calculated Residual"
+  },
+  {
+   "fieldname": "residual_likelihood",
+   "fieldtype": "Link",
+   "label": "Residual Likelihood",
+   "options": "GRC Likelihood Level"
+  },
+  {
+   "fieldname": "residual_impact",
+   "fieldtype": "Link",
+   "label": "Residual Impact",
+   "options": "GRC Impact Level"
+  },
+  {
+   "fieldname": "override_reason",
+   "fieldtype": "Small Text",
+   "label": "Override Reason",
+   "depends_on": "override_residual",
+   "mandatory_depends_on": "override_residual"
+  },
+  {
+   "fieldname": "column_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "residual_score",
+   "fieldtype": "Int",
+   "label": "Residual Score",
+   "read_only": 1,
+   "in_list_view": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "residual_rating",
+   "fieldtype": "Select",
+   "label": "Residual Rating",
+   "options": "Low\nMedium\nHigh\nCritical",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "within_appetite",
+   "fieldtype": "Check",
+   "label": "Within Appetite",
+   "read_only": 1
+  },
+  {
+   "fieldname": "appetite_threshold",
+   "fieldtype": "Int",
+   "label": "Appetite Threshold Applied",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "tab_4_treatment",
+   "fieldtype": "Tab Break",
+   "label": "Treatment"
+  },
+  {
+   "fieldname": "treatment",
+   "fieldtype": "Select",
+   "label": "Treatment Strategy",
+   "options": "Mitigate\nAccept\nTransfer\nAvoid",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "treatment_notes",
+   "fieldtype": "Small Text",
+   "label": "Treatment Rationale"
+  },
+  {
+   "fieldname": "target_score",
+   "fieldtype": "Int",
+   "label": "Target Residual Score"
+  },
+  {
+   "fieldname": "column_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_reviewed_on",
+   "fieldtype": "Date",
+   "label": "Last Reviewed"
+  },
+  {
+   "fieldname": "next_review_date",
+   "fieldtype": "Date",
+   "label": "Next Review",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "open_actions",
+   "fieldtype": "Int",
+   "label": "Open Actions",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "acceptance",
+   "fieldtype": "Link",
+   "label": "Active Acceptance",
+   "options": "GRC Risk Acceptance",
+   "read_only": 1
+  },
+  {
+   "fieldname": "annual_loss_expectancy",
+   "fieldtype": "Currency",
+   "label": "Expected Annual Loss (quantified)",
+   "read_only": 1,
+   "description": "Sum of the expected annual loss of this risk's loss scenarios"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 21:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Risk",
+ "name": "GRC Risk",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Risk Owner",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Control Owner",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Data Protection Officer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "track_changes": 1,
+ "autoname": "format:RSK-{#####}",
+ "title_field": "title",
+ "search_fields": "title,category",
+ "naming_rule": "Expression"
+}

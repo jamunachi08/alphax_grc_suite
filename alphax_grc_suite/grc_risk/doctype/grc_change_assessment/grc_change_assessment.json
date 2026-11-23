@@ -1,0 +1,289 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 21:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_1_change",
+  "title",
+  "change_reference",
+  "requested_by",
+  "planned_date",
+  "column_1",
+  "status",
+  "significance",
+  "description",
+  "assets",
+  "tab_2_screening",
+  "new_external_interface",
+  "auth_change",
+  "new_data_type",
+  "hosting_change",
+  "column_2",
+  "new_third_party",
+  "crypto_change",
+  "architecture_change",
+  "security_tool_change",
+  "tab_3_impact",
+  "impacted_controls",
+  "impacted_risks",
+  "privacy_review_needed",
+  "column_3",
+  "approved_by",
+  "verification_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_1_change",
+   "fieldtype": "Tab Break",
+   "label": "Change"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Change",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "change_reference",
+   "fieldtype": "Data",
+   "label": "Change Ticket / Reference"
+  },
+  {
+   "fieldname": "requested_by",
+   "fieldtype": "Link",
+   "label": "Requested By",
+   "options": "User",
+   "default": "__user"
+  },
+  {
+   "fieldname": "planned_date",
+   "fieldtype": "Date",
+   "label": "Planned Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nAssessed\nApproved\nImplemented\nVerified\nRejected",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Draft"
+  },
+  {
+   "fieldname": "significance",
+   "fieldtype": "Select",
+   "label": "Significance",
+   "options": "Routine\nAdaptive\nSignificant",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "assets",
+   "fieldtype": "Table",
+   "label": "Affected Assets",
+   "options": "GRC Risk Asset"
+  },
+  {
+   "fieldname": "tab_2_screening",
+   "fieldtype": "Tab Break",
+   "label": "Screening"
+  },
+  {
+   "fieldname": "new_external_interface",
+   "fieldtype": "Check",
+   "label": "Adds or changes an external interface / internet exposure"
+  },
+  {
+   "fieldname": "auth_change",
+   "fieldtype": "Check",
+   "label": "Changes authentication, identity or access model"
+  },
+  {
+   "fieldname": "new_data_type",
+   "fieldtype": "Check",
+   "label": "Introduces a new type or higher classification of data"
+  },
+  {
+   "fieldname": "hosting_change",
+   "fieldtype": "Check",
+   "label": "Changes hosting location or cloud provider"
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "new_third_party",
+   "fieldtype": "Check",
+   "label": "Adds a new third party or sub-processor"
+  },
+  {
+   "fieldname": "crypto_change",
+   "fieldtype": "Check",
+   "label": "Changes encryption or key management"
+  },
+  {
+   "fieldname": "architecture_change",
+   "fieldtype": "Check",
+   "label": "Major architecture or platform change"
+  },
+  {
+   "fieldname": "security_tool_change",
+   "fieldtype": "Check",
+   "label": "Removes or replaces a security tool (EDR, SIEM, WAF, backup)"
+  },
+  {
+   "fieldname": "tab_3_impact",
+   "fieldtype": "Tab Break",
+   "label": "Impact"
+  },
+  {
+   "fieldname": "impacted_controls",
+   "fieldtype": "Small Text",
+   "label": "Controls to Reassess",
+   "read_only": 1
+  },
+  {
+   "fieldname": "impacted_risks",
+   "fieldtype": "Small Text",
+   "label": "Risks to Review",
+   "read_only": 1
+  },
+  {
+   "fieldname": "privacy_review_needed",
+   "fieldtype": "Check",
+   "label": "Privacy Review Needed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verification_notes",
+   "fieldtype": "Small Text",
+   "label": "Post-Implementation Verification"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 21:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Risk",
+ "name": "GRC Change Assessment",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Risk Owner",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Control Owner",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Data Protection Officer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "format:CHG-{#####}",
+ "title_field": "title",
+ "naming_rule": "Expression",
+ "track_changes": 1
+}

@@ -1,0 +1,854 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+msgid "GRC Cockpit"
+msgstr "لوحة الحوكمة والمخاطر والامتثال"
+
+msgid "AlphaX GRC"
+msgstr "ألفاإكس للحوكمة والمخاطر والامتثال"
+
+msgid "GRC Settings"
+msgstr "إعدادات الحوكمة والمخاطر والامتثال"
+
+msgid "GRC Framework"
+msgstr "إطار الامتثال"
+
+msgid "GRC Requirement"
+msgstr "متطلب"
+
+msgid "GRC Control"
+msgstr "ضابط"
+
+msgid "GRC Policy"
+msgstr "سياسة"
+
+msgid "GRC Policy Acknowledgement"
+msgstr "إقرار بالسياسة"
+
+msgid "GRC Asset"
+msgstr "أصل"
+
+msgid "GRC Threat"
+msgstr "تهديد"
+
+msgid "GRC Vulnerability"
+msgstr "ثغرة"
+
+msgid "GRC Risk"
+msgstr "خطر"
+
+msgid "GRC Risk Acceptance"
+msgstr "قبول الخطر"
+
+msgid "GRC KRI"
+msgstr "مؤشر خطر رئيسي"
+
+msgid "GRC Assessment"
+msgstr "تقييم امتثال"
+
+msgid "GRC Evidence"
+msgstr "دليل"
+
+msgid "GRC Evidence Request"
+msgstr "طلب دليل"
+
+msgid "GRC Control Test"
+msgstr "اختبار ضابط"
+
+msgid "GRC Check"
+msgstr "فحص آلي"
+
+msgid "GRC Check Run"
+msgstr "تشغيل فحص"
+
+msgid "GRC Audit Plan"
+msgstr "خطة التدقيق"
+
+msgid "GRC Audit Engagement"
+msgstr "مهمة تدقيق"
+
+msgid "GRC Finding"
+msgstr "ملاحظة"
+
+msgid "GRC Action"
+msgstr "إجراء تصحيحي"
+
+msgid "GRC Management Review"
+msgstr "مراجعة الإدارة"
+
+msgid "GRC Incident"
+msgstr "حادثة"
+
+msgid "GRC Processing Activity"
+msgstr "نشاط معالجة"
+
+msgid "GRC Data Subject Request"
+msgstr "طلب صاحب البيانات"
+
+msgid "GRC Third Party"
+msgstr "طرف خارجي"
+
+msgid "GRC Questionnaire Template"
+msgstr "نموذج استبيان"
+
+msgid "GRC Vendor Assessment"
+msgstr "تقييم مورد"
+
+msgid "GRC AI System"
+msgstr "نظام ذكاء اصطناعي"
+
+msgid "GRC AI Evaluation"
+msgstr "تقييم نظام الذكاء الاصطناعي"
+
+msgid "GRC Likelihood Level"
+msgstr "مستوى الاحتمالية"
+
+msgid "GRC Impact Level"
+msgstr "مستوى الأثر"
+
+msgid "GRC Risk Category"
+msgstr "فئة الخطر"
+
+msgid "GRC Data Classification"
+msgstr "تصنيف البيانات"
+
+msgid "GRC Risk Register"
+msgstr "سجل المخاطر"
+
+msgid "GRC Framework Coverage"
+msgstr "تغطية الإطار"
+
+msgid "GRC Statement of Applicability"
+msgstr "بيان قابلية التطبيق"
+
+msgid "GRC Overdue Items"
+msgstr "البنود المتأخرة"
+
+msgid "GRC Control Effectiveness"
+msgstr "فعالية الضوابط"
+
+msgid "Open risks"
+msgstr "المخاطر المفتوحة"
+
+msgid "High / critical residual"
+msgstr "متبقية عالية / حرجة"
+
+msgid "Outside appetite"
+msgstr "خارج نطاق القبول"
+
+msgid "Control effectiveness"
+msgstr "فعالية الضوابط"
+
+msgid "Overdue findings"
+msgstr "ملاحظات متأخرة"
+
+msgid "Overdue actions"
+msgstr "إجراءات متأخرة"
+
+msgid "Failing checks"
+msgstr "فحوص فاشلة"
+
+msgid "Evidence expiring"
+msgstr "أدلة قاربت على الانتهاء"
+
+msgid "Open incidents"
+msgstr "حوادث مفتوحة"
+
+msgid "DSRs due in 7 days"
+msgstr "طلبات أصحاب البيانات خلال 7 أيام"
+
+msgid "High-risk vendors"
+msgstr "موردون عالو الخطورة"
+
+msgid "High-risk AI systems"
+msgstr "أنظمة ذكاء اصطناعي عالية الخطورة"
+
+msgid "Risk heat map"
+msgstr "خريطة حرارة المخاطر"
+
+msgid "Inherent"
+msgstr "الكامن"
+
+msgid "Residual"
+msgstr "المتبقي"
+
+msgid "Framework readiness"
+msgstr "جاهزية الأطر"
+
+msgid "Top residual risks"
+msgstr "أعلى المخاطر المتبقية"
+
+msgid "Continuous control monitoring"
+msgstr "المراقبة المستمرة للضوابط"
+
+msgid "Open incidents & notification clocks"
+msgstr "الحوادث المفتوحة ومهل الإبلاغ"
+
+msgid "Run"
+msgstr "تشغيل"
+
+msgid "Refresh"
+msgstr "تحديث"
+
+msgid "New Risk"
+msgstr "خطر جديد"
+
+msgid "Load demo data"
+msgstr "تحميل بيانات تجريبية"
+
+msgid "Run all daily checks"
+msgstr "تشغيل جميع الفحوص اليومية"
+
+msgid "Risk"
+msgstr "الخطر"
+
+msgid "Owner"
+msgstr "المالك"
+
+msgid "Treatment"
+msgstr "المعالجة"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Severity"
+msgstr "الخطورة"
+
+msgid "Due Date"
+msgstr "تاريخ الاستحقاق"
+
+msgid "Likelihood"
+msgstr "الاحتمالية"
+
+msgid "Impact"
+msgstr "الأثر"
+
+msgid "Inherent Score"
+msgstr "الدرجة الكامنة"
+
+msgid "Residual Score"
+msgstr "الدرجة المتبقية"
+
+msgid "Residual Rating"
+msgstr "التصنيف المتبقي"
+
+msgid "Within Appetite"
+msgstr "ضمن نطاق القبول"
+
+msgid "Above appetite"
+msgstr "فوق نطاق القبول"
+
+msgid "Treatment Strategy"
+msgstr "استراتيجية المعالجة"
+
+msgid "Mitigate"
+msgstr "تخفيف"
+
+msgid "Accept"
+msgstr "قبول"
+
+msgid "Transfer"
+msgstr "نقل"
+
+msgid "Avoid"
+msgstr "تجنب"
+
+msgid "Low"
+msgstr "منخفض"
+
+msgid "Medium"
+msgstr "متوسط"
+
+msgid "High"
+msgstr "عالٍ"
+
+msgid "Critical"
+msgstr "حرج"
+
+msgid "Observation"
+msgstr "ملاحظة"
+
+msgid "Open"
+msgstr "مفتوح"
+
+msgid "Closed"
+msgstr "مغلق"
+
+msgid "In Progress"
+msgstr "قيد التنفيذ"
+
+msgid "Draft"
+msgstr "مسودة"
+
+msgid "Under Review"
+msgstr "قيد المراجعة"
+
+msgid "Approved"
+msgstr "معتمد"
+
+msgid "Published"
+msgstr "منشور"
+
+msgid "Retired"
+msgstr "ملغى"
+
+msgid "Pending"
+msgstr "معلق"
+
+msgid "Acknowledged"
+msgstr "تم الإقرار"
+
+msgid "Implemented"
+msgstr "مطبق"
+
+msgid "Partially Implemented"
+msgstr "مطبق جزئياً"
+
+msgid "Not Implemented"
+msgstr "غير مطبق"
+
+msgid "Not Applicable"
+msgstr "غير قابل للتطبيق"
+
+msgid "Not Assessed"
+msgstr "لم يُقيّم"
+
+msgid "Effective"
+msgstr "فعال"
+
+msgid "Partially Effective"
+msgstr "فعال جزئياً"
+
+msgid "Ineffective"
+msgstr "غير فعال"
+
+msgid "Pass"
+msgstr "ناجح"
+
+msgid "Fail"
+msgstr "فاشل"
+
+msgid "Error"
+msgstr "خطأ"
+
+msgid "Skipped"
+msgstr "متجاوز"
+
+msgid "Preventive"
+msgstr "وقائي"
+
+msgid "Detective"
+msgstr "كشفي"
+
+msgid "Corrective"
+msgstr "تصحيحي"
+
+msgid "Directive"
+msgstr "توجيهي"
+
+msgid "Submit for Review"
+msgstr "إرسال للمراجعة"
+
+msgid "Approve"
+msgstr "اعتماد"
+
+msgid "Publish"
+msgstr "نشر"
+
+msgid "Retire"
+msgstr "إلغاء"
+
+msgid "New Version"
+msgstr "إصدار جديد"
+
+msgid "Request Acknowledgements"
+msgstr "طلب الإقرارات"
+
+msgid "I have read and accept this policy"
+msgstr "قرأت هذه السياسة وأوافق عليها"
+
+msgid "Load Requirements"
+msgstr "تحميل المتطلبات"
+
+msgid "Generate Findings for Gaps"
+msgstr "إنشاء ملاحظات للفجوات"
+
+msgid "Statement of Applicability"
+msgstr "بيان قابلية التطبيق"
+
+msgid "Import Requirements"
+msgstr "استيراد المتطلبات"
+
+msgid "Run Now"
+msgstr "تشغيل الآن"
+
+msgid "Mark Reviewed"
+msgstr "تمت المراجعة"
+
+msgid "Suggest Controls"
+msgstr "اقتراح ضوابط"
+
+msgid "Corrective Action"
+msgstr "إجراء تصحيحي"
+
+msgid "Pull ISMS Inputs"
+msgstr "جلب مدخلات نظام إدارة أمن المعلومات"
+
+msgid "Record Test"
+msgstr "تسجيل اختبار"
+
+msgid "Add Evidence"
+msgstr "إضافة دليل"
+
+msgid "Request Evidence"
+msgstr "طلب دليل"
+
+msgid "Treatment Action"
+msgstr "إجراء معالجة"
+
+msgid "Risk Acceptance"
+msgstr "قبول الخطر"
+
+msgid "Data residency"
+msgstr "توطين البيانات"
+
+msgid "Personal Data Involved"
+msgstr "تتضمن بيانات شخصية"
+
+msgid "SDAIA Notified On"
+msgstr "تاريخ إبلاغ سدايا"
+
+msgid "NCA Notification Required"
+msgstr "يتطلب إبلاغ الهيئة الوطنية للأمن السيبراني"
+
+msgid "Notification Deadline"
+msgstr "مهلة الإبلاغ"
+
+msgid "Legal Basis"
+msgstr "الأساس النظامي"
+
+msgid "Consent"
+msgstr "الموافقة"
+
+msgid "Contract"
+msgstr "عقد"
+
+msgid "Legal Obligation"
+msgstr "التزام نظامي"
+
+msgid "Vital Interest"
+msgstr "مصلحة حيوية"
+
+msgid "Public Interest"
+msgstr "مصلحة عامة"
+
+msgid "Legitimate Interest"
+msgstr "مصلحة مشروعة"
+
+msgid "Cross-Border Transfer"
+msgstr "نقل خارج المملكة"
+
+msgid "Transfer Mechanism"
+msgstr "آلية النقل"
+
+msgid "Request Type"
+msgstr "نوع الطلب"
+
+msgid "Access"
+msgstr "الوصول"
+
+msgid "Copy"
+msgstr "نسخة"
+
+msgid "Correction"
+msgstr "تصحيح"
+
+msgid "Deletion"
+msgstr "إتلاف"
+
+msgid "Identity Verified"
+msgstr "تم التحقق من الهوية"
+
+msgid "Business Criticality"
+msgstr "أهمية العمل"
+
+msgid "Data Access"
+msgstr "الوصول إلى البيانات"
+
+msgid "Composite Risk (0-100)"
+msgstr "الخطر المركب (0-100)"
+
+msgid "Risk Class"
+msgstr "فئة الخطر"
+
+msgid "Minimal"
+msgstr "أدنى"
+
+msgid "Limited"
+msgstr "محدود"
+
+msgid "Prohibited"
+msgstr "محظور"
+
+msgid "Attack Success Rate"
+msgstr "معدل نجاح الهجوم"
+
+msgid "False Refusal Rate"
+msgstr "معدل الرفض الخاطئ"
+
+msgid "Obligations"
+msgstr "الالتزامات"
+
+msgid "Readiness {0}%"
+msgstr "الجاهزية {0}%"
+
+msgid "Compliance {0}%"
+msgstr "الامتثال {0}%"
+
+msgid "Effectiveness {0}%"
+msgstr "الفعالية {0}%"
+
+msgid "Governance"
+msgstr "الحوكمة"
+
+msgid "Compliance & Assurance"
+msgstr "الامتثال والتأكيد"
+
+msgid "Audit & Remediation"
+msgstr "التدقيق والمعالجة"
+
+msgid "Privacy & Incidents"
+msgstr "الخصوصية والحوادث"
+
+msgid "Third Parties"
+msgstr "الأطراف الخارجية"
+
+msgid "AI Governance"
+msgstr "حوكمة الذكاء الاصطناعي"
+
+msgid "Reports"
+msgstr "التقارير"
+
+msgid "Setup"
+msgstr "الإعداد"
+
+msgid "Data Classification"
+msgstr "تصنيف البيانات"
+
+msgid "Public"
+msgstr "عام"
+
+msgid "Restricted"
+msgstr "مقيد"
+
+msgid "Secret"
+msgstr "سري"
+
+msgid "Top Secret"
+msgstr "سري للغاية"
+
+msgid "Confidentiality (1-5)"
+msgstr "السرية (1-5)"
+
+msgid "Integrity (1-5)"
+msgstr "السلامة (1-5)"
+
+msgid "Availability (1-5)"
+msgstr "التوفر (1-5)"
+
+msgid "Criticality"
+msgstr "الأهمية"
+
+msgid "Hosting"
+msgstr "الاستضافة"
+
+msgid "Residency Issue"
+msgstr "مشكلة توطين"
+
+msgid "Control Owner"
+msgstr "مالك الضابط"
+
+msgid "Risk Owner"
+msgstr "مالك الخطر"
+
+msgid "Frequency"
+msgstr "التكرار"
+
+msgid "Design Effectiveness"
+msgstr "فعالية التصميم"
+
+msgid "Operating Effectiveness"
+msgstr "فعالية التشغيل"
+
+msgid "Mapped Requirements"
+msgstr "المتطلبات المرتبطة"
+
+msgid "Frameworks Covered"
+msgstr "الأطر المغطاة"
+
+msgid "Key Control"
+msgstr "ضابط رئيسي"
+
+msgid "Valid Until"
+msgstr "صالح حتى"
+
+msgid "SHA-256 Fingerprint"
+msgstr "بصمة SHA-256"
+
+msgid "Condition (what we found)"
+msgstr "الواقع (ما وجدناه)"
+
+msgid "Criteria (what should be)"
+msgstr "المعيار (ما يجب أن يكون)"
+
+msgid "Root Cause"
+msgstr "السبب الجذري"
+
+msgid "Recommendation"
+msgstr "التوصية"
+
+msgid "Management Response"
+msgstr "رد الإدارة"
+
+msgid "Completion Notes"
+msgstr "ملاحظات الإنجاز"
+
+msgid "Verified By"
+msgstr "تم التحقق بواسطة"
+
+msgid "GRC Ledger Entry"
+msgstr "قيد سجل القرارات"
+
+msgid "GRC Exception"
+msgstr "استثناء"
+
+msgid "GRC Recurring Obligation"
+msgstr "التزام دوري"
+
+msgid "GRC Change Assessment"
+msgstr "تقييم التغيير"
+
+msgid "GRC Exercise"
+msgstr "تمرين محاكاة"
+
+msgid "GRC Compliance Calendar"
+msgstr "تقويم الامتثال"
+
+msgid "GRC Decision Ledger"
+msgstr "سجل القرارات"
+
+msgid "Remediation simulator"
+msgstr "محاكي المعالجة"
+
+msgid "Compliance calendar"
+msgstr "تقويم الامتثال"
+
+msgid "Decision ledger"
+msgstr "سجل القرارات"
+
+msgid "Immediate-priority findings"
+msgstr "ملاحظات ذات أولوية فورية"
+
+msgid "Exposure index"
+msgstr "مؤشر التعرض"
+
+msgid "Obligations due in 30 days"
+msgstr "التزامات مستحقة خلال 30 يوماً"
+
+msgid "Priority Score (0-100)"
+msgstr "درجة الأولوية (0-100)"
+
+msgid "Immediate"
+msgstr "فوري"
+
+msgid "Planned"
+msgstr "مخطط"
+
+msgid "Monitor"
+msgstr "متابعة"
+
+msgid "Exposure"
+msgstr "التعرض"
+
+msgid "Internet Facing"
+msgstr "مكشوف للإنترنت"
+
+msgid "Partner Facing"
+msgstr "مكشوف للشركاء"
+
+msgid "Internal Only"
+msgstr "داخلي فقط"
+
+msgid "Evidence Confidence"
+msgstr "موثوقية الدليل"
+
+msgid "Remediation Effort"
+msgstr "جهد المعالجة"
+
+msgid "Cost Band"
+msgstr "فئة التكلفة"
+
+msgid "Generate Sample"
+msgstr "توليد عينة"
+
+msgid "Run Pre-Review"
+msgstr "تشغيل المراجعة المسبقة"
+
+msgid "Mark Done"
+msgstr "تم الإنجاز"
+
+msgid "Create Reassessment Actions"
+msgstr "إنشاء إجراءات إعادة التقييم"
+
+msgid "Raise Findings"
+msgstr "إنشاء ملاحظات"
+
+msgid "Request Exception"
+msgstr "طلب استثناء"
+
+msgid "Verify Hash Chain"
+msgstr "التحقق من سلسلة التجزئة"
+
+msgid "Significance"
+msgstr "الأهمية"
+
+msgid "Routine"
+msgstr "اعتيادي"
+
+msgid "Adaptive"
+msgstr "تكيفي"
+
+msgid "Significant"
+msgstr "جوهري"
+
+msgid "Appetite"
+msgstr "الرغبة في المخاطرة"
+
+msgid "Zero"
+msgstr "صفر"
+
+msgid "Moderate"
+msgstr "معتدل"
+
+msgid "Narrative Maturity (0-5)"
+msgstr "نضج الوصف (0-5)"
+
+msgid "Implementation Narrative"
+msgstr "وصف التطبيق"
+
+msgid "Responsibility"
+msgstr "المسؤولية"
+
+msgid "Internal"
+msgstr "داخلي"
+
+msgid "Shared"
+msgstr "مشترك"
+
+msgid "Inherited"
+msgstr "موروث"
+
+msgid "CVSS 3.1 Vector"
+msgstr "متجه CVSS 3.1"
+
+msgid "CVSS Base Score"
+msgstr "درجة CVSS الأساسية"
+
+msgid "Escalation Level"
+msgstr "مستوى التصعيد"
+
+msgid "Population File (CSV/XLSX)"
+msgstr "ملف المجتمع (CSV/XLSX)"
+
+msgid "Sample Items"
+msgstr "عناصر العينة"
+
+msgid "Random Seed"
+msgstr "البذرة العشوائية"
+
+msgid "GRC Loss Scenario"
+msgstr "سيناريو الخسارة"
+
+msgid "GRC Business Impact Analysis"
+msgstr "تحليل الأثر على الأعمال"
+
+msgid "GRC DPIA"
+msgstr "تقييم أثر حماية البيانات"
+
+msgid "GRC Posture Snapshot"
+msgstr "لقطة الوضع"
+
+msgid "GRC Quantified Risk"
+msgstr "المخاطر المقدرة مالياً"
+
+msgid "GRC Board Pack"
+msgstr "حزمة مجلس الإدارة"
+
+msgid "Expected Annual Loss"
+msgstr "الخسارة السنوية المتوقعة"
+
+msgid "Expected annual loss"
+msgstr "الخسارة السنوية المتوقعة"
+
+msgid "Quantified risk (SAR)"
+msgstr "المخاطر المقدرة مالياً (ريال)"
+
+msgid "Trends (daily snapshots)"
+msgstr "الاتجاهات (لقطات يومية)"
+
+msgid "Return on Security Investment"
+msgstr "العائد على الاستثمار الأمني"
+
+msgid "Loss Exceedance Curve"
+msgstr "منحنى تجاوز الخسارة"
+
+msgid "Threat Capability"
+msgstr "قدرة التهديد"
+
+msgid "Control Strength"
+msgstr "قوة الضوابط"
+
+msgid "Recovery Time Objective (h)"
+msgstr "هدف وقت الاستعادة (ساعة)"
+
+msgid "Recovery Point Objective (h)"
+msgstr "هدف نقطة الاستعادة (ساعة)"
+
+msgid "Maximum Tolerable Period of Disruption (h)"
+msgstr "أقصى فترة تعطل مقبولة (ساعة)"
+
+msgid "Dependencies"
+msgstr "الاعتماديات"
+
+msgid "Raise Gap Findings"
+msgstr "إنشاء ملاحظات للفجوات"
+
+msgid "Consult the Regulator Before Processing"
+msgstr "استشارة الجهة التنظيمية قبل المعالجة"
+
+msgid "Decision"
+msgstr "القرار"
+
+msgid "Proceed"
+msgstr "المضي قدماً"
+
+msgid "Proceed with Conditions"
+msgstr "المضي بشروط"
+
+msgid "Do Not Proceed"
+msgstr "عدم المضي"
+
+msgid "KPI"
+msgstr "مؤشر أداء رئيسي"
+
+msgid "KRI"
+msgstr "مؤشر خطر رئيسي"
+
+msgid "Board GRC Pack"
+msgstr "حزمة الحوكمة والمخاطر لمجلس الإدارة"
+
+msgid "Recent Record"
+msgstr "سجل حديث"
+

@@ -1,0 +1,311 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 21:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_1_activity",
+  "activity_name",
+  "activity_name_ar",
+  "department",
+  "role",
+  "column_1",
+  "activity_owner",
+  "status",
+  "last_reviewed_on",
+  "section_1",
+  "purpose",
+  "legal_basis",
+  "tab_2_data",
+  "subject_categories",
+  "data_categories",
+  "sensitive_data",
+  "sensitive_categories",
+  "large_scale",
+  "column_2",
+  "recipients",
+  "retention",
+  "security_measures",
+  "systems",
+  "tab_3_transfers_dpia",
+  "cross_border",
+  "transfer_countries",
+  "transfer_mechanism",
+  "column_3",
+  "dpia_required",
+  "dpia_status",
+  "dpia_reference"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_1_activity",
+   "fieldtype": "Tab Break",
+   "label": "Activity"
+  },
+  {
+   "fieldname": "activity_name",
+   "fieldtype": "Data",
+   "label": "Processing Activity",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "activity_name_ar",
+   "fieldtype": "Data",
+   "label": "Activity (Arabic)"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "role",
+   "fieldtype": "Select",
+   "label": "Our Role",
+   "options": "Controller\nProcessor\nJoint Controller",
+   "default": "Controller",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "activity_owner",
+   "fieldtype": "Link",
+   "label": "Owner",
+   "options": "User"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nUnder Review\nRetired",
+   "in_standard_filter": 1,
+   "default": "Active"
+  },
+  {
+   "fieldname": "last_reviewed_on",
+   "fieldtype": "Date",
+   "label": "Last Reviewed"
+  },
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "Purpose & Basis"
+  },
+  {
+   "fieldname": "purpose",
+   "fieldtype": "Small Text",
+   "label": "Purpose",
+   "reqd": 1
+  },
+  {
+   "fieldname": "legal_basis",
+   "fieldtype": "Select",
+   "label": "Legal Basis",
+   "options": "Consent\nContract\nLegal Obligation\nVital Interest\nPublic Interest\nLegitimate Interest",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "tab_2_data",
+   "fieldtype": "Tab Break",
+   "label": "Data"
+  },
+  {
+   "fieldname": "subject_categories",
+   "fieldtype": "Small Text",
+   "label": "Data Subject Categories"
+  },
+  {
+   "fieldname": "data_categories",
+   "fieldtype": "Small Text",
+   "label": "Personal Data Categories"
+  },
+  {
+   "fieldname": "sensitive_data",
+   "fieldtype": "Check",
+   "label": "Includes Sensitive Data",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sensitive_categories",
+   "fieldtype": "Small Text",
+   "label": "Sensitive Categories",
+   "depends_on": "sensitive_data"
+  },
+  {
+   "fieldname": "large_scale",
+   "fieldtype": "Check",
+   "label": "Large-Scale Processing"
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "recipients",
+   "fieldtype": "Small Text",
+   "label": "Recipients"
+  },
+  {
+   "fieldname": "retention",
+   "fieldtype": "Data",
+   "label": "Retention Period"
+  },
+  {
+   "fieldname": "security_measures",
+   "fieldtype": "Small Text",
+   "label": "Security Measures"
+  },
+  {
+   "fieldname": "systems",
+   "fieldtype": "Table",
+   "label": "Systems / Assets",
+   "options": "GRC Risk Asset"
+  },
+  {
+   "fieldname": "tab_3_transfers_dpia",
+   "fieldtype": "Tab Break",
+   "label": "Transfers & DPIA"
+  },
+  {
+   "fieldname": "cross_border",
+   "fieldtype": "Check",
+   "label": "Cross-Border Transfer",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "transfer_countries",
+   "fieldtype": "Small Text",
+   "label": "Destination Countries",
+   "depends_on": "cross_border"
+  },
+  {
+   "fieldname": "transfer_mechanism",
+   "fieldtype": "Select",
+   "label": "Transfer Mechanism",
+   "options": "Not Applicable\nAdequacy Decision\nStandard Contractual Clauses\nBinding Common Rules\nCertificate of Accreditation\nApproved Code of Conduct\nStatutory Exception",
+   "depends_on": "cross_border"
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dpia_required",
+   "fieldtype": "Check",
+   "label": "Impact Assessment Required",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dpia_status",
+   "fieldtype": "Select",
+   "label": "Impact Assessment Status",
+   "options": "Not Required\nPending\nIn Progress\nCompleted"
+  },
+  {
+   "fieldname": "dpia_reference",
+   "fieldtype": "Attach",
+   "label": "Impact Assessment Report"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 21:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Privacy",
+ "name": "GRC Processing Activity",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Data Protection Officer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Risk Owner",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "format:ROPA-{####}",
+ "title_field": "activity_name",
+ "naming_rule": "Expression",
+ "track_changes": 1
+}

@@ -1,0 +1,283 @@
+GRC Cockpit,لوحة الحوكمة والمخاطر والامتثال
+AlphaX GRC,ألفاإكس للحوكمة والمخاطر والامتثال
+GRC Settings,إعدادات الحوكمة والمخاطر والامتثال
+GRC Framework,إطار الامتثال
+GRC Requirement,متطلب
+GRC Control,ضابط
+GRC Policy,سياسة
+GRC Policy Acknowledgement,إقرار بالسياسة
+GRC Asset,أصل
+GRC Threat,تهديد
+GRC Vulnerability,ثغرة
+GRC Risk,خطر
+GRC Risk Acceptance,قبول الخطر
+GRC KRI,مؤشر خطر رئيسي
+GRC Assessment,تقييم امتثال
+GRC Evidence,دليل
+GRC Evidence Request,طلب دليل
+GRC Control Test,اختبار ضابط
+GRC Check,فحص آلي
+GRC Check Run,تشغيل فحص
+GRC Audit Plan,خطة التدقيق
+GRC Audit Engagement,مهمة تدقيق
+GRC Finding,ملاحظة
+GRC Action,إجراء تصحيحي
+GRC Management Review,مراجعة الإدارة
+GRC Incident,حادثة
+GRC Processing Activity,نشاط معالجة
+GRC Data Subject Request,طلب صاحب البيانات
+GRC Third Party,طرف خارجي
+GRC Questionnaire Template,نموذج استبيان
+GRC Vendor Assessment,تقييم مورد
+GRC AI System,نظام ذكاء اصطناعي
+GRC AI Evaluation,تقييم نظام الذكاء الاصطناعي
+GRC Likelihood Level,مستوى الاحتمالية
+GRC Impact Level,مستوى الأثر
+GRC Risk Category,فئة الخطر
+GRC Data Classification,تصنيف البيانات
+GRC Risk Register,سجل المخاطر
+GRC Framework Coverage,تغطية الإطار
+GRC Statement of Applicability,بيان قابلية التطبيق
+GRC Overdue Items,البنود المتأخرة
+GRC Control Effectiveness,فعالية الضوابط
+Open risks,المخاطر المفتوحة
+High / critical residual,متبقية عالية / حرجة
+Outside appetite,خارج نطاق القبول
+Control effectiveness,فعالية الضوابط
+Overdue findings,ملاحظات متأخرة
+Overdue actions,إجراءات متأخرة
+Failing checks,فحوص فاشلة
+Evidence expiring,أدلة قاربت على الانتهاء
+Open incidents,حوادث مفتوحة
+DSRs due in 7 days,طلبات أصحاب البيانات خلال 7 أيام
+High-risk vendors,موردون عالو الخطورة
+High-risk AI systems,أنظمة ذكاء اصطناعي عالية الخطورة
+Risk heat map,خريطة حرارة المخاطر
+Inherent,الكامن
+Residual,المتبقي
+Framework readiness,جاهزية الأطر
+Top residual risks,أعلى المخاطر المتبقية
+Continuous control monitoring,المراقبة المستمرة للضوابط
+Open incidents & notification clocks,الحوادث المفتوحة ومهل الإبلاغ
+Run,تشغيل
+Refresh,تحديث
+New Risk,خطر جديد
+Load demo data,تحميل بيانات تجريبية
+Run all daily checks,تشغيل جميع الفحوص اليومية
+Risk,الخطر
+Owner,المالك
+Treatment,المعالجة
+Status,الحالة
+Severity,الخطورة
+Due Date,تاريخ الاستحقاق
+Likelihood,الاحتمالية
+Impact,الأثر
+Inherent Score,الدرجة الكامنة
+Residual Score,الدرجة المتبقية
+Residual Rating,التصنيف المتبقي
+Within Appetite,ضمن نطاق القبول
+Above appetite,فوق نطاق القبول
+Treatment Strategy,استراتيجية المعالجة
+Mitigate,تخفيف
+Accept,قبول
+Transfer,نقل
+Avoid,تجنب
+Low,منخفض
+Medium,متوسط
+High,عالٍ
+Critical,حرج
+Observation,ملاحظة
+Open,مفتوح
+Closed,مغلق
+In Progress,قيد التنفيذ
+Draft,مسودة
+Under Review,قيد المراجعة
+Approved,معتمد
+Published,منشور
+Retired,ملغى
+Pending,معلق
+Acknowledged,تم الإقرار
+Implemented,مطبق
+Partially Implemented,مطبق جزئياً
+Not Implemented,غير مطبق
+Not Applicable,غير قابل للتطبيق
+Not Assessed,لم يُقيّم
+Effective,فعال
+Partially Effective,فعال جزئياً
+Ineffective,غير فعال
+Pass,ناجح
+Fail,فاشل
+Error,خطأ
+Skipped,متجاوز
+Preventive,وقائي
+Detective,كشفي
+Corrective,تصحيحي
+Directive,توجيهي
+Submit for Review,إرسال للمراجعة
+Approve,اعتماد
+Publish,نشر
+Retire,إلغاء
+New Version,إصدار جديد
+Request Acknowledgements,طلب الإقرارات
+I have read and accept this policy,قرأت هذه السياسة وأوافق عليها
+Load Requirements,تحميل المتطلبات
+Generate Findings for Gaps,إنشاء ملاحظات للفجوات
+Statement of Applicability,بيان قابلية التطبيق
+Import Requirements,استيراد المتطلبات
+Run Now,تشغيل الآن
+Mark Reviewed,تمت المراجعة
+Suggest Controls,اقتراح ضوابط
+Corrective Action,إجراء تصحيحي
+Pull ISMS Inputs,جلب مدخلات نظام إدارة أمن المعلومات
+Record Test,تسجيل اختبار
+Add Evidence,إضافة دليل
+Request Evidence,طلب دليل
+Treatment Action,إجراء معالجة
+Risk Acceptance,قبول الخطر
+Data residency,توطين البيانات
+Personal Data Involved,تتضمن بيانات شخصية
+SDAIA Notified On,تاريخ إبلاغ سدايا
+NCA Notification Required,يتطلب إبلاغ الهيئة الوطنية للأمن السيبراني
+Notification Deadline,مهلة الإبلاغ
+Legal Basis,الأساس النظامي
+Consent,الموافقة
+Contract,عقد
+Legal Obligation,التزام نظامي
+Vital Interest,مصلحة حيوية
+Public Interest,مصلحة عامة
+Legitimate Interest,مصلحة مشروعة
+Cross-Border Transfer,نقل خارج المملكة
+Transfer Mechanism,آلية النقل
+Request Type,نوع الطلب
+Access,الوصول
+Copy,نسخة
+Correction,تصحيح
+Deletion,إتلاف
+Identity Verified,تم التحقق من الهوية
+Business Criticality,أهمية العمل
+Data Access,الوصول إلى البيانات
+Composite Risk (0-100),الخطر المركب (0-100)
+Risk Class,فئة الخطر
+Minimal,أدنى
+Limited,محدود
+Prohibited,محظور
+Attack Success Rate,معدل نجاح الهجوم
+False Refusal Rate,معدل الرفض الخاطئ
+Obligations,الالتزامات
+Readiness {0}%,الجاهزية {0}%
+Compliance {0}%,الامتثال {0}%
+Effectiveness {0}%,الفعالية {0}%
+Governance,الحوكمة
+Compliance & Assurance,الامتثال والتأكيد
+Audit & Remediation,التدقيق والمعالجة
+Privacy & Incidents,الخصوصية والحوادث
+Third Parties,الأطراف الخارجية
+AI Governance,حوكمة الذكاء الاصطناعي
+Reports,التقارير
+Setup,الإعداد
+Data Classification,تصنيف البيانات
+Public,عام
+Restricted,مقيد
+Secret,سري
+Top Secret,سري للغاية
+Confidentiality (1-5),السرية (1-5)
+Integrity (1-5),السلامة (1-5)
+Availability (1-5),التوفر (1-5)
+Criticality,الأهمية
+Hosting,الاستضافة
+Residency Issue,مشكلة توطين
+Control Owner,مالك الضابط
+Risk Owner,مالك الخطر
+Frequency,التكرار
+Design Effectiveness,فعالية التصميم
+Operating Effectiveness,فعالية التشغيل
+Mapped Requirements,المتطلبات المرتبطة
+Frameworks Covered,الأطر المغطاة
+Key Control,ضابط رئيسي
+Valid Until,صالح حتى
+SHA-256 Fingerprint,بصمة SHA-256
+Condition (what we found),الواقع (ما وجدناه)
+Criteria (what should be),المعيار (ما يجب أن يكون)
+Root Cause,السبب الجذري
+Recommendation,التوصية
+Management Response,رد الإدارة
+Completion Notes,ملاحظات الإنجاز
+Verified By,تم التحقق بواسطة
+GRC Ledger Entry,قيد سجل القرارات
+GRC Exception,استثناء
+GRC Recurring Obligation,التزام دوري
+GRC Change Assessment,تقييم التغيير
+GRC Exercise,تمرين محاكاة
+GRC Compliance Calendar,تقويم الامتثال
+GRC Decision Ledger,سجل القرارات
+Remediation simulator,محاكي المعالجة
+Compliance calendar,تقويم الامتثال
+Decision ledger,سجل القرارات
+Immediate-priority findings,ملاحظات ذات أولوية فورية
+Exposure index,مؤشر التعرض
+Obligations due in 30 days,التزامات مستحقة خلال 30 يوماً
+Priority Score (0-100),درجة الأولوية (0-100)
+Immediate,فوري
+Planned,مخطط
+Monitor,متابعة
+Exposure,التعرض
+Internet Facing,مكشوف للإنترنت
+Partner Facing,مكشوف للشركاء
+Internal Only,داخلي فقط
+Evidence Confidence,موثوقية الدليل
+Remediation Effort,جهد المعالجة
+Cost Band,فئة التكلفة
+Generate Sample,توليد عينة
+Run Pre-Review,تشغيل المراجعة المسبقة
+Mark Done,تم الإنجاز
+Create Reassessment Actions,إنشاء إجراءات إعادة التقييم
+Raise Findings,إنشاء ملاحظات
+Request Exception,طلب استثناء
+Verify Hash Chain,التحقق من سلسلة التجزئة
+Significance,الأهمية
+Routine,اعتيادي
+Adaptive,تكيفي
+Significant,جوهري
+Appetite,الرغبة في المخاطرة
+Zero,صفر
+Moderate,معتدل
+Narrative Maturity (0-5),نضج الوصف (0-5)
+Implementation Narrative,وصف التطبيق
+Responsibility,المسؤولية
+Internal,داخلي
+Shared,مشترك
+Inherited,موروث
+CVSS 3.1 Vector,متجه CVSS 3.1
+CVSS Base Score,درجة CVSS الأساسية
+Escalation Level,مستوى التصعيد
+Population File (CSV/XLSX),ملف المجتمع (CSV/XLSX)
+Sample Items,عناصر العينة
+Random Seed,البذرة العشوائية
+GRC Loss Scenario,سيناريو الخسارة
+GRC Business Impact Analysis,تحليل الأثر على الأعمال
+GRC DPIA,تقييم أثر حماية البيانات
+GRC Posture Snapshot,لقطة الوضع
+GRC Quantified Risk,المخاطر المقدرة مالياً
+GRC Board Pack,حزمة مجلس الإدارة
+Expected Annual Loss,الخسارة السنوية المتوقعة
+Expected annual loss,الخسارة السنوية المتوقعة
+Quantified risk (SAR),المخاطر المقدرة مالياً (ريال)
+Trends (daily snapshots),الاتجاهات (لقطات يومية)
+Return on Security Investment,العائد على الاستثمار الأمني
+Loss Exceedance Curve,منحنى تجاوز الخسارة
+Threat Capability,قدرة التهديد
+Control Strength,قوة الضوابط
+Recovery Time Objective (h),هدف وقت الاستعادة (ساعة)
+Recovery Point Objective (h),هدف نقطة الاستعادة (ساعة)
+Maximum Tolerable Period of Disruption (h),أقصى فترة تعطل مقبولة (ساعة)
+Dependencies,الاعتماديات
+Raise Gap Findings,إنشاء ملاحظات للفجوات
+Consult the Regulator Before Processing,استشارة الجهة التنظيمية قبل المعالجة
+Decision,القرار
+Proceed,المضي قدماً
+Proceed with Conditions,المضي بشروط
+Do Not Proceed,عدم المضي
+KPI,مؤشر أداء رئيسي
+KRI,مؤشر خطر رئيسي
+Board GRC Pack,حزمة الحوكمة والمخاطر لمجلس الإدارة
+Recent Record,سجل حديث

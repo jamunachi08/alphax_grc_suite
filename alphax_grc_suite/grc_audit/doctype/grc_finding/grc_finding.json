@@ -1,0 +1,408 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 21:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_1_finding",
+  "title",
+  "severity",
+  "source_type",
+  "source_doctype",
+  "source_name",
+  "column_1",
+  "status",
+  "finding_owner",
+  "department",
+  "due_date",
+  "is_overdue",
+  "repeat_finding",
+  "section_1",
+  "framework",
+  "requirement",
+  "column_2",
+  "control",
+  "risk",
+  "tab_2_detail",
+  "condition",
+  "criteria",
+  "cause",
+  "effect",
+  "recommendation",
+  "management_response",
+  "closed_on",
+  "open_actions",
+  "tab_3_priority",
+  "exposure",
+  "data_sensitivity",
+  "evidence_confidence",
+  "column_3",
+  "remediation_effort",
+  "cost_band",
+  "priority_score",
+  "priority_band",
+  "section_2",
+  "priority_basis",
+  "escalation_level",
+  "escalated_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_1_finding",
+   "fieldtype": "Tab Break",
+   "label": "Finding"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "severity",
+   "fieldtype": "Select",
+   "label": "Severity",
+   "options": "Critical\nHigh\nMedium\nLow\nObservation",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "source_type",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "Assessment\nAudit\nControl Test\nAutomated Check\nIncident\nVendor Assessment\nRegulator\nSelf-Identified",
+   "in_standard_filter": 1,
+   "default": "Self-Identified"
+  },
+  {
+   "fieldname": "source_doctype",
+   "fieldtype": "Link",
+   "label": "Source DocType",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Source Document",
+   "options": "source_doctype",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nAction Planned\nIn Remediation\nPending Validation\nClosed\nRisk Accepted",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Open"
+  },
+  {
+   "fieldname": "finding_owner",
+   "fieldtype": "Link",
+   "label": "Owner",
+   "options": "User",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department"
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Due Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "is_overdue",
+   "fieldtype": "Check",
+   "label": "Overdue",
+   "read_only": 1
+  },
+  {
+   "fieldname": "repeat_finding",
+   "fieldtype": "Check",
+   "label": "Repeat Finding"
+  },
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "Links"
+  },
+  {
+   "fieldname": "framework",
+   "fieldtype": "Link",
+   "label": "Framework",
+   "options": "GRC Framework"
+  },
+  {
+   "fieldname": "requirement",
+   "fieldtype": "Link",
+   "label": "Requirement",
+   "options": "GRC Requirement"
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "control",
+   "fieldtype": "Link",
+   "label": "Control",
+   "options": "GRC Control"
+  },
+  {
+   "fieldname": "risk",
+   "fieldtype": "Link",
+   "label": "Risk",
+   "options": "GRC Risk"
+  },
+  {
+   "fieldname": "tab_2_detail",
+   "fieldtype": "Tab Break",
+   "label": "Detail"
+  },
+  {
+   "fieldname": "condition",
+   "fieldtype": "Text",
+   "label": "Condition (what we found)"
+  },
+  {
+   "fieldname": "criteria",
+   "fieldtype": "Small Text",
+   "label": "Criteria (what should be)"
+  },
+  {
+   "fieldname": "cause",
+   "fieldtype": "Small Text",
+   "label": "Root Cause"
+  },
+  {
+   "fieldname": "effect",
+   "fieldtype": "Small Text",
+   "label": "Effect / Exposure"
+  },
+  {
+   "fieldname": "recommendation",
+   "fieldtype": "Small Text",
+   "label": "Recommendation"
+  },
+  {
+   "fieldname": "management_response",
+   "fieldtype": "Small Text",
+   "label": "Management Response"
+  },
+  {
+   "fieldname": "closed_on",
+   "fieldtype": "Date",
+   "label": "Closed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "open_actions",
+   "fieldtype": "Int",
+   "label": "Open Actions",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "tab_3_priority",
+   "fieldtype": "Tab Break",
+   "label": "Priority"
+  },
+  {
+   "fieldname": "exposure",
+   "fieldtype": "Select",
+   "label": "Exposure",
+   "options": "Internal Only\nPartner Facing\nInternet Facing",
+   "default": "Internal Only"
+  },
+  {
+   "fieldname": "data_sensitivity",
+   "fieldtype": "Link",
+   "label": "Data Involved",
+   "options": "GRC Data Classification"
+  },
+  {
+   "fieldname": "evidence_confidence",
+   "fieldtype": "Select",
+   "label": "Evidence Confidence",
+   "options": "Observed\nPartial\nInferred",
+   "default": "Observed"
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "remediation_effort",
+   "fieldtype": "Select",
+   "label": "Remediation Effort",
+   "options": "Low\nMedium\nHigh",
+   "default": "Medium"
+  },
+  {
+   "fieldname": "cost_band",
+   "fieldtype": "Select",
+   "label": "Cost Band",
+   "options": "Free\nUnder SAR 5k\nUnder SAR 25k\nAbove SAR 25k",
+   "default": "Free"
+  },
+  {
+   "fieldname": "priority_score",
+   "fieldtype": "Int",
+   "label": "Priority Score (0-100)",
+   "read_only": 1,
+   "in_list_view": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "priority_band",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "Immediate\nHigh\nPlanned\nMonitor",
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Basis"
+  },
+  {
+   "fieldname": "priority_basis",
+   "fieldtype": "Small Text",
+   "label": "How the score was built",
+   "read_only": 1
+  },
+  {
+   "fieldname": "escalation_level",
+   "fieldtype": "Int",
+   "label": "Escalation Level",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "escalated_on",
+   "fieldtype": "Date",
+   "label": "Last Escalated",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 21:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Audit",
+ "name": "GRC Finding",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Control Owner",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Risk Owner",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Data Protection Officer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "track_changes": 1,
+ "autoname": "format:FND-{#####}",
+ "title_field": "title",
+ "naming_rule": "Expression"
+}

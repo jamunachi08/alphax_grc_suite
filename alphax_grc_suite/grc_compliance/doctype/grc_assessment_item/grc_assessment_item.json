@@ -1,0 +1,97 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 21:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "requirement",
+  "ref_id",
+  "requirement_title",
+  "status",
+  "maturity",
+  "justification",
+  "mapped_controls",
+  "evidence_count",
+  "finding"
+ ],
+ "fields": [
+  {
+   "fieldname": "requirement",
+   "fieldtype": "Link",
+   "label": "Requirement",
+   "options": "GRC Requirement",
+   "reqd": 1
+  },
+  {
+   "fieldname": "ref_id",
+   "fieldtype": "Data",
+   "label": "Ref",
+   "read_only": 1,
+   "in_list_view": 1,
+   "fetch_from": "requirement.ref_id"
+  },
+  {
+   "fieldname": "requirement_title",
+   "fieldtype": "Data",
+   "label": "Requirement",
+   "read_only": 1,
+   "in_list_view": 1,
+   "fetch_from": "requirement.title"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Not Assessed\nImplemented\nPartially Implemented\nNot Implemented\nNot Applicable",
+   "in_list_view": 1,
+   "default": "Not Assessed"
+  },
+  {
+   "fieldname": "maturity",
+   "fieldtype": "Select",
+   "label": "Maturity",
+   "options": "0 - Non-existent\n1 - Initial\n2 - Repeatable\n3 - Defined\n4 - Managed\n5 - Optimised",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "justification",
+   "fieldtype": "Small Text",
+   "label": "Justification / Note"
+  },
+  {
+   "fieldname": "mapped_controls",
+   "fieldtype": "Small Text",
+   "label": "Mapped Controls",
+   "read_only": 1
+  },
+  {
+   "fieldname": "evidence_count",
+   "fieldtype": "Int",
+   "label": "Evidence",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "finding",
+   "fieldtype": "Link",
+   "label": "Finding",
+   "options": "GRC Finding",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 21:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Compliance",
+ "name": "GRC Assessment Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "states": [],
+ "row_format": "Dynamic",
+ "istable": 1,
+ "editable_grid": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

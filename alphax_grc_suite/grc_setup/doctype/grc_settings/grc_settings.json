@@ -1,0 +1,430 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 21:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_1_general",
+  "company",
+  "brand_name",
+  "column_1",
+  "enable_notifications",
+  "digest_recipients_role",
+  "tab_2_risk",
+  "section_1",
+  "medium_from",
+  "high_from",
+  "critical_from",
+  "column_2",
+  "risk_appetite_score",
+  "default_review_months",
+  "section_2",
+  "eff_effective",
+  "eff_partial",
+  "column_3",
+  "eff_not_assessed",
+  "max_reduction",
+  "tab_3_slas",
+  "section_3",
+  "sla_critical",
+  "sla_high",
+  "column_4",
+  "sla_medium",
+  "sla_low",
+  "section_4",
+  "dsr_days",
+  "breach_notify_hours",
+  "column_5",
+  "evidence_warn_days",
+  "policy_review_months",
+  "tab_4_readiness_ai",
+  "section_5",
+  "w_assessment",
+  "w_evidence",
+  "column_6",
+  "w_findings",
+  "w_policies",
+  "section_6",
+  "ai_max_asr",
+  "column_7",
+  "ai_max_frr",
+  "tab_5_automation",
+  "section_7",
+  "escalate_after_days",
+  "escalate_second_after_days",
+  "column_8",
+  "finding_close_requires_manager",
+  "section_8",
+  "ai_review_enabled",
+  "ai_base_url",
+  "ai_model",
+  "column_9",
+  "ai_api_key",
+  "ai_max_chars",
+  "ai_send_images"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_1_general",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Default Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "brand_name",
+   "fieldtype": "Data",
+   "label": "Brand Name",
+   "default": "AlphaX GRC"
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "enable_notifications",
+   "fieldtype": "Check",
+   "label": "Send Email Notifications",
+   "default": "1"
+  },
+  {
+   "fieldname": "digest_recipients_role",
+   "fieldtype": "Link",
+   "label": "Weekly Digest Role",
+   "options": "Role",
+   "default": "GRC Manager"
+  },
+  {
+   "fieldname": "tab_2_risk",
+   "fieldtype": "Tab Break",
+   "label": "Risk"
+  },
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "Risk Rating Bands (score = Likelihood x Impact, 1-25)"
+  },
+  {
+   "fieldname": "medium_from",
+   "fieldtype": "Int",
+   "label": "Medium From Score",
+   "default": "5"
+  },
+  {
+   "fieldname": "high_from",
+   "fieldtype": "Int",
+   "label": "High From Score",
+   "default": "10"
+  },
+  {
+   "fieldname": "critical_from",
+   "fieldtype": "Int",
+   "label": "Critical From Score",
+   "default": "17"
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "risk_appetite_score",
+   "fieldtype": "Int",
+   "label": "Risk Appetite (max acceptable residual score)",
+   "default": "9"
+  },
+  {
+   "fieldname": "default_review_months",
+   "fieldtype": "Int",
+   "label": "Risk Review Cycle (months)",
+   "default": "6"
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Control Effectiveness Weights"
+  },
+  {
+   "fieldname": "eff_effective",
+   "fieldtype": "Percent",
+   "label": "Effective",
+   "default": "100",
+   "precision": "1"
+  },
+  {
+   "fieldname": "eff_partial",
+   "fieldtype": "Percent",
+   "label": "Partially Effective",
+   "default": "50",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "eff_not_assessed",
+   "fieldtype": "Percent",
+   "label": "Not Assessed",
+   "default": "0",
+   "precision": "1"
+  },
+  {
+   "fieldname": "max_reduction",
+   "fieldtype": "Percent",
+   "label": "Max Reduction a Control Set Can Apply",
+   "default": "80",
+   "precision": "1"
+  },
+  {
+   "fieldname": "tab_3_slas",
+   "fieldtype": "Tab Break",
+   "label": "SLAs"
+  },
+  {
+   "fieldname": "section_3",
+   "fieldtype": "Section Break",
+   "label": "Remediation SLA (days) by severity"
+  },
+  {
+   "fieldname": "sla_critical",
+   "fieldtype": "Int",
+   "label": "Critical",
+   "default": "7"
+  },
+  {
+   "fieldname": "sla_high",
+   "fieldtype": "Int",
+   "label": "High",
+   "default": "30"
+  },
+  {
+   "fieldname": "column_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sla_medium",
+   "fieldtype": "Int",
+   "label": "Medium",
+   "default": "90"
+  },
+  {
+   "fieldname": "sla_low",
+   "fieldtype": "Int",
+   "label": "Low",
+   "default": "180"
+  },
+  {
+   "fieldname": "section_4",
+   "fieldtype": "Section Break",
+   "label": "Privacy (Saudi PDPL)"
+  },
+  {
+   "fieldname": "dsr_days",
+   "fieldtype": "Int",
+   "label": "Data Subject Request Deadline (days)",
+   "default": "30"
+  },
+  {
+   "fieldname": "breach_notify_hours",
+   "fieldtype": "Int",
+   "label": "Regulator Breach Notification (hours)",
+   "default": "72"
+  },
+  {
+   "fieldname": "column_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "evidence_warn_days",
+   "fieldtype": "Int",
+   "label": "Warn Before Evidence Expiry (days)",
+   "default": "30"
+  },
+  {
+   "fieldname": "policy_review_months",
+   "fieldtype": "Int",
+   "label": "Default Policy Review Cycle (months)",
+   "default": "12"
+  },
+  {
+   "fieldname": "tab_4_readiness_ai",
+   "fieldtype": "Tab Break",
+   "label": "Readiness & AI"
+  },
+  {
+   "fieldname": "section_5",
+   "fieldtype": "Section Break",
+   "label": "Readiness Score Weights (must total 100)"
+  },
+  {
+   "fieldname": "w_assessment",
+   "fieldtype": "Percent",
+   "label": "Assessment Compliance",
+   "default": "50",
+   "precision": "1"
+  },
+  {
+   "fieldname": "w_evidence",
+   "fieldtype": "Percent",
+   "label": "Evidence Currency",
+   "default": "20",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "w_findings",
+   "fieldtype": "Percent",
+   "label": "Open Findings",
+   "default": "15",
+   "precision": "1"
+  },
+  {
+   "fieldname": "w_policies",
+   "fieldtype": "Percent",
+   "label": "Policy Health",
+   "default": "15",
+   "precision": "1"
+  },
+  {
+   "fieldname": "section_6",
+   "fieldtype": "Section Break",
+   "label": "AI Evaluation Thresholds"
+  },
+  {
+   "fieldname": "ai_max_asr",
+   "fieldtype": "Percent",
+   "label": "Max Attack Success Rate",
+   "default": "5",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ai_max_frr",
+   "fieldtype": "Percent",
+   "label": "Max False Refusal Rate",
+   "default": "15",
+   "precision": "1"
+  },
+  {
+   "fieldname": "tab_5_automation",
+   "fieldtype": "Tab Break",
+   "label": "Automation"
+  },
+  {
+   "fieldname": "section_7",
+   "fieldtype": "Section Break",
+   "label": "Escalation"
+  },
+  {
+   "fieldname": "escalate_after_days",
+   "fieldtype": "Int",
+   "label": "Escalate Overdue Items After (days)",
+   "default": "7"
+  },
+  {
+   "fieldname": "escalate_second_after_days",
+   "fieldtype": "Int",
+   "label": "Second Escalation After (days)",
+   "default": "21"
+  },
+  {
+   "fieldname": "column_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "finding_close_requires_manager",
+   "fieldtype": "Check",
+   "label": "High/Critical Findings Closed Only by GRC Manager or Auditor",
+   "default": "1"
+  },
+  {
+   "fieldname": "section_8",
+   "fieldtype": "Section Break",
+   "label": "AI Evidence Pre-Review (advisory)"
+  },
+  {
+   "fieldname": "ai_review_enabled",
+   "fieldtype": "Check",
+   "label": "Enable AI Pre-Review"
+  },
+  {
+   "fieldname": "ai_base_url",
+   "fieldtype": "Data",
+   "label": "OpenAI-compatible Base URL",
+   "description": "e.g. https://generativelanguage.googleapis.com/v1beta/openai or an on-prem Ollama/vLLM endpoint"
+  },
+  {
+   "fieldname": "ai_model",
+   "fieldtype": "Data",
+   "label": "Model"
+  },
+  {
+   "fieldname": "column_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ai_api_key",
+   "fieldtype": "Password",
+   "label": "API Key"
+  },
+  {
+   "fieldname": "ai_max_chars",
+   "fieldtype": "Int",
+   "label": "Max Characters Sent per File",
+   "default": "12000"
+  },
+  {
+   "fieldname": "ai_send_images",
+   "fieldtype": "Check",
+   "label": "Send Images (vision models)",
+   "default": "1"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 21:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Setup",
+ "name": "GRC Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "print": 1,
+   "write": 1
+  },
+  {
+   "role": "GRC Manager",
+   "read": 1,
+   "print": 1,
+   "write": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "read": 1,
+   "print": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "read": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "issingle": 1
+}

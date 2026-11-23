@@ -1,0 +1,437 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 21:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_1_scenario",
+  "scenario_name",
+  "risk",
+  "asset",
+  "threat",
+  "column_1",
+  "currency",
+  "scenario_owner",
+  "iterations",
+  "last_simulated_on",
+  "section_1",
+  "contact_frequency",
+  "probability_of_action",
+  "threat_capability",
+  "column_2",
+  "strength_source",
+  "control_strength",
+  "derived_effectiveness",
+  "section_2",
+  "loss_min",
+  "loss_most_likely",
+  "column_3",
+  "loss_max",
+  "tab_2_results",
+  "tef",
+  "vulnerability",
+  "lef",
+  "annual_probability",
+  "column_4",
+  "ale_mean",
+  "ale_p50",
+  "ale_p90",
+  "ale_p95",
+  "section_3",
+  "exceedance_html",
+  "exceedance_json",
+  "tab_3_treatment",
+  "treatment_description",
+  "treatment_cost",
+  "treated_strength",
+  "column_5",
+  "treated_ale_mean",
+  "risk_reduction",
+  "rosi"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_1_scenario",
+   "fieldtype": "Tab Break",
+   "label": "Scenario"
+  },
+  {
+   "fieldname": "scenario_name",
+   "fieldtype": "Data",
+   "label": "Loss Scenario",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "risk",
+   "fieldtype": "Link",
+   "label": "Risk",
+   "options": "GRC Risk",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "asset",
+   "fieldtype": "Link",
+   "label": "Asset at Risk",
+   "options": "GRC Asset"
+  },
+  {
+   "fieldname": "threat",
+   "fieldtype": "Link",
+   "label": "Threat",
+   "options": "GRC Threat"
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "scenario_owner",
+   "fieldtype": "Link",
+   "label": "Owner",
+   "options": "User"
+  },
+  {
+   "fieldname": "iterations",
+   "fieldtype": "Int",
+   "label": "Simulation Runs",
+   "default": "10000"
+  },
+  {
+   "fieldname": "last_simulated_on",
+   "fieldtype": "Datetime",
+   "label": "Last Simulated",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "Frequency (FAIR)"
+  },
+  {
+   "fieldname": "contact_frequency",
+   "fieldtype": "Float",
+   "label": "Threat Contacts per Year",
+   "reqd": 1,
+   "description": "How often the threat comes into contact with the asset (e.g. phishing emails reaching staff = hundreds/year)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "probability_of_action",
+   "fieldtype": "Percent",
+   "label": "Probability of Action",
+   "default": "50",
+   "description": "Share of contacts where the threat actually attempts the attack",
+   "precision": "1"
+  },
+  {
+   "fieldname": "threat_capability",
+   "fieldtype": "Select",
+   "label": "Threat Capability",
+   "options": "Very Low\nLow\nMedium\nHigh\nVery High",
+   "default": "Medium"
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "strength_source",
+   "fieldtype": "Select",
+   "label": "Control Strength From",
+   "options": "Linked Risk Controls\nManual",
+   "default": "Linked Risk Controls"
+  },
+  {
+   "fieldname": "control_strength",
+   "fieldtype": "Select",
+   "label": "Control Strength",
+   "options": "Very Low\nLow\nMedium\nHigh\nVery High",
+   "default": "Medium"
+  },
+  {
+   "fieldname": "derived_effectiveness",
+   "fieldtype": "Percent",
+   "label": "Derived Control Effectiveness",
+   "read_only": 1,
+   "precision": "1",
+   "default": "0"
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Loss Magnitude per Event"
+  },
+  {
+   "fieldname": "loss_min",
+   "fieldtype": "Currency",
+   "label": "Minimum Loss",
+   "reqd": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "loss_most_likely",
+   "fieldtype": "Currency",
+   "label": "Most Likely Loss",
+   "reqd": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "loss_max",
+   "fieldtype": "Currency",
+   "label": "Maximum Loss",
+   "reqd": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "tab_2_results",
+   "fieldtype": "Tab Break",
+   "label": "Results"
+  },
+  {
+   "fieldname": "tef",
+   "fieldtype": "Float",
+   "label": "Threat Event Frequency (/yr)",
+   "read_only": 1,
+   "precision": "2",
+   "default": "0"
+  },
+  {
+   "fieldname": "vulnerability",
+   "fieldtype": "Percent",
+   "label": "Vulnerability",
+   "read_only": 1,
+   "precision": "1",
+   "default": "0"
+  },
+  {
+   "fieldname": "lef",
+   "fieldtype": "Float",
+   "label": "Loss Event Frequency (/yr)",
+   "read_only": 1,
+   "in_list_view": 1,
+   "precision": "2",
+   "default": "0"
+  },
+  {
+   "fieldname": "annual_probability",
+   "fieldtype": "Percent",
+   "label": "Chance of at Least One Loss per Year",
+   "read_only": 1,
+   "precision": "1",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ale_mean",
+   "fieldtype": "Currency",
+   "label": "Expected Annual Loss",
+   "read_only": 1,
+   "in_list_view": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "ale_p50",
+   "fieldtype": "Currency",
+   "label": "Median Annual Loss",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "ale_p90",
+   "fieldtype": "Currency",
+   "label": "1-in-10-Year Annual Loss (P90)",
+   "read_only": 1,
+   "in_list_view": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "ale_p95",
+   "fieldtype": "Currency",
+   "label": "1-in-20-Year Annual Loss (P95)",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "section_3",
+   "fieldtype": "Section Break",
+   "label": "Loss Exceedance"
+  },
+  {
+   "fieldname": "exceedance_html",
+   "fieldtype": "HTML",
+   "label": "Loss Exceedance Curve"
+  },
+  {
+   "fieldname": "exceedance_json",
+   "fieldtype": "Code",
+   "label": "Exceedance Points",
+   "read_only": 1,
+   "options": "JSON"
+  },
+  {
+   "fieldname": "tab_3_treatment",
+   "fieldtype": "Tab Break",
+   "label": "Treatment"
+  },
+  {
+   "fieldname": "treatment_description",
+   "fieldtype": "Small Text",
+   "label": "Proposed Treatment"
+  },
+  {
+   "fieldname": "treatment_cost",
+   "fieldtype": "Currency",
+   "label": "Annualised Treatment Cost",
+   "options": "currency"
+  },
+  {
+   "fieldname": "treated_strength",
+   "fieldtype": "Select",
+   "label": "Control Strength After Treatment",
+   "options": "\nVery Low\nLow\nMedium\nHigh\nVery High"
+  },
+  {
+   "fieldname": "column_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "treated_ale_mean",
+   "fieldtype": "Currency",
+   "label": "Expected Annual Loss After",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "risk_reduction",
+   "fieldtype": "Currency",
+   "label": "Annual Risk Reduction",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "rosi",
+   "fieldtype": "Percent",
+   "label": "Return on Security Investment",
+   "read_only": 1,
+   "in_list_view": 1,
+   "precision": "1",
+   "default": "0"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 21:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Risk",
+ "name": "GRC Loss Scenario",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Risk Owner",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Control Owner",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Data Protection Officer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "format:LS-{#####}",
+ "title_field": "scenario_name",
+ "naming_rule": "Expression",
+ "track_changes": 1
+}

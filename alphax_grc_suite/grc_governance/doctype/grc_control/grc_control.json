@@ -1,0 +1,405 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 21:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_1_control",
+  "control_code",
+  "title",
+  "title_ar",
+  "domain",
+  "column_1",
+  "status",
+  "control_owner",
+  "department",
+  "is_key_control",
+  "section_1",
+  "objective",
+  "description",
+  "column_2",
+  "control_type",
+  "nature",
+  "frequency",
+  "protects_c",
+  "protects_i",
+  "protects_a",
+  "section_2",
+  "responsibility",
+  "inherited_from",
+  "column_3",
+  "responsibility_split",
+  "tab_2_narrative",
+  "implementation_narrative",
+  "narrative_score",
+  "column_4",
+  "narrative_gaps",
+  "tab_3_effectiveness",
+  "design_effectiveness",
+  "operating_effectiveness",
+  "effectiveness_pct",
+  "column_5",
+  "last_tested_on",
+  "next_test_due",
+  "last_check_status",
+  "evidence_guidance",
+  "tab_4_framework_mapping",
+  "mappings",
+  "mapped_frameworks"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_1_control",
+   "fieldtype": "Tab Break",
+   "label": "Control"
+  },
+  {
+   "fieldname": "control_code",
+   "fieldtype": "Data",
+   "label": "Control Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "title_ar",
+   "fieldtype": "Data",
+   "label": "Title (Arabic)"
+  },
+  {
+   "fieldname": "domain",
+   "fieldtype": "Data",
+   "label": "Domain",
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Lifecycle",
+   "options": "Draft\nDesigned\nImplemented\nOperating\nRetired",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Draft"
+  },
+  {
+   "fieldname": "control_owner",
+   "fieldtype": "Link",
+   "label": "Control Owner",
+   "options": "User",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department"
+  },
+  {
+   "fieldname": "is_key_control",
+   "fieldtype": "Check",
+   "label": "Key Control"
+  },
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "Design"
+  },
+  {
+   "fieldname": "objective",
+   "fieldtype": "Small Text",
+   "label": "Objective"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text",
+   "label": "Control Activity"
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "control_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Preventive\nDetective\nCorrective\nDirective",
+   "in_standard_filter": 1,
+   "default": "Preventive"
+  },
+  {
+   "fieldname": "nature",
+   "fieldtype": "Select",
+   "label": "Nature",
+   "options": "Manual\nAutomated\nIT-Dependent Manual",
+   "default": "Manual"
+  },
+  {
+   "fieldname": "frequency",
+   "fieldtype": "Select",
+   "label": "Frequency",
+   "options": "Continuous\nDaily\nWeekly\nMonthly\nQuarterly\nSemi-Annually\nAnnually\nEvent-Driven",
+   "default": "Quarterly"
+  },
+  {
+   "fieldname": "protects_c",
+   "fieldtype": "Check",
+   "label": "Confidentiality"
+  },
+  {
+   "fieldname": "protects_i",
+   "fieldtype": "Check",
+   "label": "Integrity"
+  },
+  {
+   "fieldname": "protects_a",
+   "fieldtype": "Check",
+   "label": "Availability"
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Responsibility"
+  },
+  {
+   "fieldname": "responsibility",
+   "fieldtype": "Select",
+   "label": "Responsibility",
+   "options": "Internal\nShared\nInherited",
+   "default": "Internal",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "inherited_from",
+   "fieldtype": "Link",
+   "label": "Inherited / Shared With",
+   "options": "GRC Third Party",
+   "depends_on": "eval:doc.responsibility!='Internal'"
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "responsibility_split",
+   "fieldtype": "Small Text",
+   "label": "Who Does What",
+   "depends_on": "eval:doc.responsibility=='Shared'"
+  },
+  {
+   "fieldname": "tab_2_narrative",
+   "fieldtype": "Tab Break",
+   "label": "Narrative"
+  },
+  {
+   "fieldname": "implementation_narrative",
+   "fieldtype": "Text",
+   "label": "Implementation Narrative",
+   "description": "Describe who performs the control, what they do, how (tools/mechanism), when (frequency), where (scope) and what evidence proves it."
+  },
+  {
+   "fieldname": "narrative_score",
+   "fieldtype": "Int",
+   "label": "Narrative Maturity (0-5)",
+   "read_only": 1,
+   "in_list_view": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "column_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "narrative_gaps",
+   "fieldtype": "Small Text",
+   "label": "To Reach the Next Level",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_3_effectiveness",
+   "fieldtype": "Tab Break",
+   "label": "Effectiveness"
+  },
+  {
+   "fieldname": "design_effectiveness",
+   "fieldtype": "Select",
+   "label": "Design Effectiveness",
+   "options": "Not Assessed\nEffective\nPartially Effective\nIneffective",
+   "in_list_view": 1,
+   "default": "Not Assessed"
+  },
+  {
+   "fieldname": "operating_effectiveness",
+   "fieldtype": "Select",
+   "label": "Operating Effectiveness",
+   "options": "Not Assessed\nEffective\nPartially Effective\nIneffective",
+   "default": "Not Assessed"
+  },
+  {
+   "fieldname": "effectiveness_pct",
+   "fieldtype": "Percent",
+   "label": "Effectiveness Score",
+   "read_only": 1,
+   "in_list_view": 1,
+   "precision": "1",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_tested_on",
+   "fieldtype": "Date",
+   "label": "Last Tested On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "next_test_due",
+   "fieldtype": "Date",
+   "label": "Next Test Due"
+  },
+  {
+   "fieldname": "last_check_status",
+   "fieldtype": "Data",
+   "label": "Last Automated Check",
+   "read_only": 1
+  },
+  {
+   "fieldname": "evidence_guidance",
+   "fieldtype": "Small Text",
+   "label": "Evidence Guidance"
+  },
+  {
+   "fieldname": "tab_4_framework_mapping",
+   "fieldtype": "Tab Break",
+   "label": "Framework Mapping"
+  },
+  {
+   "fieldname": "mappings",
+   "fieldtype": "Table",
+   "label": "Mapped Requirements",
+   "options": "GRC Control Mapping"
+  },
+  {
+   "fieldname": "mapped_frameworks",
+   "fieldtype": "Small Text",
+   "label": "Frameworks Covered",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 21:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Governance",
+ "name": "GRC Control",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Control Owner",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Risk Owner",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Data Protection Officer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "track_changes": 1,
+ "autoname": "field:control_code",
+ "title_field": "title",
+ "search_fields": "title,domain",
+ "show_title_field_in_link": 1,
+ "naming_rule": "By fieldname"
+}

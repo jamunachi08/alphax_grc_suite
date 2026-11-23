@@ -1,0 +1,9 @@
+GRC Setup
+GRC Governance
+GRC Risk
+GRC Compliance
+GRC Monitoring
+GRC Audit
+GRC Privacy
+GRC Third Party
+GRC AI Governance

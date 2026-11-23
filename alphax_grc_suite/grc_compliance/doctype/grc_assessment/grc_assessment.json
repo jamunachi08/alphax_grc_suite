@@ -1,0 +1,297 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 21:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_1_assessment",
+  "title",
+  "framework",
+  "assessment_type",
+  "company",
+  "column_1",
+  "status",
+  "lead_assessor",
+  "start_date",
+  "end_date",
+  "section_1",
+  "scope",
+  "tab_2_items",
+  "items",
+  "tab_3_results",
+  "total_items",
+  "implemented",
+  "partial",
+  "column_2",
+  "not_implemented",
+  "not_applicable",
+  "not_assessed",
+  "column_3",
+  "compliance_pct",
+  "maturity_avg"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_1_assessment",
+   "fieldtype": "Tab Break",
+   "label": "Assessment"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "framework",
+   "fieldtype": "Link",
+   "label": "Framework",
+   "options": "GRC Framework",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "assessment_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Self-Assessment\nInternal Audit\nExternal Audit\nCertification\nRegulator Review",
+   "in_standard_filter": 1,
+   "default": "Self-Assessment"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Planned\nIn Progress\nUnder Review\nCompleted",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Planned"
+  },
+  {
+   "fieldname": "lead_assessor",
+   "fieldtype": "Link",
+   "label": "Lead Assessor",
+   "options": "User"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date"
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End Date"
+  },
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "Scope"
+  },
+  {
+   "fieldname": "scope",
+   "fieldtype": "Small Text",
+   "label": "Scope Statement"
+  },
+  {
+   "fieldname": "tab_2_items",
+   "fieldtype": "Tab Break",
+   "label": "Items"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Requirements",
+   "options": "GRC Assessment Item"
+  },
+  {
+   "fieldname": "tab_3_results",
+   "fieldtype": "Tab Break",
+   "label": "Results"
+  },
+  {
+   "fieldname": "total_items",
+   "fieldtype": "Int",
+   "label": "In Scope",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "implemented",
+   "fieldtype": "Int",
+   "label": "Implemented",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "partial",
+   "fieldtype": "Int",
+   "label": "Partially Implemented",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "not_implemented",
+   "fieldtype": "Int",
+   "label": "Not Implemented",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "not_applicable",
+   "fieldtype": "Int",
+   "label": "Not Applicable",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "not_assessed",
+   "fieldtype": "Int",
+   "label": "Not Assessed",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "compliance_pct",
+   "fieldtype": "Percent",
+   "label": "Compliance %",
+   "read_only": 1,
+   "in_list_view": 1,
+   "precision": "1",
+   "default": "0"
+  },
+  {
+   "fieldname": "maturity_avg",
+   "fieldtype": "Float",
+   "label": "Average Maturity",
+   "read_only": 1,
+   "precision": "2",
+   "default": "0"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 21:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Compliance",
+ "name": "GRC Assessment",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Control Owner",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Risk Owner",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Data Protection Officer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "track_changes": 1,
+ "autoname": "format:ASM-{#####}",
+ "title_field": "title",
+ "naming_rule": "Expression"
+}

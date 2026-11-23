@@ -1,0 +1,79 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 21:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "asset",
+  "dependency_type",
+  "asset_rto",
+  "asset_rpo",
+  "gap",
+  "gap_note"
+ ],
+ "fields": [
+  {
+   "fieldname": "asset",
+   "fieldtype": "Link",
+   "label": "Asset / Service",
+   "options": "GRC Asset",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "dependency_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Application\nInfrastructure\nData\nSupplier\nPeople\nFacility",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "asset_rto",
+   "fieldtype": "Float",
+   "label": "Asset RTO (h)",
+   "read_only": 1,
+   "in_list_view": 1,
+   "fetch_from": "asset.rto_hours",
+   "precision": "2",
+   "default": "0"
+  },
+  {
+   "fieldname": "asset_rpo",
+   "fieldtype": "Float",
+   "label": "Asset RPO (h)",
+   "read_only": 1,
+   "in_list_view": 1,
+   "fetch_from": "asset.rpo_hours",
+   "precision": "2",
+   "default": "0"
+  },
+  {
+   "fieldname": "gap",
+   "fieldtype": "Check",
+   "label": "Gap",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gap_note",
+   "fieldtype": "Data",
+   "label": "Gap",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 21:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Risk",
+ "name": "GRC BIA Dependency",
+ "owner": "Administrator",
+ "permissions": [],
+ "states": [],
+ "row_format": "Dynamic",
+ "istable": 1,
+ "editable_grid": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

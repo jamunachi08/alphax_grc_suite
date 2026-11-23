@@ -1,0 +1,270 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 21:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "check_code",
+  "title",
+  "enabled",
+  "check_type",
+  "method",
+  "target_doctype",
+  "date_field",
+  "tolerance_days",
+  "min_count",
+  "filters_json",
+  "column_1",
+  "frequency",
+  "severity",
+  "threshold",
+  "control",
+  "auto_finding",
+  "auto_evidence",
+  "section_1",
+  "last_run_on",
+  "last_status",
+  "column_2",
+  "last_violations",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "check_code",
+   "fieldtype": "Data",
+   "label": "Check Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "check_type",
+   "fieldtype": "Select",
+   "label": "Check Type",
+   "options": "Built-in\nRecord Count\nRecent Record",
+   "reqd": 1,
+   "default": "Built-in"
+  },
+  {
+   "fieldname": "method",
+   "fieldtype": "Data",
+   "label": "Built-in Method",
+   "depends_on": "eval:doc.check_type=='Built-in'",
+   "description": "Key of a registered check in alphax_grc_suite.monitoring.checks"
+  },
+  {
+   "fieldname": "target_doctype",
+   "fieldtype": "Link",
+   "label": "Target DocType",
+   "options": "DocType",
+   "depends_on": "eval:doc.check_type!='Built-in'"
+  },
+  {
+   "fieldname": "date_field",
+   "fieldtype": "Data",
+   "label": "Date Field",
+   "depends_on": "eval:doc.check_type=='Recent Record'",
+   "description": "Field that must be recent, e.g. creation or posting_date"
+  },
+  {
+   "fieldname": "tolerance_days",
+   "fieldtype": "Int",
+   "label": "Must Exist Within (days)",
+   "default": "1",
+   "depends_on": "eval:doc.check_type=='Recent Record'"
+  },
+  {
+   "fieldname": "min_count",
+   "fieldtype": "Int",
+   "label": "Minimum Records",
+   "default": "1",
+   "depends_on": "eval:doc.check_type=='Recent Record'"
+  },
+  {
+   "fieldname": "filters_json",
+   "fieldtype": "Code",
+   "label": "Filters (JSON)",
+   "depends_on": "eval:doc.check_type!='Built-in'",
+   "description": "Records matching these filters are violations. Example: [[\"enabled\",\"=\",1],[\"last_login\",\"<\",\"-90d\"]] (-Nd = N days ago)"
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "frequency",
+   "fieldtype": "Select",
+   "label": "Frequency",
+   "options": "Hourly\nDaily\nWeekly\nMonthly\nManual",
+   "default": "Daily",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "severity",
+   "fieldtype": "Select",
+   "label": "Severity",
+   "options": "Critical\nHigh\nMedium\nLow",
+   "default": "Medium",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "threshold",
+   "fieldtype": "Int",
+   "label": "Allowed Violations",
+   "default": "0"
+  },
+  {
+   "fieldname": "control",
+   "fieldtype": "Link",
+   "label": "Control",
+   "options": "GRC Control",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "auto_finding",
+   "fieldtype": "Check",
+   "label": "Raise Finding on Failure",
+   "default": "1"
+  },
+  {
+   "fieldname": "auto_evidence",
+   "fieldtype": "Check",
+   "label": "File Evidence on Pass",
+   "default": "1"
+  },
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "Last Run"
+  },
+  {
+   "fieldname": "last_run_on",
+   "fieldtype": "Datetime",
+   "label": "Last Run",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "last_status",
+   "fieldtype": "Select",
+   "label": "Last Status",
+   "options": "Not Run\nPass\nFail\nError\nSkipped",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Not Run"
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_violations",
+   "fieldtype": "Int",
+   "label": "Violations",
+   "read_only": 1,
+   "in_list_view": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "What it tests"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 21:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Monitoring",
+ "name": "GRC Check",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Control Owner",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "field:check_code",
+ "title_field": "title",
+ "naming_rule": "By fieldname",
+ "track_changes": 1
+}
