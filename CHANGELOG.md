@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.3.0 — 2026-11-29
+
+Trust and assurance release. 20 new DocTypes (79 total), 10 modules, 1 new report, 3 web pages, 2 new agent tools.
+
+- **Trust Center**: public bilingual page with certifications (validity tracked), live framework readiness, control areas, published policy summaries and public sub-processors. NDA documents require an access request: free-mail domains blocked, NDA acceptance required, rate-limited, trusted domains auto-approved, others approved by a Trust Center Manager. Access links expire, cap downloads and log every download
+- **Answer library**: approved, owned, review-dated answers in English and Arabic, linked to controls; editing an approved answer sends it back to Draft. 19 starter answers seeded as drafts
+- **Customer questionnaires**: import XLSX/CSV (header row, section rows and question column detected), auto-answer by EN/AR similarity with confidence, AI drafts that use only approved answers and leave a question unanswered rather than invent, bulk approve above a confidence, and export into the customer's own file
+- **Auditor portal**: time-boxed (max 6 months) access per engagement for external auditors as website users; evidence download with logging, accept/return with feedback, auditor-raised requests routed to the lead auditor
+- **Acknowledgement automation**: policy audiences by role, department or designation; acknowledgements for new joiners, periodic re-acknowledgement, re-acknowledgement on a new version (previous ones marked Superseded), due dates, overdue flag and one-time manager escalation
+- **Training**: courses with pass marks, renewal periods and due days; assignment to staff; mandatory courses for new joiners; completion and expiry tracking; staff see only their own records
+- **Employee compliance report**: acknowledgements and training per person with a compliance percentage
+- **Continuity plans and DR tests**: plan team, runbook steps and approval; DR test results compared with BIA RTO/RPO, plan last-tested result and next due date, findings raised for misses
+- **Evidence ingest API**: canonical JSON results from scanners and cloud-posture tools, SCF family and NIST CSF / ISO / ECC reference resolution, explicit mappings, run de-duplication, exception suppression, severity escalation and findings via external checks; ingest log of processed, duplicate and rejected documents. Scheduled runs skip external checks
+- Shared OpenAI-compatible AI client and an EN/AR similarity matcher used by questionnaires and the agent
+- New roles: Trust Center Manager, GRC External Auditor, GRC Integration
+- Test suite: 167 end-to-end checks and 19 permission checks
+
 ## 1.2.0 — 2026-11-22
 
 Content and quantification release, drawing on AlphaX GRC v2.14. 5 new DocTypes (59 total), 1 new report, 1 print format.

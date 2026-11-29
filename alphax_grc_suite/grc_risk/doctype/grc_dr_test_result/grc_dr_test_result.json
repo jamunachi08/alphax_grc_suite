@@ -1,0 +1,80 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-29 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "bia",
+  "target_rto",
+  "achieved_rto",
+  "target_rpo",
+  "achieved_rpo",
+  "met"
+ ],
+ "fields": [
+  {
+   "fieldname": "bia",
+   "fieldtype": "Link",
+   "label": "Process (BIA)",
+   "options": "GRC Business Impact Analysis",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "target_rto",
+   "fieldtype": "Float",
+   "label": "Target RTO (h)",
+   "read_only": 1,
+   "in_list_view": 1,
+   "fetch_from": "bia.rto_hours",
+   "precision": "2",
+   "default": "0"
+  },
+  {
+   "fieldname": "achieved_rto",
+   "fieldtype": "Float",
+   "label": "Achieved RTO (h)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "target_rpo",
+   "fieldtype": "Float",
+   "label": "Target RPO (h)",
+   "read_only": 1,
+   "fetch_from": "bia.rpo_hours",
+   "precision": "2",
+   "default": "0"
+  },
+  {
+   "fieldname": "achieved_rpo",
+   "fieldtype": "Float",
+   "label": "Achieved RPO (h)",
+   "in_list_view": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "met",
+   "fieldtype": "Check",
+   "label": "Met",
+   "read_only": 1,
+   "in_list_view": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-29 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Risk",
+ "name": "GRC DR Test Result",
+ "owner": "Administrator",
+ "permissions": [],
+ "states": [],
+ "row_format": "Dynamic",
+ "istable": 1,
+ "editable_grid": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

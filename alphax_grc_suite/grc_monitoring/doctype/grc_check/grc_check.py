@@ -19,6 +19,8 @@ class GRCCheck(Document):
 				frappe.throw(_("Unknown built-in check {0}. Available: {1}").format(self.method, ", ".join(sorted(REGISTRY))))
 			if not self.description:
 				self.description = REGISTRY[self.method]["description"]
+		elif self.check_type == "External":
+			self.frequency = "Manual"
 		else:
 			if not self.target_doctype:
 				frappe.throw(_("Target DocType is required for {0} checks.").format(self.check_type))

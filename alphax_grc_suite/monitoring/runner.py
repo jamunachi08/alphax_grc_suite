@@ -64,6 +64,8 @@ def execute(check_name, triggered_by="Scheduler"):
 			violations = _record_count(doc)
 		elif doc.check_type == "Recent Record":
 			violations = _recent_record(doc)
+		elif doc.check_type == "External":
+			raise SkipCheck("Results for this check arrive through the ingest API")
 		else:
 			entry = REGISTRY.get(doc.method or doc.name)
 			if not entry:
@@ -80,6 +82,11 @@ def execute(check_name, triggered_by="Scheduler"):
 		status, message = "Error", f"{type(e).__name__}: {e}"
 		frappe.log_error(title=f"GRC check {check_name} failed")
 
+	return finalize(doc, status, violations, message, started, triggered_by)
+
+
+def finalize(doc, status, violations, message, started, triggered_by):
+	"""Record a run and apply its consequences (ledger, finding, evidence, KRIs). Shared with the ingest API."""
 	run = frappe.get_doc({
 		"doctype": "GRC Check Run",
 		"check": doc.name,
@@ -184,7 +191,7 @@ def _feed_kris(doc, value):
 
 
 def _run_frequency(freq):
-	for name in frappe.get_all("GRC Check", filters={"enabled": 1, "frequency": freq}, pluck="name"):
+	for name in frappe.get_all("GRC Check", filters={"enabled": 1, "frequency": freq, "check_type": ("!=", "External")}, pluck="name"):
 		try:
 			execute(name)
 			frappe.db.commit()

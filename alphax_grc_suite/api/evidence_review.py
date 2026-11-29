@@ -106,16 +106,10 @@ def _file_payload(file_url, max_chars):
 
 
 def _call_llm(messages):
-	"""OpenAI-compatible chat completion. Kept separate so it can be swapped or mocked."""
-	import requests
+	"""Kept as a module-level hook so tests can mock it."""
+	from alphax_grc_suite.utils.llm import chat
 
-	s = frappe.get_cached_doc("GRC Settings")
-	key = s.get_password("ai_api_key", raise_exception=False)
-	url = (s.ai_base_url or "").rstrip("/") + "/chat/completions"
-	resp = requests.post(url, timeout=90, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-		json={"model": s.ai_model, "messages": messages, "temperature": 0, "response_format": {"type": "json_object"}})
-	resp.raise_for_status()
-	return resp.json()["choices"][0]["message"]["content"]
+	return chat(messages)
 
 
 def _parse(content):

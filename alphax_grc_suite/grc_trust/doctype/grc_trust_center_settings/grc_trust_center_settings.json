@@ -1,0 +1,188 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-29 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "page_title",
+  "page_title_ar",
+  "security_email",
+  "column_1",
+  "show_readiness",
+  "show_policies",
+  "show_subprocessors",
+  "show_controls",
+  "section_1",
+  "intro",
+  "intro_ar",
+  "section_2",
+  "nda_text",
+  "access_link_days",
+  "column_2",
+  "max_downloads",
+  "block_free_email",
+  "auto_approve_domains"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Publish Trust Center at /trust"
+  },
+  {
+   "fieldname": "page_title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "default": "Security & Trust Center"
+  },
+  {
+   "fieldname": "page_title_ar",
+   "fieldtype": "Data",
+   "label": "Title (Arabic)",
+   "default": "مركز الأمان والثقة"
+  },
+  {
+   "fieldname": "security_email",
+   "fieldtype": "Data",
+   "label": "Security Contact Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "show_readiness",
+   "fieldtype": "Check",
+   "label": "Show Framework Readiness",
+   "default": "1"
+  },
+  {
+   "fieldname": "show_policies",
+   "fieldtype": "Check",
+   "label": "Show Published Policies",
+   "default": "1"
+  },
+  {
+   "fieldname": "show_subprocessors",
+   "fieldtype": "Check",
+   "label": "Show Sub-processors",
+   "default": "1"
+  },
+  {
+   "fieldname": "show_controls",
+   "fieldtype": "Check",
+   "label": "Show Control Areas",
+   "default": "1"
+  },
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "Introduction"
+  },
+  {
+   "fieldname": "intro",
+   "fieldtype": "Text Editor",
+   "label": "Introduction (English)"
+  },
+  {
+   "fieldname": "intro_ar",
+   "fieldtype": "Text Editor",
+   "label": "Introduction (Arabic)"
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "NDA-Gated Access"
+  },
+  {
+   "fieldname": "nda_text",
+   "fieldtype": "Text Editor",
+   "label": "NDA Terms Shown to Requesters"
+  },
+  {
+   "fieldname": "access_link_days",
+   "fieldtype": "Int",
+   "label": "Access Link Valid (days)",
+   "default": "7"
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "max_downloads",
+   "fieldtype": "Int",
+   "label": "Max Downloads per Approved Request",
+   "default": "10"
+  },
+  {
+   "fieldname": "block_free_email",
+   "fieldtype": "Check",
+   "label": "Reject Free Email Domains",
+   "default": "1"
+  },
+  {
+   "fieldname": "auto_approve_domains",
+   "fieldtype": "Small Text",
+   "label": "Auto-approve Email Domains",
+   "description": "One domain per line (e.g. existing customers). Others wait for approval."
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-29 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Trust",
+ "name": "GRC Trust Center Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "print": 1,
+   "write": 1
+  },
+  {
+   "role": "GRC Manager",
+   "read": 1,
+   "print": 1,
+   "write": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "read": 1,
+   "print": 1,
+   "write": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "read": 1,
+   "print": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "print": 1
+  },
+  {
+   "role": "Data Protection Officer",
+   "read": 1,
+   "print": 1,
+   "write": 1
+  },
+  {
+   "role": "Trust Center Manager",
+   "read": 1,
+   "print": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "issingle": 1
+}

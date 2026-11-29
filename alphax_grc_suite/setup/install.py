@@ -22,7 +22,8 @@ def before_uninstall():
 def seed_all():
 	steps = (_roles, _settings, _levels, _categories, _classifications, _frameworks, _controls,
 		_threats, _checks, _questionnaire, _policies, _category_appetite, _obligations,
-		_extra_catalogs, _new_controls, _extra_mappings, _checks)
+		_extra_catalogs, _new_controls, _extra_mappings, _checks, _v13_roles, _ingest_mappings, _answers, _courses,
+		_trust_settings)
 	for step in steps:
 		try:
 			step()
@@ -251,6 +252,54 @@ def _extra_mappings():
 			doc.flags.ignore_permissions = True
 			doc.save()
 	frappe.db.set_default(marker, "1")
+
+
+def _v13_roles():
+	for role, desk in S.ROLES_V13:
+		if not frappe.db.exists("Role", role):
+			_insert({"doctype": "Role", "role_name": role, "desk_access": desk})
+
+
+def _ingest_mappings():
+	for cid, control in S.SCF_MAPPINGS:
+		if frappe.db.exists("GRC Control", control) and not frappe.db.exists("GRC Ingest Mapping",
+				{"control_framework": "SCF", "control_id": cid}):
+			_insert({"doctype": "GRC Ingest Mapping", "control_framework": "SCF", "control_id": cid, "control": control,
+				"notes": "AlphaX starter mapping (family level); refine per collector."})
+
+
+def _answers():
+	if not frappe.db.count("GRC Answer"):
+		for cat, q, kw, short, ans, control in S.ANSWERS:
+			_insert({"doctype": "GRC Answer", "category": cat, "question": q, "question_ar": S.ANSWERS_AR.get(q), "keywords": kw,
+				"short_answer": short, "answer": ans, "status": "Draft",
+				"controls": [{"control": control}] if frappe.db.exists("GRC Control", control) else []})
+	# backfill Arabic phrasing on untouched seeded answers (no modified timestamp bump)
+	for q, ar in S.ANSWERS_AR.items():
+		for n in frappe.get_all("GRC Answer", filters={"question": q, "question_ar": ("is", "not set")}, pluck="name"):
+			frappe.db.set_value("GRC Answer", n, "question_ar", ar, update_modified=False)
+
+
+def _courses():
+	for name, ar, cat, mandatory, renew, due, passing in S.TRAINING_COURSES:
+		if not frappe.db.exists("GRC Training Course", name):
+			_insert({"doctype": "GRC Training Course", "course_name": name, "course_name_ar": ar, "category": cat,
+				"mandatory": mandatory, "renew_months": renew, "due_days": due, "passing_score": passing})
+
+
+def _trust_settings():
+	s = frappe.get_single("GRC Trust Center Settings")
+	if s.get("page_title"):
+		return
+	s.page_title, s.page_title_ar = "Security & Trust Center", "مركز الأمان والثقة"
+	s.show_readiness = s.show_policies = s.show_subprocessors = s.show_controls = s.block_free_email = 1
+	s.access_link_days, s.max_downloads = 7, 10
+	s.intro = "<p>How we protect our customers' data: certifications, policies, controls and the providers we rely on.</p>"
+	s.intro_ar = "<p>كيف نحمي بيانات عملائنا: الشهادات والسياسات والضوابط ومزودو الخدمة الذين نعتمد عليهم.</p>"
+	s.nda_text = ("<p>Documents shared through this page are confidential. You agree to use them only to evaluate our services, "
+		"not to share them outside your organisation, and to delete them when no longer needed.</p>")
+	s.flags.ignore_permissions = True
+	s.save()
 
 
 @frappe.whitelist()

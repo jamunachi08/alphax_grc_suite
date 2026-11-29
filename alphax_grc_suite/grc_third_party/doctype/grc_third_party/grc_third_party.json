@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-11-22 21:30:00.000000",
+ "creation": "2026-11-29 09:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -26,6 +26,8 @@
   "right_to_audit",
   "column_3",
   "certifications",
+  "public_subprocessor",
+  "subprocessor_purpose",
   "tab_3_risk",
   "inherent_tier",
   "assessment_score",
@@ -160,6 +162,17 @@
    "label": "Certifications (ISO 27001, SOC 2, CST registration...)"
   },
   {
+   "fieldname": "public_subprocessor",
+   "fieldtype": "Check",
+   "label": "Show as Sub-processor on Trust Center"
+  },
+  {
+   "fieldname": "subprocessor_purpose",
+   "fieldtype": "Data",
+   "label": "Sub-processor Purpose",
+   "depends_on": "public_subprocessor"
+  },
+  {
    "fieldname": "tab_3_risk",
    "fieldtype": "Tab Break",
    "label": "Risk"
@@ -216,7 +229,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-22 21:30:00.000000",
+ "modified": "2026-11-29 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Third Party",
  "name": "GRC Third Party",

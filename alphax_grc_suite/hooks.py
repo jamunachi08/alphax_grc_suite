@@ -35,6 +35,12 @@ doc_events = {
 	"GRC Finding": {
 		"on_update": "alphax_grc_suite.utils.scoring.refresh_finding_parent",
 	},
+	"User": {
+		"after_insert": "alphax_grc_suite.utils.acks.on_new_user",
+	},
+	"Employee": {
+		"on_update": "alphax_grc_suite.utils.acks.on_new_user",
+	},
 	"GRC Evidence": {
 		"on_update": "alphax_grc_suite.api.evidence_review.queue_pre_review",
 	},
@@ -54,6 +60,8 @@ scheduler_events = {
 		"alphax_grc_suite.tasks.expire_exceptions_and_acceptances",
 		"alphax_grc_suite.tasks.obligation_reminders",
 		"alphax_grc_suite.tasks.posture_snapshot",
+		"alphax_grc_suite.utils.acks.daily",
+		"alphax_grc_suite.grc_governance.doctype.grc_training_record.grc_training_record.daily",
 	],
 	"weekly": [
 		"alphax_grc_suite.monitoring.runner.run_weekly",
@@ -84,7 +92,9 @@ export_python_type_annotations = False
 # Row-level access: staff see only their own policy acknowledgements
 permission_query_conditions = {
 	"GRC Policy Acknowledgement": "alphax_grc_suite.grc_governance.doctype.grc_policy_acknowledgement.grc_policy_acknowledgement.get_permission_query_conditions",
+	"GRC Training Record": "alphax_grc_suite.grc_governance.doctype.grc_training_record.grc_training_record.get_permission_query_conditions",
 }
 has_permission = {
 	"GRC Policy Acknowledgement": "alphax_grc_suite.grc_governance.doctype.grc_policy_acknowledgement.grc_policy_acknowledgement.has_permission",
+	"GRC Training Record": "alphax_grc_suite.grc_governance.doctype.grc_training_record.grc_training_record.has_permission",
 }

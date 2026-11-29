@@ -1,0 +1,52 @@
+{% extends "templates/web.html" %}
+{% block title %}Audit Portal{% endblock %}
+{% block page_content %}
+<style>.axa{max-width:1100px;margin:0 auto;padding:10px 0 40px}.axa .st{border-radius:10px;padding:1px 9px;font-size:12px;background:#eef1f5}
+.axa .Submitted{background:#e6f0ff}.axa .Accepted{background:#e8f5ee}.axa .Open{background:#fff4e5}.axa td{vertical-align:top}</style>
+<div class="axa">
+	<h2>Audit Portal</h2>
+	<p class="text-muted">Signed in as {{ frappe.session.user }}. Access is limited to the engagements below and expires automatically. Downloads are logged.</p>
+	<div id="axa-eng"></div><div id="axa-req" style="margin-top:20px"></div>
+</div>
+<script>
+const M = "alphax_grc_suite.api.auditor_portal.";
+const esc = (s) => frappe.utils.escape_html(s || "");
+function loadEng() {
+	frappe.call(M + "my_engagements").then((r) => {
+		const rows = r.message || [];
+		document.getElementById("axa-eng").innerHTML = rows.length ? `<table class="table"><tr><th>Engagement</th><th>Framework</th><th>Status</th><th>Open</th><th>Submitted</th><th>Access until</th><th></th></tr>
+		${rows.map((e) => `<tr><td><b>${esc(e.title)}</b></td><td>${esc(e.framework)}</td><td>${esc(e.status)}</td><td>${e.open_requests}</td><td>${e.submitted}</td><td>${e.expires_on}</td>
+		<td><button class="btn btn-xs btn-default" onclick="loadReq('${e.name}')">Open</button></td></tr>`).join("")}</table>` : "<p>No active engagements.</p>";
+	});
+}
+function loadReq(eng) {
+	frappe.call(M + "requests", { engagement: eng }).then((r) => {
+		const d = r.message;
+		let h = `<h4>Evidence requests</h4><table class="table"><tr><th>Request</th><th>Status</th><th>Due</th><th>Evidence</th><th></th></tr>`;
+		d.requests.forEach((x) => {
+			h += `<tr><td><b>${esc(x.title)}</b><div class="text-muted small">${esc(x.instructions)}</div>${x.auditor_feedback ? `<div class="small">Feedback: ${esc(x.auditor_feedback)}</div>` : ""}</td>
+			<td><span class="st ${x.status}">${x.status}</span>${x.is_overdue ? ' <span class="text-danger small">overdue</span>' : ""}</td><td>${x.due_date || ""}</td>
+			<td>${x.has_file ? `<a href="/api/method/${M}download_evidence?request=${x.name}">${esc(x.evidence_title) || "Download"}</a>` : "—"}</td>
+			<td>${d.can_accept && x.status === "Submitted" ? `<button class="btn btn-xs btn-primary" onclick="rev('${x.name}','accept','${eng}')">Accept</button>
+				<button class="btn btn-xs btn-default" onclick="rev('${x.name}','return','${eng}')">Return</button>` : ""}</td></tr>`;
+		});
+		h += "</table>";
+		if (d.can_raise) h += `<h5>Raise a new request</h5><input id="axa-t" class="form-control" placeholder="What do you need?" maxlength="140">
+			<textarea id="axa-i" class="form-control" rows="2" placeholder="Details, period, sample..." style="margin-top:6px"></textarea>
+			<button class="btn btn-sm btn-primary" style="margin-top:6px" onclick="raiseReq('${eng}')">Send request</button>`;
+		document.getElementById("axa-req").innerHTML = h;
+	});
+}
+function rev(name, decision, eng) {
+	const feedback = decision === "return" ? prompt("What is missing?") : "";
+	if (decision === "return" && !feedback) return;
+	frappe.call({ method: M + "review", args: { request: name, decision, feedback } }).then(() => loadReq(eng));
+}
+function raiseReq(eng) {
+	const title = document.getElementById("axa-t").value;
+	if (!title) return;
+	frappe.call({ method: M + "raise_request", args: { engagement: eng, title, instructions: document.getElementById("axa-i").value } }).then(() => loadReq(eng));
+}
+frappe.ready(loadEng);
+</script>
+{% endblock %}

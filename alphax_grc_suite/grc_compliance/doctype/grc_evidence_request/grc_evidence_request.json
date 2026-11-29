@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-11-22 21:30:00.000000",
+ "creation": "2026-11-29 09:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -17,7 +17,9 @@
   "engagement",
   "section_1",
   "instructions",
-  "evidence"
+  "evidence",
+  "auditor_feedback",
+  "raised_by_auditor"
  ],
  "fields": [
   {
@@ -101,11 +103,22 @@
    "fieldtype": "Link",
    "label": "Evidence Provided",
    "options": "GRC Evidence"
+  },
+  {
+   "fieldname": "auditor_feedback",
+   "fieldtype": "Small Text",
+   "label": "Auditor Feedback"
+  },
+  {
+   "fieldname": "raised_by_auditor",
+   "fieldtype": "Check",
+   "label": "Raised by External Auditor",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-22 21:30:00.000000",
+ "modified": "2026-11-29 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Compliance",
  "name": "GRC Evidence Request",

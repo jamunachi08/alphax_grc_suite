@@ -2,7 +2,7 @@
 
 Governance, risk, compliance, audit, privacy, third-party and AI governance for **Frappe / ERPNext v15 and v16**, built for KSA and GCC organisations.
 
-**Publisher:** Neotec Integrated Solutions · **Version:** 1.2.0 · **Licence:** Commercial
+**Publisher:** Neotec Integrated Solutions · **Version:** 1.3.0 · **Licence:** Commercial
 
 ---
 
@@ -21,7 +21,10 @@ Governance, risk, compliance, audit, privacy, third-party and AI governance for 
 | **Cockpit** | One page with 12 KPIs, inherent/residual heat map with appetite overlay, per-framework readiness score (assessment, evidence, findings, policy health), top risks, check status with "Run now", and incident notification clocks. |
 | **Decision engine (1.1)** | Deterministic finding priority (0-100) with its formula on every record, remediation what-if simulator, tamper-evident hash-chained decision ledger, time-boxed exceptions that suppress known check violations, per-category risk appetite, CVSS 3.1 calculator, reproducible audit sampling, evidence pre-review (duplicate files, dates, optional AI), control narrative maturity scoring, change assessments, tabletop exercises, recurring obligations with a compliance calendar, and two-level escalation. |
 | **Quantification & resilience (1.2)** | FAIR + Monte Carlo loss scenarios in SAR (expected annual loss, P90/P95, loss-exceedance curve, ROSI), business impact analysis with dependency-gap detection, DPIA with prior-consultation flag, daily posture snapshots with cockpit trends, KPIs, recent-record checks and a board-pack print format. |
-| **AI assistant ready** | `alphax_grc_suite.api.agent` publishes 17 tools with JSON schemas for an MCP bridge or any assistant. Write tools are two-step: they return a diff and a one-time token, and nothing changes until the user approves. |
+| **Trust & assurance (1.3)** | Public bilingual **Trust Center** (`/trust`, `/trust?lang=ar`) with certifications, live readiness, control areas, published policy summaries and sub-processors; NDA documents behind a gated, logged, expiring access link with domain auto-approval. **Answer library** and **customer questionnaire automation**: import the customer's XLSX/CSV, auto-answer by EN/AR similarity, AI drafts grounded only in approved answers, approve, and download the customer's own file with answers filled in. **Auditor portal** (`/audit-portal`) for external auditors: scoped, time-limited, logged evidence download, accept/return with feedback, auditor-raised requests. |
+| **Workforce & resilience (1.3)** | Policy **audiences** (role / department / designation), automatic acknowledgements for new joiners, periodic and new-version re-acknowledgement, due dates and manager escalation. **Training** courses and records with pass marks and renewals; employee compliance report. **Continuity plans** with teams and runbook steps, and **DR tests** that compare achieved RTO/RPO with BIA targets and raise findings. |
+| **Evidence ingest (1.3)** | `api.ingest.findings` accepts scanner and cloud-posture results in a canonical JSON shape, maps SCF / NIST CSF / ISO / ECC references to AlphaX controls (28 SCF families seeded; add your own), de-duplicates runs, applies exceptions, and turns failures into findings through external checks. |
+| **AI assistant ready** | `alphax_grc_suite.api.agent` publishes 19 tools with JSON schemas for an MCP bridge or any assistant. Write tools are two-step: they return a diff and a one-time token, and nothing changes until the user approves. |
 
 Bilingual EN/AR: Arabic titles on every master and catalog record, plus `locale/ar.po` and `translations/ar.csv`.
 
@@ -48,7 +51,11 @@ Then open **/app/grc-cockpit**. Use **⋯ → Load demo data** for a presentatio
 | Internal Auditor | Internal audit | Audit plans, engagements, findings, control tests |
 | Data Protection Officer | DPO | RoPA, DSRs, incidents |
 
-All staff can see and acknowledge their own policy acknowledgements, and nobody else's.
+| Trust Center Manager | Sales / security | Trust Center content, access requests, answer library, customer questionnaires |
+| GRC External Auditor | External auditors (website user) | Audit portal only, for engagements granted through GRC Auditor Access |
+| GRC Integration | API user for scanners | Evidence ingest endpoint |
+
+All staff can see and acknowledge their own policy acknowledgements and training records, and nobody else's.
 
 ## Loading official standard text
 
@@ -74,14 +81,26 @@ POST /api/method/alphax_grc_suite.api.agent.call  {"tool": "list_risks", "argume
 
 Read tools: `grc_summary`, `framework_readiness`, `search_requirements`, `search_controls`, `list_risks`, `get_risk`, `gap_summary`, `list_overdue`.
 Write tools (two-step): `propose_risk_update`, `propose_finding`, `apply_proposal`. `run_check` runs a check now.
-1.1 adds `simulate_remediation`, `verify_ledger`, `compliance_calendar`, `cvss_score` and `pre_review_evidence`.
+1.1 adds `simulate_remediation`, `verify_ledger`, `compliance_calendar`, `cvss_score` and `pre_review_evidence`. 1.3 adds `search_answer_library` and `ingest_status`.
+
+## Evidence ingest
+
+```
+POST /api/method/alphax_grc_suite.api.ingest.findings
+{"source": "aws-scanner", "source_version": "1.0.0", "run_id": "RUN-2026-11-29-01",
+ "collected_at": "2026-11-29T05:00:00Z", "resource": {"type": "aws_iam_user", "id": "arn:..."},
+ "evaluations": [{"control_framework": "SCF", "control_id": "IAC-06", "status": "fail",
+                  "severity": "high", "message": "Console user without MFA"}]}
+```
+
+Send one document or `{"documents": [...]}`. Status is `pass / fail / not_applicable / inconclusive / skipped`. Unmapped references are reported back and logged; add a **GRC Ingest Mapping** to route them.
 
 ## Quality gates
 
 ```bash
 python3 -I verify_tree.py                                              # structural guard
-bench --site <scratch-site> execute alphax_grc_suite.tests.smoke.run   # 119 end-to-end checks, rolled back
-bench --site <scratch-site> execute alphax_grc_suite.tests.smoke.run_permissions   # 10 role checks
+bench --site <scratch-site> execute alphax_grc_suite.tests.smoke.run   # 167 end-to-end checks, rolled back
+bench --site <scratch-site> execute alphax_grc_suite.tests.smoke.run_permissions   # 19 role checks
 ```
 
-Release 1.2.0 passed all three on Frappe v16 + ERPNext v16 (Python 3.14, MariaDB 10.11).
+Release 1.3.0 passed all three on a fresh site and on sites upgraded from 1.1 and 1.2, on Frappe v16 + ERPNext v16 (Python 3.14, MariaDB 10.11).

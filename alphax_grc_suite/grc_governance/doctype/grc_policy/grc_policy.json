@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-11-22 21:30:00.000000",
+ "creation": "2026-11-29 09:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -24,12 +24,23 @@
   "approved_by",
   "approved_on",
   "requires_acknowledgement",
-  "tab_2_content",
+  "tab_2_acknowledgement_rules",
+  "audience",
+  "ack_due_days",
+  "column_3",
+  "reack_months",
+  "reack_on_new_version",
+  "ack_new_joiners",
+  "tab_3_trust_center",
+  "publish_on_trust_center",
+  "trust_summary",
+  "trust_summary_ar",
+  "tab_4_content",
   "change_summary",
   "content",
   "content_ar",
   "attachment",
-  "tab_3_controls",
+  "tab_5_controls",
   "controls",
   "ack_total",
   "ack_done"
@@ -156,7 +167,68 @@
    "label": "Requires Staff Acknowledgement"
   },
   {
-   "fieldname": "tab_2_content",
+   "fieldname": "tab_2_acknowledgement_rules",
+   "fieldtype": "Tab Break",
+   "label": "Acknowledgement Rules"
+  },
+  {
+   "fieldname": "audience",
+   "fieldtype": "Table",
+   "label": "Applies To (empty = all staff)",
+   "options": "GRC Policy Audience"
+  },
+  {
+   "fieldname": "ack_due_days",
+   "fieldtype": "Int",
+   "label": "Days Allowed to Acknowledge",
+   "default": "14"
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reack_months",
+   "fieldtype": "Int",
+   "label": "Re-acknowledge Every (months, 0 = never)",
+   "default": "12"
+  },
+  {
+   "fieldname": "reack_on_new_version",
+   "fieldtype": "Check",
+   "label": "Re-acknowledge on New Version",
+   "default": "1"
+  },
+  {
+   "fieldname": "ack_new_joiners",
+   "fieldtype": "Check",
+   "label": "Request from New Joiners Automatically",
+   "default": "1"
+  },
+  {
+   "fieldname": "tab_3_trust_center",
+   "fieldtype": "Tab Break",
+   "label": "Trust Center"
+  },
+  {
+   "fieldname": "publish_on_trust_center",
+   "fieldtype": "Check",
+   "label": "Show on Trust Center"
+  },
+  {
+   "fieldname": "trust_summary",
+   "fieldtype": "Small Text",
+   "label": "Public Summary",
+   "depends_on": "publish_on_trust_center"
+  },
+  {
+   "fieldname": "trust_summary_ar",
+   "fieldtype": "Small Text",
+   "label": "Public Summary (Arabic)",
+   "depends_on": "publish_on_trust_center"
+  },
+  {
+   "fieldname": "tab_4_content",
    "fieldtype": "Tab Break",
    "label": "Content"
   },
@@ -181,7 +253,7 @@
    "label": "Signed Copy"
   },
   {
-   "fieldname": "tab_3_controls",
+   "fieldname": "tab_5_controls",
    "fieldtype": "Tab Break",
    "label": "Controls"
   },
@@ -208,7 +280,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-22 21:30:00.000000",
+ "modified": "2026-11-29 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Governance",
  "name": "GRC Policy",

@@ -35,7 +35,7 @@ def run(keep=0):
 	except Exception as e:
 		import traceback
 
-		ok(f"suite aborted by unexpected {type(e).__name__}: {e}", False, traceback.format_exc(limit=3))
+		ok(f"suite aborted by unexpected {type(e).__name__}: {e}", False, "".join(traceback.format_exc().splitlines(True)[-40:]))
 	finally:
 		if real_commit:
 			frappe.db.commit = real_commit
@@ -571,6 +571,306 @@ def _run_v12(analyst, manager):
 
 	ok("ledger still verifies after v1.2 events", verify_chain()["ok"])
 
+	_run_v13(analyst, manager)
+
+
+def _pdf(tag):
+	import io
+
+	from pypdf import PdfWriter
+
+	w = PdfWriter()
+	w.add_blank_page(width=200, height=200)
+	w.add_metadata({"/Title": tag})
+	b = io.BytesIO()
+	w.write(b)
+	return b.getvalue()
+
+
+def _run_v13(analyst, manager):
+	import io
+
+	from frappe.utils import add_days, nowdate
+	from openpyxl import Workbook, load_workbook
+
+	print("\n-- v1.3 --")
+	ok("v1.3 roles seeded", all(frappe.db.exists("Role", r) for r in ("Trust Center Manager", "GRC External Auditor", "GRC Integration")))
+	ok("answer library seeded as drafts", frappe.db.count("GRC Answer", {"status": "Draft"}) >= 19)
+	ok("SCF ingest mappings seeded", frappe.db.count("GRC Ingest Mapping", {"control_framework": "SCF"}) >= 28)
+
+	# approve the library (manager, not the author)
+	frappe.set_user(manager)
+	for n in frappe.get_all("GRC Answer", filters={"status": "Draft"}, pluck="name"):
+		a = frappe.get_doc("GRC Answer", n)
+		a.status = "Approved"
+		a.save(ignore_permissions=True)
+	frappe.set_user("Administrator")
+	ok("library approved", frappe.db.count("GRC Answer", {"status": "Approved"}) >= 19)
+
+	# ── customer questionnaire round trip
+	wb = Workbook()
+	ws = wb.active
+	ws.append(["No", "Domain", "Question", "Vendor Response", "Comments"])
+	rows = [
+		["", "Access Control", "", "", ""],
+		["1", "IAM", "Is MFA / two-factor authentication required for administrators and VPN users?", "", ""],
+		["2", "IAM", "How frequently do you review user access rights and remove leavers?", "", ""],
+		["", "Data Security", "", "", ""],
+		["3", "Crypto", "Describe how data is encrypted at rest and in transit (TLS version, algorithms).", "", ""],
+		["4", "Hosting", "In which country/region is our data hosted? Is it inside Saudi Arabia?", "", ""],
+		["5", "Testing", "When did you last conduct an independent penetration test?", "", ""],
+		["6", "BCM", "Do you test your disaster recovery plan and backups?", "", ""],
+		["7", "Other", "Do you have a staff canteen and parking for visitors?", "", ""],
+		["8", "Privacy", "هل تلتزمون بنظام حماية البيانات الشخصية؟", "", ""],
+	]
+	for r in rows:
+		ws.append(r)
+	buf = io.BytesIO()
+	wb.save(buf)
+	src = frappe.get_doc({"doctype": "File", "file_name": "customer_q.xlsx", "is_private": 1, "content": buf.getvalue()}).insert()
+	cq = frappe.get_doc({"doctype": "GRC Customer Questionnaire", "title": "Bank due diligence", "customer_name": "Gulf Bank (test)",
+		"source_file": src.file_url, "answer_column": "D"}).insert()
+	n = cq.import_questions()
+	ok("questions imported, section rows skipped", n == 8 and cq.questions[0].section == "Access Control", n)
+	res = cq.auto_answer()
+	cq.reload()
+	canteen = next(q for q in cq.questions if "canteen" in q.question)
+	ok("library matched most questions", res["matched"] >= 6, res)
+	arq = next(q for q in cq.questions if "حماية" in q.question)
+	ok("Arabic question matched to the PDPL answer", arq.status == "Suggested" and "PDPL" in (arq.answer or ""), arq.confidence)
+	ok("unrelated question left unanswered", canteen.status == "Unanswered")
+	from alphax_grc_suite.utils import llm
+
+	real_chat, real_enabled = llm.chat, llm.enabled
+	llm.enabled = lambda: True
+	llm.chat = lambda msgs, **k: json.dumps({"short_answer": "Unknown", "answer": "Library has nothing on facilities", "used": []})
+	try:
+		drafted = cq.ai_draft()
+	finally:
+		llm.chat, llm.enabled = real_chat, real_enabled
+	cq.reload()
+	canteen = next(q for q in cq.questions if "canteen" in q.question)
+	ok("AI refuses to invent an answer when the library has none", drafted == 0 and canteen.status == "Unanswered"
+		and "AI:" in (canteen.reviewer_note or ""))
+	approved = cq.approve_suggestions(min_confidence=20)
+	cq.reload()
+	try:
+		cq.status = "Submitted"
+		cq.save()
+		ok("cannot submit with unapproved questions", False)
+	except frappe.ValidationError:
+		ok("cannot submit with unapproved questions", True)
+	cq.reload()
+	url = cq.export_answers()
+	from frappe.utils.file_manager import get_file
+
+	out = load_workbook(io.BytesIO(get_file(url)[1])).active
+	mfa_row = next(q.row_no for q in cq.questions if "MFA" in q.question)
+	ok("answers written into the customer's own file", (out.cell(row=mfa_row, column=4).value or "") == "Yes"
+		and "authentication" in (out.cell(row=mfa_row, column=5).value or "").lower(), approved)
+
+	# ── trust center
+	s = frappe.get_single("GRC Trust Center Settings")
+	s.enabled = 1
+	s.auto_approve_domains = "trustedbank.sa"
+	s.save()
+	frappe.clear_document_cache("GRC Trust Center Settings", "GRC Trust Center Settings")
+	frappe.get_doc({"doctype": "GRC Certification", "certification_name": "ISO/IEC 27001:2022", "issuer": "Test CB",
+		"issued_on": add_days(nowdate(), -100), "expires_on": add_days(nowdate(), 900)}).insert()
+	pub = frappe.get_doc({"doctype": "File", "file_name": "whitepaper.pdf", "is_private": 0, "content": _pdf("public")}).insert()
+	priv = frappe.get_doc({"doctype": "File", "file_name": "pentest.pdf", "is_private": 1, "content": _pdf("secret")}).insert()
+	d_pub = frappe.get_doc({"doctype": "GRC Trust Document", "title": "Security whitepaper", "file": pub.file_url, "access_level": "Public", "published": 1}).insert()
+	d_nda = frappe.get_doc({"doctype": "GRC Trust Document", "title": "Pentest summary 2026", "file": priv.file_url, "access_level": "NDA", "published": 1}).insert()
+	try:
+		frappe.get_doc({"doctype": "GRC Trust Document", "title": "bad", "file": pub.file_url, "access_level": "NDA"}).insert()
+		ok("NDA documents must be private files", False)
+	except frappe.ValidationError:
+		ok("NDA documents must be private files", True)
+	tp = frappe.get_doc("GRC Third Party", "Gulf Cloud CRM (demo)")
+	tp.public_subprocessor, tp.subprocessor_purpose = 1, "Customer portal"
+	tp.save()
+	from alphax_grc_suite.api import trust
+
+	ctx = trust.public_context("ar")
+	ok("public trust context (AR) with certs, docs, sub-processors, readiness",
+		ctx["dir"] == "rtl" and ctx["certifications"] and len(ctx["documents"]) == 2 and ctx["subprocessors"] and ctx["readiness"])
+	frappe.set_user("Guest")
+	errs = 0
+	for bad in ({"email": "x@gmail.com", "nda_accepted": 1}, {"email": "a@corp.sa", "nda_accepted": 0}, {"email": "not-an-email", "nda_accepted": 1}):
+		try:
+			trust.request_access("Test", company="Corp", **bad)
+		except frappe.ValidationError:
+			errs += 1
+	ok("guest requests validated (free email, NDA, format)", errs == 3)
+	r1 = trust.request_access("Sara", "sara@corp.sa", "Corp", nda_accepted=1)
+	r2 = trust.request_access("Omar", "omar@trustedbank.sa", "Trusted Bank", nda_accepted=1)
+	frappe.set_user("Administrator")
+	ok("unknown domain waits; trusted domain auto-approved", r1["status"] == "pending" and r2["status"] == "approved")
+	req = frappe.get_doc("GRC Trust Access Request", {"email": "omar@trustedbank.sa"})
+	token = req.access_token
+	frappe.set_user("Guest")
+	frappe.local.response = frappe._dict()
+	trust.download(token, d_nda.name)
+	got = frappe.local.response.get("filecontent")
+	try:
+		trust.download("x" * 40, d_nda.name)
+		ok("invalid token rejected", False)
+	except frappe.PermissionError:
+		ok("invalid token rejected", True)
+	try:
+		trust.public_download(d_nda.name)
+		ok("NDA document not downloadable publicly", False)
+	except frappe.PermissionError:
+		ok("NDA document not downloadable publicly", True)
+	frappe.set_user("Administrator")
+	req.reload()
+	ok("NDA download served and logged", got == priv.get_content() and req.downloads_used == 1 and req.downloads[0].document == d_nda.name)
+	req.db_set("expires_on", add_days(nowdate(), -1))
+	frappe.set_user("Guest")
+	ok("expired link no longer valid", trust.access_context(token) is None)
+	frappe.set_user("Administrator")
+
+	# ── auditor portal
+	eng = frappe.get_doc({"doctype": "GRC Audit Engagement", "title": "External ISO audit", "audit_type": "Certification",
+		"lead_auditor": analyst}).insert()
+	other = frappe.get_doc({"doctype": "GRC Audit Engagement", "title": "Other audit"}).insert()
+	ext = _user("auditor@cb.example", [])
+	frappe.db.set_value("User", ext, "user_type", "Website User")
+	frappe.get_doc({"doctype": "GRC Auditor Access", "engagement": eng.name, "auditor": ext, "audit_firm": "Test CB",
+		"expires_on": add_days(nowdate(), 30)}).insert()
+	ef = frappe.get_doc({"doctype": "File", "file_name": "access_review_q3.txt", "is_private": 1, "content": "signed review"}).insert()
+	ev = frappe.get_doc({"doctype": "GRC Evidence", "title": "Q3 access review", "control": "AXC-IAM-01", "attachment": ef.file_url,
+		"evidence_type": "Document"}).insert()
+	pbc = frappe.get_doc({"doctype": "GRC Evidence Request", "title": "Q3 access review", "assigned_to": analyst,
+		"due_date": add_days(nowdate(), 5), "engagement": eng.name, "evidence": ev.name}).insert()
+	from alphax_grc_suite.api import auditor_portal as ap
+
+	frappe.set_user(ext)
+	engs = ap.my_engagements()
+	ok("auditor sees only granted engagement", [e["name"] for e in engs] == [eng.name])
+	try:
+		ap.requests(other.name)
+		ok("auditor blocked from other engagements", False)
+	except frappe.PermissionError:
+		ok("auditor blocked from other engagements", True)
+	reqs = ap.requests(eng.name)["requests"]
+	ok("auditor sees submitted evidence", reqs and reqs[0]["status"] == "Submitted" and reqs[0]["has_file"])
+	frappe.local.response = frappe._dict()
+	ap.download_evidence(pbc.name)
+	ok("auditor downloads evidence (logged)", frappe.local.response.get("filecontent") in (b"signed review", "signed review"))
+	ap.review(pbc.name, "return", "Please include the sign-off page")
+	new_req = ap.raise_request(eng.name, "Change tickets for Q3 sample", "25 tickets listed in the sample")
+	frappe.set_user("Administrator")
+	ok("auditor returned evidence with feedback", frappe.db.get_value("GRC Evidence Request", pbc.name, "status") == "Open"
+		and "sign-off" in frappe.db.get_value("GRC Evidence Request", pbc.name, "auditor_feedback"))
+	ok("auditor-raised request assigned to lead", frappe.db.get_value("GRC Evidence Request", new_req, "assigned_to") == analyst)
+	ok("access usage counted", frappe.db.get_value("GRC Auditor Access", {"auditor": ext}, "downloads") == 1)
+
+	# ── acknowledgement automation
+	pol = frappe.get_doc("GRC Policy", frappe.db.get_value("GRC Policy", {"policy_code": "POL-AUP", "status": ("in", ("Draft", "Published"))}))
+	pol.update({"requires_acknowledgement": 1, "ack_due_days": 7, "reack_months": 12, "content": "<p>AUP</p>",
+		"audience": [{"audience_type": "Role", "audience": "GRC Analyst"}]})
+	pol.save()
+	if pol.status == "Draft":
+		pol.submit_for_review()
+		frappe.set_user(manager)
+		pol.reload()
+		pol.approve()
+		pol.publish()
+		frappe.set_user("Administrator")
+	pol.reload()
+	acks = frappe.get_all("GRC Policy Acknowledgement", filters={"policy": pol.name}, fields=["user", "due_date", "trigger"])
+	ok("audience rule targets only the role", acks and all(frappe.db.exists("Has Role", {"parent": a.user, "role": "GRC Analyst"}) for a in acks),
+		[a.user for a in acks])
+	ok("acknowledgement due date from policy", all(str(a.due_date) == str(add_days(nowdate(), 7)) for a in acks))
+	frappe.flags.grc_sync_onboarding = True
+	joiner = _user("joiner@grc.test", ["GRC Analyst"])
+	frappe.flags.grc_sync_onboarding = False
+	ok("new joiner gets acknowledgement and mandatory training",
+		frappe.db.exists("GRC Policy Acknowledgement", {"policy": pol.name, "user": joiner, "trigger": "New Joiner"})
+		and frappe.db.exists("GRC Training Record", {"user": joiner}))
+	done = frappe.get_value("GRC Policy Acknowledgement", {"policy": pol.name, "user": analyst})
+	if done:
+		frappe.db.set_value("GRC Policy Acknowledgement", done, {"status": "Acknowledged", "acknowledged_on": add_days(nowdate(), -400)})
+	frappe.db.sql("update `tabGRC Policy Acknowledgement` set due_date=%s where user=%s and policy=%s and status='Pending'",
+		(add_days(nowdate(), -3), joiner, pol.name))
+	from alphax_grc_suite.utils import acks as ackmod
+
+	ackmod.daily()
+	ok("periodic re-acknowledgement requested after 12 months", not done or frappe.db.exists("GRC Policy Acknowledgement",
+		{"policy": pol.name, "user": analyst, "status": "Pending", "trigger": "Periodic"}))
+	ok("overdue acknowledgement flagged and escalated", frappe.db.get_value("GRC Policy Acknowledgement",
+		{"policy": pol.name, "user": joiner, "status": "Pending"}, "escalated_on"))
+
+	# ── training
+	tr = frappe.get_doc("GRC Training Record", {"user": joiner, "course": "Security Awareness (Annual)"})
+	tr.completed_on, tr.score = nowdate(), 85
+	tr.save()
+	ok("training completion sets status and renewal date", tr.status == "Completed" and tr.valid_until)
+	tr2 = frappe.get_doc("GRC Training Record", {"user": joiner, "course": "Personal Data Protection (PDPL) Essentials"})
+	tr2.completed_on, tr2.score = nowdate(), 40
+	tr2.save()
+	ok("failing score recorded as Failed", tr2.status == "Failed")
+	from frappe.desk.query_report import run as run_report
+
+	rep = run_report("GRC Employee Compliance", filters={"only_gaps": 1})
+	ok("employee compliance report", any(isinstance(r, dict) and r.get("user") == joiner for r in rep["result"]))
+
+	# ── BC/DR
+	bia = frappe.get_doc("GRC Business Impact Analysis", {"process_name": "Order to cash"})
+	plan = frappe.get_doc({"doctype": "GRC Continuity Plan", "plan_name": "ERP disaster recovery", "plan_type": "Disaster Recovery",
+		"bia": bia.name, "plan_owner": analyst,
+		"team": [{"member": analyst, "plan_role": "Recovery lead"}],
+		"steps": [{"phase": "Activate", "action": "Declare disaster", "target_minutes": 30},
+			{"phase": "Recover", "action": "Restore ERP in DR region", "target_minutes": 180}]}).insert()
+	plan.status = "Approved"
+	plan.save()
+	drt = frappe.get_doc({"doctype": "GRC DR Test", "plan": plan.name, "test_type": "Simulation",
+		"results": [{"bia": bia.name, "achieved_rto": 6, "achieved_rpo": 0.5}]}).insert()
+	ok("DR test compares achieved vs BIA targets", drt.result == "Fail" and drt.results[0].met == 0)
+	drt.submit()
+	plan.reload()
+	ok("DR test updates plan and raises finding", plan.last_test_result == "Fail" and plan.next_test_due and drt.findings_raised == 1)
+
+	# ── evidence ingest
+	from alphax_grc_suite.api import ingest
+
+	doc1 = {"schema_version": "1.0.0", "source": "aws-inspector", "source_version": "1.0.0", "run_id": "RUN-0001-TEST",
+		"collected_at": "2026-11-29T05:00:00Z", "resource": {"type": "aws_iam_user", "id": "arn:aws:iam::1:user/alice"},
+		"evaluations": [
+			{"control_framework": "SCF", "control_id": "IAC-06", "status": "fail", "severity": "high", "message": "Console user without MFA"},
+			{"control_framework": "SCF", "control_id": "IAC-10", "status": "pass", "severity": "info"},
+			{"control_framework": "nist-csf", "control_id": "PR.AA-05", "status": "pass", "severity": "info"},
+			{"control_framework": "cis", "control_id": "1.4", "status": "fail", "severity": "medium", "message": "root key"}]}
+	res = ingest.findings(**doc1)[0]
+	ok("ingest resolves explicit, family and framework references", res["status"] == "processed"
+		and {c["control"] for c in res["controls"]} >= {"AXC-IAM-03", "AXC-IAM-01"}, res)
+	ok("unmapped control IDs reported", res["unmapped"] == ["cis:1.4"])
+	mfa = next(c for c in res["controls"] if c["control"] == "AXC-IAM-03")
+	ok("failed evaluation becomes a failing external check and finding", mfa["status"] == "Fail"
+		and frappe.db.exists("GRC Finding", {"source_name": mfa["check"], "source_type": "Automated Check"}))
+	ok("external check escalated to the evaluation's severity", frappe.db.get_value("GRC Check", mfa["check"], "severity") == "High")
+	ok("duplicate document ignored", ingest.findings(**doc1)[0]["status"] == "duplicate")
+	bad = ingest.findings(documents=[{"source": "x", "evaluations": []}])[0]
+	ok("malformed document rejected and logged", bad["status"] == "rejected" and frappe.db.exists("GRC Ingest Log", {"status": "Rejected"}))
+	from alphax_grc_suite.monitoring.runner import execute
+
+	ok("scheduler skips external checks", execute(mfa["check"]).status == "Skipped")
+	frappe.set_user(analyst)
+	try:
+		ingest.findings(**dict(doc1, run_id="RUN-0002-TEST"))
+		ok("ingest requires the integration role", False)
+	except frappe.PermissionError:
+		ok("ingest requires the integration role", True)
+	frappe.set_user("Administrator")
+
+	# ── agent tools
+	from alphax_grc_suite.api import agent
+
+	hits = agent.call("search_answer_library", {"question": "Is our data hosted in Saudi Arabia?"})
+	ok("agent answer-library search", hits and "Kingdom" in hits[0]["text"], hits[0]["confidence"] if hits else None)
+	ok("agent ingest status", agent.call("ingest_status", {}))
+
 
 def run_permissions():
 	"""Role behaviour checks; always rolled back."""
@@ -651,3 +951,32 @@ def _perm():
 		ok("staff cannot acknowledge for someone else", False)
 	except frappe.PermissionError:
 		ok("staff cannot acknowledge for someone else", True)
+
+	# v1.3: training privacy, trust/questionnaire data, external auditor isolation
+	frappe.set_user("Administrator")
+	from alphax_grc_suite.grc_governance.doctype.grc_training_course.grc_training_course import assign
+
+	assign("Security Awareness (Annual)", [staff, other])
+	frappe.set_user(staff)
+	mine = frappe.get_list("GRC Training Record", fields=["user"])
+	ok("staff sees only own training records", mine and all(m.user == staff for m in mine), len(mine))
+	for dt in ("GRC Answer", "GRC Customer Questionnaire", "GRC Trust Access Request", "GRC Auditor Access"):
+		try:
+			frappe.get_list(dt, limit=1)
+			ok(f"staff cannot read {dt}", False)
+		except frappe.PermissionError:
+			ok(f"staff cannot read {dt}", True)
+	frappe.set_user("Administrator")
+	ext = _user("ext-auditor@cb.example", ["GRC External Auditor"])
+	frappe.db.set_value("User", ext, "user_type", "Website User")
+	frappe.set_user(ext)
+	for dt in ("GRC Risk", "GRC Evidence", "GRC Finding"):
+		try:
+			frappe.get_list(dt, limit=1)
+			ok(f"external auditor has no desk access to {dt}", False)
+		except frappe.PermissionError:
+			ok(f"external auditor has no desk access to {dt}", True)
+	from alphax_grc_suite.api import auditor_portal
+
+	ok("ungranted auditor sees no engagements", auditor_portal.my_engagements() == [])
+	frappe.set_user("Administrator")

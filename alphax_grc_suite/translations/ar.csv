@@ -281,3 +281,66 @@ KPI,مؤشر أداء رئيسي
 KRI,مؤشر خطر رئيسي
 Board GRC Pack,حزمة الحوكمة والمخاطر لمجلس الإدارة
 Recent Record,سجل حديث
+GRC Trust Center Settings,إعدادات مركز الثقة
+GRC Certification,شهادة
+GRC Trust Document,وثيقة مركز الثقة
+GRC Trust Access Request,طلب وصول لمركز الثقة
+GRC Answer,إجابة معتمدة
+GRC Customer Questionnaire,استبيان العميل
+GRC Auditor Access,صلاحية المدقق الخارجي
+GRC Ingest Mapping,ربط مصادر الأدلة
+GRC Ingest Log,سجل استيراد الأدلة
+GRC Continuity Plan,خطة استمرارية الأعمال
+GRC DR Test,اختبار التعافي من الكوارث
+GRC Training Course,دورة تدريبية
+GRC Training Record,سجل تدريب
+GRC Employee Compliance,امتثال الموظفين
+GRC Policy Audience,الفئة المستهدفة بالسياسة
+Trust & Assurance,الثقة والضمان
+Trust Center Settings,إعدادات مركز الثقة
+Certifications,الشهادات
+Trust Documents,وثائق الثقة
+Access Requests,طلبات الوصول
+Answer Library,مكتبة الإجابات
+Customer Questionnaires,استبيانات العملاء
+Auditor Access,صلاحيات المدققين
+Continuity Plans,خطط الاستمرارية
+DR Tests,اختبارات التعافي
+Training Courses,الدورات التدريبية
+Training Records,سجلات التدريب
+Employee Compliance,امتثال الموظفين
+Import Questions,استيراد الأسئلة
+Auto-answer from Library,إجابة تلقائية من المكتبة
+AI Draft Unanswered,صياغة بالذكاء الاصطناعي للأسئلة غير المجابة
+Approve Suggestions,اعتماد المقترحات
+Download Answered File,تنزيل الملف المجاب
+Save to Library,حفظ في المكتبة
+Reject,رفض
+Assign to Staff,إسناد للموظفين
+Launch Acknowledgements,إطلاق الإقرارات
+Audit Portal,بوابة التدقيق
+Under NDA,يتطلب اتفاقية عدم إفصاح
+Request access,طلب الوصول
+Sub-processors,المعالجون الفرعيون
+New Joiner,موظف جديد
+Periodic,دوري
+Superseded,مستبدل
+Overdue,متأخر
+Completed,مكتمل
+Failed,راسب
+Assigned,مسند
+External,خارجي
+Rejected,مرفوض
+Expired,منتهي
+Suggested,مقترح
+Unanswered,بدون إجابة
+Tabletop,تمرين مكتبي
+Simulation,محاكاة
+Full Failover,تحويل كامل
+Partial,جزئي
+Achieved RTO (h),زمن الاستعادة المحقق (ساعة)
+Achieved RPO (h),نقطة الاستعادة المحققة (ساعة)
+Findings Raised,الملاحظات المنشأة
+Raised by Auditor,أنشأه المدقق
+Auditor Feedback,ملاحظات المدقق
+Public Sub-processor,معالج فرعي معلن

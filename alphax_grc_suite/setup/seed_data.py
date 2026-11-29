@@ -636,3 +636,109 @@ EXTRA_MAPPINGS = {
 	"AXC-FIN-01": {S2: ["3.3.12"]},
 }
 CHECKS_V12 = [("CHK-BCM-GAPS", "bcm_dependency_gaps", "AXC-BCM-02", "Weekly", "High", 0)]
+
+# ── v1.3 ──────────────────────────────────────────────────────────────────
+ROLES_V13 = [("Trust Center Manager", 1), ("GRC External Auditor", 0), ("GRC Integration", 1)]
+
+# SCF family-level ingest mappings (specific IDs first). Customers refine these per collector.
+SCF_MAPPINGS = [
+	("IAC-06", "AXC-IAM-03"), ("IAC-16", "AXC-IAM-02"), ("IAC-*", "AXC-IAM-01"), ("CRY-*", "AXC-DAT-01"),
+	("VPM-*", "AXC-OPS-03"), ("MON-*", "AXC-OPS-05"), ("BCD-*", "AXC-OPS-06"), ("NET-*", "AXC-NET-01"),
+	("END-*", "AXC-OPS-01"), ("CFG-*", "AXC-OPS-02"), ("TPM-*", "AXC-TPR-01"), ("CLD-*", "AXC-TPR-02"),
+	("PRI-*", "AXC-PRV-01"), ("IRO-*", "AXC-INC-01"), ("THR-*", "AXC-INC-02"), ("AST-*", "AXC-AST-01"),
+	("DCH-*", "AXC-DAT-02"), ("HRS-*", "AXC-HR-01"), ("SAT-*", "AXC-HR-02"), ("RSK-*", "AXC-RSK-01"),
+	("CHG-*", "AXC-RSK-03"), ("TDA-*", "AXC-DAT-03"), ("WEB-*", "AXC-DAT-03"), ("GOV-*", "AXC-GOV-01"),
+	("CPL-*", "AXC-GOV-05"), ("PES-*", "AXC-PHY-01"), ("AAT-*", "AXC-AI-02"), ("SEA-*", "AXC-NET-01"),
+]
+
+# Starter answer library — AlphaX template answers to tailor before approval (seeded as Draft).
+ANSWERS = [
+	("Access Control", "Do you enforce multi-factor authentication for remote, privileged and cloud access?",
+		"multi-factor MFA 2FA two-factor VPN admin", "Yes",
+		"Yes. Multi-factor authentication is enforced for all remote access, privileged accounts and cloud/SaaS administration. "
+		"Exceptions require approval and are reviewed periodically.", "AXC-IAM-03"),
+	("Access Control", "How often are user access rights reviewed?", "access review recertification entitlement",
+		"Yes", "User access is reviewed at least quarterly by system owners; dormant accounts are disabled after 90 days and "
+		"leavers are removed on their last working day.", "AXC-IAM-01"),
+	("Data Protection", "Is customer data encrypted in transit and at rest?", "encryption TLS AES at rest in transit",
+		"Yes", "Yes. Data in transit is protected with TLS 1.2 or higher, and data at rest is encrypted with AES-256 or "
+		"equivalent provider-managed encryption. Keys are managed under our cryptography policy.", "AXC-DAT-01"),
+	("Data Protection", "Where is customer data stored and processed?", "data residency hosting location Saudi Arabia region",
+		"Yes", "Customer data is hosted in data centres inside the Kingdom of Saudi Arabia. Transfers outside the Kingdom happen "
+		"only under a lawful transfer mechanism under the PDPL.", "AXC-TPR-02"),
+	("Operations", "Do you perform regular vulnerability scanning and patching?", "vulnerability scan patch remediation SLA",
+		"Yes", "Yes. Systems are scanned at least monthly. Critical vulnerabilities are remediated within 7 days, high within 30 days "
+		"and medium within 90 days, with exceptions approved and tracked.", "AXC-OPS-03"),
+	("Operations", "Do you conduct independent penetration testing?", "penetration test pentest ethical hacking",
+		"Yes", "Yes. An independent penetration test of internet-facing systems is performed at least annually and after major "
+		"changes. Findings are tracked to closure and retested.", "AXC-OPS-04"),
+	("Operations", "Do you centrally log and monitor security events?", "logging monitoring SIEM SOC alerts retention",
+		"Yes", "Yes. Security logs are centralised, time-synchronised and retained for at least 12 months, and alerts are "
+		"monitored continuously.", "AXC-OPS-05"),
+	("Business Continuity", "Do you have tested business continuity and disaster recovery plans?", "BCP DR disaster recovery continuity RTO RPO test",
+		"Yes", "Yes. Business impact analysis sets recovery objectives for critical services. Continuity and disaster recovery plans "
+		"are tested at least annually and improvements are tracked.", "AXC-BCM-01"),
+	("Business Continuity", "How often are backups taken and restore-tested?", "backup restore immutable offline",
+		"Yes", "Backups run at least daily with an offline or immutable copy. Restores are tested at least quarterly against "
+		"recovery point and time objectives.", "AXC-OPS-06"),
+	("Incident Response", "Do you have an incident response plan, and how quickly do you notify customers of a breach?",
+		"incident response breach notification notify customers hours", "Yes",
+		"Yes. A documented incident response plan is tested regularly. Customers are notified of incidents affecting their data "
+		"without undue delay, and regulators are notified within legal deadlines (72 hours to SDAIA for qualifying personal data breaches).",
+		"AXC-INC-01"),
+	("Governance", "Do you have an information security policy approved by management?", "security policy ISMS governance",
+		"Yes", "Yes. An information security policy approved by management is reviewed at least annually, published to all staff "
+		"and acknowledged by them.", "AXC-GOV-01"),
+	("Human Resources", "Do employees receive security awareness training?", "awareness training phishing simulation staff",
+		"Yes", "Yes. All staff complete security awareness training on joining and at least annually, supplemented by phishing "
+		"simulations.", "AXC-HR-02"),
+	("Human Resources", "Are employees background-checked and bound by confidentiality agreements?", "background screening NDA confidentiality",
+		"Yes", "Yes. Employees are screened in proportion to their role and sign confidentiality obligations as part of their "
+		"employment terms.", "AXC-HR-01"),
+	("Third Parties", "How do you manage security risks from your own suppliers and sub-processors?", "supplier vendor third party sub-processor due diligence",
+		"Yes", "Suppliers are risk-tiered and assessed before onboarding and periodically. Contracts include security, audit and "
+		"data-processing clauses. Our sub-processor list is published on our Trust Center.", "AXC-TPR-01"),
+	("Privacy", "Do you comply with the Saudi Personal Data Protection Law (PDPL)?", "PDPL privacy personal data SDAIA",
+		"Yes", "Yes. We maintain records of processing with lawful bases, handle data subject requests within the legal deadline, "
+		"assess high-risk processing and follow PDPL breach-notification and cross-border transfer rules.", "AXC-PRV-01"),
+	("Compliance", "Are you aligned with the NCA Essential Cybersecurity Controls?", "NCA ECC essential cybersecurity controls",
+		"Yes", "Our control framework is mapped to NCA ECC-2:2024 and assessed periodically; remediation of gaps is tracked to closure.",
+		"AXC-GOV-05"),
+	("Physical Security", "How are your facilities and data centres physically protected?", "physical security data centre access CCTV",
+		"Yes", "Facilities use badge-controlled access, visitor logging and CCTV. Data centres are provided by certified providers "
+		"with layered physical and environmental controls.", "AXC-PHY-01"),
+	("Application Security", "Do you follow a secure software development life cycle?", "SDLC secure development code review SAST DAST",
+		"Yes", "Yes. Security requirements, secure coding standards, code review and automated security testing are part of our "
+		"development life cycle, with separated development, test and production environments.", "AXC-DAT-03"),
+	("AI", "Do you use AI in delivering the service, and how is it governed?", "artificial intelligence AI machine learning LLM governance",
+		"Partial", "Where AI is used, each system is registered, risk-classified and evaluated before release, with human oversight "
+		"and monitoring. Customer data is not used to train third-party models without agreement.", "AXC-AI-01"),
+]
+
+# Arabic phrasing of the library questions, so Arabic questionnaires match too
+ANSWERS_AR = {
+	"Do you enforce multi-factor authentication for remote, privileged and cloud access?": "هل تطبقون التحقق متعدد العوامل للدخول عن بعد والحسابات ذات الصلاحيات الهامة والخدمات السحابية؟",
+	"How often are user access rights reviewed?": "كم مرة تتم مراجعة صلاحيات وصول المستخدمين؟",
+	"Is customer data encrypted in transit and at rest?": "هل يتم تشفير بيانات العملاء أثناء النقل والتخزين؟",
+	"Where is customer data stored and processed?": "أين يتم تخزين ومعالجة بيانات العملاء؟ هل البيانات مستضافة داخل المملكة؟",
+	"Do you perform regular vulnerability scanning and patching?": "هل تقومون بفحص الثغرات وتحديث الأنظمة بشكل دوري؟",
+	"Do you conduct independent penetration testing?": "هل تجرون اختبارات اختراق مستقلة؟",
+	"Do you centrally log and monitor security events?": "هل يتم تسجيل ومراقبة الأحداث الأمنية مركزياً؟",
+	"Do you have tested business continuity and disaster recovery plans?": "هل لديكم خطط مختبرة لاستمرارية الأعمال والتعافي من الكوارث؟",
+	"How often are backups taken and restore-tested?": "كم مرة يتم أخذ النسخ الاحتياطية واختبار استعادتها؟",
+	"Do you have an incident response plan, and how quickly do you notify customers of a breach?": "هل لديكم خطة للاستجابة للحوادث، وما سرعة إبلاغ العملاء عند حدوث اختراق؟",
+	"Do you have an information security policy approved by management?": "هل لديكم سياسة أمن معلومات معتمدة من الإدارة؟",
+	"Do employees receive security awareness training?": "هل يتلقى الموظفون تدريباً للتوعية بالأمن السيبراني؟",
+	"How do you manage security risks from your own suppliers and sub-processors?": "كيف تديرون المخاطر الأمنية للموردين والمعالجين من الباطن؟",
+	"Do you comply with the Saudi Personal Data Protection Law (PDPL)?": "هل تلتزمون بنظام حماية البيانات الشخصية في المملكة؟",
+	"Are you aligned with the NCA Essential Cybersecurity Controls?": "هل تلتزمون بالضوابط الأساسية للأمن السيبراني الصادرة عن الهيئة الوطنية للأمن السيبراني؟",
+	"How are your facilities and data centres physically protected?": "كيف تتم الحماية المادية للمرافق ومراكز البيانات؟",
+	"Do you follow a secure software development life cycle?": "هل تتبعون دورة حياة آمنة لتطوير البرمجيات؟",
+	"Do you use AI in delivering the service, and how is it governed?": "هل تستخدمون الذكاء الاصطناعي في تقديم الخدمة، وكيف تتم حوكمته؟",
+}
+
+TRAINING_COURSES = [
+	("Security Awareness (Annual)", "التوعية بالأمن السيبراني (سنوي)", "Security Awareness", 1, 12, 30, 70),
+	("Personal Data Protection (PDPL) Essentials", "أساسيات حماية البيانات الشخصية", "Privacy", 1, 24, 30, 70),
+	("Phishing Simulation Follow-up", "متابعة محاكاة التصيد", "Phishing Simulation", 0, 0, 14, 0),
+]

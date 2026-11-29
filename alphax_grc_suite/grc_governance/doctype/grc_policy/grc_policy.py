@@ -18,6 +18,9 @@ TRANSITIONS = {
 
 
 class GRCPolicy(Document):
+	def before_validate(self):
+		self.validate_audience()
+
 	def validate(self):
 		self.policy_code = (self.policy_code or "").strip().upper()
 		if not self.review_months:
@@ -76,8 +79,8 @@ class GRCPolicy(Document):
 		record("Policy Published", self.doctype, self.name, self.previous_version, self.version, self.title)
 		if self.previous_version and frappe.db.get_value("GRC Policy", self.previous_version, "status") == "Published":
 			frappe.db.set_value("GRC Policy", self.previous_version, "status", "Retired")
-		if self.requires_acknowledgement:
-			self.launch_acknowledgements("all")
+		if self.requires_acknowledgement and not (self.previous_version and not cint(self.reack_on_new_version)):
+			self.launch_acknowledgements("audience", trigger="New Version" if self.previous_version else "Campaign")
 
 	@frappe.whitelist()
 	def retire(self):
@@ -100,22 +103,21 @@ class GRCPolicy(Document):
 		return new.name
 
 	@frappe.whitelist()
-	def launch_acknowledgements(self, target="all", role=None, department=None):
-		"""Create a pending acknowledgement for each targeted enabled system user."""
+	def launch_acknowledgements(self, target="audience", role=None, department=None, trigger="Campaign"):
+		"""Create pending acknowledgements. 'audience' uses the policy's Applies To rules."""
+		from alphax_grc_suite.utils import acks
+
 		if self.status != "Published":
 			frappe.throw(_("Publish the policy before requesting acknowledgements."))
-		users = _target_users(target, role, department)
-		existing = set(frappe.get_all("GRC Policy Acknowledgement", {"policy": self.name}, pluck="user"))
-		created = 0
-		for user in users:
-			if user in existing:
-				continue
-			frappe.get_doc({"doctype": "GRC Policy Acknowledgement", "policy": self.name, "user": user}).insert(
-				ignore_permissions=True
-			)
-			created += 1
+		users = None if target == "audience" else set(_target_users(target, role, department))
+		created = acks.launch(self, trigger=trigger, users=users)
 		frappe.msgprint(_("{0} acknowledgement requests issued.").format(created), alert=True)
 		return created
+
+	def validate_audience(self):
+		for row in self.audience:
+			row.audience_type = row.audience_type or "Role"
+			row.audience_doctype = {"Role": "Role", "Department": "Department", "Designation": "Designation"}[row.audience_type]
 
 
 def _target_users(target, role=None, department=None):

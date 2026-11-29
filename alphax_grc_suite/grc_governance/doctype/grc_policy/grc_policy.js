@@ -15,7 +15,8 @@ frappe.ui.form.on("GRC Policy", {
 				const d = new frappe.ui.Dialog({
 					title: __("Request acknowledgements"),
 					fields: [
-						{ fieldname: "target", fieldtype: "Select", label: __("Who"), options: "all\nrole\ndepartment", default: "all" },
+						{ fieldname: "target", fieldtype: "Select", label: __("Who"), options: "audience\nall\nrole\ndepartment", default: "audience",
+							description: __("'audience' follows the Applies To rules on this policy") },
 						{ fieldname: "role", fieldtype: "Link", options: "Role", label: __("Role"), depends_on: "eval:doc.target=='role'" },
 						{ fieldname: "department", fieldtype: "Link", options: "Department", label: __("Department"), depends_on: "eval:doc.target=='department'" },
 					],

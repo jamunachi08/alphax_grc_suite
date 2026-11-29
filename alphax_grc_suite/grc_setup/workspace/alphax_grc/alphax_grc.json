@@ -1,7 +1,7 @@
 {
  "app": "alphax_grc_suite",
  "charts": [],
- "content": "[{\"id\": \"hdr0000001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>AlphaX GRC</b></span>\", \"col\": 12}}, {\"id\": \"sc00000000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"GRC Cockpit\", \"col\": 4}}, {\"id\": \"sc00000001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Risks\", \"col\": 4}}, {\"id\": \"sc00000002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Controls\", \"col\": 4}}, {\"id\": \"sc00000003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Assessments\", \"col\": 4}}, {\"id\": \"sc00000004\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Findings\", \"col\": 4}}, {\"id\": \"sc00000005\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Incidents\", \"col\": 4}}, {\"id\": \"spc0000001\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd00000000\", \"type\": \"card\", \"data\": {\"card_name\": \"Governance\", \"col\": 4}}, {\"id\": \"cd00000001\", \"type\": \"card\", \"data\": {\"card_name\": \"Risk\", \"col\": 4}}, {\"id\": \"cd00000002\", \"type\": \"card\", \"data\": {\"card_name\": \"Compliance & Assurance\", \"col\": 4}}, {\"id\": \"cd00000003\", \"type\": \"card\", \"data\": {\"card_name\": \"Audit & Remediation\", \"col\": 4}}, {\"id\": \"cd00000004\", \"type\": \"card\", \"data\": {\"card_name\": \"Privacy & Incidents\", \"col\": 4}}, {\"id\": \"cd00000005\", \"type\": \"card\", \"data\": {\"card_name\": \"Third Parties\", \"col\": 4}}, {\"id\": \"cd00000006\", \"type\": \"card\", \"data\": {\"card_name\": \"AI Governance\", \"col\": 4}}, {\"id\": \"cd00000007\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"cd00000008\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "content": "[{\"id\": \"hdr0000001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>AlphaX GRC</b></span>\", \"col\": 12}}, {\"id\": \"sc00000000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"GRC Cockpit\", \"col\": 4}}, {\"id\": \"sc00000001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Risks\", \"col\": 4}}, {\"id\": \"sc00000002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Controls\", \"col\": 4}}, {\"id\": \"sc00000003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Assessments\", \"col\": 4}}, {\"id\": \"sc00000004\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Findings\", \"col\": 4}}, {\"id\": \"sc00000005\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Incidents\", \"col\": 4}}, {\"id\": \"spc0000001\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd00000000\", \"type\": \"card\", \"data\": {\"card_name\": \"Governance\", \"col\": 4}}, {\"id\": \"cd00000001\", \"type\": \"card\", \"data\": {\"card_name\": \"Risk\", \"col\": 4}}, {\"id\": \"cd00000002\", \"type\": \"card\", \"data\": {\"card_name\": \"Compliance & Assurance\", \"col\": 4}}, {\"id\": \"cd00000003\", \"type\": \"card\", \"data\": {\"card_name\": \"Audit & Remediation\", \"col\": 4}}, {\"id\": \"cd00000004\", \"type\": \"card\", \"data\": {\"card_name\": \"Privacy & Incidents\", \"col\": 4}}, {\"id\": \"cd00000005\", \"type\": \"card\", \"data\": {\"card_name\": \"Third Parties\", \"col\": 4}}, {\"id\": \"cd00000006\", \"type\": \"card\", \"data\": {\"card_name\": \"Trust & Assurance\", \"col\": 4}}, {\"id\": \"cd00000007\", \"type\": \"card\", \"data\": {\"card_name\": \"AI Governance\", \"col\": 4}}, {\"id\": \"cd00000008\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"cd00000009\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
  "creation": "2026-11-22 12:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -17,7 +17,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Governance",
-   "link_count": 5,
+   "link_count": 7,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -79,8 +79,30 @@
   {
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Training Course",
+   "link_count": 0,
+   "link_to": "GRC Training Course",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Training Record",
+   "link_count": 0,
+   "link_to": "GRC Training Record",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Risk",
-   "link_count": 9,
+   "link_count": 11,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -186,8 +208,30 @@
   {
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Continuity Plan",
+   "link_count": 0,
+   "link_to": "GRC Continuity Plan",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "DR Test",
+   "link_count": 0,
+   "link_to": "GRC DR Test",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Compliance & Assurance",
-   "link_count": 10,
+   "link_count": 12,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -296,6 +340,28 @@
    "label": "Posture Snapshot",
    "link_count": 0,
    "link_to": "GRC Posture Snapshot",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Ingest Mapping",
+   "link_count": 0,
+   "link_to": "GRC Ingest Mapping",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Ingest Log",
+   "link_count": 0,
+   "link_to": "GRC Ingest Log",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
@@ -471,6 +537,91 @@
   {
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Trust & Assurance",
+   "link_count": 7,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Trust Center Settings",
+   "link_count": 0,
+   "link_to": "GRC Trust Center Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Certification",
+   "link_count": 0,
+   "link_to": "GRC Certification",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Trust Document",
+   "link_count": 0,
+   "link_to": "GRC Trust Document",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Trust Access Request",
+   "link_count": 0,
+   "link_to": "GRC Trust Access Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Answer",
+   "link_count": 0,
+   "link_to": "GRC Answer",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Customer Questionnaire",
+   "link_count": 0,
+   "link_to": "GRC Customer Questionnaire",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Auditor Access",
+   "link_count": 0,
+   "link_to": "GRC Auditor Access",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "AI Governance",
    "link_count": 2,
    "onboard": 0,
@@ -502,7 +653,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Reports",
-   "link_count": 8,
+   "link_count": 9,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -596,6 +747,17 @@
   },
   {
    "hidden": 0,
+   "is_query_report": 1,
+   "label": "Employee Compliance",
+   "link_count": 0,
+   "link_to": "GRC Employee Compliance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
    "is_query_report": 0,
    "label": "Setup",
    "link_count": 5,
@@ -658,7 +820,7 @@
    "dependencies": ""
   }
  ],
- "modified": "2026-11-22 21:30:00.000000",
+ "modified": "2026-11-29 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Setup",
  "name": "AlphaX GRC",

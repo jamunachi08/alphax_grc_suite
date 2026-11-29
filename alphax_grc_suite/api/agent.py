@@ -237,3 +237,22 @@ def cvss_score(vector):
 def pre_review_evidence(evidence):
 	from alphax_grc_suite.api.evidence_review import run_pre_review
 	return run_pre_review(evidence)
+
+
+# ── v1.3 tools ─────────────────────────────────────────────────────────────
+
+@tool("search_answer_library", "Find approved answers for a customer security question (matching by meaning, EN/AR).",
+	{"question": {"type": "string"}, "top": {"type": "integer"}}, ["question"])
+def search_answer_library(question, top=3):
+	from alphax_grc_suite.utils.textmatch import Index
+	lib = frappe.get_list("GRC Answer", filters={"status": "Approved"}, fields=["name", "question", "keywords", "short_answer", "answer"])
+	ix = Index([(a.name, " ".join(filter(None, [a.question, a.keywords]))) for a in lib])
+	by = {a.name: a for a in lib}
+	return [{"answer": by[k].name, "confidence": s, "question": by[k].question, "short_answer": by[k].short_answer,
+		"text": by[k].answer} for k, s in ix.search(question, top=cint(top) or 3)]
+
+
+@tool("ingest_status", "Recent evidence ingest runs from external collectors, with unmapped control IDs.", {"limit": {"type": "integer"}})
+def ingest_status(limit=20):
+	return frappe.get_list("GRC Ingest Log", fields=["source", "run_id", "received_on", "status", "resource_id", "evaluations",
+		"mapped", "unmapped", "unmapped_ids"], order_by="creation desc", limit=min(cint(limit) or 20, 100))

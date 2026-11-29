@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-11-22 21:30:00.000000",
+ "creation": "2026-11-29 09:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -9,6 +9,7 @@
   "title",
   "enabled",
   "check_type",
+  "external_source",
   "method",
   "target_doctype",
   "date_field",
@@ -57,9 +58,17 @@
    "fieldname": "check_type",
    "fieldtype": "Select",
    "label": "Check Type",
-   "options": "Built-in\nRecord Count\nRecent Record",
+   "options": "Built-in\nRecord Count\nRecent Record\nExternal",
    "reqd": 1,
    "default": "Built-in"
+  },
+  {
+   "fieldname": "external_source",
+   "fieldtype": "Data",
+   "label": "External Source",
+   "read_only": 1,
+   "depends_on": "eval:doc.check_type=='External'",
+   "description": "Results arrive through the ingest API from this collector; the check is never run by the scheduler."
   },
   {
    "fieldname": "method",
@@ -190,7 +199,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-22 21:30:00.000000",
+ "modified": "2026-11-29 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Monitoring",
  "name": "GRC Check",
