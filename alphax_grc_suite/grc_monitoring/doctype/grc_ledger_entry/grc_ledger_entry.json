@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-11-29 09:00:00.000000",
+ "creation": "2026-11-30 15:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -24,7 +24,7 @@
    "fieldname": "event_type",
    "fieldtype": "Select",
    "label": "Event",
-   "options": "Finding Opened\nFinding Recurred\nFinding Resolved\nFinding Reopened\nPriority Changed\nRisk Rating Changed\nControl Effectiveness Changed\nException Applied\nException Expired\nAcceptance Approved\nAcceptance Expired\nEscalated\nCheck Failed\nCheck Passed\nPolicy Published\nDPIA Decided",
+   "options": "Finding Opened\nFinding Recurred\nFinding Resolved\nFinding Reopened\nPriority Changed\nRisk Rating Changed\nControl Effectiveness Changed\nException Applied\nException Expired\nAcceptance Approved\nAcceptance Expired\nEscalated\nCheck Failed\nCheck Passed\nPolicy Published\nDPIA Decided\nRisk Above Tolerance\nKRI Breached\nEmerging Risk Escalated\nWorkshop Risks Created",
    "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1
@@ -103,7 +103,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-29 09:00:00.000000",
+ "modified": "2026-11-30 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Monitoring",
  "name": "GRC Ledger Entry",

@@ -4,7 +4,7 @@ app_publisher = "Neotec Integrated Solutions"
 app_description = "Governance, Risk, Compliance, Audit, Privacy, Third-Party and AI governance for ERPNext"
 app_email = "info@neotec.ai"
 app_license = "Commercial"
-required_apps = ["frappe", "erpnext"]
+required_apps = ["frappe", "erpnext", "alphax_trust"]
 
 add_to_apps_screen = [
 	{
@@ -62,6 +62,9 @@ scheduler_events = {
 		"alphax_grc_suite.tasks.posture_snapshot",
 		"alphax_grc_suite.utils.acks.daily",
 		"alphax_grc_suite.grc_governance.doctype.grc_training_record.grc_training_record.daily",
+		"alphax_grc_suite.grc_risk.doctype.grc_risk.grc_risk.daily",
+		"alphax_grc_suite.grc_risk.doctype.grc_kri.grc_kri.daily",
+		"alphax_grc_suite.grc_risk.doctype.grc_emerging_risk.grc_emerging_risk.daily",
 	],
 	"weekly": [
 		"alphax_grc_suite.monitoring.runner.run_weekly",
@@ -71,6 +74,11 @@ scheduler_events = {
 		"alphax_grc_suite.monitoring.runner.run_monthly",
 	],
 }
+
+# AlphaX Trust: live readiness, control areas, policies and sub-processors on the Trust Center,
+# and the AlphaX Trust app tile for GRC users
+alphax_trust_providers = ["alphax_grc_suite.integrations.trust.provide"]
+alphax_trust_app_roles = ["GRC Manager", "GRC Analyst"]
 
 # Global search -------------------------------------------------------------
 global_search_doctypes = {

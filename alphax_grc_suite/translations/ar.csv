@@ -344,3 +344,74 @@ Findings Raised,الملاحظات المنشأة
 Raised by Auditor,أنشأه المدقق
 Auditor Feedback,ملاحظات المدقق
 Public Sub-processor,معالج فرعي معلن
+GRC Risk Template,مكتبة المخاطر
+GRC Emerging Risk,المخاطر الناشئة
+GRC Risk Workshop,ورشة المخاطر
+GRC Workshop Risk,مخاطرة مرشحة
+GRC Workshop Participant,مشارك في الورشة
+GRC Risk Template Control,ضابط مقترح
+GRC Control Mapping Matrix,مصفوفة ربط الضوابط
+Risk Library,مكتبة المخاطر
+Emerging Risks,المخاطر الناشئة
+Risk Workshops,ورش المخاطر
+Control Mapping Matrix,مصفوفة ربط الضوابط
+Above Tolerance,تجاوز حد التحمل
+Tolerance Applied,حد التحمل المطبق
+Escalated On,تاريخ التصعيد
+Risk Tolerance (escalate above this residual score),حد تحمل المخاطر (التصعيد عند تجاوز هذه الدرجة)
+Escalate To Role,التصعيد إلى الدور
+Review Cadence by Residual Rating (days),دورية المراجعة حسب تصنيف المخاطر المتبقية (أيام)
+Measure Every,القياس كل
+Alert When,التنبيه عند
+Next Reading Due,موعد القراءة التالية
+Reading Overdue,القراءة متأخرة
+Amber or Red,أصفر أو أحمر
+Red only,أحمر فقط
+Never,أبداً
+Weekly,أسبوعي
+Monthly,شهري
+Quarterly,ربع سنوي
+Watching,تحت المراقبة
+Escalated,مُصعّد
+Dismissed,مستبعد
+Regulatory Change,تغيير تنظيمي
+Threat Intelligence,معلومات التهديدات
+Technology,التقنية
+Market & Economic,السوق والاقتصاد
+Geopolitical,جيوسياسي
+Environmental,بيئي
+Time Horizon,الأفق الزمني
+Velocity,سرعة التأثير
+Potential Impact,الأثر المحتمل
+Trend,الاتجاه
+Rising,متصاعد
+Stable,مستقر
+Falling,متراجع
+Preparedness,الجاهزية
+Watch Priority,أولوية المراقبة
+Escalate to Risk Register,تصعيد إلى سجل المخاطر
+Fill from Risk Library,تعبئة من مكتبة المخاطر
+Create Risk from This,إنشاء مخاطرة من هذا
+Add Candidates from Risk Library,إضافة مرشحين من مكتبة المخاطر
+Candidate Risks,المخاطر المرشحة
+Create Risk,إنشاء مخاطرة
+Merge with Existing,دمج مع مخاطرة قائمة
+Discard,استبعاد
+Held,منعقدة
+Facilitator,الميسّر
+Participants,المشاركون
+Suggested Controls,الضوابط المقترحة
+Suggested Key Risk Indicator,مؤشر المخاطر الرئيسي المقترح
+Typical For,مناسب لـ
+Only Unmapped Controls,الضوابط غير المربوطة فقط
+Frameworks,الأطر
+Requirements met by these controls,المتطلبات المستوفاة بهذه الضوابط
+Risk above tolerance: {0},مخاطرة تجاوزت حد التحمل: {0}
+Password and Authentication Standard,معيار كلمات المرور والمصادقة
+Backup and Recovery Standard,معيار النسخ الاحتياطي والاستعادة
+Mobile Device and BYOD Policy,سياسة الأجهزة المحمولة والأجهزة الشخصية
+Data Retention and Disposal Standard,معيار الاحتفاظ بالبيانات والتخلص منها
+Secure Development Standard,معيار التطوير الآمن
+Logging and Monitoring Standard,معيار السجلات والمراقبة
+Cloud Security Policy,سياسة أمن الحوسبة السحابية
+Network Security Standard,معيار أمن الشبكات

@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-11-29 09:00:00.000000",
+ "creation": "2026-11-30 15:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -11,7 +11,8 @@
   "section_1",
   "appetite_level",
   "max_residual_score",
-  "appetite_statement"
+  "appetite_statement",
+  "tolerance_score"
  ],
  "fields": [
   {
@@ -55,11 +56,17 @@
    "fieldname": "appetite_statement",
    "fieldtype": "Small Text",
    "label": "Appetite Statement"
+  },
+  {
+   "fieldname": "tolerance_score",
+   "fieldtype": "Int",
+   "label": "Tolerance (escalate above this residual score)",
+   "description": "Overrides the global tolerance for this category. Leave 0 to use GRC Settings."
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-29 09:00:00.000000",
+ "modified": "2026-11-30 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Setup",
  "name": "GRC Risk Category",

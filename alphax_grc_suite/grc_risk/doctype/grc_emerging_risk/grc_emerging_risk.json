@@ -1,0 +1,299 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-30 15:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_1_signal",
+  "title",
+  "title_ar",
+  "source",
+  "category",
+  "column_1",
+  "status",
+  "watch_owner",
+  "identified_on",
+  "next_review",
+  "section_1",
+  "signal",
+  "reference_url",
+  "tab_2_assessment",
+  "horizon",
+  "velocity",
+  "potential_impact",
+  "column_2",
+  "trend",
+  "preparedness",
+  "watch_score",
+  "section_2",
+  "escalated_risk",
+  "dismissed_reason",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_1_signal",
+   "fieldtype": "Tab Break",
+   "label": "Signal"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Emerging Risk",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "title_ar",
+   "fieldtype": "Data",
+   "label": "Title (Arabic)"
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "Regulatory Change\nThreat Intelligence\nTechnology\nMarket & Economic\nGeopolitical\nEnvironmental\nThird Party\nInternal",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "label": "Category",
+   "options": "GRC Risk Category",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Watching\nEscalated\nDismissed",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Watching"
+  },
+  {
+   "fieldname": "watch_owner",
+   "fieldtype": "Link",
+   "label": "Owner",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "identified_on",
+   "fieldtype": "Date",
+   "label": "Identified",
+   "default": "Today"
+  },
+  {
+   "fieldname": "next_review",
+   "fieldtype": "Date",
+   "label": "Next Review",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "What We Are Seeing"
+  },
+  {
+   "fieldname": "signal",
+   "fieldtype": "Text",
+   "label": "Signal / Development",
+   "reqd": 1
+  },
+  {
+   "fieldname": "reference_url",
+   "fieldtype": "Data",
+   "label": "Reference",
+   "options": "URL"
+  },
+  {
+   "fieldname": "tab_2_assessment",
+   "fieldtype": "Tab Break",
+   "label": "Assessment"
+  },
+  {
+   "fieldname": "horizon",
+   "fieldtype": "Select",
+   "label": "Time Horizon",
+   "options": "0-6 months\n6-18 months\n18+ months",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "6-18 months"
+  },
+  {
+   "fieldname": "velocity",
+   "fieldtype": "Select",
+   "label": "Velocity",
+   "options": "Slow\nModerate\nFast",
+   "default": "Moderate"
+  },
+  {
+   "fieldname": "potential_impact",
+   "fieldtype": "Select",
+   "label": "Potential Impact",
+   "options": "Low\nMedium\nHigh\nSevere",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Medium"
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "trend",
+   "fieldtype": "Select",
+   "label": "Trend",
+   "options": "Rising\nStable\nFalling",
+   "default": "Stable"
+  },
+  {
+   "fieldname": "preparedness",
+   "fieldtype": "Select",
+   "label": "Preparedness",
+   "options": "Not Prepared\nPartly Prepared\nPrepared",
+   "default": "Not Prepared"
+  },
+  {
+   "fieldname": "watch_score",
+   "fieldtype": "Int",
+   "label": "Watch Priority",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "Impact x velocity x proximity, adjusted for trend and preparedness (1-100).",
+   "default": "0"
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Outcome"
+  },
+  {
+   "fieldname": "escalated_risk",
+   "fieldtype": "Link",
+   "label": "Risk Register Entry",
+   "options": "GRC Risk",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dismissed_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason Dismissed",
+   "depends_on": "eval:doc.status=='Dismissed'",
+   "mandatory_depends_on": "eval:doc.status=='Dismissed'"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-30 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Risk",
+ "name": "GRC Emerging Risk",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Risk Owner",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Control Owner",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Data Protection Officer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "track_changes": 1,
+ "autoname": "format:EMR-{####}",
+ "title_field": "title",
+ "naming_rule": "Expression"
+}

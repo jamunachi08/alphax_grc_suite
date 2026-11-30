@@ -1,0 +1,233 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-30 15:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "template_name",
+  "template_name_ar",
+  "category",
+  "applies_to",
+  "column_1",
+  "is_active",
+  "typical_likelihood",
+  "typical_impact",
+  "treatment",
+  "times_used",
+  "section_1",
+  "cause",
+  "event",
+  "consequence",
+  "section_2",
+  "suggested_controls",
+  "suggested_kri"
+ ],
+ "fields": [
+  {
+   "fieldname": "template_name",
+   "fieldtype": "Data",
+   "label": "Risk",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "template_name_ar",
+   "fieldtype": "Data",
+   "label": "Risk (Arabic)"
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "label": "Category",
+   "options": "GRC Risk Category",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "applies_to",
+   "fieldtype": "Select",
+   "label": "Typical For",
+   "options": "All Organisations\nCloud & SaaS\nERP & Finance\nIT Infrastructure\nPeople\nThird Parties\nPrivacy\nAI",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "All Organisations"
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "typical_likelihood",
+   "fieldtype": "Link",
+   "label": "Typical Likelihood",
+   "options": "GRC Likelihood Level"
+  },
+  {
+   "fieldname": "typical_impact",
+   "fieldtype": "Link",
+   "label": "Typical Impact",
+   "options": "GRC Impact Level"
+  },
+  {
+   "fieldname": "treatment",
+   "fieldtype": "Select",
+   "label": "Usual Treatment",
+   "options": "Mitigate\nAccept\nTransfer\nAvoid",
+   "default": "Mitigate"
+  },
+  {
+   "fieldname": "times_used",
+   "fieldtype": "Int",
+   "label": "Times Used",
+   "read_only": 1,
+   "in_list_view": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "Description"
+  },
+  {
+   "fieldname": "cause",
+   "fieldtype": "Small Text",
+   "label": "Cause (because of...)"
+  },
+  {
+   "fieldname": "event",
+   "fieldtype": "Small Text",
+   "label": "Event (there is a risk that...)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "consequence",
+   "fieldtype": "Small Text",
+   "label": "Consequence (which may result in...)"
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Response"
+  },
+  {
+   "fieldname": "suggested_controls",
+   "fieldtype": "Table",
+   "label": "Suggested Controls",
+   "options": "GRC Risk Template Control"
+  },
+  {
+   "fieldname": "suggested_kri",
+   "fieldtype": "Small Text",
+   "label": "Suggested Key Risk Indicator"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-30 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Risk",
+ "name": "GRC Risk Template",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Risk Owner",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Control Owner",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Internal Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Data Protection Officer",
+   "read": 1,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "field:template_name",
+ "title_field": "template_name",
+ "search_fields": "category,applies_to",
+ "naming_rule": "By fieldname",
+ "track_changes": 1
+}

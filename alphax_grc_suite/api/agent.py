@@ -244,12 +244,9 @@ def pre_review_evidence(evidence):
 @tool("search_answer_library", "Find approved answers for a customer security question (matching by meaning, EN/AR).",
 	{"question": {"type": "string"}, "top": {"type": "integer"}}, ["question"])
 def search_answer_library(question, top=3):
-	from alphax_grc_suite.utils.textmatch import Index
-	lib = frappe.get_list("GRC Answer", filters={"status": "Approved"}, fields=["name", "question", "keywords", "short_answer", "answer"])
-	ix = Index([(a.name, " ".join(filter(None, [a.question, a.keywords]))) for a in lib])
-	by = {a.name: a for a in lib}
-	return [{"answer": by[k].name, "confidence": s, "question": by[k].question, "short_answer": by[k].short_answer,
-		"text": by[k].answer} for k, s in ix.search(question, top=cint(top) or 3)]
+	from alphax_trust.api.library import search
+
+	return search(question, top=cint(top) or 3)
 
 
 @tool("ingest_status", "Recent evidence ingest runs from external collectors, with unmapped control IDs.", {"limit": {"type": "integer"}})

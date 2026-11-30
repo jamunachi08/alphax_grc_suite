@@ -4,7 +4,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import add_months, cint, getdate, nowdate
+from frappe.utils import add_days, add_months, cint, get_url_to_form, getdate, nowdate
 
 from alphax_grc_suite.utils.scoring import (
 	OPEN_ACTION,
@@ -12,6 +12,7 @@ from alphax_grc_suite.utils.scoring import (
 	level_name,
 	level_value,
 	rating_for,
+	review_days,
 	settings,
 )
 
@@ -28,6 +29,18 @@ def appetite_for(category):
 		if level in APPETITE_LEVELS:
 			return APPETITE_LEVELS[level]
 	return cint(settings().risk_appetite_score)
+
+
+def tolerance_for(category):
+	"""Category tolerance if set, otherwise GRC Settings; never below the appetite that applies."""
+	t = cint(frappe.db.get_value("GRC Risk Category", category, "tolerance_score")) if category else 0
+	return max(t or cint(settings().risk_tolerance_score) or 16, appetite_for(category))
+
+
+def next_review(rating, base=None):
+	base = getdate(base or nowdate())
+	days = review_days(rating)
+	return add_days(base, days) if days else add_months(base, cint(settings().default_review_months) or 6)
 
 
 class GRCRisk(Document):
@@ -78,13 +91,23 @@ class GRCRisk(Document):
 		self.residual_rating = rating_for(self.residual_score) if self.residual_score else None
 		self.appetite_threshold = appetite_for(self.category)
 		self.within_appetite = 1 if self.residual_score and self.residual_score <= self.appetite_threshold else 0
+		self.tolerance_threshold = tolerance_for(self.category)
+		self.above_tolerance = 1 if self.residual_score and self.residual_score > self.tolerance_threshold else 0
+		if not self.above_tolerance:
+			self.escalated_on = None
 		if self.inherent_score and self.status == "Identified":
 			self.status = "Assessed"
 
 	def _review_dates(self):
+		"""Review cadence follows the residual rating; a rating that gets worse pulls the next review forward."""
 		if not self.next_review_date:
-			base = getdate(self.last_reviewed_on or nowdate())
-			self.next_review_date = add_months(base, cint(settings().default_review_months) or 6)
+			self.next_review_date = next_review(self.residual_rating, self.last_reviewed_on)
+			return
+		before = None if self.is_new() else self.get_doc_before_save()
+		if before and before.residual_score is not None and (self.residual_score or 0) > (before.residual_score or 0):
+			sooner = next_review(self.residual_rating)
+			if getdate(sooner) < getdate(self.next_review_date):
+				self.next_review_date = sooner
 
 	def on_update(self):
 		self.db_set(
@@ -95,6 +118,7 @@ class GRCRisk(Document):
 		)
 
 	def on_change(self):
+		escalate(self)
 		before = self.get_doc_before_save()
 		if before and before.residual_rating != self.residual_rating and self.residual_rating:
 			from alphax_grc_suite.utils.ledger import record
@@ -105,7 +129,7 @@ class GRCRisk(Document):
 	@frappe.whitelist()
 	def mark_reviewed(self):
 		self.last_reviewed_on = nowdate()
-		self.next_review_date = add_months(getdate(), cint(settings().default_review_months) or 6)
+		self.next_review_date = next_review(self.residual_rating)
 		self.save()
 		return self.next_review_date
 
@@ -131,3 +155,28 @@ class GRCRisk(Document):
 			as_dict=True,
 		)
 		return [r for r in rows if r.control not in linked]
+
+
+def escalate(risk):
+	"""Notify the escalation role once when a risk's residual score goes above tolerance."""
+	if not risk.above_tolerance or risk.escalated_on:
+		return False
+	from alphax_grc_suite.tasks import _notify, _role_users
+	from alphax_grc_suite.utils.ledger import record
+
+	frappe.db.set_value(risk.doctype, risk.name, "escalated_on", nowdate(), update_modified=False)
+	risk.escalated_on = nowdate()
+	record("Risk Above Tolerance", risk.doctype, risk.name, None, f"{risk.residual_rating} ({risk.residual_score})",
+		f"{risk.title}: residual {risk.residual_score} is above tolerance {risk.tolerance_threshold}")
+	_notify(_role_users(settings().escalation_role or "GRC Manager") + [risk.risk_owner],
+		_("Risk above tolerance: {0}").format(risk.title),
+		_("Residual score {0} ({1}) is above the tolerance of {2} for {3}. Decide on further treatment or escalate.<br><a href='{4}'>{5}</a>").format(
+			risk.residual_score, risk.residual_rating, risk.tolerance_threshold, risk.category or _("this category"),
+			get_url_to_form(risk.doctype, risk.name), risk.name))
+	return True
+
+
+def daily():
+	"""Catch risks that went above tolerance through a settings or category change."""
+	for name in frappe.get_all("GRC Risk", filters={"above_tolerance": 1, "escalated_on": ("is", "not set"), "status": ("!=", "Closed")}, pluck="name"):
+		escalate(frappe.get_doc("GRC Risk", name))

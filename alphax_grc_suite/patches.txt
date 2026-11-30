@@ -1,4 +1,7 @@
 [pre_model_sync]
+alphax_grc_suite.patches.v1_4.move_trust_to_alphax_trust
 
 [post_model_sync]
 alphax_grc_suite.patches.v1_1.backfill_priority
+alphax_grc_suite.patches.v1_4.retire_grc_trust_module
+alphax_grc_suite.patches.v1_5.risk_tolerance_and_cadence

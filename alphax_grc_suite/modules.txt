@@ -7,4 +7,3 @@ GRC Audit
 GRC Privacy
 GRC Third Party
 GRC AI Governance
-GRC Trust

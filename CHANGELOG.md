@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.5.0 — 2026-11-30
+
+Risk lifecycle, two more frameworks and a policy pack. 6 new DocTypes (76 in the Suite), 1 new report, 1 upgrade patch.
+
+- **Review cadence by residual rating**: days per rating in GRC Settings (Critical 30, High 30, Medium 90, Low 180); new risks and Mark Reviewed use it; a worse residual rating pulls the next review forward
+- **Risk tolerance**: global and per-category tolerance above appetite; risks above it are flagged, escalated once to the escalation role and the risk owner, and logged in the decision ledger; the flag clears when the risk comes back within tolerance
+- **KRI alerts**: notify the KRI and risk owners when an indicator gets worse (Amber or Red, or Red only); reading frequency, next reading due and overdue flag; weekly reminder of overdue readings
+- **Risk library** (GRC Risk Template): 30 starter risks in English and Arabic with cause, event, consequence, typical likelihood and impact, suggested controls and a suggested KRI; create a risk from an entry or fill a new risk from it
+- **Emerging risks**: watch list by source (regulatory, threat intelligence, technology, market, geopolitical...), horizon, velocity, impact, trend and preparedness with a 1-100 watch priority, review reminders, and escalation into the risk register
+- **Risk workshops**: facilitator, participants and candidate risks scored on the 5x5 scale or added from the library; decisions (create, merge into an existing risk, discard) applied in one step, safe to repeat
+- **Frameworks**: SOC 2 Trust Services Criteria (CC, A, C, PI, P: 61 criteria) and NIST SP 800-53 Rev. 5 (20 families, 138 base controls); all 45 AlphaX controls mapped to both (59 of 61 SOC 2 criteria and 137 of 138 NIST controls covered)
+- **Control Mapping Matrix** report: one row per control, one column per framework, with totals
+- **Policy pack**: starter text for the 12 existing starter policies and 8 new ones (password and authentication, backup and recovery, mobile and BYOD, retention and disposal, secure development, logging and monitoring, cloud, network); only empty drafts are filled
+- Upgrade patch computes tolerance, review dates (never later than the existing date) and KRI schedules for existing records
+- Tests: 187 end-to-end + 19 permission checks
+
+## 1.4.0 — 2026-11-30
+
+The Trust module becomes its own product, **AlphaX Trust 1.0** (Frappe-only, sold and installed separately). The Suite now requires it and feeds it live GRC content.
+
+- **Moved to AlphaX Trust**: Trust Center and its settings, certifications, trust documents, NDA access requests, answer library and customer questionnaires (9 DocTypes; 70 DocTypes remain in the Suite, 9 modules)
+- **Upgrade from 1.3 in one migrate**: AlphaX Trust is installed on the site if missing; every record is copied with its name, so emailed access links, links between records and numbering continue; attachments, comments, versions, assignments and shares follow; answer-to-control links become the answer's "backing" text; Trust Center settings and the AI endpoint carry over. The 1.3 tables are left untouched as a backup and the empty GRC Trust module is removed
+- **Live content on the Trust Center** through AlphaX Trust's provider hook: framework readiness, control areas with controls in operation, published policy summaries (EN/AR) and public sub-processors
+- GRC Manager (full), GRC Analyst (questionnaires, answers, content) and GRC Viewer (read) get access to AlphaX Trust; the AlphaX Trust tile appears for GRC users
+- Starter library answers show the AlphaX control behind them
+- Agent tool `search_answer_library` now searches the AlphaX Trust library
+- The auditor portal, acknowledgement automation, training, continuity/DR and evidence ingest stay in the Suite
+- Tests: Suite 160 end-to-end + 19 permission checks; AlphaX Trust 37 + 13
+
 ## 1.3.0 — 2026-11-29
 
 Trust and assurance release. 20 new DocTypes (79 total), 10 modules, 1 new report, 3 web pages, 2 new agent tools.

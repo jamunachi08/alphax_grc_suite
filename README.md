@@ -2,7 +2,7 @@
 
 Governance, risk, compliance, audit, privacy, third-party and AI governance for **Frappe / ERPNext v15 and v16**, built for KSA and GCC organisations.
 
-**Publisher:** Neotec Integrated Solutions · **Version:** 1.3.0 · **Licence:** Commercial
+**Publisher:** Neotec Integrated Solutions · **Version:** 1.5.0 · **Licence:** Commercial
 
 ---
 
@@ -21,7 +21,9 @@ Governance, risk, compliance, audit, privacy, third-party and AI governance for 
 | **Cockpit** | One page with 12 KPIs, inherent/residual heat map with appetite overlay, per-framework readiness score (assessment, evidence, findings, policy health), top risks, check status with "Run now", and incident notification clocks. |
 | **Decision engine (1.1)** | Deterministic finding priority (0-100) with its formula on every record, remediation what-if simulator, tamper-evident hash-chained decision ledger, time-boxed exceptions that suppress known check violations, per-category risk appetite, CVSS 3.1 calculator, reproducible audit sampling, evidence pre-review (duplicate files, dates, optional AI), control narrative maturity scoring, change assessments, tabletop exercises, recurring obligations with a compliance calendar, and two-level escalation. |
 | **Quantification & resilience (1.2)** | FAIR + Monte Carlo loss scenarios in SAR (expected annual loss, P90/P95, loss-exceedance curve, ROSI), business impact analysis with dependency-gap detection, DPIA with prior-consultation flag, daily posture snapshots with cockpit trends, KPIs, recent-record checks and a board-pack print format. |
-| **Trust & assurance (1.3)** | Public bilingual **Trust Center** (`/trust`, `/trust?lang=ar`) with certifications, live readiness, control areas, published policy summaries and sub-processors; NDA documents behind a gated, logged, expiring access link with domain auto-approval. **Answer library** and **customer questionnaire automation**: import the customer's XLSX/CSV, auto-answer by EN/AR similarity, AI drafts grounded only in approved answers, approve, and download the customer's own file with answers filled in. **Auditor portal** (`/audit-portal`) for external auditors: scoped, time-limited, logged evidence download, accept/return with feedback, auditor-raised requests. |
+| **Trust & assurance** | Provided by the **AlphaX Trust** app (installed automatically as a required app): public bilingual Trust Center, NDA document access, answer library and customer questionnaire automation. The Suite feeds the Trust Center live framework readiness, control areas with controls in operation, policies marked "Show on Trust Center" and third parties marked as public sub-processors; GRC Managers, Analysts and Viewers get access to AlphaX Trust records. The **auditor portal** (`/audit-portal`) stays in the Suite: external auditors get scoped, time-limited, logged evidence download, accept/return with feedback and auditor-raised requests. |
+| **Risk lifecycle (1.5)** | Review dates follow the residual rating (Critical and High 30 days, Medium 90, Low 180), a worse rating pulls the review forward. **Tolerance** above appetite, globally or per category, with one-time escalation to a role. **KRI alerts** when an indicator turns Amber or Red, reading frequency and overdue readings. **Risk library** of 30 starter risks with suggested controls and KRIs. **Emerging risks** watch list scored by impact, velocity, proximity and trend, escalated into the register in one step. **Risk workshops**: participants, candidate risks scored on the 5x5 scale or pulled from the library, then created, merged or discarded in one step. |
+| **Frameworks & policies (1.5)** | **SOC 2** Trust Services Criteria (61 criteria) and **NIST SP 800-53 Rev. 5** (20 families, 138 base controls) with the AlphaX controls mapped to both. **Control Mapping Matrix** report: each control against every framework. **Policy pack**: starter text for 20 policies and standards, written into empty drafts only. |
 | **Workforce & resilience (1.3)** | Policy **audiences** (role / department / designation), automatic acknowledgements for new joiners, periodic and new-version re-acknowledgement, due dates and manager escalation. **Training** courses and records with pass marks and renewals; employee compliance report. **Continuity plans** with teams and runbook steps, and **DR tests** that compare achieved RTO/RPO with BIA targets and raise findings. |
 | **Evidence ingest (1.3)** | `api.ingest.findings` accepts scanner and cloud-posture results in a canonical JSON shape, maps SCF / NIST CSF / ISO / ECC references to AlphaX controls (28 SCF families seeded; add your own), de-duplicates runs, applies exceptions, and turns failures into findings through external checks. |
 | **AI assistant ready** | `alphax_grc_suite.api.agent` publishes 19 tools with JSON schemas for an MCP bridge or any assistant. Write tools are two-step: they return a diff and a one-time token, and nothing changes until the user approves. |
@@ -31,11 +33,14 @@ Bilingual EN/AR: Arabic titles on every master and catalog record, plus `locale/
 ## Install
 
 ```bash
+bench get-app https://github.com/<your-org>/alphax_trust
 bench get-app https://github.com/<your-org>/alphax_grc_suite
-bench --site <site> install-app alphax_grc_suite
+bench --site <site> install-app alphax_grc_suite      # installs alphax_trust first
 ```
 
-On Frappe Cloud: add the repo to your bench group, deploy, then install on the site. Seeding is idempotent and runs on every migrate, adding only what is missing.
+Upgrading from 1.3: add `alphax_trust` to the bench before deploying 1.4. `bench migrate` installs it on each site and moves the Trust Center, certifications, documents, access requests (links keep working), answers and questionnaires across with their names, attachments and history. The 1.3 tables are kept untouched as a backup.
+
+On Frappe Cloud: add both repos to your bench group, deploy, then install on the site. Seeding is idempotent and runs on every migrate, adding only what is missing.
 
 Then open **/app/grc-cockpit**. Use **⋯ → Load demo data** for a presentation dataset (tagged `[DEMO]`).
 
@@ -51,7 +56,7 @@ Then open **/app/grc-cockpit**. Use **⋯ → Load demo data** for a presentatio
 | Internal Auditor | Internal audit | Audit plans, engagements, findings, control tests |
 | Data Protection Officer | DPO | RoPA, DSRs, incidents |
 
-| Trust Center Manager | Sales / security | Trust Center content, access requests, answer library, customer questionnaires |
+| Trust Center Manager, Trust Responder | Sales / security | AlphaX Trust roles (see that app's README) |
 | GRC External Auditor | External auditors (website user) | Audit portal only, for engagements granted through GRC Auditor Access |
 | GRC Integration | API user for scanners | Evidence ingest endpoint |
 
@@ -99,8 +104,8 @@ Send one document or `{"documents": [...]}`. Status is `pass / fail / not_applic
 
 ```bash
 python3 -I verify_tree.py                                              # structural guard
-bench --site <scratch-site> execute alphax_grc_suite.tests.smoke.run   # 167 end-to-end checks, rolled back
+bench --site <scratch-site> execute alphax_grc_suite.tests.smoke.run   # 187 end-to-end checks, rolled back
 bench --site <scratch-site> execute alphax_grc_suite.tests.smoke.run_permissions   # 19 role checks
 ```
 
-Release 1.3.0 passed all three on a fresh site and on sites upgraded from 1.1 and 1.2, on Frappe v16 + ERPNext v16 (Python 3.14, MariaDB 10.11).
+Release 1.5.0 passed all three, together with the AlphaX Trust suites, on a fresh site and on 1.4 sites upgraded in place, on Frappe v16 + ERPNext v16 (Python 3.14, MariaDB 10.11).

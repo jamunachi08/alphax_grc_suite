@@ -20,6 +20,8 @@ _DEFAULTS = {
 	"dsr_days": 30, "breach_notify_hours": 72, "evidence_warn_days": 30, "policy_review_months": 12,
 	"w_assessment": 50, "w_evidence": 20, "w_findings": 15, "w_policies": 15,
 	"ai_max_asr": 5, "ai_max_frr": 15, "enable_notifications": 1, "digest_recipients_role": "GRC Manager",
+	"risk_tolerance_score": 16, "escalation_role": "GRC Manager", "review_days_critical": 30, "review_days_high": 30,
+	"review_days_medium": 90, "review_days_low": 180,
 }
 
 
@@ -187,3 +189,10 @@ def update_engagement_counts(engagement):
 	open_ = frappe.db.count("GRC Finding", dict(base, status=("in", OPEN_FINDING)))
 	frappe.db.set_value("GRC Audit Engagement", engagement, {"finding_count": total, "open_findings": open_},
 		update_modified=False)
+
+
+def review_days(rating):
+	"""Days until the next review for a residual rating (v1.5 cadence), or None to fall back to the month cycle."""
+	if not rating:
+		return None
+	return cint(settings().get(f"review_days_{rating.lower()}")) or None

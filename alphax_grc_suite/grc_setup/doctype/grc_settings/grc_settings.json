@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-11-29 09:00:00.000000",
+ "creation": "2026-11-30 15:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -18,48 +18,56 @@
   "critical_from",
   "column_2",
   "risk_appetite_score",
+  "risk_tolerance_score",
+  "escalation_role",
   "default_review_months",
   "section_2",
+  "review_days_critical",
+  "review_days_high",
+  "column_3",
+  "review_days_medium",
+  "review_days_low",
+  "section_3",
   "eff_effective",
   "eff_partial",
-  "column_3",
+  "column_4",
   "eff_not_assessed",
   "max_reduction",
   "tab_3_slas",
-  "section_3",
+  "section_4",
   "sla_critical",
   "sla_high",
-  "column_4",
+  "column_5",
   "sla_medium",
   "sla_low",
-  "section_4",
+  "section_5",
   "dsr_days",
   "breach_notify_hours",
-  "column_5",
+  "column_6",
   "evidence_warn_days",
   "policy_review_months",
   "tab_4_readiness_ai",
-  "section_5",
+  "section_6",
   "w_assessment",
   "w_evidence",
-  "column_6",
+  "column_7",
   "w_findings",
   "w_policies",
-  "section_6",
+  "section_7",
   "ai_max_asr",
-  "column_7",
+  "column_8",
   "ai_max_frr",
   "tab_5_automation",
-  "section_7",
+  "section_8",
   "escalate_after_days",
   "escalate_second_after_days",
-  "column_8",
+  "column_9",
   "finding_close_requires_manager",
-  "section_8",
+  "section_9",
   "ai_review_enabled",
   "ai_base_url",
   "ai_model",
-  "column_9",
+  "column_10",
   "ai_api_key",
   "ai_max_chars",
   "ai_send_images"
@@ -138,13 +146,60 @@
    "default": "9"
   },
   {
+   "fieldname": "risk_tolerance_score",
+   "fieldtype": "Int",
+   "label": "Risk Tolerance (escalate above this residual score)",
+   "default": "16",
+   "description": "Appetite is where you aim to be; tolerance is the limit. Risks above tolerance are escalated to the escalation role."
+  },
+  {
+   "fieldname": "escalation_role",
+   "fieldtype": "Link",
+   "label": "Escalate To Role",
+   "options": "Role",
+   "default": "GRC Manager"
+  },
+  {
    "fieldname": "default_review_months",
    "fieldtype": "Int",
-   "label": "Risk Review Cycle (months)",
+   "label": "Risk Review Cycle (months, if no rating cadence)",
    "default": "6"
   },
   {
    "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Review Cadence by Residual Rating (days)"
+  },
+  {
+   "fieldname": "review_days_critical",
+   "fieldtype": "Int",
+   "label": "Critical",
+   "default": "30"
+  },
+  {
+   "fieldname": "review_days_high",
+   "fieldtype": "Int",
+   "label": "High",
+   "default": "30"
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "review_days_medium",
+   "fieldtype": "Int",
+   "label": "Medium",
+   "default": "90"
+  },
+  {
+   "fieldname": "review_days_low",
+   "fieldtype": "Int",
+   "label": "Low",
+   "default": "180"
+  },
+  {
+   "fieldname": "section_3",
    "fieldtype": "Section Break",
    "label": "Control Effectiveness Weights"
   },
@@ -163,7 +218,7 @@
    "precision": "1"
   },
   {
-   "fieldname": "column_3",
+   "fieldname": "column_4",
    "fieldtype": "Column Break"
   },
   {
@@ -186,7 +241,7 @@
    "label": "SLAs"
   },
   {
-   "fieldname": "section_3",
+   "fieldname": "section_4",
    "fieldtype": "Section Break",
    "label": "Remediation SLA (days) by severity"
   },
@@ -203,7 +258,7 @@
    "default": "30"
   },
   {
-   "fieldname": "column_4",
+   "fieldname": "column_5",
    "fieldtype": "Column Break"
   },
   {
@@ -219,7 +274,7 @@
    "default": "180"
   },
   {
-   "fieldname": "section_4",
+   "fieldname": "section_5",
    "fieldtype": "Section Break",
    "label": "Privacy (Saudi PDPL)"
   },
@@ -236,7 +291,7 @@
    "default": "72"
   },
   {
-   "fieldname": "column_5",
+   "fieldname": "column_6",
    "fieldtype": "Column Break"
   },
   {
@@ -257,7 +312,7 @@
    "label": "Readiness & AI"
   },
   {
-   "fieldname": "section_5",
+   "fieldname": "section_6",
    "fieldtype": "Section Break",
    "label": "Readiness Score Weights (must total 100)"
   },
@@ -276,7 +331,7 @@
    "precision": "1"
   },
   {
-   "fieldname": "column_6",
+   "fieldname": "column_7",
    "fieldtype": "Column Break"
   },
   {
@@ -294,7 +349,7 @@
    "precision": "1"
   },
   {
-   "fieldname": "section_6",
+   "fieldname": "section_7",
    "fieldtype": "Section Break",
    "label": "AI Evaluation Thresholds"
   },
@@ -306,7 +361,7 @@
    "precision": "1"
   },
   {
-   "fieldname": "column_7",
+   "fieldname": "column_8",
    "fieldtype": "Column Break"
   },
   {
@@ -322,7 +377,7 @@
    "label": "Automation"
   },
   {
-   "fieldname": "section_7",
+   "fieldname": "section_8",
    "fieldtype": "Section Break",
    "label": "Escalation"
   },
@@ -339,7 +394,7 @@
    "default": "21"
   },
   {
-   "fieldname": "column_8",
+   "fieldname": "column_9",
    "fieldtype": "Column Break"
   },
   {
@@ -349,7 +404,7 @@
    "default": "1"
   },
   {
-   "fieldname": "section_8",
+   "fieldname": "section_9",
    "fieldtype": "Section Break",
    "label": "AI Evidence Pre-Review (advisory)"
   },
@@ -370,7 +425,7 @@
    "label": "Model"
   },
   {
-   "fieldname": "column_9",
+   "fieldname": "column_10",
    "fieldtype": "Column Break"
   },
   {
@@ -393,7 +448,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-29 09:00:00.000000",
+ "modified": "2026-11-30 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Setup",
  "name": "GRC Settings",

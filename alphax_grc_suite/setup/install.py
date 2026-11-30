@@ -22,8 +22,8 @@ def before_uninstall():
 def seed_all():
 	steps = (_roles, _settings, _levels, _categories, _classifications, _frameworks, _controls,
 		_threats, _checks, _questionnaire, _policies, _category_appetite, _obligations,
-		_extra_catalogs, _new_controls, _extra_mappings, _checks, _v13_roles, _ingest_mappings, _answers, _courses,
-		_trust_settings)
+		_extra_catalogs, _new_controls, _extra_mappings, _checks, _v13_roles, _ingest_mappings, _courses,
+		_trust_link, _v15_mappings, _risk_library, _policy_pack)
 	for step in steps:
 		try:
 			step()
@@ -229,13 +229,20 @@ def _new_controls():
 
 
 def _extra_mappings():
-	"""Append missing mappings only; customer-added or removed rows elsewhere are left alone."""
+	_append_mappings(S.EXTRA_MAPPINGS, "alphax_grc_suite_v12_mappings")
+
+
+def _v15_mappings():
+	_append_mappings(S.V15_MAPPINGS, "alphax_grc_suite_v15_mappings")
+
+
+def _append_mappings(mapping, marker):
+	"""Append missing mappings once per release; customer-added or removed rows are left alone afterwards."""
 	from alphax_grc_suite.grc_governance.doctype.grc_requirement.grc_requirement import requirement_name
 
-	marker = "alphax_grc_suite_v12_mappings"
 	if frappe.db.get_default(marker):
 		return
-	for code, maps in S.EXTRA_MAPPINGS.items():
+	for code, maps in mapping.items():
 		if not frappe.db.exists("GRC Control", code):
 			continue
 		doc = frappe.get_doc("GRC Control", code)
@@ -254,6 +261,35 @@ def _extra_mappings():
 	frappe.db.set_default(marker, "1")
 
 
+def _risk_library():
+	for name, ar, cat, typical, lk, im, treat, cause, event, cons, controls, kri in S.RISK_LIBRARY:
+		if frappe.db.exists("GRC Risk Template", name):
+			continue
+		_insert({"doctype": "GRC Risk Template", "template_name": name, "template_name_ar": ar,
+			"category": cat if frappe.db.exists("GRC Risk Category", cat) else None, "applies_to": typical,
+			"typical_likelihood": lk if frappe.db.exists("GRC Likelihood Level", lk) else None,
+			"typical_impact": im if frappe.db.exists("GRC Impact Level", im) else None, "treatment": treat,
+			"cause": cause, "event": event, "consequence": cons, "suggested_kri": kri,
+			"suggested_controls": [{"control": c} for c in controls if frappe.db.exists("GRC Control", c)]})
+
+
+def _policy_pack():
+	"""v1.5 starter policy text: fills only empty drafts and adds missing starter policies; never touches edited content."""
+	from alphax_grc_suite.setup.policy_pack import POLICIES
+
+	for code, title, ar, doc_type, controls, ack, html in POLICIES:
+		name = frappe.db.get_value("GRC Policy", {"policy_code": code})
+		if not name:
+			_insert({"doctype": "GRC Policy", "policy_code": code, "title": title, "title_ar": ar, "policy_owner": "Administrator",
+				"document_type": doc_type, "status": "Draft", "version": "1.0", "requires_acknowledgement": ack,
+				"change_summary": "AlphaX starter text: adapt to your organisation and approve before publishing.",
+				"content": html, "controls": [{"control": c} for c in controls if frappe.db.exists("GRC Control", c)]})
+			continue
+		cur = frappe.db.get_value("GRC Policy", name, ["status", "content"], as_dict=True)
+		if cur.status == "Draft" and not (cur.content or "").strip():
+			frappe.db.set_value("GRC Policy", name, "content", html, update_modified=False)
+
+
 def _v13_roles():
 	for role, desk in S.ROLES_V13:
 		if not frappe.db.exists("Role", role):
@@ -268,18 +304,6 @@ def _ingest_mappings():
 				"notes": "AlphaX starter mapping (family level); refine per collector."})
 
 
-def _answers():
-	if not frappe.db.count("GRC Answer"):
-		for cat, q, kw, short, ans, control in S.ANSWERS:
-			_insert({"doctype": "GRC Answer", "category": cat, "question": q, "question_ar": S.ANSWERS_AR.get(q), "keywords": kw,
-				"short_answer": short, "answer": ans, "status": "Draft",
-				"controls": [{"control": control}] if frappe.db.exists("GRC Control", control) else []})
-	# backfill Arabic phrasing on untouched seeded answers (no modified timestamp bump)
-	for q, ar in S.ANSWERS_AR.items():
-		for n in frappe.get_all("GRC Answer", filters={"question": q, "question_ar": ("is", "not set")}, pluck="name"):
-			frappe.db.set_value("GRC Answer", n, "question_ar", ar, update_modified=False)
-
-
 def _courses():
 	for name, ar, cat, mandatory, renew, due, passing in S.TRAINING_COURSES:
 		if not frappe.db.exists("GRC Training Course", name):
@@ -287,19 +311,40 @@ def _courses():
 				"mandatory": mandatory, "renew_months": renew, "due_days": due, "passing_score": passing})
 
 
-def _trust_settings():
-	s = frappe.get_single("GRC Trust Center Settings")
-	if s.get("page_title"):
-		return
-	s.page_title, s.page_title_ar = "Security & Trust Center", "مركز الأمان والثقة"
-	s.show_readiness = s.show_policies = s.show_subprocessors = s.show_controls = s.block_free_email = 1
-	s.access_link_days, s.max_downloads = 7, 10
-	s.intro = "<p>How we protect our customers' data: certifications, policies, controls and the providers we rely on.</p>"
-	s.intro_ar = "<p>كيف نحمي بيانات عملائنا: الشهادات والسياسات والضوابط ومزودو الخدمة الذين نعتمد عليهم.</p>"
-	s.nda_text = ("<p>Documents shared through this page are confidential. You agree to use them only to evaluate our services, "
-		"not to share them outside your organisation, and to delete them when no longer needed.</p>")
-	s.flags.ignore_permissions = True
-	s.save()
+TRUST_PERMS = {"GRC Manager": "rwcd", "GRC Analyst": "rwc", "GRC Viewer": "r"}
+TRUST_DOCTYPES = ("Trust Answer", "Trust Questionnaire", "Trust Certification", "Trust Document", "Trust Subprocessor",
+	"Trust Access Request", "Trust Center Settings")
+
+
+def _trust_link():
+	"""Connect AlphaX Trust: GRC roles get access, starter answers show their AlphaX controls,
+	and the generic starter practices give way to live control areas (once)."""
+	from frappe.permissions import add_permission, update_permission_property
+
+	for dt in TRUST_DOCTYPES:
+		if not frappe.db.exists("DocType", dt):
+			continue
+		single = frappe.db.get_value("DocType", dt, "issingle")
+		for role, rights in TRUST_PERMS.items():
+			if dt in ("Trust Center Settings", "Trust Access Request") and role != "GRC Manager":
+				continue
+			if not frappe.db.exists("Custom DocPerm", {"parent": dt, "role": role, "permlevel": 0}):
+				add_permission(dt, role, 0)
+				for ptype, flag in (("write", "w"), ("create", "c"), ("delete", "d")):
+					if flag in rights and not (single and ptype in ("create", "delete")):
+						update_permission_property(dt, role, 0, ptype, 1, validate=False)
+	for q, control in S.ANSWER_CONTROLS.items():
+		for n in frappe.get_all("Trust Answer", filters={"question": q, "backing": ("is", "not set")}, pluck="name"):
+			frappe.db.set_value("Trust Answer", n, "backing", f"AlphaX control {control}", update_modified=False)
+	if not frappe.db.get_default("alphax_grc_trust_linked"):
+		from alphax_trust.setup.seed import PRACTICES
+
+		s = frappe.get_single("Trust Center Settings")
+		if {p.area for p in s.practices} == {p[0] for p in PRACTICES}:
+			s.set("practices", [])
+			s.flags.ignore_permissions = True
+			s.save()
+		frappe.db.set_default("alphax_grc_trust_linked", "1")
 
 
 @frappe.whitelist()
