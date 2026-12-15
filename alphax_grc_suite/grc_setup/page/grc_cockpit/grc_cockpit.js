@@ -9,11 +9,50 @@ frappe.pages["grc-cockpit"].on_page_show = function (wrapper) {
 	wrapper.cockpit && wrapper.cockpit.refresh();
 };
 
+const AXO_CSS = `
+/* Cockpit overview band (matches the product website) */
+.axo { display: grid; grid-template-columns: 170px 1fr; background: #0f2236; border-radius: 14px; overflow: hidden; margin-bottom: 18px; color: #dbe6f1; font-size: 13px; }
+.axo-nav { background: #0b1b2c; padding: 14px 10px; display: flex; flex-direction: column; gap: 2px; }
+.axo-nav a { color: #b7c7d8; padding: 7px 10px; border-radius: 7px; cursor: pointer; text-decoration: none; }
+.axo-nav a:hover { background: #16314a; color: #fff; }
+.axo-nav a.active { background: #17504f; color: #fff; }
+.axo-main { padding: 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.axo-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.axo-kpi, .axo-card { background: #16314a; border-radius: 10px; padding: 14px 16px; }
+.axo-kpi { cursor: pointer; } .axo-kpi:hover { background: #1b3a57; }
+.axo-kpi-l { color: #a9bccf; font-size: 12px; }
+.axo-kpi-v { color: #fff; font-size: 28px; font-weight: 700; margin-top: 4px; }
+.axo-kpi-v.bad { color: #f26b4f; } .axo-kpi-v.good { color: #7fe0c0; }
+.axo-row { display: grid; grid-template-columns: 1fr 1.2fr; gap: 12px; }
+.axo-h { color: #fff; font-weight: 600; font-size: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; }
+.axo-sub, .axo-legend, .axo-empty { color: #a9bccf; font-size: 12px; }
+.axo-legend { margin-top: 8px; } .axo-empty { padding: 20px 0; }
+.axo a { color: #7fe0c0; cursor: pointer; }
+.axo-heat { display: grid; gap: 5px; }
+.axo-cell { height: 34px; border-radius: 5px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.axo-cell span { background: #fff; color: #0f2236; border-radius: 50%; width: 22px; height: 22px; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.axo-chart { width: 100%; height: 170px; display: block; }
+.axo-legend .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin: 0 4px 0 8px; }
+.axo-legend .dot.g { background: #7fe0c0; margin-inline-start: 0; } .axo-legend .dot.r { background: #f26b4f; }
+.axo-draft { color: #dbe6f1; margin-bottom: 12px; }
+.axo-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.axo-btn { background: transparent; color: #dbe6f1; border: 1px solid #7f95ab; border-radius: 6px; padding: 5px 18px; }
+.axo-btn.ok { background: #1f8f6a; border-color: #1f8f6a; color: #fff; }
+.axo-btn:disabled { opacity: .5; }
+.axo-note { color: #a9bccf; font-size: 12px; }
+.axo-more { font-size: 12px; font-weight: 400; }
+.axg-section-title { font-weight: 600; color: var(--text-muted); margin: 4px 0 10px; }
+@media (max-width: 900px) { .axo { grid-template-columns: 1fr; } .axo-nav { flex-direction: row; flex-wrap: wrap; } .axo-kpis { grid-template-columns: repeat(2, 1fr); } .axo-row { grid-template-columns: 1fr; } }
+.axg-heat { table-layout: fixed; } .axg-heat th.axg-heat-y { width: 110px; }
+.axo-ver { color: #6f87a0; font-size: 11px; margin-top: auto; padding: 10px 10px 0; }
+`;
+
 class AlphaXGRCCockpit {
 	constructor(page) {
 		this.page = page;
 		this.mode = "residual";
 		this.company = null;
+		if (!document.getElementById("axo-style")) $(`<style id="axo-style">${AXO_CSS}</style>`).appendTo("head");
 		this.$body = $(`<div class="axg-cockpit"></div>`).appendTo(page.main);
 		page.set_primary_action(__("New Risk"), () => frappe.new_doc("GRC Risk"), "add");
 		page.add_inner_button(__("Refresh"), () => this.refresh());
@@ -67,6 +106,8 @@ class AlphaXGRCCockpit {
 			: "";
 		this.$body.html(`
 			${ack}
+			${this.overview(d)}
+			<div class="axg-section-title">${__("Details")}</div>
 			<div class="axg-tiles">
 				${tile(__("Open risks"), k.open_risks, ["List", "GRC Risk", { status: ["!=", "Closed"] }])}
 				${tile(__("High / critical residual"), k.high_risks, ["List", "GRC Risk", { residual_rating: ["in", ["High", "Critical"]] }], k.high_risks ? "is-red" : "")}
@@ -103,6 +144,81 @@ class AlphaXGRCCockpit {
 			<div class="axg-card"><div class="axg-card-head"><span>${__("Open incidents & notification clocks")}</span></div>${this.incidents(d.incidents)}</div>
 		`);
 		this.bind();
+	}
+
+	overview(d) {
+		const o = d.overview || {}, k = d.kpis;
+		const fw = d.readiness || [];
+		const ready = fw.length ? Math.round(fw.reduce((a, r) => a + (+r.score || 0), 0) / fw.length) : 0;
+		const nav = [
+			[__("Cockpit"), null], [__("Audit universe"), ["List", "GRC Auditable Entity"]],
+			[__("Engagements"), ["List", "GRC Audit Engagement"]], [__("Risks"), ["List", "GRC Risk"]],
+			[__("Controls"), ["List", "GRC Control"]], [__("Compliance"), ["List", "GRC Assessment"]],
+			[__("Incidents"), ["List", "GRC Incident"]], [__("Continuity"), ["List", "GRC Continuity Plan"]],
+			[__("Reg. changes"), ["List", "GRC Regulatory Change"]], [__("AI activity"), ["List", "GRC AI Invocation"]],
+			[__("Process Map"), ["grc-process-map"]],
+		];
+		const ver = `<div class="axo-ver">AlphaX GRC ${frappe.utils.escape_html(d.version || "")}</div>`;
+		const kpi = (label, value, route, tone) => `<div class="axo-kpi" data-route='${JSON.stringify(route)}'>
+			<div class="axo-kpi-l">${label}</div><div class="axo-kpi-v ${tone || ""}">${value}</div></div>`;
+		return `<div class="axo">
+			<div class="axo-nav">${nav.map(([l, r], i) => `<a class="${i ? "" : "active"}" ${r ? `data-route='${JSON.stringify(r)}'` : ""}>${l}</a>`).join("")}${ver}</div>
+			<div class="axo-main">
+				<div class="axo-kpis">
+					${kpi(__("Framework readiness"), ready + "%", ["List", "GRC Framework"], "")}
+					${kpi(__("Open audit findings"), o.open_audit_findings || 0, ["List", "GRC Finding", { engagement: ["is", "set"], status: ["not in", ["Closed", "Risk Accepted"]] }], "")}
+					${kpi(__("Overdue actions"), k.overdue_actions || 0, ["List", "GRC Action", { is_overdue: 1 }], k.overdue_actions ? "bad" : "")}
+					${kpi(__("Controls tested"), o.controls_tested || 0, ["List", "GRC Control Test", { docstatus: 1 }], "good")}
+				</div>
+				<div class="axo-row">
+					<div class="axo-card"><div class="axo-h">${__("Residual risk heat map")}</div>${this.mini_heat(d.heatmap.residual)}</div>
+					<div class="axo-card"><div class="axo-h">${__("Continuous monitoring")}</div>
+						<div class="axo-sub">${__("Records tested vs exceptions, last 12 weeks")}</div>${this.mon_chart(o.monitoring || [])}</div>
+				</div>
+				${this.ai_card(o.ai_draft || {})}
+			</div></div>`;
+	}
+
+	mini_heat(h) {
+		if (!h || !h.likelihood.length || !h.impact.length)
+			return `<div class="axo-empty">${__("Set up likelihood and impact levels in GRC Settings.")}</div>`;
+		const L = [...h.likelihood].reverse();
+		return `<div class="axo-heat" style="grid-template-columns:repeat(${h.impact.length},1fr)">${L.map((l) => h.impact.map((i) => {
+			const list = h.cells[`${l.level}x${i.level}`] || [];
+			return `<div class="axo-cell band-${this.band(l.level * i.level, h.bands)}" data-l="${l.name}" data-i="${i.name}"
+				title="${frappe.utils.escape_html(__(l.title) + " × " + __(i.title))}${list.length ? "\n" + list.map((x) => frappe.utils.escape_html(x.title)).join("\n") : ""}">
+				${list.length ? `<span>${list.length}</span>` : ""}</div>`;
+		}).join("")).join("")}</div>
+		<div class="axo-legend">${__("Likelihood ↑ · Impact →")} · ${__("Click a cell to open its risks")}</div>`;
+	}
+
+	mon_chart(rows) {
+		const has = rows.some((r) => r.tested || r.exceptions);
+		if (!has) return `<div class="axo-empty">${__("No control tests or analytics runs in the last 12 weeks.")}
+			<a data-route='["List","GRC Audit Analytic"]'>${__("Run an analytic")}</a></div>`;
+		const w = 520, h = 170, p = 8, n = rows.length;
+		const max = Math.max(1, ...rows.map((r) => Math.max(r.tested, r.exceptions)));
+		const pts = (key) => rows.map((r, i) => `${(p + i * (w - 2 * p) / (n - 1)).toFixed(1)},${(h - p - r[key] * (h - 2 * p) / max).toFixed(1)}`).join(" ");
+		const tested = rows.reduce((a, r) => a + r.tested, 0), exc = rows.reduce((a, r) => a + r.exceptions, 0);
+		return `<svg class="axo-chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+			<polyline points="${pts("tested")}" fill="none" stroke="#7fe0c0" stroke-width="3" vector-effect="non-scaling-stroke"/>
+			<polyline points="${pts("exceptions")}" fill="none" stroke="#f26b4f" stroke-width="2.5" stroke-dasharray="7 6" vector-effect="non-scaling-stroke"/></svg>
+			<div class="axo-legend"><span class="dot g"></span>${__("Tested")} ${format_number(tested, null, 0)}
+			<span class="dot r"></span>${__("Exceptions")} ${format_number(exc, null, 0)}
+			${tested ? ` · ${(exc * 100 / tested).toFixed(1)}%` : ""}</div>`;
+	}
+
+	ai_card(a) {
+		if (!a.pending) return `<div class="axo-card axo-ai"><div class="axo-h">${__("AI drafts awaiting your review")}</div>
+			<div class="axo-sub">${__("Nothing waiting. AI drafts you request from findings, engagements and risks appear here for your decision.")}</div></div>`;
+		const ref = a.reference_doctype ? `<a data-route='${JSON.stringify(["Form", a.reference_doctype, a.reference_name])}'>${frappe.utils.escape_html(a.reference_name)}</a>` : "";
+		return `<div class="axo-card axo-ai"><div class="axo-h">${__("AI draft awaiting your review")}
+			${a.pending > 1 ? `<a class="axo-more" data-route='["List","GRC AI Invocation",{"review_status":"Draft","status":"Success"}]'>${__("{0} waiting", [a.pending])}</a>` : ""}</div>
+			<div class="axo-draft">${frappe.utils.escape_html(a.skill || "")}${ref ? " · " + ref : ""}: ${frappe.utils.escape_html(a.text || "")}</div>
+			<div class="axo-actions"><button class="axo-btn ok" data-review="Accepted" data-inv="${a.name}">${__("Accept")}</button>
+			<button class="axo-btn" data-review="Rejected" data-inv="${a.name}">${__("Reject")}</button>
+			<a data-route='${JSON.stringify(["Form", "GRC AI Invocation", a.name])}'>${__("Open full draft")}</a>
+			<span class="axo-note">${__("Your decision is logged in AI activity")}</span></div></div>`;
 	}
 
 	simulator() {
@@ -234,6 +350,15 @@ class AlphaXGRCCockpit {
 			if (route[0] === "List" && route[2]) frappe.set_route("List", route[1], route[2]);
 			else if (route[0] === "query-report") frappe.set_route("query-report", route[1]);
 			else frappe.set_route(...route);
+		});
+		this.$body.find(".axo-cell").on("click", function () {
+			frappe.set_route("List", "GRC Risk", { residual_likelihood: $(this).data("l"), residual_impact: $(this).data("i") });
+		});
+		this.$body.find("[data-review]").on("click", function () {
+			const b = $(this);
+			b.closest(".axo-actions").find("button").prop("disabled", true);
+			frappe.call("alphax_grc_suite.internal_audit.ai_api.review", { invocation: b.data("inv"), status: b.data("review") })
+				.then(() => { frappe.show_alert({ message: __("Recorded: {0}", [__(b.data("review"))]), indicator: "green" }); me.refresh(); });
 		});
 		this.$body.find(".axg-mode button").on("click", function () { me.mode = $(this).data("mode"); me.render(); });
 		this.$body.find(".axg-heat-cell").on("click", function () {

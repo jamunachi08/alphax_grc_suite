@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.3.2 - 2026-12-15
+
+- Cockpit overview carries its own styles, so a browser holding an old copy of the app stylesheet still shows it correctly
+- Cockpit shows the installed AlphaX GRC version under its menu, to confirm which release a site is running
+- Detailed risk heat map: equal-width columns (long impact labels no longer stretch one column)
+
+## 2.3.1 - 2026-12-15
+
+- **GRC Cockpit overview**: the top of /app/grc-cockpit now has the same layout as the product website: a quick-link menu, framework readiness, open audit findings, overdue actions, controls tested (last 12 months), the residual risk heat map (click a cell to open its risks), records tested vs exceptions over 12 weeks (control tests and audit analytics), and the newest AI draft waiting for review with Accept / Reject. The detailed tiles and tables follow under "Details"
+
 ## 2.3.0 - 2026-12-15
 
 - **Product website inside the app** at `/alphax-grc` on every site: public page with the modules, internal audit flow and enforced checkpoints, AI agents, frameworks, deployment options and a demo form; Sign in goes to the Process Map

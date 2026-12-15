@@ -14,7 +14,8 @@
 @media (max-width: 991px) { .axg-grid { grid-template-columns: 1fr; } }
 .axg-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px; overflow-x: auto; }
 .axg-card-head { display: flex; justify-content: space-between; align-items: center; font-weight: 600; margin-bottom: 10px; }
-.axg-heat { border-collapse: separate; border-spacing: 4px; width: 100%; }
+.axg-heat { border-collapse: separate; border-spacing: 4px; width: 100%; table-layout: fixed; }
+.axg-heat th.axg-heat-y { width: 110px; }
 .axg-heat-cell { height: 46px; text-align: center; border-radius: 6px; color: #fff; cursor: pointer; position: relative; }
 .axg-heat-cell b { font-size: 16px; display: block; }
 .axg-heat-cell small { position: absolute; bottom: 2px; inset-inline-end: 5px; opacity: .7; font-size: 10px; }
@@ -37,3 +38,4 @@
 .axg-quant .is-amber { color: var(--axg-high); }
 .axg-trend { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border-color); }
 .axg-trend:last-child { border-bottom: none; }
+

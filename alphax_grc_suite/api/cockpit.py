@@ -20,6 +20,7 @@ def cockpit_data(company=None):
 	_guard()
 	return {
 		"brand": settings().brand_name,
+		"version": __import__("alphax_grc_suite").__version__,
 		"kpis": kpis(company),
 		"heatmap": {"inherent": heatmap("inherent", company), "residual": heatmap("residual", company)},
 		"readiness": readiness_all(),
@@ -29,6 +30,7 @@ def cockpit_data(company=None):
 		"trend": frappe.get_all("GRC Posture Snapshot", fields=["snapshot_date", "exposure_index", "high_risks",
 			"avg_readiness", "total_ale"], order_by="snapshot_date desc", limit=90)[::-1],
 		"quantified": quantified(),
+		"overview": overview(),
 		"my_acknowledgements": frappe.db.count("GRC Policy Acknowledgement",
 			{"user": frappe.session.user, "status": "Pending"}),
 	}
@@ -67,6 +69,80 @@ def kpis(company=None):
 		"ai_systems_high": frappe.db.count("GRC AI System", {"risk_class": ("in", ("High", "Prohibited")),
 			"status": ("!=", "Retired")}),
 	}
+
+
+MANAGER_ROLES = {"GRC Manager", "Chief Audit Executive", "Audit Manager", "System Manager"}
+
+
+def overview():
+	"""Figures for the overview band at the top of the Cockpit (same layout as the product website)."""
+	today = getdate(nowdate())
+	year_ago = add_days(today, -365)
+	tested = frappe.db.sql_list("""select distinct control from `tabGRC Control Test`
+		where docstatus=1 and ifnull(test_date, period_to) >= %s""", year_ago)
+	return {
+		"open_audit_findings": frappe.db.count("GRC Finding",
+			{"status": ("in", OPEN_FINDING), "engagement": ("is", "set")}),
+		"controls_tested": len(tested),
+		"monitoring": monitoring_series(today),
+		"ai_draft": ai_draft(),
+	}
+
+
+def monitoring_series(today=None, weeks=12):
+	"""Records tested and exceptions found per week: submitted control tests plus audit analytics runs."""
+	today = getdate(today or nowdate())
+	start = add_days(today, -7 * weeks + 1)
+	buckets = [{"week": str(add_days(start, 7 * i)), "tested": 0, "exceptions": 0} for i in range(weeks)]
+
+	def put(day, tested, exc):
+		if not day:
+			return
+		i = (getdate(day) - start).days // 7
+		if 0 <= i < weeks:
+			buckets[i]["tested"] += cint(tested)
+			buckets[i]["exceptions"] += cint(exc)
+
+	for t in frappe.db.sql("""select ifnull(test_date, period_to) d, sample_size, exceptions from `tabGRC Control Test`
+			where docstatus=1 and ifnull(test_date, period_to) >= %s""", start, as_dict=True):
+		put(t.d, t.sample_size, t.exceptions)
+	for a in frappe.get_all("GRC Audit Analytic", filters={"last_run_on": (">=", start)},
+			fields=["last_run_on", "population_count", "exception_count"]):
+		put(a.last_run_on, a.population_count, a.exception_count)
+	return buckets
+
+
+def ai_draft():
+	"""Newest AI output still waiting for a human decision. Managers see everyone's; others see their own."""
+	filters = {"status": "Success", "review_status": "Draft"}
+	if not set(frappe.get_roles()) & MANAGER_ROLES:
+		filters["user"] = frappe.session.user
+	rows = frappe.get_list("GRC AI Invocation", filters=filters, order_by="creation desc", limit_page_length=1,
+		fields=["name", "skill", "reference_doctype", "reference_name", "parsed", "response", "creation"])
+	if not rows:
+		return {"pending": 0}
+	r = rows[0]
+	return {
+		"pending": len(frappe.get_list("GRC AI Invocation", filters=filters, pluck="name", limit_page_length=100)),
+		"name": r.name, "skill": r.skill, "reference_doctype": r.reference_doctype,
+		"reference_name": r.reference_name, "text": _draft_text(r),
+	}
+
+
+def _draft_text(r):
+	data = None
+	try:
+		data = frappe.parse_json(r.parsed) if r.parsed else None
+	except Exception:
+		data = None
+	if isinstance(data, dict):
+		for key in ("observation", "summary", "title", "condition", "recommendation", "answer", "text"):
+			if data.get(key) and isinstance(data.get(key), str):
+				return data[key][:220]
+		for v in data.values():
+			if isinstance(v, str) and v.strip():
+				return v[:220]
+	return frappe.utils.strip_html(r.response or "").strip()[:220]
 
 
 def quantified():
