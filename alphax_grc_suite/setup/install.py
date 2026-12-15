@@ -23,7 +23,7 @@ def seed_all():
 	steps = (_roles, _settings, _levels, _categories, _classifications, _frameworks, _controls,
 		_threats, _checks, _questionnaire, _policies, _category_appetite, _obligations,
 		_extra_catalogs, _new_controls, _extra_mappings, _checks, _v13_roles, _ingest_mappings, _courses,
-		_trust_link, _v15_mappings, _risk_library, _policy_pack)
+		_trust_link, _v15_mappings, _risk_library, _policy_pack, _consulting_packs, _internal_audit, _optional_trust_sidebar)
 	for step in steps:
 		try:
 			step()
@@ -316,11 +316,41 @@ TRUST_DOCTYPES = ("Trust Answer", "Trust Questionnaire", "Trust Certification", 
 	"Trust Access Request", "Trust Center Settings")
 
 
+def _consulting_packs():
+	"""Consulting delivery, KSA regulatory packs and automation content carried over from AlphaX GRC 2.11 (2.0)."""
+	from alphax_grc_suite.consulting.seed import seed_all as seed
+
+	seed()
+
+
+def _internal_audit():
+	"""Internal audit risk factors, GIAS standards, board oversight items and AI skills (2.0)."""
+	from alphax_grc_suite.internal_audit.seed import seed_all as seed
+
+	seed()
+
+
+def _optional_trust_sidebar():
+	"""AlphaX Trust is optional from 2.0: hide its sidebar links on sites without it."""
+	if "alphax_trust" in frappe.get_installed_apps() or not frappe.db.exists("DocType", "Sidebar"):
+		return
+	trust = {"Trust Questionnaire", "Trust Answer", "Trust Access Request", "Trust Center Settings", "AlphaX Trust"}
+	for name in frappe.get_all("Sidebar", filters={"module": ["like", "GRC%"]}, pluck="name"):
+		doc = frappe.get_doc("Sidebar", name)
+		keep = [i for i in doc.get("items") or [] if i.get("link_to") not in trust]
+		if len(keep) != len(doc.get("items") or []):
+			doc.set("items", keep)
+			doc.flags.ignore_permissions = True
+			doc.save()
+
+
 def _trust_link():
 	"""Connect AlphaX Trust: GRC roles get access, starter answers show their AlphaX controls,
 	and the generic starter practices give way to live control areas (once)."""
 	from frappe.permissions import add_permission, update_permission_property
 
+	if "alphax_trust" not in frappe.get_installed_apps():
+		return
 	for dt in TRUST_DOCTYPES:
 		if not frappe.db.exists("DocType", dt):
 			continue

@@ -1,0 +1,101 @@
+{
+ "actions": [],
+ "creation": "2026-08-16 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "wbs",
+  "task_title",
+  "duration_days",
+  "responsible_role",
+  "depends_on",
+  "start_offset_days",
+  "phase",
+  "is_milestone",
+  "deliverable",
+  "control_reference"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "description": "1.0, 1.1, 1.1.1 — dot depth sets indent",
+   "fieldname": "wbs",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "WBS",
+   "reqd": 1
+  },
+  {
+   "columns": 3,
+   "fieldname": "task_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Task",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "description": "Working days. 0 = milestone.",
+   "fieldname": "duration_days",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Days"
+  },
+  {
+   "columns": 2,
+   "fieldname": "responsible_role",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Responsible",
+   "options": "\nProject Manager\nGRC Consultant\nCISO\nIT Manager\nInternal Audit\nHR\nLegal\nBusiness Owner\nExternal Auditor\nClient"
+  },
+  {
+   "columns": 1,
+   "description": "Blank = starts after the previous task. Otherwise starts after that WBS finishes.",
+   "fieldname": "depends_on",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Depends On (WBS)"
+  },
+  {
+   "description": "Set to pin a task N working days from the plan start, ignoring the chain.",
+   "fieldname": "start_offset_days",
+   "fieldtype": "Int",
+   "label": "Offset From Plan Start"
+  },
+  {
+   "fieldname": "phase",
+   "fieldtype": "Data",
+   "label": "Phase"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_milestone",
+   "fieldtype": "Check",
+   "label": "Milestone"
+  },
+  {
+   "fieldname": "deliverable",
+   "fieldtype": "Small Text",
+   "label": "Deliverable"
+  },
+  {
+   "fieldname": "control_reference",
+   "fieldtype": "Data",
+   "label": "Control Reference"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-08-16 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Consulting",
+ "name": "GRC Plan Template Task",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

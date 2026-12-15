@@ -575,7 +575,8 @@ OBLIGATIONS = [
 ]
 
 # ── v1.2: extra catalogs, controls and mappings ────────────────────────────
-EXTRA_CATALOGS = ["iso-22301-2019", "iso-42001-2023", "eu-gdpr", "sama-csf-1.0", "soc2-tsc-2017", "nist-800-53-r5"]
+EXTRA_CATALOGS = ["iso-22301-2019", "iso-42001-2023", "eu-gdpr", "sama-csf-1.0", "soc2-tsc-2017", "nist-800-53-r5",
+	"coso-ic-2013", "iso-31000-2018", "iso-37301-2021", "pci-dss-4.0", "eu-dora", "sox-itgc", "uae-ias"]
 S2, Q, G, A = "SAMA-CSF-1.0", "ISO-22301-2019", "EU-GDPR", "ISO-42001-2023"
 
 NEW_CONTROLS = [

@@ -1,0 +1,338 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-14 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_m",
+  "title",
+  "meeting_type",
+  "meeting_date",
+  "period_label",
+  "col1",
+  "status",
+  "chair",
+  "attendees",
+  "tab_p",
+  "sec_k",
+  "plan_completion_pct",
+  "reports_issued",
+  "open_findings",
+  "col2",
+  "overdue_actions",
+  "critical_high_open",
+  "monitoring_alerts",
+  "sec_n",
+  "cae_narrative",
+  "pack_body",
+  "quarter_comparison",
+  "oversight_due",
+  "pack_snapshot",
+  "sec_q",
+  "questions",
+  "sec_ap",
+  "pack_approved_by",
+  "col3",
+  "pack_approved_on",
+  "tab_min",
+  "minutes",
+  "decisions"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_m",
+   "fieldtype": "Tab Break",
+   "label": "Meeting"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "meeting_type",
+   "fieldtype": "Select",
+   "label": "Meeting Type",
+   "options": "Audit Committee\nRisk Committee\nBoard of Directors\nManagement Committee\nCompliance Committee",
+   "default": "Audit Committee",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "meeting_date",
+   "fieldtype": "Date",
+   "label": "Meeting Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "period_label",
+   "fieldtype": "Data",
+   "label": "Period",
+   "description": "e.g. Q4 2026"
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Planned\nPack in Preparation\nPack Approved\nHeld\nMinutes Approved",
+   "default": "Planned",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "chair",
+   "fieldtype": "Data",
+   "label": "Chair"
+  },
+  {
+   "fieldname": "attendees",
+   "fieldtype": "Small Text",
+   "label": "Attendees"
+  },
+  {
+   "fieldname": "tab_p",
+   "fieldtype": "Tab Break",
+   "label": "Committee Pack"
+  },
+  {
+   "fieldname": "sec_k",
+   "fieldtype": "Section Break",
+   "label": "Key Figures (live at build time)"
+  },
+  {
+   "fieldname": "plan_completion_pct",
+   "fieldtype": "Percent",
+   "label": "Plan Completion Pct",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reports_issued",
+   "fieldtype": "Int",
+   "label": "Reports Issued",
+   "read_only": 1
+  },
+  {
+   "fieldname": "open_findings",
+   "fieldtype": "Int",
+   "label": "Open Findings",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "overdue_actions",
+   "fieldtype": "Int",
+   "label": "Overdue Actions",
+   "read_only": 1
+  },
+  {
+   "fieldname": "critical_high_open",
+   "fieldtype": "Int",
+   "label": "Critical/High Findings Open",
+   "read_only": 1
+  },
+  {
+   "fieldname": "monitoring_alerts",
+   "fieldtype": "Int",
+   "label": "New Issues from Monitoring",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_n",
+   "fieldtype": "Section Break",
+   "label": "Narrative"
+  },
+  {
+   "fieldname": "cae_narrative",
+   "fieldtype": "Text Editor",
+   "label": "CAE Opening Narrative"
+  },
+  {
+   "fieldname": "pack_body",
+   "fieldtype": "Text Editor",
+   "label": "Pack Content",
+   "description": "Built from live data; edit before approval"
+  },
+  {
+   "fieldname": "quarter_comparison",
+   "fieldtype": "Text Editor",
+   "label": "Change Since Last Meeting"
+  },
+  {
+   "fieldname": "oversight_due",
+   "fieldtype": "Small Text",
+   "label": "Board Oversight Items Due",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pack_snapshot",
+   "fieldtype": "Code",
+   "label": "Pack Snapshot",
+   "options": "JSON",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "sec_q",
+   "fieldtype": "Section Break",
+   "label": "Anticipated Questions"
+  },
+  {
+   "fieldname": "questions",
+   "fieldtype": "Table",
+   "label": "Questions",
+   "options": "GRC Committee Question"
+  },
+  {
+   "fieldname": "sec_ap",
+   "fieldtype": "Section Break",
+   "label": "Approval"
+  },
+  {
+   "fieldname": "pack_approved_by",
+   "fieldtype": "Link",
+   "label": "Pack Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pack_approved_on",
+   "fieldtype": "Datetime",
+   "label": "Pack Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_min",
+   "fieldtype": "Tab Break",
+   "label": "Minutes and Actions"
+  },
+  {
+   "fieldname": "minutes",
+   "fieldtype": "Text Editor",
+   "label": "Minutes"
+  },
+  {
+   "fieldname": "decisions",
+   "fieldtype": "Table",
+   "label": "Decisions and Actions",
+   "options": "GRC Committee Decision"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Internal Audit",
+ "name": "GRC Audit Committee Meeting",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Chief Audit Executive",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Audit Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Audit Committee Member",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:ACM-{YYYY}-{##}",
+ "naming_rule": "Expression",
+ "title_field": "title",
+ "show_title_field_in_link": 1
+}

@@ -244,6 +244,8 @@ def pre_review_evidence(evidence):
 @tool("search_answer_library", "Find approved answers for a customer security question (matching by meaning, EN/AR).",
 	{"question": {"type": "string"}, "top": {"type": "integer"}}, ["question"])
 def search_answer_library(question, top=3):
+	if "alphax_trust" not in frappe.get_installed_apps():
+		return {"error": "AlphaX Trust is not installed on this site."}
 	from alphax_trust.api.library import search
 
 	return search(question, top=cint(top) or 3)

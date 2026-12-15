@@ -1,0 +1,94 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-14 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "finding",
+  "finding_title",
+  "severity",
+  "finding_status",
+  "action_owner",
+  "target_date",
+  "management_response",
+  "risk_accepted"
+ ],
+ "fields": [
+  {
+   "fieldname": "finding",
+   "fieldtype": "Link",
+   "label": "Finding",
+   "options": "GRC Finding",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "finding_title",
+   "fieldtype": "Data",
+   "label": "Finding Title",
+   "fetch_from": "finding.title",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "severity",
+   "fieldtype": "Data",
+   "label": "Severity",
+   "fetch_from": "finding.severity",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "finding_status",
+   "fieldtype": "Data",
+   "label": "Finding Status",
+   "fetch_from": "finding.status",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "action_owner",
+   "fieldtype": "Link",
+   "label": "Action Owner",
+   "options": "User",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "target_date",
+   "fieldtype": "Date",
+   "label": "Target Date",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "management_response",
+   "fieldtype": "Small Text",
+   "label": "Management Response"
+  },
+  {
+   "fieldname": "risk_accepted",
+   "fieldtype": "Check",
+   "label": "Risk Accepted"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Internal Audit",
+ "name": "GRC Report Finding",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1
+}

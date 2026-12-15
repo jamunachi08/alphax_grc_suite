@@ -70,7 +70,29 @@
   "column_10",
   "ai_api_key",
   "ai_max_chars",
-  "ai_send_images"
+  "ai_send_images",
+  "tab_ia",
+  "sec_ia_cycle",
+  "ia_cycle_critical",
+  "ia_cycle_high",
+  "col_ia_c",
+  "ia_cycle_medium",
+  "ia_cycle_low",
+  "sec_ia_days",
+  "ia_days_critical",
+  "ia_days_high",
+  "col_ia_d",
+  "ia_days_medium",
+  "ia_days_low",
+  "sec_ia_rules",
+  "ia_require_cae_launch",
+  "ia_report_requires_actions",
+  "ia_alerts_from_checks",
+  "col_ia_r",
+  "ia_due_soon_days",
+  "ia_charter_approved_on",
+  "ia_last_eqa",
+  "ia_defaults_applied"
  ],
  "fields": [
   {
@@ -444,11 +466,132 @@
    "fieldtype": "Check",
    "label": "Send Images (vision models)",
    "default": "1"
+  },
+  {
+   "fieldname": "tab_ia",
+   "fieldtype": "Tab Break",
+   "label": "Internal Audit"
+  },
+  {
+   "fieldname": "sec_ia_cycle",
+   "fieldtype": "Section Break",
+   "label": "Audit Cycle by Residual Rating (months)"
+  },
+  {
+   "fieldname": "ia_cycle_critical",
+   "fieldtype": "Int",
+   "label": "Critical (months)",
+   "default": "12"
+  },
+  {
+   "fieldname": "ia_cycle_high",
+   "fieldtype": "Int",
+   "label": "High (months)",
+   "default": "12"
+  },
+  {
+   "fieldname": "col_ia_c",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ia_cycle_medium",
+   "fieldtype": "Int",
+   "label": "Medium (months)",
+   "default": "24"
+  },
+  {
+   "fieldname": "ia_cycle_low",
+   "fieldtype": "Int",
+   "label": "Low (months)",
+   "default": "36"
+  },
+  {
+   "fieldname": "sec_ia_days",
+   "fieldtype": "Section Break",
+   "label": "Default Planned Days by Residual Rating"
+  },
+  {
+   "fieldname": "ia_days_critical",
+   "fieldtype": "Int",
+   "label": "Critical (days)",
+   "default": "30"
+  },
+  {
+   "fieldname": "ia_days_high",
+   "fieldtype": "Int",
+   "label": "High (days)",
+   "default": "25"
+  },
+  {
+   "fieldname": "col_ia_d",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ia_days_medium",
+   "fieldtype": "Int",
+   "label": "Medium (days)",
+   "default": "20"
+  },
+  {
+   "fieldname": "ia_days_low",
+   "fieldtype": "Int",
+   "label": "Low (days)",
+   "default": "15"
+  },
+  {
+   "fieldname": "sec_ia_rules",
+   "fieldtype": "Section Break",
+   "label": "Rules"
+  },
+  {
+   "fieldname": "ia_require_cae_launch",
+   "fieldtype": "Check",
+   "label": "CAE Approval Required Before Engagement Launch",
+   "default": "1"
+  },
+  {
+   "fieldname": "ia_report_requires_actions",
+   "fieldtype": "Check",
+   "label": "Report Needs an Action Plan or Accepted Risk per Finding",
+   "default": "1"
+  },
+  {
+   "fieldname": "ia_alerts_from_checks",
+   "fieldtype": "Check",
+   "label": "Raise Monitoring Alerts from Failed Checks",
+   "default": "1"
+  },
+  {
+   "fieldname": "col_ia_r",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ia_due_soon_days",
+   "fieldtype": "Int",
+   "label": "Oversight Item 'Due Soon' Window (days)",
+   "default": "30"
+  },
+  {
+   "fieldname": "ia_charter_approved_on",
+   "fieldtype": "Date",
+   "label": "Internal Audit Charter Approved On"
+  },
+  {
+   "fieldname": "ia_last_eqa",
+   "fieldtype": "Date",
+   "label": "Last External Quality Assessment"
+  },
+  {
+   "fieldname": "ia_defaults_applied",
+   "fieldtype": "Check",
+   "label": "Ia Defaults Applied",
+   "hidden": 1,
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-30 15:00:00.000000",
+ "modified": "2026-12-14 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Setup",
  "name": "GRC Settings",

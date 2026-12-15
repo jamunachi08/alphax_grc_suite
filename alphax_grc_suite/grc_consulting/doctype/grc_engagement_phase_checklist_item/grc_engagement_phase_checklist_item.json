@@ -1,0 +1,107 @@
+{
+ "actions": [],
+ "creation": "2026-05-03 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": [
+  "task_description",
+  "task_type",
+  "responsible_team",
+  "is_blocker",
+  "auto_check_method",
+  "default_offset_days",
+  "status",
+  "completed_by",
+  "completed_at",
+  "evidence_link",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "task_description",
+   "fieldtype": "Data",
+   "label": "Task",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 4
+  },
+  {
+   "fieldname": "task_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Manual\nAuto-check\nAuto-complete\nApproval Gate\nAutomation",
+   "default": "Manual",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "responsible_team",
+   "fieldtype": "Select",
+   "label": "Responsible",
+   "options": "GRC Team\nIT Team\nCyber Security Team\nIT Audit Team\nHR Administration\nTop Management\nPurchase Team\nClient Side\nLead Consultant\nDPO\nExecutive Sponsor\nLegal\nPrivacy Lead\nSystem",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "is_blocker",
+   "fieldtype": "Check",
+   "label": "Blocker",
+   "description": "If checked, phase cannot complete until this task is done",
+   "default": "0",
+   "columns": 1
+  },
+  {
+   "fieldname": "auto_check_method",
+   "fieldtype": "Data",
+   "label": "Auto-check Method",
+   "description": "Dotted Python path that returns True/False"
+  },
+  {
+   "fieldname": "default_offset_days",
+   "fieldtype": "Int",
+   "label": "Default Due Offset (days from phase start)",
+   "default": 7
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending\nIn Progress\nCompleted\nSkipped\nBlocked",
+   "default": "Pending",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "completed_by",
+   "fieldtype": "Link",
+   "options": "User",
+   "label": "Completed By"
+  },
+  {
+   "fieldname": "completed_at",
+   "fieldtype": "Datetime",
+   "label": "Completed At"
+  },
+  {
+   "fieldname": "evidence_link",
+   "fieldtype": "Data",
+   "label": "Evidence Link",
+   "description": "URL or doctype reference"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-14 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Consulting",
+ "name": "GRC Engagement Phase Checklist Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

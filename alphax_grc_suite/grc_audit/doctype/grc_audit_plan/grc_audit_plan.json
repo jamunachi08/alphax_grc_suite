@@ -7,13 +7,35 @@
  "field_order": [
   "title",
   "plan_year",
+  "plan_type",
+  "horizon_years",
+  "plan_version",
   "company",
+  "client",
   "column_1",
   "status",
   "approved_by",
   "section_1",
   "items",
-  "total_days"
+  "total_days",
+  "sec_ia_gov",
+  "cae",
+  "committee_meeting",
+  "committee_approved_on",
+  "col_ia1",
+  "available_days",
+  "budget_amount",
+  "committed_cost",
+  "utilisation_pct",
+  "min_rating",
+  "sec_ia_cov",
+  "entities_in_universe",
+  "entities_planned",
+  "col_ia2",
+  "high_risk_uncovered",
+  "coverage_note",
+  "sec_ia_changes",
+  "changes"
  ],
  "fields": [
   {
@@ -32,10 +54,39 @@
    "in_standard_filter": 1
   },
   {
+   "fieldname": "plan_type",
+   "fieldtype": "Select",
+   "label": "Plan Type",
+   "options": "Annual\nMulti-Year Rolling",
+   "default": "Annual"
+  },
+  {
+   "fieldname": "horizon_years",
+   "fieldtype": "Int",
+   "label": "Horizon Years",
+   "default": "1",
+   "description": "Years covered by a multi-year rolling plan"
+  },
+  {
+   "fieldname": "plan_version",
+   "fieldtype": "Int",
+   "label": "Version",
+   "default": "1",
+   "read_only": 1
+  },
+  {
    "fieldname": "company",
    "fieldtype": "Link",
    "label": "Company",
    "options": "Company"
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "GRC Client Profile",
+   "in_standard_filter": 1,
+   "description": "Optional. Used when the GRC team serves several client organisations (consulting mode)."
   },
   {
    "fieldname": "column_1",
@@ -45,7 +96,7 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Draft\nApproved\nIn Execution\nClosed",
+   "options": "Draft\nUnder CAE Review\nSubmitted to Committee\nApproved\nIn Execution\nClosed",
    "in_list_view": 1,
    "in_standard_filter": 1,
    "default": "Draft"
@@ -74,11 +125,111 @@
    "read_only": 1,
    "precision": "2",
    "default": "0"
+  },
+  {
+   "fieldname": "sec_ia_gov",
+   "fieldtype": "Section Break",
+   "label": "Approval and Resourcing"
+  },
+  {
+   "fieldname": "cae",
+   "fieldtype": "Link",
+   "label": "Chief Audit Executive",
+   "options": "User"
+  },
+  {
+   "fieldname": "committee_meeting",
+   "fieldtype": "Link",
+   "label": "Approved at Committee Meeting",
+   "options": "GRC Audit Committee Meeting"
+  },
+  {
+   "fieldname": "committee_approved_on",
+   "fieldtype": "Date",
+   "label": "Committee Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_ia1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "available_days",
+   "fieldtype": "Float",
+   "label": "Available Auditor Days"
+  },
+  {
+   "fieldname": "budget_amount",
+   "fieldtype": "Currency",
+   "label": "Annual Audit Budget (SAR)"
+  },
+  {
+   "fieldname": "committed_cost",
+   "fieldtype": "Currency",
+   "label": "Cost of Engagements (SAR)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "utilisation_pct",
+   "fieldtype": "Percent",
+   "label": "Planned Utilisation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "min_rating",
+   "fieldtype": "Select",
+   "label": "Include Entities Rated At Least",
+   "options": "Low\nMedium\nHigh\nCritical",
+   "default": "Medium"
+  },
+  {
+   "fieldname": "sec_ia_cov",
+   "fieldtype": "Section Break",
+   "label": "Coverage"
+  },
+  {
+   "fieldname": "entities_in_universe",
+   "fieldtype": "Int",
+   "label": "Entities In Universe",
+   "read_only": 1
+  },
+  {
+   "fieldname": "entities_planned",
+   "fieldtype": "Int",
+   "label": "Entities Planned",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_ia2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "high_risk_uncovered",
+   "fieldtype": "Int",
+   "label": "High/Critical Entities Not Planned",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coverage_note",
+   "fieldtype": "Small Text",
+   "label": "Coverage Note",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_ia_changes",
+   "fieldtype": "Section Break",
+   "label": "Plan Changes (event-driven re-planning)"
+  },
+  {
+   "fieldname": "changes",
+   "fieldtype": "Table",
+   "label": "Changes",
+   "options": "GRC Audit Plan Change"
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-30 15:00:00.000000",
+ "modified": "2026-12-14 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Audit",
  "name": "GRC Audit Plan",

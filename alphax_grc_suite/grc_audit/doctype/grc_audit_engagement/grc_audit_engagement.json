@@ -7,9 +7,12 @@
  "field_order": [
   "tab_1_engagement",
   "title",
+  "client",
   "audit_type",
   "framework",
   "audit_plan",
+  "auditable_entity",
+  "plan_item_ref",
   "column_1",
   "status",
   "lead_auditor",
@@ -19,12 +22,59 @@
   "section_1",
   "scope",
   "objectives",
+  "criteria",
+  "out_of_scope",
+  "engagement_risks",
   "assessment",
   "tab_2_report",
   "opinion",
   "finding_count",
   "open_findings",
-  "summary"
+  "summary",
+  "tab_ia_team",
+  "team",
+  "sec_ia_budget",
+  "budget_hours",
+  "actual_hours",
+  "col_ia_b",
+  "independence_complete",
+  "sec_ia_cost",
+  "budget_amount",
+  "labour_cost",
+  "expense_total",
+  "col_ia_cost",
+  "actual_cost",
+  "budget_used_pct",
+  "over_budget",
+  "expenses",
+  "sec_ia_dates",
+  "planning_memo_date",
+  "kickoff_date",
+  "fieldwork_start",
+  "col_ia_d",
+  "fieldwork_end",
+  "exit_meeting_date",
+  "draft_report_date",
+  "final_report_date",
+  "tab_ia_docs",
+  "scoping_memo",
+  "engagement_letter",
+  "sec_ia_launch",
+  "letter_issued_on",
+  "cae_approved_by",
+  "col_ia_l",
+  "cae_approved_on",
+  "launched_on",
+  "tab_ia_progress",
+  "procedures_total",
+  "procedures_done",
+  "workpapers_total",
+  "workpapers_signed",
+  "col_ia_p",
+  "open_review_notes",
+  "evidence_requests_open",
+  "qa_score",
+  "audit_report"
  ],
  "fields": [
   {
@@ -41,10 +91,18 @@
    "bold": 1
   },
   {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "GRC Client Profile",
+   "in_standard_filter": 1,
+   "description": "Optional. Used when the GRC team serves several client organisations (consulting mode)."
+  },
+  {
    "fieldname": "audit_type",
    "fieldtype": "Select",
    "label": "Type",
-   "options": "Internal\nExternal\nCertification\nRegulatory\nSupplier",
+   "options": "Internal\nExternal\nCertification\nRegulatory\nSupplier\nIT Audit\nAdvisory\nInvestigation\nFollow-up",
    "in_list_view": 1,
    "in_standard_filter": 1,
    "default": "Internal"
@@ -63,6 +121,19 @@
    "options": "GRC Audit Plan"
   },
   {
+   "fieldname": "auditable_entity",
+   "fieldtype": "Link",
+   "label": "Auditable Entity",
+   "options": "GRC Auditable Entity",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "plan_item_ref",
+   "fieldtype": "Data",
+   "label": "Plan Item Reference",
+   "read_only": 1
+  },
+  {
    "fieldname": "column_1",
    "fieldtype": "Column Break"
   },
@@ -70,7 +141,7 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Planning\nFieldwork\nReporting\nClosed",
+   "options": "Planning\nFieldwork\nReporting\nFollow-up\nClosed",
    "in_list_view": 1,
    "in_standard_filter": 1,
    "default": "Planning"
@@ -113,6 +184,22 @@
    "label": "Objectives"
   },
   {
+   "fieldname": "criteria",
+   "fieldtype": "Small Text",
+   "label": "Evaluation Criteria"
+  },
+  {
+   "fieldname": "out_of_scope",
+   "fieldtype": "Small Text",
+   "label": "Out Of Scope"
+  },
+  {
+   "fieldname": "engagement_risks",
+   "fieldtype": "Text",
+   "label": "Engagement Risk Assessment",
+   "description": "Key risks and controls in scope, with prior findings considered."
+  },
+  {
    "fieldname": "assessment",
    "fieldtype": "Link",
    "label": "Linked Assessment",
@@ -148,11 +235,248 @@
    "fieldname": "summary",
    "fieldtype": "Text Editor",
    "label": "Executive Summary"
+  },
+  {
+   "fieldname": "tab_ia_team",
+   "fieldtype": "Tab Break",
+   "label": "Team and Timeline"
+  },
+  {
+   "fieldname": "team",
+   "fieldtype": "Table",
+   "label": "Team",
+   "options": "GRC Engagement Team Member"
+  },
+  {
+   "fieldname": "sec_ia_budget",
+   "fieldtype": "Section Break",
+   "label": "Budget"
+  },
+  {
+   "fieldname": "budget_hours",
+   "fieldtype": "Float",
+   "label": "Budget Hours"
+  },
+  {
+   "fieldname": "actual_hours",
+   "fieldtype": "Float",
+   "label": "Actual Hours",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_ia_b",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "independence_complete",
+   "fieldtype": "Check",
+   "label": "All Team Members Confirmed Independence",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_ia_cost",
+   "fieldtype": "Section Break",
+   "label": "Budget and Expenses"
+  },
+  {
+   "fieldname": "budget_amount",
+   "fieldtype": "Currency",
+   "label": "Budget (SAR)"
+  },
+  {
+   "fieldname": "labour_cost",
+   "fieldtype": "Currency",
+   "label": "Labour Cost (SAR)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "expense_total",
+   "fieldtype": "Currency",
+   "label": "Approved Expenses (SAR)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_ia_cost",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "actual_cost",
+   "fieldtype": "Currency",
+   "label": "Actual Cost (SAR)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "budget_used_pct",
+   "fieldtype": "Percent",
+   "label": "Budget Used",
+   "read_only": 1
+  },
+  {
+   "fieldname": "over_budget",
+   "fieldtype": "Check",
+   "label": "Over Budget",
+   "read_only": 1
+  },
+  {
+   "fieldname": "expenses",
+   "fieldtype": "Table",
+   "label": "Expenses",
+   "options": "GRC Audit Expense"
+  },
+  {
+   "fieldname": "sec_ia_dates",
+   "fieldtype": "Section Break",
+   "label": "Milestones"
+  },
+  {
+   "fieldname": "planning_memo_date",
+   "fieldtype": "Date",
+   "label": "Planning Memo Date"
+  },
+  {
+   "fieldname": "kickoff_date",
+   "fieldtype": "Date",
+   "label": "Kick-off Meeting"
+  },
+  {
+   "fieldname": "fieldwork_start",
+   "fieldtype": "Date",
+   "label": "Fieldwork Start"
+  },
+  {
+   "fieldname": "col_ia_d",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fieldwork_end",
+   "fieldtype": "Date",
+   "label": "Fieldwork End"
+  },
+  {
+   "fieldname": "exit_meeting_date",
+   "fieldtype": "Date",
+   "label": "Exit Meeting Date"
+  },
+  {
+   "fieldname": "draft_report_date",
+   "fieldtype": "Date",
+   "label": "Draft Report Date"
+  },
+  {
+   "fieldname": "final_report_date",
+   "fieldtype": "Date",
+   "label": "Final Report Date"
+  },
+  {
+   "fieldname": "tab_ia_docs",
+   "fieldtype": "Tab Break",
+   "label": "Scoping and Launch"
+  },
+  {
+   "fieldname": "scoping_memo",
+   "fieldtype": "Text Editor",
+   "label": "Scoping Memo"
+  },
+  {
+   "fieldname": "engagement_letter",
+   "fieldtype": "Text Editor",
+   "label": "Engagement Letter"
+  },
+  {
+   "fieldname": "sec_ia_launch",
+   "fieldtype": "Section Break",
+   "label": "Launch Checkpoint"
+  },
+  {
+   "fieldname": "letter_issued_on",
+   "fieldtype": "Date",
+   "label": "Letter Issued On"
+  },
+  {
+   "fieldname": "cae_approved_by",
+   "fieldtype": "Link",
+   "label": "Approved by CAE",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_ia_l",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cae_approved_on",
+   "fieldtype": "Datetime",
+   "label": "Cae Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "launched_on",
+   "fieldtype": "Datetime",
+   "label": "Launched On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_ia_progress",
+   "fieldtype": "Tab Break",
+   "label": "Progress and Quality"
+  },
+  {
+   "fieldname": "procedures_total",
+   "fieldtype": "Int",
+   "label": "Procedures Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "procedures_done",
+   "fieldtype": "Int",
+   "label": "Procedures Done",
+   "read_only": 1
+  },
+  {
+   "fieldname": "workpapers_total",
+   "fieldtype": "Int",
+   "label": "Workpapers Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "workpapers_signed",
+   "fieldtype": "Int",
+   "label": "Workpapers Signed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_ia_p",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "open_review_notes",
+   "fieldtype": "Int",
+   "label": "Open Review Notes",
+   "read_only": 1
+  },
+  {
+   "fieldname": "evidence_requests_open",
+   "fieldtype": "Int",
+   "label": "Evidence Requests Open",
+   "read_only": 1
+  },
+  {
+   "fieldname": "qa_score",
+   "fieldtype": "Percent",
+   "label": "QA Conformance Score",
+   "read_only": 1
+  },
+  {
+   "fieldname": "audit_report",
+   "fieldtype": "Link",
+   "label": "Audit Report",
+   "options": "GRC Audit Report",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-30 15:00:00.000000",
+ "modified": "2026-12-14 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Audit",
  "name": "GRC Audit Engagement",

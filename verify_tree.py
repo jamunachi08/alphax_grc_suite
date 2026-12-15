@@ -10,7 +10,7 @@ import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 APP = "alphax_grc_suite"
 PKG = os.path.join(ROOT, APP)
-CORE_LINKS = {"User", "Role", "Company", "Department", "DocType", "Country", "Supplier", "Asset", "Employee", "File", "Currency", "Customer"}
+CORE_LINKS = {"Holiday List", "Email Account", "Print Format", "Letter Head", "Designation", "Cost Center", "Project", "User", "Role", "Company", "Department", "DocType", "Country", "Supplier", "Asset", "Employee", "File", "Currency", "Customer"}
 errors = []
 
 
@@ -89,16 +89,62 @@ for name, d in doctypes.items():
 	if an.startswith("field:") and an[6:] not in fns:
 		err(f"{name}: autoname field {an[6:]} missing")
 	for token in re.findall(r"\{(\w+)\}", an):
-		if not token.startswith("#") and token not in fns and not re.fullmatch(r"#+", token):
+		if not token.startswith("#") and token not in fns and token not in ("YYYY", "YY", "MM", "DD", "FY") and not re.fullmatch(r"#+", token):
 			err(f"{name}: autoname token {token} missing")
 	if d.get("sort_field") not in fns + ["modified", "creation", "name"]:
 		err(f"{name}: sort_field {d.get('sort_field')} missing")
 	if not d.get("istable") and not d.get("permissions"):
 		err(f"{name}: no permissions")
 
+# fetch_from targets exist on the linked doctype
+for name, d in doctypes.items():
+	fmap = {f["fieldname"]: f for f in d["fields"]}
+	for f in d["fields"]:
+		ff = f.get("fetch_from")
+		if not ff or "." not in ff:
+			continue
+		src, tgt = ff.split(".", 1)
+		link = fmap.get(src, {}).get("options")
+		if link in doctypes and tgt not in {x["fieldname"] for x in doctypes[link]["fields"]} | {"name", "owner"}:
+			err(f"{name}.{f['fieldname']}: fetch_from target {link}.{tgt} missing")
+
+# methods called from JS / python strings resolve to whitelisted functions
+import glob as _glob
+for path in _glob.glob(os.path.join(PKG, "**", "*.js"), recursive=True):
+	for dotted in set(re.findall(r'["\'](alphax_grc_suite\.[\w\.]+\.[a-z_]+)["\']', open(path).read())):
+		if dotted.endswith("."):
+			continue
+		mod, _, fn = dotted.rpartition(".")
+		py = os.path.join(ROOT, *mod.split(".")) + ".py"
+		if not os.path.isfile(py):
+			if os.path.isdir(os.path.join(ROOT, *dotted.split("."))):
+				continue
+			err(f"{os.path.relpath(path, ROOT)}: module for {dotted} not found")
+			continue
+		src = open(py).read()
+		if not re.search(rf"@frappe\.whitelist\([^)]*\)\s*\ndef {fn}\(", src):
+			err(f"{os.path.relpath(path, ROOT)}: {dotted} is not a whitelisted function")
+for path in _glob.glob(os.path.join(PKG, "**", "*.js"), recursive=True):
+	js_src = open(path).read()
+	for var, prefix in set(re.findall(r'const (\w+) = "(alphax_grc_suite\.[\w\.]+)\.";', js_src)):
+		py = os.path.join(ROOT, *prefix.split(".")) + ".py"
+		if not os.path.isfile(py):
+			err(f"{os.path.relpath(path, ROOT)}: module {prefix} not found")
+			continue
+		src = open(py).read()
+		for fn in set(re.findall(rf'\b{var} \+ "(\w+)"', js_src)):
+			if not re.search(rf"@frappe\.whitelist\([^)]*\)\s*\ndef {fn}\(", src):
+				err(f"{os.path.relpath(path, ROOT)}: {prefix}.{fn} is not a whitelisted function")
+	for fn in set(re.findall(r'frm\.call\("(\w+)"', js_src)):
+		ctl = path[:-3] + ".py"
+		if os.path.isfile(ctl) and not re.search(rf"@frappe\.whitelist\([^)]*\)\s*\n\s*def {fn}\(", open(ctl).read()):
+			err(f"{os.path.relpath(path, ROOT)}: frm.call {fn} is not a whitelisted controller method")
+
 # hooks references resolve to real functions
 hooks_src = open(os.path.join(PKG, "hooks.py")).read()
 for dotted in set(re.findall(r'"(alphax_grc_suite\.[\w\.]+)"', hooks_src)):
+	if dotted.endswith((".js", ".css")) or "/" in dotted:
+		continue
 	mod, _, fn = dotted.rpartition(".")
 	path = os.path.join(ROOT, *mod.split(".")) + ".py"
 	if not os.path.isfile(path):

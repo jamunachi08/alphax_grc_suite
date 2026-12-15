@@ -1,0 +1,293 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-14 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "source",
+  "check",
+  "check_run",
+  "evidence_rule",
+  "analytic",
+  "col1",
+  "status",
+  "severity",
+  "raised_on",
+  "auditable_entity",
+  "control",
+  "sec_inv",
+  "transactions",
+  "investigation_notes",
+  "classification",
+  "existing_finding",
+  "ai_triage",
+  "sec_dec",
+  "decision",
+  "linked_finding",
+  "col2",
+  "decided_by",
+  "decided_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "Automated Check\nEvidence Rule\nData Analytic\nKRI\nManual",
+   "default": "Automated Check",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "check",
+   "fieldtype": "Link",
+   "label": "Check",
+   "options": "GRC Check"
+  },
+  {
+   "fieldname": "check_run",
+   "fieldtype": "Link",
+   "label": "Check Run",
+   "options": "GRC Check Run"
+  },
+  {
+   "fieldname": "evidence_rule",
+   "fieldtype": "Link",
+   "label": "Evidence Rule",
+   "options": "GRC Evidence Rule"
+  },
+  {
+   "fieldname": "analytic",
+   "fieldtype": "Link",
+   "label": "Analytic",
+   "options": "GRC Audit Analytic"
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "New\nInvestigating\nClosed",
+   "default": "New",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "severity",
+   "fieldtype": "Select",
+   "label": "Severity",
+   "options": "Critical\nHigh\nMedium\nLow",
+   "default": "Medium",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "raised_on",
+   "fieldtype": "Datetime",
+   "label": "Raised On",
+   "default": "now"
+  },
+  {
+   "fieldname": "auditable_entity",
+   "fieldtype": "Link",
+   "label": "Auditable Entity",
+   "options": "GRC Auditable Entity"
+  },
+  {
+   "fieldname": "control",
+   "fieldtype": "Link",
+   "label": "Control",
+   "options": "GRC Control"
+  },
+  {
+   "fieldname": "sec_inv",
+   "fieldtype": "Section Break",
+   "label": "Investigation"
+  },
+  {
+   "fieldname": "transactions",
+   "fieldtype": "Code",
+   "label": "Underlying Records",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "investigation_notes",
+   "fieldtype": "Text",
+   "label": "Investigation Notes"
+  },
+  {
+   "fieldname": "classification",
+   "fieldtype": "Select",
+   "label": "Classification",
+   "options": "Not Classified\nFalse Positive\nKnown Issue Recurrence\nNew Issue",
+   "default": "Not Classified",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "existing_finding",
+   "fieldtype": "Link",
+   "label": "Recurrence Of Finding",
+   "options": "GRC Finding"
+  },
+  {
+   "fieldname": "ai_triage",
+   "fieldtype": "Small Text",
+   "label": "AI Triage (draft)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_dec",
+   "fieldtype": "Section Break",
+   "label": "Decision"
+  },
+  {
+   "fieldname": "decision",
+   "fieldtype": "Select",
+   "label": "Decision",
+   "options": "\nNo Action\nRaise Draft Observation\nFeed Risk Assessment\nAdd to Audit Plan",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "linked_finding",
+   "fieldtype": "Link",
+   "label": "Linked Finding",
+   "options": "GRC Finding",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "decided_by",
+   "fieldtype": "Link",
+   "label": "Decided By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decided_on",
+   "fieldtype": "Datetime",
+   "label": "Decided On",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Internal Audit",
+ "name": "GRC Monitoring Alert",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Chief Audit Executive",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Audit Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:ALR-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "description": "Failed checks between audits become alerts that are investigated and classified, not just raised."
+}

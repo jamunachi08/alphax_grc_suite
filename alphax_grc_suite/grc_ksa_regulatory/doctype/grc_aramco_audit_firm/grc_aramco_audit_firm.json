@@ -1,0 +1,200 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:firm_code",
+ "creation": "2026-04-25 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "firm_code",
+  "firm_name",
+  "firm_name_ar",
+  "column_break_1",
+  "accreditation_status",
+  "country",
+  "is_active",
+  "contact_section",
+  "primary_contact",
+  "contact_email",
+  "contact_phone",
+  "website",
+  "details_section",
+  "accreditation_number",
+  "accreditation_date",
+  "accreditation_expiry",
+  "service_classes_covered",
+  "internal_section",
+  "internal_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "firm_code",
+   "fieldtype": "Data",
+   "label": "Firm Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "Short code, e.g. ACCFIRM-01"
+  },
+  {
+   "fieldname": "firm_name",
+   "fieldtype": "Data",
+   "label": "Firm Name",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "firm_name_ar",
+   "fieldtype": "Data",
+   "label": "Firm Name (Arabic)"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "accreditation_status",
+   "fieldtype": "Select",
+   "label": "Accreditation Status",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "options": "Accredited\nProvisionally Accredited\nUnder Review\nSuspended\nUnverified",
+   "default": "Unverified",
+   "description": "VERIFY status with Aramco SCM before engaging"
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Select",
+   "label": "Country",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "options": "Saudi Arabia\nUAE\nBahrain\nKuwait\nQatar\nOman\nEgypt\nJordan\nGlobal\nOther"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "contact_section",
+   "fieldtype": "Section Break",
+   "label": "Contact"
+  },
+  {
+   "fieldname": "primary_contact",
+   "fieldtype": "Data",
+   "label": "Primary Contact"
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "options": "Email",
+   "label": "Contact Email"
+  },
+  {
+   "fieldname": "contact_phone",
+   "fieldtype": "Data",
+   "label": "Contact Phone"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "options": "URL",
+   "label": "Website"
+  },
+  {
+   "fieldname": "details_section",
+   "fieldtype": "Section Break",
+   "label": "Accreditation Detail",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "accreditation_number",
+   "fieldtype": "Data",
+   "label": "Aramco Accreditation Number"
+  },
+  {
+   "fieldname": "accreditation_date",
+   "fieldtype": "Date",
+   "label": "Accreditation Date"
+  },
+  {
+   "fieldname": "accreditation_expiry",
+   "fieldtype": "Date",
+   "label": "Accreditation Expiry"
+  },
+  {
+   "fieldname": "service_classes_covered",
+   "fieldtype": "Small Text",
+   "label": "Service Classes Covered",
+   "description": "Which CCC service classes this firm is accredited to audit"
+  },
+  {
+   "fieldname": "internal_section",
+   "fieldtype": "Section Break",
+   "label": "Internal",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "internal_notes",
+   "fieldtype": "Text",
+   "label": "Internal Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-04-25 00:00:00",
+ "modified_by": "Administrator",
+ "module": "GRC KSA Regulatory",
+ "name": "GRC Aramco Audit Firm",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Control Owner",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "firm_name",
+ "sort_order": "ASC",
+ "title_field": "firm_name",
+ "track_changes": 1
+}

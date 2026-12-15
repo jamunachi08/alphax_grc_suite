@@ -1,0 +1,198 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-14 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "metric_name",
+  "metric_name_ar",
+  "pillar",
+  "topic",
+  "col1",
+  "unit",
+  "direction",
+  "target",
+  "metric_owner",
+  "reference",
+  "sec_r",
+  "readings",
+  "sec_s",
+  "latest_value",
+  "latest_period",
+  "col2",
+  "status"
+ ],
+ "fields": [
+  {
+   "fieldname": "metric_name",
+   "fieldtype": "Data",
+   "label": "Metric Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "metric_name_ar",
+   "fieldtype": "Data",
+   "label": "Metric Name (Arabic)"
+  },
+  {
+   "fieldname": "pillar",
+   "fieldtype": "Select",
+   "label": "Pillar",
+   "options": "Environmental\nSocial\nGovernance",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "topic",
+   "fieldtype": "Data",
+   "label": "Topic",
+   "description": "e.g. GHG emissions, Saudization, Board independence"
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "unit",
+   "fieldtype": "Data",
+   "label": "Unit"
+  },
+  {
+   "fieldname": "direction",
+   "fieldtype": "Select",
+   "label": "Direction",
+   "options": "Lower is Better\nHigher is Better",
+   "default": "Higher is Better"
+  },
+  {
+   "fieldname": "target",
+   "fieldtype": "Float",
+   "label": "Target"
+  },
+  {
+   "fieldname": "metric_owner",
+   "fieldtype": "Link",
+   "label": "Metric Owner",
+   "options": "User"
+  },
+  {
+   "fieldname": "reference",
+   "fieldtype": "Data",
+   "label": "Disclosure Reference",
+   "description": "e.g. Tadawul ESG Disclosure Guidelines, GRI 305-1"
+  },
+  {
+   "fieldname": "sec_r",
+   "fieldtype": "Section Break",
+   "label": "Readings"
+  },
+  {
+   "fieldname": "readings",
+   "fieldtype": "Table",
+   "label": "Readings",
+   "options": "GRC ESG Reading"
+  },
+  {
+   "fieldname": "sec_s",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "latest_value",
+   "fieldtype": "Float",
+   "label": "Latest Value",
+   "read_only": 1
+  },
+  {
+   "fieldname": "latest_period",
+   "fieldtype": "Data",
+   "label": "Latest Period",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "No Data\nOn Track\nOff Track",
+   "default": "No Data",
+   "read_only": 1,
+   "in_list_view": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Governance",
+ "name": "GRC ESG Metric",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:metric_name",
+ "naming_rule": "By fieldname",
+ "title_field": "metric_name",
+ "show_title_field_in_link": 1
+}

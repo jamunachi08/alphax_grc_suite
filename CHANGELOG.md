@@ -1,5 +1,57 @@
 # Changelog
 
+## 2.1.0 - 2026-12-14
+
+Closes the remaining gaps found in a review of comparable GRC platforms. 191 DocTypes.
+
+- **Regulatory change management**: register of new regulations, amendments and circulars (regulator, effective date, days to go), impacts on frameworks, controls, policies and processes, one-click actions into the tracker, cannot be marked implemented while actions are open; AI impact assessment against your own controls and policies
+- **Business continuity invocation**: log a live BCP invocation against its plan and triggering incident, timeline entries, stand-down with lessons learned, achieved RTO compared with the BIA target
+- **Incident reporting for everyone**: `/report-incident` web form for any signed-in user; incidents can be routed to internal audit and assigned to an auditor; closing a routed incident needs a resolution report validated by an auditor independent of the lead and reporter
+- **Audit budget and resources**: hourly cost per team member, engagement budget, audit expenses with receipts and manager approval, labour plus expense cost, budget-used %, over-budget flag and CAE alert; plan-level annual budget and committed cost; Audit Resource Utilisation report (planned vs actual hours, utilisation against capacity, labour cost)
+- **Audit analytics**: outlier detection (IQR fences), aging analysis (buckets, items over 90 days), summary statistics (mean, median, standard deviation, P95, 3-sigma exceptions); analytics run daily/weekly/monthly and raise monitoring alerts above a threshold
+- **Predictive KRIs**: KRI Forecast report projects each indicator forward from its recent readings and flags indicators that are green today but trending into amber or red
+- **ESG metrics**: environmental, social and governance indicators with targets, direction, periodic readings with evidence and verification, on/off-track status
+- **Meetings**: board, risk, compliance and management committee meeting types alongside the audit committee
+- **Frameworks**: COSO Internal Control 2013 (17 principles), ISO 31000:2018, ISO 37301:2021, PCI DSS 4.0, EU DORA, SOX/ICFR IT general controls and UAE Information Assurance Standards (references with AlphaX summaries)
+- Tests: 30 new checks (`alphax_grc_suite.tests.v21_flow.run`); Suite 177/177 and internal audit 54/54 still pass
+
+## 2.0.0 - 2026-12-14 - Master app
+
+One app instead of six. AlphaX GRC Suite 2.0 absorbs AlphaX GRC 2.11, GRC Pathway 0.3, AlphaX GRC Maturity 1.1.2 and AlphaX GRC AI 0.1, and adds a complete internal audit lifecycle. 184 DocTypes in 15 modules (76 in 1.5).
+
+**Internal audit (new module, 28 DocTypes)**
+- **Audit universe** (tree): auditable entities with weighted risk factors (8 seeded), evidence citation and confidence per rating, data gaps flagged instead of guessed, control-reliance adjustment to residual, rating approval, assurance map (first/second line, external audit, regulator, certification), linked risks and controls, rotation by residual rating with next-due date, history of engagements, findings, alerts and self-assessments. Trigger events (new critical/high finding, monitoring alert) flag the entity for re-rating
+- **Risk-based planning**: annual or multi-year rolling plans generated from the universe (rating threshold, overdue/never-audited rotation, repeat findings, trigger events) with a written rationale per item, quarter allocation against available days, utilisation and high-risk coverage gaps; CAE approval and committee link; once approved, every add/remove needs a change record (trigger, reason, significance) and bumps the plan version; ad hoc / emerging-risk audits in one step; engagements created straight from a plan row
+- **Engagement set-up and launch checkpoint**: objectives, scope, criteria, out-of-scope, engagement risk assessment, team with roles, hours and independence confirmation, milestones, scoping memo and engagement letter; launch is blocked until every item is met and the CAE approves; work programme and first evidence requests built from the entity's controls; procedures assigned to auditors on launch
+- **Fieldwork**: work-programme procedures (walkthrough, design review, operating effectiveness, substantive, analytics...) with statistical sample sizes (attribute and monetary-unit, Poisson; finite population correction) and the 1.x frequency-based sizes; workpapers generated from procedures with completeness QA, evidence and tickmarks, review notes (raise, respond, clear), sign-off by someone other than the preparer, and a lock after sign-off (manager reopen with reason); interviews; full-population data analytics over any ERPNext DocType (exception filters, duplicates, weekend/holiday postings, round amounts, Benford first-digit with MAD conformity) using the user's own permissions and field-checked JSON filters
+- **Reporting**: audit reports with findings pulled from the engagement, severity counts, management responses and owners, overall conclusion; manager review, CAE approval and issue; issue requires an action plan or recorded risk acceptance per finding, moves findings to Action Planned and the engagement to Follow-up, and escalates accepted high/critical risk to the CAE and committee (GIAS 11.5); bilingual report, engagement letter and committee pack print formats
+- **Follow-up**: audit-finding actions close only on evidence reviewed as Sufficient, verified by someone other than the owner; due-date extensions need a reason and are counted; closure recommendation (close/reject/extend) recorded
+- **Continuous monitoring**: failed automated checks become monitoring alerts with the underlying records; investigation, classification (false positive / known-issue recurrence / new issue), decision, draft observation or re-rating in one click
+- **Self-assessments and surveys**: control/risk self-assessment campaigns on the questionnaire library, participants per entity, consent declaration, weighted scoring, score fed to the entity
+- **Quality assurance (GIAS 2024)**: the 52 standards seeded (paraphrased summaries); engagement reviews run 15 automated tests (letter, risk assessment, objectives/scope, criteria, resources, work programme, independence, documentation, supervision, finding attributes, actions, conclusion, final communication, action monitoring, risk acceptance); periodic self-assessment rolls engagement results up; conformance score, CAE-approved statement
+- **Audit committee**: pack built from live data (plan progress, reports issued, open/overdue issues, themes, monitoring, oversight items due), change since the last meeting, anticipated questions, CAE approval before anything reaches the committee, decisions turned into tracked actions; GIAS Domain III board-oversight items (charter, independence, plan and budget, resources, CAE evaluation, QAIP, external assessment every 5 years, private session) with due dates
+- **Reports**: Audit Universe Coverage, Finding Themes, Action Closure Rate (by department, on time, verified), GIAS Conformance, Document Archive (every file on any GRC record, searchable)
+- 4 new roles: Chief Audit Executive, Audit Manager, Audit QA Reviewer, Audit Committee Member
+
+**AI assistant (new module GRC AI Assist)**
+- Provider-agnostic gateway over plain HTTPS: OpenAI-compatible (OpenAI, Gemini OpenAI endpoint, Ollama, vLLM, LiteLLM), Anthropic and Azure OpenAI; per-provider data-classification ceiling and hosting region; routes by skill, agent, client or classification (e.g. Confidential work to an in-Kingdom model); cost tracking
+- 25 editable skills covering planning, risk rating, engagement set-up, scoping memo, engagement letter, evidence requests, control design review, test steps, plain-language-to-filters, workpaper QA, observation drafting, interview questions, report drafting, editorial QA, Arabic translation, thematic analysis, closure review, alert triage, committee narrative and questions, conformance statement, policy, risk and email drafts
+- Every call is logged (prompt, response, tokens, duration, cost); outputs are drafts that the auditor applies, edits or rejects, and that decision is recorded. The 1.x single AI endpoint in GRC Settings keeps working as a fallback
+
+**Carried over from AlphaX GRC 2.11 / GRC Pathway** (re-pointed to the Suite's risk, finding, action, control and policy model; duplicates dropped)
+- Consulting delivery: client profiles, consulting engagements with phase templates (31 phases for NCA, Aramco CCC, PDPL, GDPR), decision log, project plans with KSA working-week scheduling, plan templates, implementation tasks, timesheets, team, KPIs (11 CISO KPIs), board reports, report definitions, questionnaire library (9 templates)
+- KSA regulatory packs: Aramco SACS-002 (CCC engagements, certificates, control assessments, incident notifications, third-party profiles), SAMA CSF (36 sub-domains, 108 deliverables, assessments, waivers), NCA ECC documents (28), tool mappings, review calendar, NCA policy/standard/procedure/form template libraries (79)
+- Automation: evidence rules with hash-chained evaluations, global policy library (83 policies, adopt in one step), ISMS document register (40), problem records, detection coverage, technology controls
+- An optional `client` link on risks, findings, actions, assessments, policies, evidence, engagements, plans, incidents and third parties for consulting mode
+
+**AlphaX GRC Maturity** moved in whole: question bank with profile-based resolution, weightage profiles, white-label themes and brands, respondent portal (/grc-register, /grc-assessment), report email
+
+**Other changes**
+- AlphaX Trust is now optional: the Suite installs without it and feeds its Trust Center when present; Trust sidebar links are hidden and the 1.4 trust migration is skipped where it is absent
+- Fixed while porting (these failed silently in AlphaX GRC 2.11): NCA template URLs longer than 140 characters, PDPL phase templates, CISO KPI types and domains, checklist teams
+- Upgrade patch back-fills engagement links on audit findings, plan item status and original due dates
+- Tests: Suite 177 end-to-end checks + 54 internal-audit lifecycle checks (`alphax_grc_suite.tests.ia_flow.run`) on ERPNext 15
+
 ## 1.5.0 — 2026-11-30
 
 Risk lifecycle, two more frameworks and a policy pack. 6 new DocTypes (76 in the Suite), 1 new report, 1 upgrade patch.

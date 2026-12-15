@@ -6,6 +6,7 @@
  "engine": "InnoDB",
  "field_order": [
   "title",
+  "client",
   "reference_doctype",
   "reference_name",
   "action_type",
@@ -23,7 +24,15 @@
   "verified_by",
   "closed_on",
   "escalation_level",
-  "escalated_on"
+  "escalated_on",
+  "sec_ia_closure",
+  "closure_evidence_review",
+  "closure_recommendation",
+  "recommendation_reason",
+  "col_ia_closure",
+  "original_due_date",
+  "extension_count",
+  "extension_reason"
  ],
  "fields": [
   {
@@ -34,6 +43,14 @@
    "in_list_view": 1,
    "bold": 1,
    "in_global_search": 1
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "GRC Client Profile",
+   "in_standard_filter": 1,
+   "description": "Optional. Used when the GRC team serves several client organisations (consulting mode)."
   },
   {
    "fieldname": "reference_doctype",
@@ -148,11 +165,55 @@
    "fieldtype": "Date",
    "label": "Last Escalated",
    "read_only": 1
+  },
+  {
+   "fieldname": "sec_ia_closure",
+   "fieldtype": "Section Break",
+   "label": "Closure Verification"
+  },
+  {
+   "fieldname": "closure_evidence_review",
+   "fieldtype": "Select",
+   "label": "Closure Evidence Review",
+   "options": "Not Reviewed\nSufficient\nInsufficient",
+   "default": "Not Reviewed"
+  },
+  {
+   "fieldname": "closure_recommendation",
+   "fieldtype": "Select",
+   "label": "Closure Recommendation",
+   "options": "\nClose\nReject\nExtend"
+  },
+  {
+   "fieldname": "recommendation_reason",
+   "fieldtype": "Small Text",
+   "label": "Recommendation Reason"
+  },
+  {
+   "fieldname": "col_ia_closure",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "original_due_date",
+   "fieldtype": "Date",
+   "label": "Original Due Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "extension_count",
+   "fieldtype": "Int",
+   "label": "Extension Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "extension_reason",
+   "fieldtype": "Small Text",
+   "label": "Extension Reason"
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-30 15:00:00.000000",
+ "modified": "2026-12-14 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Audit",
  "name": "GRC Action",

@@ -7,3 +7,9 @@ GRC Audit
 GRC Privacy
 GRC Third Party
 GRC AI Governance
+GRC Consulting
+GRC KSA Regulatory
+GRC Automation
+GRC Maturity
+GRC AI Assist
+GRC Internal Audit

@@ -1,0 +1,212 @@
+{
+ "framework": {
+  "framework_code": "SOX-ITGC",
+  "title": "SOX / ICFR IT General Controls",
+  "title_ar": "ضوابط تقنية المعلومات العامة للتقارير المالية",
+  "version": "Practice",
+  "issuer": "AlphaX practice set (aligned to PCAOB AS 2201 and COSO)",
+  "jurisdiction": "International",
+  "applies_to": "Internal control over financial reporting for listed companies and groups adopting ICFR (e.g. CMA-listed).",
+  "source_note": "AlphaX practice catalogue of commonly tested ITGCs."
+ },
+ "requirements": [
+  {
+   "ref": "AM",
+   "title": "Access to programs and data",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "AM-1",
+   "title": "User provisioning approved",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "AM",
+   "description": "New and changed access is approved by the owner.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "AM-2",
+   "title": "Timely de-provisioning",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "AM",
+   "description": "Leavers' access removed promptly.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "AM-3",
+   "title": "Periodic access review",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "AM",
+   "description": "Access to financial systems reviewed at least quarterly.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "AM-4",
+   "title": "Privileged access restricted",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "AM",
+   "description": "Admin access limited and monitored.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "AM-5",
+   "title": "Segregation of duties",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "AM",
+   "description": "Conflicting duties in financial processes are prevented or monitored.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "AM-6",
+   "title": "Authentication settings",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "AM",
+   "description": "Password and MFA settings meet policy.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "CM",
+   "title": "Program changes",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "CM-1",
+   "title": "Changes authorised",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "CM",
+   "description": "Changes are requested and approved.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "CM-2",
+   "title": "Changes tested",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "CM",
+   "description": "Changes tested and user-accepted before release.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "CM-3",
+   "title": "Segregated migration",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "CM",
+   "description": "Developers cannot move their own changes to production.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "CM-4",
+   "title": "Emergency changes",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "CM",
+   "description": "Emergency changes are reviewed after the fact.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "PD",
+   "title": "Program development",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "PD-1",
+   "title": "System implementation controls",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "PD",
+   "description": "Data migration and go-live are controlled and reconciled.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "CO",
+   "title": "Computer operations",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "CO-1",
+   "title": "Job scheduling",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "CO",
+   "description": "Batch jobs monitored and failures resolved.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "CO-2",
+   "title": "Backup and recovery",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "CO",
+   "description": "Backups performed and restores tested.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "CO-3",
+   "title": "Interface monitoring",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "CO",
+   "description": "Interfaces into the GL are complete and accurate.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  }
+ ]
+}

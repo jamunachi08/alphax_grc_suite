@@ -6,6 +6,16 @@
  "engine": "InnoDB",
  "field_order": [
   "auditable_area",
+  "auditable_entity",
+  "plan_year_item",
+  "audit_type",
+  "lead_auditor",
+  "planned_start",
+  "planned_end",
+  "priority_score",
+  "item_status",
+  "is_ad_hoc",
+  "rationale",
   "framework",
   "quarter",
   "risk_rating",
@@ -19,6 +29,67 @@
    "label": "Auditable Area",
    "reqd": 1,
    "in_list_view": 1
+  },
+  {
+   "fieldname": "auditable_entity",
+   "fieldtype": "Link",
+   "label": "Auditable Entity",
+   "options": "GRC Auditable Entity",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "plan_year_item",
+   "fieldtype": "Int",
+   "label": "Year"
+  },
+  {
+   "fieldname": "audit_type",
+   "fieldtype": "Select",
+   "label": "Audit Type",
+   "options": "Assurance\nAdvisory\nCompliance\nIT Audit\nFollow-up\nInvestigation",
+   "default": "Assurance"
+  },
+  {
+   "fieldname": "lead_auditor",
+   "fieldtype": "Link",
+   "label": "Lead Auditor",
+   "options": "User"
+  },
+  {
+   "fieldname": "planned_start",
+   "fieldtype": "Date",
+   "label": "Planned Start"
+  },
+  {
+   "fieldname": "planned_end",
+   "fieldtype": "Date",
+   "label": "Planned End"
+  },
+  {
+   "fieldname": "priority_score",
+   "fieldtype": "Float",
+   "label": "Priority Score",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Planned\nIn Progress\nCompleted\nDeferred\nCancelled",
+   "default": "Planned",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "is_ad_hoc",
+   "fieldtype": "Check",
+   "label": "Ad Hoc / Emerging Risk"
+  },
+  {
+   "fieldname": "rationale",
+   "fieldtype": "Small Text",
+   "label": "Rationale"
   },
   {
    "fieldname": "framework",
@@ -59,7 +130,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-30 15:00:00.000000",
+ "modified": "2026-12-14 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Audit",
  "name": "GRC Audit Plan Item",

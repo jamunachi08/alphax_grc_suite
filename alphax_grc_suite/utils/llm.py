@@ -1,23 +1,14 @@
-"""Provider-agnostic chat completion (any OpenAI-compatible endpoint configured in GRC Settings)."""
-
-import frappe
-from frappe.utils import cint
+"""Provider-agnostic chat completion. Kept for existing callers; delegates to the AI gateway (GRC AI Provider),
+falling back to the single endpoint in GRC Settings when no provider record exists."""
 
 
 def enabled():
-	s = frappe.get_cached_doc("GRC Settings")
-	return bool(cint(s.ai_review_enabled) and s.ai_base_url and s.ai_model)
+	from alphax_grc_suite.ai import gateway
+
+	return gateway.is_enabled()
 
 
 def chat(messages, json_mode=True, timeout=90):
-	import requests
+	from alphax_grc_suite.ai import gateway
 
-	s = frappe.get_cached_doc("GRC Settings")
-	key = s.get_password("ai_api_key", raise_exception=False)
-	body = {"model": s.ai_model, "messages": messages, "temperature": 0}
-	if json_mode:
-		body["response_format"] = {"type": "json_object"}
-	resp = requests.post((s.ai_base_url or "").rstrip("/") + "/chat/completions", timeout=timeout,
-		headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"}, json=body)
-	resp.raise_for_status()
-	return resp.json()["choices"][0]["message"]["content"]
+	return gateway.chat(messages, json_mode=json_mode, timeout=timeout)

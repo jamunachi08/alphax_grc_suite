@@ -1,0 +1,174 @@
+{
+ "actions": [],
+ "autoname": "format:SAMA-DEL-{###}",
+ "creation": "2026-08-16 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sl_no",
+  "deliverable_title",
+  "subdomain",
+  "cb_head",
+  "client",
+  "status",
+  "is_master",
+  "sec_detail",
+  "description",
+  "sec_track",
+  "owner_user",
+  "due_date",
+  "completed_on",
+  "cb_track",
+  "evidence_link",
+  "linked_policy",
+  "linked_task",
+  "notes"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "fieldname": "sl_no",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "SL"
+  },
+  {
+   "columns": 4,
+   "fieldname": "deliverable_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Deliverable",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "subdomain",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Sub-domain",
+   "options": "GRC SAMA Subdomain"
+  },
+  {
+   "fieldname": "cb_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Blank = master register item, not yet adopted for a client",
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Client",
+   "options": "GRC Client Profile",
+   "reqd": 0
+  },
+  {
+   "columns": 1,
+   "default": "Not Started",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Not Started\nIn Progress\nDrafted\nApproved\nEvidence Filed\nNot Applicable"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_master",
+   "fieldtype": "Check",
+   "label": "Master Register Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_detail",
+   "fieldtype": "Section Break",
+   "label": "Detail"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "sec_track",
+   "fieldtype": "Section Break",
+   "label": "Tracking"
+  },
+  {
+   "fieldname": "owner_user",
+   "fieldtype": "Link",
+   "label": "Owner",
+   "options": "User"
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Due Date"
+  },
+  {
+   "fieldname": "completed_on",
+   "fieldtype": "Date",
+   "label": "Completed On"
+  },
+  {
+   "fieldname": "cb_track",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "evidence_link",
+   "fieldtype": "Data",
+   "label": "Evidence Link"
+  },
+  {
+   "fieldname": "linked_policy",
+   "fieldtype": "Link",
+   "label": "Linked Policy",
+   "options": "GRC Policy"
+  },
+  {
+   "fieldname": "linked_task",
+   "fieldtype": "Link",
+   "label": "Linked Plan",
+   "options": "GRC Project Plan"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-16 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC KSA Regulatory",
+ "name": "GRC SAMA Deliverable",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  }
+ ],
+ "search_fields": "deliverable_title,subdomain,status",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "deliverable_title",
+ "track_changes": 1
+}

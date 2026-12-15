@@ -8,6 +8,8 @@ OLD = ["GRC Trust Center Settings", "GRC Certification", "GRC Trust Document", "
 
 
 def execute():
+	if "alphax_trust" not in frappe.get_installed_apps():
+		return  # 2.0: Trust is optional; keep the 1.3 trust records where AlphaX Trust is not installed
 	for dt in OLD:
 		if frappe.db.exists("DocType", dt):
 			frappe.delete_doc("DocType", dt, force=True, ignore_missing=True)

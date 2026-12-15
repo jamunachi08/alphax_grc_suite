@@ -1,0 +1,155 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-14 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "skill_code",
+  "title",
+  "agent",
+  "enabled",
+  "col1",
+  "output_format",
+  "data_classification",
+  "requires_review",
+  "sec_prompt",
+  "system_prompt",
+  "user_prompt",
+  "output_schema"
+ ],
+ "fields": [
+  {
+   "fieldname": "skill_code",
+   "fieldtype": "Data",
+   "label": "Skill Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "agent",
+   "fieldtype": "Select",
+   "label": "Agent",
+   "options": "Audit Planning\nRisk Assessment\nEngagement Setup\nControl Design and Testing\nWorkpapers and Findings\nReporting\nFollow-up\nContinuous Monitoring\nAudit Committee\nQuality Assurance\nGRC Assistant",
+   "reqd": 1,
+   "default": "GRC Assistant"
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1"
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "output_format",
+   "fieldtype": "Select",
+   "label": "Output Format",
+   "options": "JSON\nText",
+   "default": "JSON"
+  },
+  {
+   "fieldname": "data_classification",
+   "fieldtype": "Select",
+   "label": "Data Classification",
+   "options": "Public\nInternal\nConfidential\nRestricted\nSecret",
+   "default": "Confidential"
+  },
+  {
+   "fieldname": "requires_review",
+   "fieldtype": "Check",
+   "label": "Auditor Must Accept Output",
+   "default": "1",
+   "description": "The output is a draft until a person accepts it. Nothing is written to records without that step."
+  },
+  {
+   "fieldname": "sec_prompt",
+   "fieldtype": "Section Break",
+   "label": "Prompt"
+  },
+  {
+   "fieldname": "system_prompt",
+   "fieldtype": "Code",
+   "label": "System Prompt",
+   "options": "Markdown"
+  },
+  {
+   "fieldname": "user_prompt",
+   "fieldtype": "Code",
+   "label": "User Prompt (Jinja)",
+   "options": "Jinja",
+   "description": "Variables: doc, context, lang, today"
+  },
+  {
+   "fieldname": "output_schema",
+   "fieldtype": "Code",
+   "label": "Expected JSON Keys",
+   "options": "JSON"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC AI Assist",
+ "name": "GRC AI Skill",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:skill_code",
+ "naming_rule": "By fieldname",
+ "title_field": "title",
+ "show_title_field_in_link": 1
+}

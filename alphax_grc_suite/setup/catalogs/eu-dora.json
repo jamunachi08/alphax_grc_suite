@@ -1,0 +1,267 @@
+{
+ "framework": {
+  "framework_code": "EU-DORA",
+  "title": "EU Digital Operational Resilience Act (Regulation (EU) 2022/2554)",
+  "title_ar": "قانون المرونة التشغيلية الرقمية الأوروبي",
+  "version": "2022/2554",
+  "issuer": "European Union",
+  "jurisdiction": "European Union",
+  "applies_to": "Financial entities in the EU and critical ICT third-party providers.",
+  "source_note": "References and titles with AlphaX summaries; the official text is copyright of the issuer and should be read in the source document."
+ },
+ "requirements": [
+  {
+   "ref": "II",
+   "title": "ICT risk management",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "Art.5",
+   "title": "Governance and organisation",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "II",
+   "description": "Management body defines and is accountable for the ICT risk framework.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "Art.6",
+   "title": "ICT risk management framework",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "II",
+   "description": "Documented framework reviewed at least yearly.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "Art.8",
+   "title": "Identification",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "II",
+   "description": "ICT assets, functions and dependencies are identified.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "Art.9",
+   "title": "Protection and prevention",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "II",
+   "description": "Security policies and controls protect ICT systems.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "Art.10",
+   "title": "Detection",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "II",
+   "description": "Anomalous activities are detected promptly.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "Art.11",
+   "title": "Response and recovery",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "II",
+   "description": "ICT business continuity policy and plans.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "Art.12",
+   "title": "Backup and restoration",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "II",
+   "description": "Backup policies and recovery methods.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "Art.13",
+   "title": "Learning and evolving",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "II",
+   "description": "Post-incident reviews and awareness.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "III",
+   "title": "ICT-related incident management",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "Art.17",
+   "title": "Incident management process",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "III",
+   "description": "Detect, manage and notify ICT incidents.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "Art.18",
+   "title": "Classification",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "III",
+   "description": "Incidents classified by criteria such as clients affected and duration.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "Art.19",
+   "title": "Reporting major incidents",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "III",
+   "description": "Major incidents reported to the competent authority within set deadlines.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "IV",
+   "title": "Digital operational resilience testing",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "Art.24",
+   "title": "Testing programme",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "IV",
+   "description": "Risk-based testing programme.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "Art.25",
+   "title": "Testing of ICT tools and systems",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "IV",
+   "description": "Vulnerability assessments, scenario and performance tests.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "Art.26",
+   "title": "Threat-led penetration testing",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "IV",
+   "description": "Advanced testing for designated entities.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "V",
+   "title": "ICT third-party risk",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "Art.28",
+   "title": "General principles",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "V",
+   "description": "Third-party risk strategy and register of information.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "Art.30",
+   "title": "Key contractual provisions",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "V",
+   "description": "Minimum contract terms with ICT providers.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "Art.31",
+   "title": "Critical ICT third-party providers",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "V",
+   "description": "Oversight framework for critical providers.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "VI",
+   "title": "Information sharing",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "Art.45",
+   "title": "Cyber threat information sharing",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "VI",
+   "description": "Arrangements to share threat intelligence.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  }
+ ]
+}

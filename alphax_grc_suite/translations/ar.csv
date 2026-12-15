@@ -415,3 +415,372 @@ Secure Development Standard,معيار التطوير الآمن
 Logging and Monitoring Standard,معيار السجلات والمراقبة
 Cloud Security Policy,سياسة أمن الحوسبة السحابية
 Network Security Standard,معيار أمن الشبكات
+Assessment Report,تقرير التقييم
+Points,النقاط
+answered,تمت الإجابة
+N/A,لا ينطبق
+No KSA license,لا يوجد ترخيص
+Licenses,التراخيص
+KSA licenses,التراخيص في المملكة
+License,الترخيص
+Still valid,ساري
+Expiry date,تاريخ الانتهاء
+Sections,الأقسام
+Section,القسم
+Score,الدرجة
+Level,المستوى
+Answered,المُجاب
+Topics,المحاور
+Topic,المحور
+Improvement roadmap,خارطة التحسين
+Question,السؤال
+Current,الوضع الحالي
+Next target,الهدف التالي
+Answers,الإجابات
+Selected,الإجابة
+Consultant notes,ملاحظات المستشار
+Maturity Interpretation,تفسير مستويات النضج
+Questions answered N/A are left out of the score.,الأسئلة المجاب عنها بـ «لا ينطبق» لا تُحتسب في الدرجة.
+Roll-up,طريقة التجميع
+Pooled Points,تجميع النقاط
+Weighted Section Average,متوسط الأقسام الموزون
+Yes,نعم
+No,لا
+GRC Maturity Assessment,تقييم نضج الحوكمة والمخاطر والالتزام
+Thank you. Your assessment was submitted.,شكرًا لك. تم إرسال تقييمك.
+Our consultants will review your answers and share the report with you.,سيقوم مستشارونا بمراجعة إجاباتك ومشاركة التقرير معك.
+Report ID,رقم التقرير
+Access key,مفتاح الوصول
+Thank you for completing the GRC Maturity Assessment.,شكرًا لإكمالك تقييم نضج الحوكمة والمخاطر والالتزام.
+Your full report is attached. You can also reopen it online:,التقرير الكامل مرفق، ويمكنك أيضًا فتحه عبر الرابط:
+Enter the organization name.,أدخل اسم المنشأة.
+Select the industry type.,اختر نوع النشاط.
+Select the industry sector.,اختر القطاع.
+Name the sector.,حدد اسم القطاع.
+Select the company nationality.,اختر جنسية الشركة.
+"The CR number must be 10 digits, or leave it empty.",يجب أن يتكون رقم السجل التجاري من 10 أرقام، أو اتركه فارغًا.
+"Enter the KSA license type, or tick N/A.",أدخل نوع الترخيص، أو اختر لا ينطبق.
+"Complete each license row (name, valid, expiry date), or remove it.",أكمل كل صف ترخيص (الاسم، السريان، تاريخ الانتهاء) أو احذفه.
+A license with a past expiry date cannot be marked valid: {0}.,لا يمكن اعتبار ترخيص منتهي التاريخ ساريًا: {0}.
+Enter the contact email.,أدخل البريد الإلكتروني.
+"Answer all questions before submitting. {0} left, starting with {1}.",أجب عن جميع الأسئلة قبل الإرسال. متبقٍ {0}، بدءًا من {1}.
+Incomplete,غير مكتمل
+No saved assessment found with that ID.,لم يتم العثور على تقييم بهذا الرقم.
+This assessment has been submitted and can no longer be changed.,تم إرسال هذا التقييم ولا يمكن تعديله.
+The report is not available yet.,التقرير غير متاح بعد.
+This assessment has not been submitted yet.,لم يتم إرسال هذا التقييم بعد.
+Submitted,مُرسل
+Reviewed,تمت المراجعة
+Enter a valid work email.,أدخل بريد عمل صحيحًا.
+Use your work email address. Personal email domains are not accepted.,استخدم بريد العمل. لا تُقبل نطاقات البريد الشخصي.
+This email belongs to a staff account. Sign in at /login instead.,هذا البريد يخص حساب موظف. سجّل الدخول من /login.
+Please wait {0} seconds before requesting another code.,يرجى الانتظار {0} ثانية قبل طلب رمز آخر.
+The code has expired. Request a new one.,انتهت صلاحية الرمز. اطلب رمزًا جديدًا.
+Too many wrong codes. Request a new one.,محاولات خاطئة كثيرة. اطلب رمزًا جديدًا.
+That code is not correct.,الرمز غير صحيح.
+Enter your name.,أدخل اسمك.
+Enter your mobile number.,أدخل رقم الجوال.
+The CR number must be 10 digits.,يجب أن يتكون رقم السجل التجاري من 10 أرقام.
+Please accept the consent statement to continue.,يرجى الموافقة على بيان الموافقة للمتابعة.
+This email is already registered. Use Sign in.,هذا البريد مسجّل مسبقًا. استخدم تسجيل الدخول.
+This registration cannot be used.,لا يمكن استخدام هذا التسجيل.
+Please register or sign in to take the assessment.,يرجى التسجيل أو تسجيل الدخول لإجراء التقييم.
+Your registration is not active yet.,تسجيلك غير نشط بعد.
+Register,تسجيل
+Your registration is approved,تم اعتماد تسجيلك
+Your registration was not approved,لم يتم اعتماد تسجيلك
+Framework Process Maps,خرائط عمليات الأطر
+GRC Process Map,خريطة عمليات الحوكمة والمخاطر والامتثال
+General Process Map,خريطة العمليات العامة
+Lifecycle Wheel,عجلة دورة الحياة
+Command Centre,مركز القيادة
+All frameworks,جميع الأطر
+Open flow,افتح المسار
+Open list,افتح القائمة
+Create new,إنشاء جديد
+steps,خطوات
+decisions,قرارات
+Overviews — the whole process at a glance,نظرة شاملة — العملية كاملة في لمحة
+Framework flows — step-by-step with transactions,مسارات الأطر — خطوة بخطوة مع المعاملات
+The full end-to-end GRC flow across all functions,مسار الحوكمة والمخاطر والامتثال الكامل عبر جميع الوظائف
+Live 8-stage journey per client,رحلة حية من ٨ مراحل لكل عميل
+Firm-wide operational overview,نظرة تشغيلية شاملة للمنشأة
+Open Lifecycle wheel,افتح عجلة دورة الحياة
+Framework maps,خرائط الأطر
+"Follow the arrows top to bottom. On any step: click the name to open the list, or ＋ to create the transaction. Hover ⚠ for the gate that applies. Dashed arrows are loops / alternate paths.",اتبع الأسهم من الأعلى إلى الأسفل. في أي خطوة: انقر على الاسم لفتح القائمة، أو ＋ لإنشاء المعاملة. مرّر على ⚠ لمعرفة الشرط المطبق. الأسهم المتقطعة تمثل حلقات أو مسارات بديلة.
+"Click a name to open the list, ＋ to create. Hover ⚠ for gates. Dashed arrows are loops / alternate paths.",انقر على الاسم لفتح القائمة، و＋ للإنشاء. مرّر على ⚠ لمعرفة الشروط. الأسهم المتقطعة حلقات أو مسارات بديلة.
+Client & Engagement,العميل والارتباط
+Risk & Assessment,المخاطر والتقييم
+"Controls, Policies & Evidence",الضوابط والسياسات والأدلة
+Governance & Reporting,الحوكمة والتقارير
+Scope & Catalog,النطاق والدليل
+Controls & Documents,الضوابط والمستندات
+Assess,التقييم
+Remediate & Review,المعالجة والمراجعة
+Scope,النطاق
+Assess & Score,التقييم والتصنيف
+Deliverables,المخرجات
+Report,التقرير
+Third Party & Engagement,الطرف الثالث والارتباط
+Controls,الضوابط
+Assess & Audit,التقييم والتدقيق
+Certify & Notify,الشهادة والإبلاغ
+Scope & SoA,النطاق وبيان قابلية التطبيق
+Audit,التدقيق
+Certify,الشهادة
+Analyse,التحليل
+Plan & Control,التخطيط والضبط
+Exercise,التمرين
+Review,المراجعة
+Profile,الملف التعريفي
+Implement,التنفيذ
+Records,السجلات
+Controls & DPIA,الضوابط وتقييم الأثر
+Rights & Incidents,الحقوق والحوادث
+Catalog,الدليل
+Programme,البرنامج
+Scope Items,عناصر النطاق
+Test,الاختبار
+Start,البداية
+Continuous cycle,دورة مستمرة
+Maintained,قيد الاستمرارية
+Certified,معتمد
+Certified ISMS,نظام أمن معلومات معتمد
+Resilient,جاهزية واستمرارية
+At target,عند المستوى المستهدف
+Compliant,ممتثل
+Governed,محوكم
+Concluded,مُنجز
+Client Profile,ملف العميل
+Engagement,الارتباط
+Project Plan,خطة المشروع
+Asset Inventory,سجل الأصول
+Risk Register,سجل المخاطر
+Risk Treatment,معالجة المخاطر
+Assessments & Gap Analysis,التقييمات وتحليل الفجوات
+Controls & Policies,الضوابط والسياسات
+Evidence Collection,جمع الأدلة
+Audit Plan,خطة التدقيق
+Audit Execution,تنفيذ التدقيق
+Audit Findings,ملاحظات التدقيق
+Remediation,المعالجة
+Exceptions & Acceptance,الاستثناءات والقبول
+KPIs & KRIs,مؤشرات الأداء والمخاطر الرئيسية
+Board & Regulator Reporting,تقارير مجلس الإدارة والجهات الرقابية
+Periodic Review,المراجعة الدورية
+Engagement & Scope,الارتباط والنطاق
+ECC Catalog Baseline,الأساس المرجعي لدليل الضوابط الأساسية
+Implement ECC Controls,تنفيذ الضوابط الأساسية للأمن السيبراني
+Policies & Templates,السياسات والنماذج
+Control Documents & Evidence,مستندات الضوابط والأدلة
+Tool Mapping,ربط الأدوات
+Compliance Assessment,تقييم الامتثال
+SAMA Assessment,تقييم البنك المركزي السعودي
+Waivers,الإعفاءات
+Deliverables Pack,حزمة المخرجات
+Board & Regulator Report,تقرير المجلس والجهة الرقابية
+Third-Party Profile,ملف الطرف الثالث
+CCC Engagement,ارتباط شهادة الامتثال للأمن السيبراني
+SACS-002 Controls,ضوابط SACS-002
+Control Assessment,تقييم الضوابط
+Authorized Audit Firm,مكتب تدقيق معتمد
+Certificate,الشهادة
+Incident Notification,الإبلاغ عن الحوادث
+Engagement & ISMS Scope,الارتباط ونطاق نظام أمن المعلومات
+ISMS Documents & Policies,مستندات وسياسات نظام أمن المعلومات
+Evidence,الأدلة
+Internal Audit,التدقيق الداخلي
+Corrective Actions,الإجراءات التصحيحية
+Certification Readiness,الجاهزية للاعتماد
+Business Impact Analysis,تحليل الأثر على الأعمال
+Continuity Risks,مخاطر الاستمرارية
+BC Controls,ضوابط استمرارية الأعمال
+DR / BC Plans,خطط التعافي والاستمرارية
+Exercise & Test,التمرين والاختبار
+Improve Plans,تحسين الخطط
+Management Review,مراجعة الإدارة
+Catalog & Target Profile,الدليل والملف المستهدف
+Implement Controls,تنفيذ الضوابط
+Detection Coverage,تغطية الاكتشاف
+Assessment,التقييم
+Close Gaps,سد الفجوات
+KPIs & Report,مؤشرات الأداء والتقرير
+Processing Activities (RoPA),أنشطة المعالجة (سجل أنشطة المعالجة)
+Privacy Controls,ضوابط الخصوصية
+DPIA,تقييم أثر حماية البيانات
+Mitigation,التخفيف
+Data Subject Requests,طلبات أصحاب البيانات
+Breaches & Problems,الاختراقات والمشكلات
+Review & Report,المراجعة والتقرير
+AI Controls Catalog,دليل ضوابط الذكاء الاصطناعي
+Implement AI Controls,تنفيذ ضوابط الذكاء الاصطناعي
+IT Audit Program,برنامج تدقيق تقنية المعلومات
+ITGC Scope Items,عناصر نطاق الضوابط العامة لتقنية المعلومات
+Control Testing,اختبار الضوابط
+Findings & Remediation,الملاحظات والمعالجة
+Above risk\nappetite?,أعلى من\nمستوى قبول المخاطر؟
+"Control effective,\nevidence sufficient?",الضابط فعّال\nوالأدلة كافية؟
+Open\nfindings?,ملاحظات\nمفتوحة؟
+Compliant?,ممتثل؟
+Below target\nmaturity?,أقل من مستوى\nالنضج المستهدف؟
+All controls\npass?,هل اجتازت\nجميع الضوابط؟
+Nonconformities?,حالات عدم مطابقة؟
+RTO / RPO\nmet?,هل تحققت أهداف\nزمن ونقطة التعافي؟
+Target profile\nmet?,هل تحقق الملف\nالمستهدف؟
+High residual\nrisk?,خطر متبقٍ\nمرتفع؟
+Gaps?,فجوات؟
+Deficiencies?,أوجه قصور؟
+Yes — treat,نعم — عالج
+No — monitor,لا — راقب
+No — gaps,لا — توجد فجوات
+Yes — uplift,نعم — ارفع المستوى
+No — at target,لا — عند المستوى المستهدف
+cannot comply,يتعذر الامتثال
+cannot remediate,يتعذر المعالجة
+re-score,إعادة التقييم
+re-test,إعادة الاختبار
+re-test evidence,إعادة اختبار الأدلة
+re-implement,إعادة التنفيذ
+uplift,رفع المستوى
+periodic,دوري
+in parallel,بالتوازي
+ongoing,مستمر
+annual cycle,دورة سنوية
+review reopens register,المراجعة تعيد فتح السجل
+keep RoPA current,حافظ على تحديث سجل أنشطة المعالجة
+strengthen,تعزيز
+No — strengthen,لا — عزّز الضوابط
+correct & re-audit,صحّح وأعد التدقيق
+update & re-test,حدّث وأعد الاختبار
+map tools,اربط الأدوات
+if incident,عند وقوع حادثة
+after completion,بعد الإنجاز
+Submit for Approval,إرسال للاعتماد
+Return to Draft,إعادة إلى المسودة
+Mark Expired,وضع علامة منتهي
+Revoke,إلغاء
+Resubmit for Approval,إعادة الإرسال للاعتماد
+Submit for CISO Approval,إرسال لاعتماد رئيس أمن المعلومات
+CISO Approve,اعتماد رئيس أمن المعلومات
+Committee Approve,اعتماد اللجنة
+Record SAMA Approval,تسجيل موافقة البنك المركزي
+Record SAMA Rejection,تسجيل رفض البنك المركزي
+Withdraw,سحب
+Request Revision,طلب تعديل
+Resubmit,إعادة الإرسال
+Pending Approval,بانتظار الاعتماد
+Accepted,مقبول
+Revoked,ملغى
+CISO Approval,اعتماد رئيس أمن المعلومات
+Committee Approval,اعتماد اللجنة
+Submitted to SAMA,مقدَّم إلى البنك المركزي
+Withdrawn,مسحوب
+In Review,قيد المراجعة
+Needs Revision,يتطلب تعديلاً
+NCA ECC-2:2024,الضوابط الأساسية للأمن السيبراني ECC-2:2024
+Saudi Essential Cybersecurity Controls,الضوابط الأساسية للأمن السيبراني السعودية
+SAMA CSF,إطار الأمن السيبراني للبنك المركزي السعودي
+Saudi Central Bank Cybersecurity Framework,إطار الأمن السيبراني للبنك المركزي السعودي
+Aramco CCC (SACS-002),شهادة الامتثال للأمن السيبراني لأرامكو (SACS-002)
+Third-party cybersecurity certification,شهادة الأمن السيبراني للأطراف الثالثة
+ISO/IEC 27001,آيزو/آي إي سي 27001
+Information Security Management System,نظام إدارة أمن المعلومات
+ISO 22301 BCMS,نظام إدارة استمرارية الأعمال آيزو 22301
+Business continuity management,إدارة استمرارية الأعمال
+NIST CSF 2.0,إطار نيست للأمن السيبراني 2.0
+Cybersecurity framework profile,ملف إطار الأمن السيبراني
+PDPL & GDPR,نظام حماية البيانات الشخصية واللائحة الأوروبية
+KSA and EU privacy compliance,الامتثال للخصوصية في السعودية والاتحاد الأوروبي
+ISO/IEC 42001,آيزو/آي إي سي 42001
+AI management system,نظام إدارة الذكاء الاصطناعي
+ITGC Programme,برنامج الضوابط العامة لتقنية المعلومات
+IT general controls audit,تدقيق الضوابط العامة لتقنية المعلومات
+GRC Data Subject Request is deprecated. Please use GRC DSAR Request instead - it tracks identity verification and statutory due dates.,تم إيقاف مستند طلب صاحب البيانات القديم. يرجى استخدام «طلب DSAR» بدلاً منه — فهو يتتبع التحقق من الهوية والمواعيد النظامية.
+Audit Universe,عالم التدقيق
+Auditable Entity,الجهة الخاضعة للتدقيق
+GRC Auditable Entity,الجهة الخاضعة للتدقيق
+Audit Plans,خطط التدقيق
+Engagements,مهام التدقيق
+Work Programme,برنامج العمل
+Workpapers,أوراق العمل
+GRC Audit Workpaper,ورقة عمل التدقيق
+GRC Audit Procedure,إجراء التدقيق
+Interviews,المقابلات
+Data Analytics,تحليلات البيانات
+Audit Reports,تقارير التدقيق
+GRC Audit Report,تقرير التدقيق
+Action Tracker,متابعة الإجراءات
+Monitoring Alerts,تنبيهات المراقبة
+GRC Monitoring Alert,تنبيه المراقبة
+Self-Assessments,التقييمات الذاتية
+QA Reviews (GIAS),مراجعات الجودة (المعايير العالمية)
+GRC QA Review,مراجعة ضمان الجودة
+Committee Meetings,اجتماعات اللجنة
+GRC Audit Committee Meeting,اجتماع لجنة المراجعة
+Board Oversight,إشراف المجلس
+GRC Board Oversight Item,بند إشراف المجلس
+Universe Coverage,تغطية عالم التدقيق
+Finding Themes,محاور الملاحظات
+Closure Rate,معدل الإغلاق
+GIAS Conformance,الالتزام بالمعايير العالمية
+Document Archive,أرشيف المستندات
+Chief Audit Executive,الرئيس التنفيذي للتدقيق
+Audit Manager,مدير التدقيق
+Audit QA Reviewer,مراجع جودة التدقيق
+Audit Committee Member,عضو لجنة المراجعة
+Launch Engagement,إطلاق المهمة
+Build Work Programme,إعداد برنامج العمل
+CAE: Approve for Launch,اعتماد الرئيس التنفيذي للتدقيق للإطلاق
+Generate from Audit Universe,إنشاء من عالم التدقيق
+Add Ad Hoc Audit,إضافة تدقيق طارئ
+Calculate Sample Size,حساب حجم العينة
+Create Workpaper,إنشاء ورقة عمل
+Sign Off,اعتماد
+Reopen,إعادة فتح
+Pull Findings,جلب الملاحظات
+Send for Manager Review,إرسال لمراجعة المدير
+CAE: Approve,اعتماد الرئيس التنفيذي للتدقيق
+Issue Report,إصدار التقرير
+Build Pack from Live Data,إعداد حزمة اللجنة من البيانات الحية
+CAE: Approve Pack,اعتماد الحزمة
+Create Actions from Decisions,إنشاء إجراءات من القرارات
+Run Automated Checks,تشغيل الفحوص الآلية
+Raise Draft Observation,تسجيل ملاحظة مبدئية
+Feed Risk Assessment,تغذية تقييم المخاطر
+Triage Alert,فرز التنبيه
+AI Assist,المساعد الذكي
+AI draft - review before use,مسودة ذكاء اصطناعي - راجعها قبل الاستخدام
+Apply,تطبيق
+Launch checkpoint,نقطة التحقق قبل الإطلاق
+Re-rating Required,إعادة التقييم مطلوبة
+Inherent Score (0-100),الدرجة الكامنة (0-100)
+Residual Score (0-100),الدرجة المتبقية (0-100)
+Rotation Status,حالة دورة التدقيق
+Never Audited,لم يُدقق قط
+Due This Year,مستحق هذا العام
+Not Due,غير مستحق
+Signed Off,معتمد
+Ready for Review,جاهز للمراجعة
+Review Notes Raised,توجد ملاحظات مراجعة
+Manager Review,مراجعة المدير
+CAE Approved,معتمد من الرئيس التنفيذي للتدقيق
+Issued,صادر
+Fieldwork,العمل الميداني
+Follow-up,المتابعة
+Reporting,إعداد التقرير
+Planning,التخطيط
+Consulting & KSA Packs,الاستشارات وحزم المملكة
+Maturity Assessment,تقييم النضج
+AI Providers,مزودو الذكاء الاصطناعي
+AI Skills,مهارات الذكاء الاصطناعي
+AI Activity Log,سجل نشاط الذكاء الاصطناعي
+Clients,العملاء
+Consulting Engagements,مشاريع الاستشارات
+Global Policy Library,مكتبة السياسات العامة
+Board Oversight Items Due (GIAS Domain III),بنود إشراف المجلس المستحقة
+Draft observation,ملاحظة مبدئية
+Closure Evidence Review,مراجعة أدلة الإغلاق
+Sufficient,كافية
+Insufficient,غير كافية
+Close,إغلاق
+Extend,تمديد

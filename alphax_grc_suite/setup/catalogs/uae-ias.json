@@ -1,0 +1,201 @@
+{
+ "framework": {
+  "framework_code": "UAE-IAS",
+  "title": "UAE Information Assurance Standards",
+  "title_ar": "معايير ضمان المعلومات في الإمارات",
+  "version": "1.1",
+  "issuer": "UAE Cyber Security Council (formerly TDRA/NESA)",
+  "jurisdiction": "United Arab Emirates",
+  "applies_to": "UAE government entities and critical sectors; GCC groups with UAE operations.",
+  "source_note": "References and titles with AlphaX summaries; the official text is copyright of the issuer and should be read in the source document."
+ },
+ "requirements": [
+  {
+   "ref": "M",
+   "title": "Management controls",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "M1",
+   "title": "Strategy and planning",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "M",
+   "description": "Information security strategy and plans.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "M2",
+   "title": "Information security risk management",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "M",
+   "description": "Risk assessment and treatment.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "M3",
+   "title": "Awareness and training",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "M",
+   "description": "Security awareness and training.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "M4",
+   "title": "Human resources security",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "M",
+   "description": "Security across the employment lifecycle.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "M5",
+   "title": "Compliance",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "M",
+   "description": "Legal, regulatory and policy compliance.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "M6",
+   "title": "Performance evaluation and improvement",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "M",
+   "description": "Monitoring, audit and improvement.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "T",
+   "title": "Technical controls",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "T1",
+   "title": "Asset management",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "T",
+   "description": "Inventory and ownership of assets.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "T2",
+   "title": "Physical and environmental security",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "T",
+   "description": "Secure areas and equipment.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "T3",
+   "title": "Operations management",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "T",
+   "description": "Operational procedures, malware, backup and logging.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "T4",
+   "title": "Communications",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "T",
+   "description": "Network and information transfer security.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "T5",
+   "title": "Access control",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "T",
+   "description": "Access to information and systems.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "T6",
+   "title": "Third party security",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "T",
+   "description": "Security in supplier relationships.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "T7",
+   "title": "Systems acquisition, development and maintenance",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "T",
+   "description": "Security across the system lifecycle.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "T8",
+   "title": "Incident management",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "T",
+   "description": "Detection, response and reporting of incidents.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "T9",
+   "title": "Continuity",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "T",
+   "description": "Information security continuity.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:control_id",
+ "creation": "2026-04-25 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "control_id",
+  "control_title",
+  "control_title_ar",
+  "column_break_1",
+  "domain",
+  "sub_domain",
+  "applicability_tier",
+  "is_placeholder",
+  "details_section",
+  "requirement_text",
+  "evidence_required",
+  "implementation_guidance",
+  "mapping_section",
+  "maps_to_nca_ecc",
+  "maps_to_iso_27001",
+  "internal_section",
+  "is_active",
+  "source_version",
+  "internal_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "control_id",
+   "fieldtype": "Data",
+   "label": "Control ID",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "e.g. SACS-AM-01, SACS-AC-01"
+  },
+  {
+   "fieldname": "control_title",
+   "fieldtype": "Data",
+   "label": "Control Title",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "control_title_ar",
+   "fieldtype": "Data",
+   "label": "Control Title (Arabic)"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "domain",
+   "fieldtype": "Select",
+   "label": "SACS-002 Domain",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "options": "Asset Management\nAccess Control\nCryptography\nPhysical Security\nOperations Security\nCommunications Security\nSystem Acquisition Development\nSupplier Relationships\nIncident Management\nBusiness Continuity\nCompliance\nHuman Resources Security\nAwareness & Training\nGovernance"
+  },
+  {
+   "fieldname": "sub_domain",
+   "fieldtype": "Data",
+   "label": "Sub-Domain"
+  },
+  {
+   "fieldname": "applicability_tier",
+   "fieldtype": "Select",
+   "label": "Applicability Tier",
+   "in_standard_filter": 1,
+   "options": "All Tiers\nCritical Only\nCritical & High\nHigh & Medium\nMedium & Low",
+   "default": "All Tiers"
+  },
+  {
+   "fieldname": "is_placeholder",
+   "fieldtype": "Check",
+   "label": "Placeholder Control",
+   "default": "0",
+   "in_standard_filter": 1,
+   "description": "Set when control is from public summary, not licensed SACS-002. Replace with verbatim text after Aramco SACS-002 import."
+  },
+  {
+   "fieldname": "details_section",
+   "fieldtype": "Section Break",
+   "label": "Control Detail"
+  },
+  {
+   "fieldname": "requirement_text",
+   "fieldtype": "Text",
+   "label": "Requirement Text"
+  },
+  {
+   "fieldname": "evidence_required",
+   "fieldtype": "Text",
+   "label": "Evidence Required"
+  },
+  {
+   "fieldname": "implementation_guidance",
+   "fieldtype": "Text",
+   "label": "Implementation Guidance"
+  },
+  {
+   "fieldname": "mapping_section",
+   "fieldtype": "Section Break",
+   "label": "Cross-Mapping",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "maps_to_nca_ecc",
+   "fieldtype": "Data",
+   "label": "Maps to NCA ECC",
+   "description": "Comma-separated, e.g. 1-3-1,2-2-1"
+  },
+  {
+   "fieldname": "maps_to_iso_27001",
+   "fieldtype": "Data",
+   "label": "Maps to ISO 27001",
+   "description": "Comma-separated, e.g. A.5.1, A.8.1"
+  },
+  {
+   "fieldname": "internal_section",
+   "fieldtype": "Section Break",
+   "label": "Internal",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active in Catalogue",
+   "default": "1",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "source_version",
+   "fieldtype": "Data",
+   "label": "Source Version",
+   "description": "e.g. SACS-002 v3.0 or 'Public summary'"
+  },
+  {
+   "fieldname": "internal_notes",
+   "fieldtype": "Text",
+   "label": "Internal Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-04-25 00:00:00",
+ "modified_by": "Administrator",
+ "module": "GRC KSA Regulatory",
+ "name": "GRC Aramco SACS002 Control",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Control Owner",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "control_id",
+ "sort_order": "ASC",
+ "title_field": "control_title",
+ "track_changes": 1
+}

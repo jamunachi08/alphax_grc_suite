@@ -1,0 +1,291 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:CERT-{client}-{####}",
+ "creation": "2026-04-25 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "client",
+  "third_party_profile",
+  "engagement",
+  "column_break_1",
+  "certificate_number",
+  "status",
+  "service_class_tier",
+  "dates_section",
+  "issue_date",
+  "expiry_date",
+  "days_to_expiry",
+  "renewal_kickoff_date",
+  "scope_section",
+  "certified_scope",
+  "audit_section",
+  "audit_firm",
+  "audit_lead_assessor",
+  "audit_completed_date",
+  "document_section",
+  "certificate_pdf",
+  "renewal_section",
+  "renewal_status",
+  "renewal_engagement",
+  "internal_section",
+  "internal_notes",
+  "notification_section",
+  "last_180day_alert_sent",
+  "last_90day_alert_sent",
+  "last_30day_alert_sent",
+  "last_expired_alert_sent"
+ ],
+ "fields": [
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "options": "GRC Client Profile",
+   "label": "Client",
+   "reqd": 0,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "third_party_profile",
+   "fieldtype": "Link",
+   "options": "GRC Aramco Third Party Profile",
+   "label": "Third-Party Profile",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "engagement",
+   "fieldtype": "Link",
+   "options": "GRC Aramco CCC Engagement",
+   "label": "Source Engagement"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "certificate_number",
+   "fieldtype": "Data",
+   "label": "Certificate Number",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending Renewal\nActive\nExpiring Soon\nExpired\nRevoked",
+   "default": "Active",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1,
+   "description": "Auto-managed by daily scheduler"
+  },
+  {
+   "fieldname": "service_class_tier",
+   "fieldtype": "Select",
+   "label": "Service Class Tier",
+   "options": "Critical\nHigh\nMedium\nLow"
+  },
+  {
+   "fieldname": "dates_section",
+   "fieldtype": "Section Break",
+   "label": "Dates"
+  },
+  {
+   "fieldname": "issue_date",
+   "fieldtype": "Date",
+   "label": "Issue Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "days_to_expiry",
+   "fieldtype": "Int",
+   "label": "Days to Expiry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "renewal_kickoff_date",
+   "fieldtype": "Date",
+   "label": "Renewal Kickoff Date",
+   "description": "Auto-computed: 180 days before expiry"
+  },
+  {
+   "fieldname": "scope_section",
+   "fieldtype": "Section Break",
+   "label": "Certified Scope"
+  },
+  {
+   "fieldname": "certified_scope",
+   "fieldtype": "Text",
+   "label": "Certified Scope",
+   "description": "What the certificate covers"
+  },
+  {
+   "fieldname": "audit_section",
+   "fieldtype": "Section Break",
+   "label": "Audit Detail",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "audit_firm",
+   "fieldtype": "Link",
+   "options": "GRC Aramco Audit Firm",
+   "label": "Audit Firm"
+  },
+  {
+   "fieldname": "audit_lead_assessor",
+   "fieldtype": "Data",
+   "label": "Lead Assessor"
+  },
+  {
+   "fieldname": "audit_completed_date",
+   "fieldtype": "Date",
+   "label": "Audit Completed Date"
+  },
+  {
+   "fieldname": "document_section",
+   "fieldtype": "Section Break",
+   "label": "Certificate Document"
+  },
+  {
+   "fieldname": "certificate_pdf",
+   "fieldtype": "Attach",
+   "label": "Certificate PDF"
+  },
+  {
+   "fieldname": "renewal_section",
+   "fieldtype": "Section Break",
+   "label": "Renewal Tracking",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "renewal_status",
+   "fieldtype": "Select",
+   "label": "Renewal Status",
+   "options": "Not Started\nIn Progress\nCompleted\nNot Renewing",
+   "default": "Not Started"
+  },
+  {
+   "fieldname": "renewal_engagement",
+   "fieldtype": "Link",
+   "options": "GRC Aramco CCC Engagement",
+   "label": "Renewal Engagement"
+  },
+  {
+   "fieldname": "internal_section",
+   "fieldtype": "Section Break",
+   "label": "Internal",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "internal_notes",
+   "fieldtype": "Text",
+   "label": "Internal Notes"
+  },
+  {
+   "fieldname": "notification_section",
+   "fieldtype": "Section Break",
+   "label": "Notification Tracking",
+   "collapsible": 1,
+   "description": "Set automatically by the renewal scheduler to prevent duplicate emails"
+  },
+  {
+   "fieldname": "last_180day_alert_sent",
+   "fieldtype": "Date",
+   "label": "180-Day Alert Sent",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_90day_alert_sent",
+   "fieldtype": "Date",
+   "label": "90-Day Alert Sent",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_30day_alert_sent",
+   "fieldtype": "Date",
+   "label": "30-Day Alert Sent",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_expired_alert_sent",
+   "fieldtype": "Date",
+   "label": "Expired Alert Sent",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-04-25 00:00:00",
+ "modified_by": "Administrator",
+ "module": "GRC KSA Regulatory",
+ "name": "GRC Aramco Certificate",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Control Owner",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "expiry_date",
+ "sort_order": "ASC",
+ "title_field": "certificate_number",
+ "track_changes": 1
+}

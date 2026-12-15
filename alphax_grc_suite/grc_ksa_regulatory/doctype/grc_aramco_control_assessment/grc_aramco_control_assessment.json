@@ -1,0 +1,89 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-04-25 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "control",
+  "control_title",
+  "domain",
+  "assessment_status",
+  "compliance_score",
+  "evidence_link",
+  "assessor_notes",
+  "remediation_plan",
+  "linked_remediation_action"
+ ],
+ "fields": [
+  {
+   "fieldname": "control",
+   "fieldtype": "Link",
+   "options": "GRC Aramco SACS002 Control",
+   "label": "Control",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "control_title",
+   "fieldtype": "Data",
+   "label": "Control Title",
+   "fetch_from": "control.control_title",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "domain",
+   "fieldtype": "Data",
+   "label": "Domain",
+   "fetch_from": "control.domain",
+   "read_only": 1
+  },
+  {
+   "fieldname": "assessment_status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Not Started\nIn Progress\nCompliant\nPartially Compliant\nNon-Compliant\nN/A",
+   "default": "Not Started",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "compliance_score",
+   "fieldtype": "Int",
+   "label": "Score (0-100)",
+   "description": "0-100 score for this control"
+  },
+  {
+   "fieldname": "evidence_link",
+   "fieldtype": "Attach",
+   "label": "Evidence"
+  },
+  {
+   "fieldname": "assessor_notes",
+   "fieldtype": "Small Text",
+   "label": "Assessor Notes"
+  },
+  {
+   "fieldname": "remediation_plan",
+   "fieldtype": "Small Text",
+   "label": "Remediation Plan"
+  },
+  {
+   "fieldname": "linked_remediation_action",
+   "fieldtype": "Link",
+   "options": "GRC Action",
+   "label": "Remediation Action"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-04-25 00:00:00",
+ "modified_by": "Administrator",
+ "module": "GRC KSA Regulatory",
+ "name": "GRC Aramco Control Assessment",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "control",
+ "sort_order": "ASC",
+ "track_changes": 0
+}

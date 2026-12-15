@@ -4,7 +4,7 @@ app_publisher = "Neotec Integrated Solutions"
 app_description = "Governance, Risk, Compliance, Audit, Privacy, Third-Party and AI governance for ERPNext"
 app_email = "info@neotec.ai"
 app_license = "Commercial"
-required_apps = ["frappe", "erpnext", "alphax_trust"]
+required_apps = ["frappe", "erpnext"]  # AlphaX Trust is optional: when installed, the Suite feeds its Trust Center
 
 add_to_apps_screen = [
 	{
@@ -17,10 +17,26 @@ add_to_apps_screen = [
 ]
 
 app_include_css = "/assets/alphax_grc_suite/css/alphax_grc.css"
+app_include_js = ["/assets/alphax_grc_suite/js/alphax_grc_ai.js"]
+
+# Form scripts that extend Suite DocTypes with internal-audit actions
+doctype_js = {
+	"GRC Audit Plan": "public/js/ia/grc_audit_plan.js",
+	"GRC Audit Engagement": "public/js/ia/grc_audit_engagement.js",
+	"GRC Action": "public/js/ia/grc_action.js",
+	"GRC Finding": "public/js/ia/grc_finding.js",
+	"GRC Incident": "public/js/ia/grc_incident.js",
+}
 
 # Installation -------------------------------------------------------------
-after_install = "alphax_grc_suite.setup.install.after_install"
-after_migrate = "alphax_grc_suite.setup.install.after_migrate"
+after_install = [
+	"alphax_grc_suite.setup.install.after_install",
+	"alphax_grc_suite.maturity.setup.seed.after_install",
+]
+after_migrate = [
+	"alphax_grc_suite.setup.install.after_migrate",
+	"alphax_grc_suite.maturity.setup.seed.after_migrate",
+]
 before_uninstall = "alphax_grc_suite.setup.install.before_uninstall"
 
 # Document events -----------------------------------------------------------
@@ -29,11 +45,31 @@ doc_events = {
 		"on_update": "alphax_grc_suite.utils.scoring.propagate_control_effectiveness",
 	},
 	"GRC Action": {
+		"validate": "alphax_grc_suite.internal_audit.followup.on_action_validate",
 		"on_update": "alphax_grc_suite.utils.scoring.refresh_action_parent",
 		"on_trash": "alphax_grc_suite.utils.scoring.refresh_action_parent",
 	},
 	"GRC Finding": {
-		"on_update": "alphax_grc_suite.utils.scoring.refresh_finding_parent",
+		"validate": "alphax_grc_suite.internal_audit.universe.on_finding_validate",
+		"after_insert": "alphax_grc_suite.internal_audit.universe.on_finding_insert",
+		"on_update": [
+			"alphax_grc_suite.utils.scoring.refresh_finding_parent",
+			"alphax_grc_suite.consulting.engagement_automation.on_finding_update",
+		],
+	},
+	"GRC Audit Plan": {
+		"validate": "alphax_grc_suite.internal_audit.planning.on_validate",
+	},
+	"GRC Audit Engagement": {
+		"validate": "alphax_grc_suite.internal_audit.engagement.on_validate",
+		"on_update": "alphax_grc_suite.internal_audit.engagement.on_update",
+	},
+	"GRC Incident": {
+		"validate": "alphax_grc_suite.internal_audit.incidents.on_validate",
+		"on_update": "alphax_grc_suite.internal_audit.incidents.on_update",
+	},
+	"GRC Check Run": {
+		"after_insert": "alphax_grc_suite.internal_audit.monitoring.on_check_run",
 	},
 	"User": {
 		"after_insert": "alphax_grc_suite.utils.acks.on_new_user",
@@ -44,6 +80,11 @@ doc_events = {
 	"GRC Evidence": {
 		"on_update": "alphax_grc_suite.api.evidence_review.queue_pre_review",
 	},
+	# AlphaX GRC Maturity: clear the resolver cache when question-bank masters change
+	**{dt: {"on_update": "alphax_grc_suite.maturity.engine.resolver.on_master_change",
+		"on_trash": "alphax_grc_suite.maturity.engine.resolver.on_master_change"}
+		for dt in ("GRC Maturity Section", "GRC Maturity Topic", "GRC Maturity Regulator", "GRC Maturity Industry Type",
+			"GRC Maturity Industry Sector", "GRC Maturity Nationality", "GRC Maturity License Type", "GRC Maturity Question")},
 }
 
 # Scheduler ----------------------------------------------------------------
@@ -65,13 +106,18 @@ scheduler_events = {
 		"alphax_grc_suite.grc_risk.doctype.grc_risk.grc_risk.daily",
 		"alphax_grc_suite.grc_risk.doctype.grc_kri.grc_kri.daily",
 		"alphax_grc_suite.grc_risk.doctype.grc_emerging_risk.grc_emerging_risk.daily",
+		"alphax_grc_suite.internal_audit.tasks.daily",
+		"alphax_grc_suite.internal_audit.analytics.daily",
+		"alphax_grc_suite.grc_automation.doctype.grc_evidence_rule.grc_evidence_rule.evaluate_all_active_rules",
 	],
 	"weekly": [
 		"alphax_grc_suite.monitoring.runner.run_weekly",
 		"alphax_grc_suite.tasks.weekly_digest",
+		"alphax_grc_suite.internal_audit.analytics.weekly",
 	],
 	"monthly": [
 		"alphax_grc_suite.monitoring.runner.run_monthly",
+		"alphax_grc_suite.internal_audit.analytics.monthly",
 	],
 }
 
@@ -89,6 +135,9 @@ global_search_doctypes = {
 		{"doctype": "GRC Policy", "index": 3},
 		{"doctype": "GRC Finding", "index": 4},
 		{"doctype": "GRC Asset", "index": 5},
+		{"doctype": "GRC Auditable Entity", "index": 6},
+		{"doctype": "GRC Audit Engagement", "index": 7},
+		{"doctype": "GRC Audit Report", "index": 8},
 	]
 }
 
@@ -99,10 +148,15 @@ export_python_type_annotations = False
 
 # Row-level access: staff see only their own policy acknowledgements
 permission_query_conditions = {
+	"GRC Self Assessment Response": "alphax_grc_suite.grc_internal_audit.doctype.grc_self_assessment_response.grc_self_assessment_response.get_permission_query_conditions",
 	"GRC Policy Acknowledgement": "alphax_grc_suite.grc_governance.doctype.grc_policy_acknowledgement.grc_policy_acknowledgement.get_permission_query_conditions",
 	"GRC Training Record": "alphax_grc_suite.grc_governance.doctype.grc_training_record.grc_training_record.get_permission_query_conditions",
 }
 has_permission = {
+	"GRC Self Assessment Response": "alphax_grc_suite.grc_internal_audit.doctype.grc_self_assessment_response.grc_self_assessment_response.has_permission",
 	"GRC Policy Acknowledgement": "alphax_grc_suite.grc_governance.doctype.grc_policy_acknowledgement.grc_policy_acknowledgement.has_permission",
 	"GRC Training Record": "alphax_grc_suite.grc_governance.doctype.grc_training_record.grc_training_record.has_permission",
 }
+
+# AlphaX GRC Maturity respondent portal (/grc-register, /grc-assessment) ships in www/
+website_route_rules = []

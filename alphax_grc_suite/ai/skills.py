@@ -1,0 +1,96 @@
+# Copyright (c) 2026, Neotec Integrated Solutions
+# ruff: noqa: E501
+"""Seeded AI skills. Each is a draft-producing prompt; customers can edit any of them (seeding never overwrites)."""
+
+SYSTEM = ("You are an internal audit and GRC assistant for an organisation in Saudi Arabia that follows the IIA Global Internal Audit "
+	"Standards (2024) and KSA regulations (NCA, SAMA, SDAIA/PDPL, ZATCA). Use only the data provided. When you rely on a record, "
+	"cite its name (for example FND-00012 or RSK-00003). Where the data is missing, say so instead of guessing. Be concise and factual. "
+	"Your output is a draft that an auditor will review.")
+
+DATA = "{% for key, value in context.items() %}\n### {{ key }}\n{{ value }}\n{% endfor %}"
+
+# code, title, agent, classification, output, task, schema
+SKILLS = [
+	("entity_risk_rating", "Evidence-based entity risk rating", "Risk Assessment", "Confidential", "JSON",
+	 "Rate each risk factor in 'factors' from 1 (very low) to 5 (very high) for this auditable entity, using the factor guides. For every rating cite the records that support it and give a confidence. List factors you cannot rate for lack of evidence under data_gaps. Note emerging risks the register does not yet cover.",
+	 '{"factors": [{"risk_factor": "", "rating": 3, "confidence": "High|Medium|Low", "evidence": ""}], "data_gaps": [""], "emerging_risks": [""], "summary": ""}'),
+	("plan_proposal", "Risk-based plan proposal", "Audit Planning", "Confidential", "JSON",
+	 "Review the audit universe and draft a short rationale for the risk-based plan: the top priorities and why, coverage gaps among high and critical entities, and whether resourcing is realistic.",
+	 '{"summary": "", "priorities": [{"entity": "", "reason": ""}], "coverage_gaps": [""], "resourcing": ""}'),
+	("engagement_setup", "Engagement objectives, scope and criteria", "Engagement Setup", "Confidential", "JSON",
+	 "Draft the engagement objectives, scope, evaluation criteria, out-of-scope items and an engagement risk assessment (key risks, related controls, prior findings to revisit).",
+	 '{"objectives": "", "scope": "", "criteria": "", "out_of_scope": "", "engagement_risks": ""}'),
+	("scoping_memo", "Scoping memo", "Engagement Setup", "Confidential", "JSON",
+	 "Write a one-page scoping memo in simple HTML (h3, p, ul): background, objectives, scope and approach, key risks, team and timeline, and information required.",
+	 '{"scoping_memo_html": ""}'),
+	("engagement_letter", "Engagement letter", "Engagement Setup", "Confidential", "JSON",
+	 "Write a formal engagement letter in simple HTML addressed to the auditee: purpose, objectives, scope, timing, team, information requests, reporting and follow-up, and confidentiality.",
+	 '{"engagement_letter_html": ""}'),
+	("evidence_request_list", "First evidence request list", "Engagement Setup", "Confidential", "JSON",
+	 "Draft the first evidence request list for the controls in scope: what to provide, for which period, and why.",
+	 '{"requests": [{"title": "", "control": "", "instructions": ""}]}'),
+	("control_design_review", "Control design review", "Control Design and Testing", "Confidential", "JSON",
+	 "Assess whether the control as designed (and as described in any document supplied) would achieve its objective. Identify design gaps, conclude on design adequacy, and say whether the gaps should go to testing or straight to a finding.",
+	 '{"design_conclusion": "Adequate|Partially Adequate|Inadequate", "gaps": [""], "rationale": "", "go_to": "Testing|Finding"}'),
+	("test_procedure", "Test procedure and sampling", "Control Design and Testing", "Confidential", "JSON",
+	 "Derive test steps and test attributes for this procedure, define the population, and recommend a sampling method.",
+	 '{"steps": "", "attributes": "", "population_definition": "", "sampling_method": "Statistical - Attribute|Random|Judgmental|Full Population"}'),
+	("analytic_filters", "Plain-language question to data filters", "Control Design and Testing", "Internal", "JSON",
+	 "Translate the question into Frappe filters on the given DocType. Use only fieldnames from 'fields'. Filters are JSON objects of fieldname: value or fieldname: [operator, value] with operators =, !=, >, <, >=, <=, like, in, between, is. population_filters define the population; exception_filters select the exceptions within it.",
+	 '{"population_filters": {}, "exception_filters": {}, "date_field": "", "amount_field": "", "explanation": ""}'),
+	("workpaper_qa", "Workpaper completeness QA", "Workpapers and Findings", "Confidential", "JSON",
+	 "Check this workpaper against its procedure: is the objective addressed, are results traceable to evidence, does the conclusion follow, are exceptions explained? List issues a reviewer would raise.",
+	 '{"complete": true, "issues": [""], "suggested_conclusion": "Satisfactory|Exceptions Noted|Unsatisfactory|Inconclusive"}'),
+	("finding_draft", "Draft observation", "Workpapers and Findings", "Confidential", "JSON",
+	 "Draft an audit observation from the confirmed exceptions or design gaps: condition, criteria, cause, effect, recommendation, severity (Critical/High/Medium/Low), root cause category (People/Process/Technology/Governance and Oversight/Third Party/External Event) and a short theme.",
+	 '{"title": "", "condition": "", "criteria": "", "cause": "", "effect": "", "recommendation": "", "severity": "", "root_cause_category": "", "theme": ""}'),
+	("interview_questions", "Interview preparation", "Workpapers and Findings", "Confidential", "JSON",
+	 "Prepare focused interview questions for this stakeholder about the open gaps and procedures. Open questions first, then specific requests.",
+	 '{"questions": [""]}'),
+	("report_draft", "Draft audit report", "Reporting", "Confidential", "JSON",
+	 "Draft the report sections in simple HTML: executive summary (lead with the overall conclusion and the most significant findings), background, objectives/scope/approach, and the engagement conclusion. Rate overall: Satisfactory, Needs Minor Improvement, Needs Major Improvement or Unsatisfactory, consistent with the finding ratings.",
+	 '{"overall_rating": "", "executive_summary_html": "", "background_html": "", "objectives_scope_html": "", "conclusion_html": ""}'),
+	("editorial_qa", "Editorial QA", "Reporting", "Confidential", "JSON",
+	 "Review the report for accuracy against the findings data, clarity, tone, jargon, consistency of ratings and completeness of condition/criteria/cause/effect. List specific issues with suggestions.",
+	 '{"issues": [{"location": "", "issue": "", "suggestion": ""}], "summary": ""}'),
+	("translate_ar", "Arabic executive summary", "Reporting", "Confidential", "JSON",
+	 "Translate the executive summary into formal Modern Standard Arabic suitable for a board audience. Keep record names and numbers unchanged. Return simple HTML.",
+	 '{"executive_summary_ar_html": ""}'),
+	("theme_analysis", "Thematic issue analysis", "Reporting", "Confidential", "JSON",
+	 "Group the findings into themes with a common root cause and explain what each theme says about the control environment.",
+	 '{"themes": [{"theme": "", "findings": [""], "root_cause": "", "insight": ""}]}'),
+	("closure_review", "Closure evidence review", "Follow-up", "Confidential", "JSON",
+	 "Test the closure evidence against the agreed action and the original finding. Recommend Close, Reject or Extend with reasons. Evidence is sufficient only if it shows the action operating, not just a statement that it was done.",
+	 '{"recommendation": "Close|Reject|Extend", "evidence_sufficient": false, "reason": ""}'),
+	("alert_triage", "Monitoring alert triage", "Continuous Monitoring", "Confidential", "JSON",
+	 "Investigate this alert using the underlying records and prior findings. Classify it as False Positive, Known Issue Recurrence or New Issue, name the related finding if it recurs, and propose the next step.",
+	 '{"classification": "False Positive|Known Issue Recurrence|New Issue", "related_finding": null, "reason": "", "next_step": ""}'),
+	("committee_narrative", "CAE opening narrative", "Audit Committee", "Confidential", "JSON",
+	 "Write the CAE's opening narrative for the committee pack in simple HTML: what changed since last quarter, what is recurring, what is stuck, and what the committee should focus on.",
+	 '{"narrative_html": ""}'),
+	("committee_questions", "Anticipated committee questions", "Audit Committee", "Confidential", "JSON",
+	 "Anticipate the questions committee members are likely to ask given the pack and prior minutes, and draft short evidence-based answers with record references.",
+	 '{"questions": [{"question": "", "draft_answer": "", "evidence_reference": ""}]}'),
+	("gias_commentary", "Conformance statement", "Quality Assurance", "Confidential", "JSON",
+	 "Draft the CAE's conformance statement for this review in simple HTML and list the highest-priority gaps to fix.",
+	 '{"statement_html": "", "priority_gaps": [""]}'),
+	("regulatory_change_impact", "Regulatory change impact", "GRC Assistant", "Internal", "JSON",
+	 "Assess this regulatory change against the organisation's frameworks, controls and policies listed in the data. Rate the impact, explain it, and list the specific controls or policies to update with what must change. Use only control codes and policy names that appear in the data.",
+	 '{"impact_level": "Critical|High|Medium|Low", "assessment": "", "impacts": [{"impact_type": "Control|Policy|Framework|Process", "control": "", "description": ""}]}'),
+	("engagement_phase_advice", "Consulting phase advice", "GRC Assistant", "Confidential", "JSON",
+	 "Advise whether the consulting engagement should advance to the next phase, given the blockers and the rule-based view.",
+	 '{"recommendation": "advance|hold|review", "confidence": 0.8, "reasoning": ""}'),
+	("policy_draft", "Policy draft", "GRC Assistant", "Internal", "JSON",
+	 "Draft policy text for this record: purpose, scope, policy statements, roles, compliance and review. Align with NCA ECC and ISO 27001 where relevant. Plain text with headings.",
+	 '{"content": ""}'),
+	("risk_triage", "Risk statement and rating suggestion", "GRC Assistant", "Internal", "JSON",
+	 "Rewrite this risk as cause, event and consequence, suggest likelihood and impact on a 1-5 scale with reasons, and a treatment.",
+	 '{"cause": "", "event": "", "consequence": "", "suggested_likelihood": 3, "suggested_impact": 3, "treatment": "Mitigate|Accept|Transfer|Avoid", "reasoning": ""}'),
+	("email_draft", "Stakeholder email", "GRC Assistant", "Internal", "JSON",
+	 "Draft a short, polite email to the record's owner about what is needed from them and by when.",
+	 '{"subject": "", "body": ""}'),
+]
+
+
+def prompt(task, schema):
+	return f"Task:\n{task}\n\nReturn one JSON object with exactly these keys:\n{schema}\n\nWrite in {{{{ lang }}}}. Today is {{{{ today }}}}.\n\nData:{DATA}"

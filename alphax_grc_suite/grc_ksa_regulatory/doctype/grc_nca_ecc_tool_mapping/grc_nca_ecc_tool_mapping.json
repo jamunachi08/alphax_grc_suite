@@ -1,0 +1,155 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:TOOL-{client}-{control_number}",
+ "creation": "2026-04-25 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "client",
+  "control_number",
+  "control_summary",
+  "column_break_1",
+  "coverage_status",
+  "tool_in_place",
+  "details_section",
+  "recommended_categories",
+  "current_solution",
+  "gap_notes",
+  "remediation_section",
+  "owner_user",
+  "target_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "options": "GRC Client Profile",
+   "label": "Client",
+   "reqd": 0,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "control_number",
+   "fieldtype": "Data",
+   "label": "ECC Control",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "control_summary",
+   "fieldtype": "Data",
+   "label": "Control Summary",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "coverage_status",
+   "fieldtype": "Select",
+   "label": "Coverage",
+   "options": "Not Assessed\nNo Solution\nPartial\nImplemented\nN/A",
+   "default": "Not Assessed",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "tool_in_place",
+   "fieldtype": "Check",
+   "label": "Tool In Place",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "details_section",
+   "fieldtype": "Section Break",
+   "label": "Tool Detail"
+  },
+  {
+   "fieldname": "recommended_categories",
+   "fieldtype": "Small Text",
+   "label": "Recommended Solution Categories",
+   "description": "e.g. GRC, IAM, PAM, DLP, SIEM, MDM, NGFW, MFA"
+  },
+  {
+   "fieldname": "current_solution",
+   "fieldtype": "Data",
+   "label": "Current Solution / Vendor"
+  },
+  {
+   "fieldname": "gap_notes",
+   "fieldtype": "Text",
+   "label": "Gap Notes"
+  },
+  {
+   "fieldname": "remediation_section",
+   "fieldtype": "Section Break",
+   "label": "Remediation",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "owner_user",
+   "fieldtype": "Link",
+   "options": "User",
+   "label": "Owner"
+  },
+  {
+   "fieldname": "target_date",
+   "fieldtype": "Date",
+   "label": "Target Date"
+  }
+ ],
+ "links": [],
+ "modified": "2026-04-25 00:00:00",
+ "modified_by": "Administrator",
+ "module": "GRC KSA Regulatory",
+ "name": "GRC NCA ECC Tool Mapping",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "control_number",
+ "sort_order": "ASC",
+ "title_field": "control_summary",
+ "track_changes": 1
+}

@@ -1,0 +1,178 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:KPI-{client}-{kpi_id}",
+ "creation": "2026-04-25 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "client",
+  "kpi_id",
+  "indicator_name",
+  "indicator_name_ar",
+  "column_break_1",
+  "cybersecurity_domain",
+  "kpi_type",
+  "frequency",
+  "definition_section",
+  "kpi_description",
+  "kpi_definition",
+  "data_source",
+  "owner_user",
+  "measurements_section",
+  "measurements"
+ ],
+ "fields": [
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "options": "GRC Client Profile",
+   "label": "Client",
+   "reqd": 0,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "kpi_id",
+   "fieldtype": "Int",
+   "label": "KPI ID",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Numeric ID per NCA convention"
+  },
+  {
+   "fieldname": "indicator_name",
+   "fieldtype": "Data",
+   "label": "Key Performance Indicator",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "indicator_name_ar",
+   "fieldtype": "Data",
+   "label": "KPI (Arabic)"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cybersecurity_domain",
+   "fieldtype": "Select",
+   "label": "Cybersecurity Domain",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "options": "Asset Management\nBusiness Continuity\nAwareness\nEvent Monitoring\nCybersecurity Assurance & Compliance\nIdentity and Access Management\nNetwork Security\nPhysical Security\nRisk Management\nVulnerability Management\nIncident Management\nThird Party Cybersecurity\nData Cybersecurity\nCryptography\nOther"
+  },
+  {
+   "fieldname": "kpi_type",
+   "fieldtype": "Select",
+   "label": "KPI Type",
+   "options": "Count\nPercentage\nSum\nAverage\nRatio\nPerformance\nTrend",
+   "default": "Percentage"
+  },
+  {
+   "fieldname": "frequency",
+   "fieldtype": "Select",
+   "label": "Measurement Frequency",
+   "options": "Daily\nWeekly\nBy-Weekly\nMonthly\nQuarterly\nAnnually",
+   "default": "Quarterly"
+  },
+  {
+   "fieldname": "definition_section",
+   "fieldtype": "Section Break",
+   "label": "Definition"
+  },
+  {
+   "fieldname": "kpi_description",
+   "fieldtype": "Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "kpi_definition",
+   "fieldtype": "Text",
+   "label": "Definition / Formula",
+   "description": "How the KPI is exactly measured"
+  },
+  {
+   "fieldname": "data_source",
+   "fieldtype": "Data",
+   "label": "Data Source",
+   "description": "e.g. SIEM, manually entered, ERP, devices"
+  },
+  {
+   "fieldname": "owner_user",
+   "fieldtype": "Link",
+   "options": "User",
+   "label": "Owner"
+  },
+  {
+   "fieldname": "measurements_section",
+   "fieldtype": "Section Break",
+   "label": "Quarterly Measurements"
+  },
+  {
+   "fieldname": "measurements",
+   "fieldtype": "Table",
+   "options": "GRC KPI Quarterly Measurement",
+   "label": "Measurements"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-14 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Consulting",
+ "name": "GRC KPI",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "kpi_id",
+ "sort_order": "ASC",
+ "title_field": "indicator_name",
+ "track_changes": 1
+}

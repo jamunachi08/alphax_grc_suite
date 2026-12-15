@@ -1,0 +1,215 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:DEC-{####}",
+ "creation": "2026-05-03 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_identity",
+  "engagement",
+  "client",
+  "logged_at",
+  "logged_by",
+  "column_break_1",
+  "decision_type",
+  "phase_at_decision",
+  "framework",
+  "section_decision",
+  "decision_summary",
+  "rationale",
+  "section_evidence",
+  "linked_doctype",
+  "linked_record",
+  "supporting_evidence",
+  "section_review",
+  "approval_status",
+  "approved_by",
+  "approval_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_identity",
+   "fieldtype": "Section Break",
+   "label": "Identity"
+  },
+  {
+   "fieldname": "engagement",
+   "fieldtype": "Link",
+   "options": "GRC Engagement",
+   "label": "Engagement",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "options": "GRC Client Profile",
+   "label": "Client",
+   "fetch_from": "engagement.client",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "reqd": 0
+  },
+  {
+   "fieldname": "logged_at",
+   "fieldtype": "Datetime",
+   "label": "When",
+   "default": "now",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "logged_by",
+   "fieldtype": "Link",
+   "options": "User",
+   "label": "By",
+   "default": "user"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "decision_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Phase Transition\nScope Change\nFramework Adoption\nFramework Removal\nRisk Acceptance\nFinding Closure\nTreatment Decision\nAttestation\nException Granted\nKickoff\nClosure\nOther",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "phase_at_decision",
+   "fieldtype": "Data",
+   "label": "Phase at time of decision",
+   "read_only": 1
+  },
+  {
+   "fieldname": "framework",
+   "fieldtype": "Data",
+   "label": "Framework"
+  },
+  {
+   "fieldname": "section_decision",
+   "fieldtype": "Section Break",
+   "label": "Decision"
+  },
+  {
+   "fieldname": "decision_summary",
+   "fieldtype": "Data",
+   "label": "Decision Summary",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "rationale",
+   "fieldtype": "Text Editor",
+   "label": "Rationale (why this decision was made)"
+  },
+  {
+   "fieldname": "section_evidence",
+   "fieldtype": "Section Break",
+   "label": "Linked Records & Evidence"
+  },
+  {
+   "fieldname": "linked_doctype",
+   "fieldtype": "Link",
+   "options": "DocType",
+   "label": "Related Doctype"
+  },
+  {
+   "fieldname": "linked_record",
+   "fieldtype": "Dynamic Link",
+   "options": "linked_doctype",
+   "label": "Related Record"
+  },
+  {
+   "fieldname": "supporting_evidence",
+   "fieldtype": "Text",
+   "label": "Supporting Evidence (URLs, attachments)"
+  },
+  {
+   "fieldname": "section_review",
+   "fieldtype": "Section Break",
+   "label": "Approval",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "approval_status",
+   "fieldtype": "Select",
+   "label": "Approval",
+   "options": "Not Required\nPending\nApproved\nRejected",
+   "default": "Not Required"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "options": "User",
+   "label": "Approved By"
+  },
+  {
+   "fieldname": "approval_date",
+   "fieldtype": "Datetime",
+   "label": "Approval Date"
+  }
+ ],
+ "links": [],
+ "modified": "2026-05-03 00:00:00",
+ "modified_by": "Administrator",
+ "module": "GRC Consulting",
+ "name": "GRC Engagement Decision Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "logged_at",
+ "sort_order": "DESC",
+ "title_field": "decision_summary",
+ "track_changes": 1
+}

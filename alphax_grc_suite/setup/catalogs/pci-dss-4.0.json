@@ -1,0 +1,212 @@
+{
+ "framework": {
+  "framework_code": "PCI-DSS-4.0",
+  "title": "PCI DSS v4.0",
+  "title_ar": "معيار أمان بيانات صناعة بطاقات الدفع 4.0",
+  "version": "4.0",
+  "issuer": "PCI Security Standards Council",
+  "jurisdiction": "International",
+  "applies_to": "Entities that store, process or transmit cardholder data.",
+  "source_note": "References and titles with AlphaX summaries; the official text is copyright of the issuer and should be read in the source document."
+ },
+ "requirements": [
+  {
+   "ref": "G1",
+   "title": "Build and maintain a secure network and systems",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "1",
+   "title": "Network security controls",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "G1",
+   "description": "Install and maintain network security controls.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "2",
+   "title": "Secure configurations",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "G1",
+   "description": "Apply secure configurations to all system components.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "G2",
+   "title": "Protect account data",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "3",
+   "title": "Protect stored account data",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "G2",
+   "description": "Minimise, protect and render stored account data unreadable.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "4",
+   "title": "Strong cryptography in transmission",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "G2",
+   "description": "Protect cardholder data over open, public networks.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "G3",
+   "title": "Maintain a vulnerability management program",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "5",
+   "title": "Protect from malicious software",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "G3",
+   "description": "Anti-malware on systems and networks.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "6",
+   "title": "Secure systems and software",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "G3",
+   "description": "Develop and maintain secure systems and software; patch.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "G4",
+   "title": "Implement strong access control measures",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "7",
+   "title": "Restrict access by business need to know",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "G4",
+   "description": "Least privilege to system components and data.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "8",
+   "title": "Identify users and authenticate access",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "G4",
+   "description": "Unique IDs and strong authentication, including MFA.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "9",
+   "title": "Restrict physical access",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "G4",
+   "description": "Physical access to cardholder data is restricted.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "G5",
+   "title": "Regularly monitor and test networks",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "10",
+   "title": "Log and monitor all access",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "G5",
+   "description": "Audit logs for system components and cardholder data.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "11",
+   "title": "Test security regularly",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "G5",
+   "description": "Vulnerability scans, penetration tests and change detection.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "G6",
+   "title": "Maintain an information security policy",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "12",
+   "title": "Policies and programs",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "G6",
+   "description": "Organisational policies and programs support information security.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  }
+ ]
+}

@@ -1,0 +1,297 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:CCC-{client}-{####}",
+ "creation": "2026-04-25 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "client",
+  "third_party_profile",
+  "engagement_title",
+  "column_break_1",
+  "engagement_status",
+  "service_class_tier",
+  "lead_consultant",
+  "scoping_section",
+  "in_scope_services",
+  "scope_summary",
+  "kickoff_date",
+  "self_assessment_section",
+  "controls_assessed",
+  "self_assessment_due_date",
+  "self_assessment_completed_date",
+  "compliance_percentage",
+  "audit_section",
+  "audit_firm",
+  "audit_lead_assessor",
+  "audit_scheduled_date",
+  "audit_completed_date",
+  "audit_findings_count",
+  "audit_findings_open",
+  "remediation_section",
+  "remediation_due_date",
+  "remediation_completed_date",
+  "certification_section",
+  "linked_certificate",
+  "internal_section",
+  "internal_notes",
+  "control_assessments_section",
+  "control_assessments"
+ ],
+ "fields": [
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "options": "GRC Client Profile",
+   "label": "Client",
+   "reqd": 0,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "third_party_profile",
+   "fieldtype": "Link",
+   "options": "GRC Aramco Third Party Profile",
+   "label": "Third-Party Profile",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "The vendor being certified"
+  },
+  {
+   "fieldname": "engagement_title",
+   "fieldtype": "Data",
+   "label": "Engagement Title",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "engagement_status",
+   "fieldtype": "Select",
+   "label": "Engagement Status",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "options": "Scoping\nSelf-Assessment\nAudit Scheduled\nAudit In Progress\nFindings\nRemediation\nCertified\nRenewal Due\nLapsed\nCancelled",
+   "default": "Scoping"
+  },
+  {
+   "fieldname": "service_class_tier",
+   "fieldtype": "Select",
+   "label": "Service Class Tier",
+   "in_standard_filter": 1,
+   "options": "Critical\nHigh\nMedium\nLow\nNot Determined",
+   "default": "Not Determined"
+  },
+  {
+   "fieldname": "lead_consultant",
+   "fieldtype": "Link",
+   "options": "User",
+   "label": "Lead Consultant"
+  },
+  {
+   "fieldname": "scoping_section",
+   "fieldtype": "Section Break",
+   "label": "Scoping"
+  },
+  {
+   "fieldname": "in_scope_services",
+   "fieldtype": "Small Text",
+   "label": "In-Scope Services",
+   "description": "Which of the 5 service classes apply (network, infra, data, software, cloud)"
+  },
+  {
+   "fieldname": "scope_summary",
+   "fieldtype": "Text",
+   "label": "Scope Summary"
+  },
+  {
+   "fieldname": "kickoff_date",
+   "fieldtype": "Date",
+   "label": "Kickoff Date"
+  },
+  {
+   "fieldname": "self_assessment_section",
+   "fieldtype": "Section Break",
+   "label": "Self-Assessment",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "controls_assessed",
+   "fieldtype": "Int",
+   "label": "Controls Assessed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "self_assessment_due_date",
+   "fieldtype": "Date",
+   "label": "Self-Assessment Due"
+  },
+  {
+   "fieldname": "self_assessment_completed_date",
+   "fieldtype": "Date",
+   "label": "Self-Assessment Completed"
+  },
+  {
+   "fieldname": "compliance_percentage",
+   "fieldtype": "Percent",
+   "label": "Compliance %",
+   "read_only": 1,
+   "description": "Auto-computed from control assessments"
+  },
+  {
+   "fieldname": "audit_section",
+   "fieldtype": "Section Break",
+   "label": "Audit"
+  },
+  {
+   "fieldname": "audit_firm",
+   "fieldtype": "Link",
+   "options": "GRC Aramco Audit Firm",
+   "label": "Audit Firm"
+  },
+  {
+   "fieldname": "audit_lead_assessor",
+   "fieldtype": "Data",
+   "label": "Lead Assessor (Name)"
+  },
+  {
+   "fieldname": "audit_scheduled_date",
+   "fieldtype": "Date",
+   "label": "Audit Scheduled Date"
+  },
+  {
+   "fieldname": "audit_completed_date",
+   "fieldtype": "Date",
+   "label": "Audit Completed Date"
+  },
+  {
+   "fieldname": "audit_findings_count",
+   "fieldtype": "Int",
+   "label": "Total Findings",
+   "read_only": 1
+  },
+  {
+   "fieldname": "audit_findings_open",
+   "fieldtype": "Int",
+   "label": "Open Findings",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remediation_section",
+   "fieldtype": "Section Break",
+   "label": "Remediation",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "remediation_due_date",
+   "fieldtype": "Date",
+   "label": "Remediation Due"
+  },
+  {
+   "fieldname": "remediation_completed_date",
+   "fieldtype": "Date",
+   "label": "Remediation Completed"
+  },
+  {
+   "fieldname": "certification_section",
+   "fieldtype": "Section Break",
+   "label": "Certification"
+  },
+  {
+   "fieldname": "linked_certificate",
+   "fieldtype": "Link",
+   "options": "GRC Aramco Certificate",
+   "label": "Issued Certificate"
+  },
+  {
+   "fieldname": "internal_section",
+   "fieldtype": "Section Break",
+   "label": "Internal",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "internal_notes",
+   "fieldtype": "Text",
+   "label": "Internal Notes"
+  },
+  {
+   "fieldname": "control_assessments_section",
+   "fieldtype": "Section Break",
+   "label": "Control Assessments"
+  },
+  {
+   "fieldname": "control_assessments",
+   "fieldtype": "Table",
+   "options": "GRC Aramco Control Assessment",
+   "label": "Control Assessments"
+  }
+ ],
+ "links": [],
+ "modified": "2026-04-25 00:00:00",
+ "modified_by": "Administrator",
+ "module": "GRC KSA Regulatory",
+ "name": "GRC Aramco CCC Engagement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Control Owner",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "engagement_title",
+ "track_changes": 1
+}

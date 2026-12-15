@@ -1,0 +1,267 @@
+{
+ "framework": {
+  "framework_code": "ISO-31000-2018",
+  "title": "ISO 31000:2018 Risk management - Guidelines",
+  "title_ar": "أيزو 31000 إدارة المخاطر",
+  "version": "2018",
+  "issuer": "ISO",
+  "jurisdiction": "International",
+  "applies_to": "Enterprise risk management principles, framework and process.",
+  "source_note": "References and titles with AlphaX summaries; the official text is copyright of the issuer and should be read in the source document."
+ },
+ "requirements": [
+  {
+   "ref": "4",
+   "title": "Principles",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "4.a",
+   "title": "Integrated",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "4",
+   "description": "Risk management is part of all activities.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "4.b",
+   "title": "Structured and comprehensive",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "4",
+   "description": "A consistent approach gives comparable results.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "4.c",
+   "title": "Customized",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "4",
+   "description": "Fits the organisation's context and objectives.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "4.d",
+   "title": "Inclusive",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "4",
+   "description": "Stakeholders are involved in time.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "4.e",
+   "title": "Dynamic",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "4",
+   "description": "Anticipates and responds to change.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "4.f",
+   "title": "Best available information",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "4",
+   "description": "Uses historical and current information and expectations.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "4.g",
+   "title": "Human and cultural factors",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "4",
+   "description": "Behaviour and culture are considered.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "4.h",
+   "title": "Continual improvement",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "4",
+   "description": "Learning and experience improve risk management.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "5",
+   "title": "Framework",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "5.2",
+   "title": "Leadership and commitment",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "5",
+   "description": "Top management and oversight bodies own risk management.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "5.3",
+   "title": "Integration",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "5",
+   "description": "Risk management is embedded in governance and operations.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "5.4",
+   "title": "Design",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "5",
+   "description": "Context, policy, roles, resources and communication are designed.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "5.5",
+   "title": "Implementation",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "5",
+   "description": "A plan puts the framework into practice.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "5.6",
+   "title": "Evaluation",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "5",
+   "description": "Framework effectiveness is measured.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "5.7",
+   "title": "Improvement",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "5",
+   "description": "The framework is adapted and improved.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "6",
+   "title": "Process",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "6.2",
+   "title": "Communication and consultation",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "6",
+   "description": "Stakeholders understand risk and decisions.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "6.3",
+   "title": "Scope, context and criteria",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "6",
+   "description": "Scope, context and risk criteria are defined.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "6.4",
+   "title": "Risk assessment",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "6",
+   "description": "Risks are identified, analysed and evaluated.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "6.5",
+   "title": "Risk treatment",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "6",
+   "description": "Treatment options are selected and implemented.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "6.6",
+   "title": "Monitoring and review",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "6",
+   "description": "Process and outcomes are monitored.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "6.7",
+   "title": "Recording and reporting",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "6",
+   "description": "Activities and outcomes are documented and reported.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  }
+ ]
+}

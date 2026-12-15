@@ -1,0 +1,238 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-14 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "review_type",
+  "engagement",
+  "period_from",
+  "period_to",
+  "col1",
+  "status",
+  "reviewer",
+  "conformance_score",
+  "gaps",
+  "generally_conforms",
+  "sec_l",
+  "lines",
+  "sec_s",
+  "conformance_statement",
+  "cae_approved_by",
+  "cae_approved_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "review_type",
+   "fieldtype": "Select",
+   "label": "Review Type",
+   "options": "Engagement Review - Pre-issue\nEngagement Review - Post-issue\nPeriodic Self-Assessment",
+   "default": "Engagement Review - Pre-issue",
+   "in_list_view": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "engagement",
+   "fieldtype": "Link",
+   "label": "Engagement",
+   "options": "GRC Audit Engagement",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "period_from",
+   "fieldtype": "Date",
+   "label": "Period From"
+  },
+  {
+   "fieldname": "period_to",
+   "fieldtype": "Date",
+   "label": "Period To"
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nCompleted\nCAE Approved",
+   "default": "Draft",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reviewer",
+   "fieldtype": "Link",
+   "label": "Reviewer",
+   "options": "User"
+  },
+  {
+   "fieldname": "conformance_score",
+   "fieldtype": "Percent",
+   "label": "Conformance Score",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gaps",
+   "fieldtype": "Int",
+   "label": "Gaps",
+   "read_only": 1
+  },
+  {
+   "fieldname": "generally_conforms",
+   "fieldtype": "Check",
+   "label": "Generally Conforms",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_l",
+   "fieldtype": "Section Break",
+   "label": "Conformance by Standard"
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Table",
+   "label": "Lines",
+   "options": "GRC QA Review Line"
+  },
+  {
+   "fieldname": "sec_s",
+   "fieldtype": "Section Break",
+   "label": "Statement"
+  },
+  {
+   "fieldname": "conformance_statement",
+   "fieldtype": "Text Editor",
+   "label": "Conformance Statement"
+  },
+  {
+   "fieldname": "cae_approved_by",
+   "fieldtype": "Link",
+   "label": "Cae Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cae_approved_on",
+   "fieldtype": "Datetime",
+   "label": "Cae Approved On",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Internal Audit",
+ "name": "GRC QA Review",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Chief Audit Executive",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Audit Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Audit QA Reviewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Audit Committee Member",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:QA-{#####}",
+ "naming_rule": "Expression",
+ "description": "Tests engagements against the Global Internal Audit Standards and rolls results into the QAIP."
+}

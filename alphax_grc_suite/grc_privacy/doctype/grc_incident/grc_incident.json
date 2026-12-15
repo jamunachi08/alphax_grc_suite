@@ -7,6 +7,7 @@
  "field_order": [
   "tab_1_incident",
   "title",
+  "client",
   "incident_type",
   "severity",
   "detected_on",
@@ -34,7 +35,15 @@
   "contained_on",
   "closed_on",
   "root_cause",
-  "lessons_learned"
+  "lessons_learned",
+  "sec_route",
+  "reported_via",
+  "route_to_internal_audit",
+  "assigned_auditor",
+  "col_route",
+  "resolution_report",
+  "resolution_validated_by",
+  "resolution_validated_on"
  ],
  "fields": [
   {
@@ -49,6 +58,14 @@
    "reqd": 1,
    "in_list_view": 1,
    "bold": 1
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "GRC Client Profile",
+   "in_standard_filter": 1,
+   "description": "Optional. Used when the GRC team serves several client organisations (consulting mode)."
   },
   {
    "fieldname": "incident_type",
@@ -214,11 +231,56 @@
    "fieldname": "lessons_learned",
    "fieldtype": "Small Text",
    "label": "Lessons Learned"
+  },
+  {
+   "fieldname": "sec_route",
+   "fieldtype": "Section Break",
+   "label": "Routing and Resolution"
+  },
+  {
+   "fieldname": "reported_via",
+   "fieldtype": "Select",
+   "label": "Reported Via",
+   "options": "Desk\nIncident Portal\nAutomated Check\nEmail",
+   "default": "Desk"
+  },
+  {
+   "fieldname": "route_to_internal_audit",
+   "fieldtype": "Check",
+   "label": "Route to Internal Audit"
+  },
+  {
+   "fieldname": "assigned_auditor",
+   "fieldtype": "Link",
+   "label": "Assigned Auditor",
+   "options": "User"
+  },
+  {
+   "fieldname": "col_route",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "resolution_report",
+   "fieldtype": "Text",
+   "label": "Resolution Report"
+  },
+  {
+   "fieldname": "resolution_validated_by",
+   "fieldtype": "Link",
+   "label": "Resolution Validated By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resolution_validated_on",
+   "fieldtype": "Datetime",
+   "label": "Resolution Validated On",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-30 15:00:00.000000",
+ "modified": "2026-12-14 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Privacy",
  "name": "GRC Incident",

@@ -579,49 +579,52 @@ def _run_v13(analyst, manager):
 	from frappe.utils import add_days, nowdate
 
 	print("\n-- v1.3 / v1.4 --")
-	ok("v1.3 roles seeded", all(frappe.db.exists("Role", r) for r in ("Trust Center Manager", "GRC External Auditor", "GRC Integration")))
+	ok("v1.3 roles seeded", all(frappe.db.exists("Role", r) for r in ("GRC External Auditor", "GRC Integration")))
 	ok("SCF ingest mappings seeded", frappe.db.count("GRC Ingest Mapping", {"control_framework": "SCF"}) >= 28)
 
-	# ── AlphaX Trust integration (1.4)
-	ok("AlphaX Trust installed alongside the Suite", "alphax_trust" in frappe.get_installed_apps())
-	ok("Trust answer library present", frappe.db.count("Trust Answer") >= 19)
-	ok("starter answers show their AlphaX controls", frappe.db.get_value("Trust Answer",
-		{"question": "Do you enforce multi-factor authentication for remote, privileged and cloud access?"}, "backing") == "AlphaX control AXC-IAM-03")
-	frappe.set_user(manager)
-	for n in frappe.get_all("Trust Answer", filters={"status": "Draft"}, pluck="name"):
-		a = frappe.get_doc("Trust Answer", n)
-		a.status = "Approved"
-		a.save()
-	frappe.set_user("Administrator")
-	ok("GRC Manager approves library answers in AlphaX Trust", frappe.db.count("Trust Answer", {"status": "Approved"}) >= 19)
-	frappe.set_user(analyst)
-	ok("GRC Analyst can answer questionnaires", frappe.has_permission("Trust Questionnaire", "create")
-		and not frappe.has_permission("Trust Center Settings", "write"))
-	from alphax_trust.utils.permissions import has_app_permission
+	# ── AlphaX Trust integration (1.4) - optional from 2.0
+	if "alphax_trust" not in frappe.get_installed_apps():
+		print("SKIP AlphaX Trust checks (app not installed; optional from 2.0)")
+	else:
+		ok("AlphaX Trust installed alongside the Suite", "alphax_trust" in frappe.get_installed_apps())
+		ok("Trust answer library present", frappe.db.count("Trust Answer") >= 19)
+		ok("starter answers show their AlphaX controls", frappe.db.get_value("Trust Answer",
+			{"question": "Do you enforce multi-factor authentication for remote, privileged and cloud access?"}, "backing") == "AlphaX control AXC-IAM-03")
+		frappe.set_user(manager)
+		for n in frappe.get_all("Trust Answer", filters={"status": "Draft"}, pluck="name"):
+			a = frappe.get_doc("Trust Answer", n)
+			a.status = "Approved"
+			a.save()
+		frappe.set_user("Administrator")
+		ok("GRC Manager approves library answers in AlphaX Trust", frappe.db.count("Trust Answer", {"status": "Approved"}) >= 19)
+		frappe.set_user(analyst)
+		ok("GRC Analyst can answer questionnaires", frappe.has_permission("Trust Questionnaire", "create")
+			and not frappe.has_permission("Trust Center Settings", "write"))
+		from alphax_trust.utils.permissions import has_app_permission
 
-	ok("AlphaX Trust tile shown to GRC users", has_app_permission())
-	frappe.set_user("Administrator")
-	s = frappe.get_single("Trust Center Settings")
-	s.enabled = s.show_readiness = s.show_practices = s.show_policies = s.show_subprocessors = 1
-	s.save()
-	tp = frappe.get_doc("GRC Third Party", "Gulf Cloud CRM (demo)")
-	tp.public_subprocessor, tp.subprocessor_purpose = 1, "Customer portal"
-	tp.save()
-	pol = frappe.db.get_value("GRC Policy", {"status": "Published"})
-	if pol:
-		frappe.db.set_value("GRC Policy", pol, {"publish_on_trust_center": 1, "trust_summary": "Summary for customers"})
-	from alphax_grc_suite.integrations.trust import provide
+		ok("AlphaX Trust tile shown to GRC users", has_app_permission())
+		frappe.set_user("Administrator")
+		s = frappe.get_single("Trust Center Settings")
+		s.enabled = s.show_readiness = s.show_practices = s.show_policies = s.show_subprocessors = 1
+		s.save()
+		tp = frappe.get_doc("GRC Third Party", "Gulf Cloud CRM (demo)")
+		tp.public_subprocessor, tp.subprocessor_purpose = 1, "Customer portal"
+		tp.save()
+		pol = frappe.db.get_value("GRC Policy", {"status": "Published"})
+		if pol:
+			frappe.db.set_value("GRC Policy", pol, {"publish_on_trust_center": 1, "trust_summary": "Summary for customers"})
+		from alphax_grc_suite.integrations.trust import provide
 
-	live = provide("en")
-	ok("Suite provider: readiness, control areas, sub-processors", live["readiness"] and live["practices"]
-		and live["practices"][0].get("total") and any(r["provider_name"] == "Gulf Cloud CRM (demo)" for r in live["subprocessors"]))
-	ok("Suite provider: published policies", not pol or any(p["summary"] == "Summary for customers" for p in live["policies"]))
-	from alphax_trust.api.center import public_context
+		live = provide("en")
+		ok("Suite provider: readiness, control areas, sub-processors", live["readiness"] and live["practices"]
+			and live["practices"][0].get("total") and any(r["provider_name"] == "Gulf Cloud CRM (demo)" for r in live["subprocessors"]))
+		ok("Suite provider: published policies", not pol or any(p["summary"] == "Summary for customers" for p in live["policies"]))
+		from alphax_trust.api.center import public_context
 
-	ctx = public_context("ar")
-	ok("Trust Center shows live GRC content (AR)", ctx["dir"] == "rtl" and ctx["readiness"] and ctx["subprocessors"]
-		and any(p.get("total") for p in ctx["practices"]))
-	ok("no starter practices on a Suite site", not frappe.get_single("Trust Center Settings").practices)
+		ctx = public_context("ar")
+		ok("Trust Center shows live GRC content (AR)", ctx["dir"] == "rtl" and ctx["readiness"] and ctx["subprocessors"]
+			and any(p.get("total") for p in ctx["practices"]))
+		ok("no starter practices on a Suite site", not frappe.get_single("Trust Center Settings").practices)
 
 	# ── auditor portal
 	eng = frappe.get_doc({"doctype": "GRC Audit Engagement", "title": "External ISO audit", "audit_type": "Certification",
@@ -760,8 +763,11 @@ def _run_v13(analyst, manager):
 	# ── agent tools
 	from alphax_grc_suite.api import agent
 
-	hits = agent.call("search_answer_library", {"question": "Is our data hosted in Saudi Arabia?"})
-	ok("agent answer-library search", hits and "Kingdom" in hits[0]["text"], hits[0]["confidence"] if hits else None)
+	if "alphax_trust" in frappe.get_installed_apps():
+		hits = agent.call("search_answer_library", {"question": "Is our data hosted in Saudi Arabia?"})
+		ok("agent answer-library search", hits and "Kingdom" in hits[0]["text"], hits[0]["confidence"] if hits else None)
+	else:
+		ok("agent answer-library search degrades without AlphaX Trust", "error" in agent.call("search_answer_library", {"question": "x"}))
 	ok("agent ingest status", agent.call("ingest_status", {}))
 
 

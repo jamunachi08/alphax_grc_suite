@@ -1,0 +1,335 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-14 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "engagement",
+  "procedure",
+  "test_type",
+  "col1",
+  "source_doctype",
+  "status",
+  "last_run_on",
+  "sec_q",
+  "question",
+  "population_filters",
+  "exception_filters",
+  "col2",
+  "date_field",
+  "amount_field",
+  "duplicate_fields",
+  "period_from",
+  "period_to",
+  "sec_r",
+  "population_count",
+  "exception_count",
+  "col3",
+  "exception_rate",
+  "conformity",
+  "results_json",
+  "reviewer_note",
+  "sec_sched",
+  "frequency",
+  "alert_threshold",
+  "col_sched",
+  "auditable_entity",
+  "control",
+  "stats_json"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "engagement",
+   "fieldtype": "Link",
+   "label": "Engagement",
+   "options": "GRC Audit Engagement"
+  },
+  {
+   "fieldname": "procedure",
+   "fieldtype": "Link",
+   "label": "Procedure",
+   "options": "GRC Audit Procedure"
+  },
+  {
+   "fieldname": "test_type",
+   "fieldtype": "Select",
+   "label": "Test Type",
+   "options": "Exception Filter\nDuplicate Detection\nWeekend or Holiday Posting\nRound Amounts\nBenford First Digit\nOutlier Detection\nAging Analysis\nSummary Statistics",
+   "default": "Exception Filter",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "source_doctype",
+   "fieldtype": "Link",
+   "label": "Source Doctype",
+   "options": "DocType",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nRun\nReviewed",
+   "default": "Draft",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "last_run_on",
+   "fieldtype": "Datetime",
+   "label": "Last Run On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_q",
+   "fieldtype": "Section Break",
+   "label": "Question"
+  },
+  {
+   "fieldname": "question",
+   "fieldtype": "Small Text",
+   "label": "Question in Plain Language",
+   "description": "e.g. 'journal entries above 500,000 posted on a Friday'. Use Build Filters with AI, then review."
+  },
+  {
+   "fieldname": "population_filters",
+   "fieldtype": "Code",
+   "label": "Population Filters (JSON)",
+   "options": "JSON",
+   "description": "Frappe filters, e.g. {\"docstatus\": 1}"
+  },
+  {
+   "fieldname": "exception_filters",
+   "fieldtype": "Code",
+   "label": "Exception Filters (JSON)",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "col2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "date_field",
+   "fieldtype": "Data",
+   "label": "Date Field",
+   "default": "posting_date"
+  },
+  {
+   "fieldname": "amount_field",
+   "fieldtype": "Data",
+   "label": "Amount Field",
+   "default": "grand_total"
+  },
+  {
+   "fieldname": "duplicate_fields",
+   "fieldtype": "Data",
+   "label": "Duplicate Fields",
+   "description": "Comma-separated, e.g. supplier,bill_no"
+  },
+  {
+   "fieldname": "period_from",
+   "fieldtype": "Date",
+   "label": "Period From"
+  },
+  {
+   "fieldname": "period_to",
+   "fieldtype": "Date",
+   "label": "Period To"
+  },
+  {
+   "fieldname": "sec_r",
+   "fieldtype": "Section Break",
+   "label": "Results"
+  },
+  {
+   "fieldname": "population_count",
+   "fieldtype": "Int",
+   "label": "Population Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "exception_count",
+   "fieldtype": "Int",
+   "label": "Exception Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "exception_rate",
+   "fieldtype": "Percent",
+   "label": "Exception Rate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "conformity",
+   "fieldtype": "Data",
+   "label": "Benford Conformity (MAD)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "results_json",
+   "fieldtype": "Code",
+   "label": "Exceptions (first 500)",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reviewer_note",
+   "fieldtype": "Small Text",
+   "label": "Reviewer Note"
+  },
+  {
+   "fieldname": "sec_sched",
+   "fieldtype": "Section Break",
+   "label": "Schedule (continuous monitoring)"
+  },
+  {
+   "fieldname": "frequency",
+   "fieldtype": "Select",
+   "label": "Frequency",
+   "options": "Manual\nDaily\nWeekly\nMonthly",
+   "default": "Manual"
+  },
+  {
+   "fieldname": "alert_threshold",
+   "fieldtype": "Int",
+   "label": "Raise Alert When Exceptions Exceed",
+   "default": "0"
+  },
+  {
+   "fieldname": "col_sched",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "auditable_entity",
+   "fieldtype": "Link",
+   "label": "Auditable Entity",
+   "options": "GRC Auditable Entity"
+  },
+  {
+   "fieldname": "control",
+   "fieldtype": "Link",
+   "label": "Control",
+   "options": "GRC Control"
+  },
+  {
+   "fieldname": "stats_json",
+   "fieldtype": "Code",
+   "label": "Statistics",
+   "options": "JSON",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Internal Audit",
+ "name": "GRC Audit Analytic",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Chief Audit Executive",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Audit Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:ANL-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "description": "Full-population tests over ERPNext data, run with the user's own read permissions."
+}

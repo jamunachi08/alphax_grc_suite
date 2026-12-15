@@ -1,0 +1,71 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-14 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "provider",
+  "coverage",
+  "reliance",
+  "last_review",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "provider",
+   "fieldtype": "Select",
+   "label": "Assurance Provider",
+   "options": "Management (First Line)\nRisk Management (Second Line)\nCompliance (Second Line)\nInformation Security (Second Line)\nQuality (Second Line)\nExternal Audit\nRegulator\nCertification Body\nOther",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "coverage",
+   "fieldtype": "Select",
+   "label": "Coverage",
+   "options": "Full\nPartial\nNone",
+   "default": "Partial",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "reliance",
+   "fieldtype": "Select",
+   "label": "Reliance",
+   "options": "Relied Upon\nPartially Relied Upon\nNot Relied Upon",
+   "default": "Not Relied Upon",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "last_review",
+   "fieldtype": "Date",
+   "label": "Last Review",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes",
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Internal Audit",
+ "name": "GRC Assurance Coverage",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1
+}

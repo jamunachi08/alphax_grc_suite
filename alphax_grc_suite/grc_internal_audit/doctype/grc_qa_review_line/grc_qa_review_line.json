@@ -1,0 +1,94 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-14 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "standard",
+  "standard_title",
+  "auto_result",
+  "result",
+  "auto_basis",
+  "reviewer_note",
+  "remediation",
+  "remediation_owner"
+ ],
+ "fields": [
+  {
+   "fieldname": "standard",
+   "fieldtype": "Link",
+   "label": "Standard",
+   "options": "GRC GIAS Standard",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "standard_title",
+   "fieldtype": "Data",
+   "label": "Standard Title",
+   "fetch_from": "standard.title",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "auto_result",
+   "fieldtype": "Select",
+   "label": "Auto Result",
+   "options": "\nConforms\nPartially Conforms\nDoes Not Conform\nNot Applicable",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Select",
+   "label": "Reviewer Result",
+   "options": "\nConforms\nPartially Conforms\nDoes Not Conform\nNot Applicable",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "auto_basis",
+   "fieldtype": "Small Text",
+   "label": "Automated Evidence",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "reviewer_note",
+   "fieldtype": "Small Text",
+   "label": "Reviewer Note",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "remediation",
+   "fieldtype": "Small Text",
+   "label": "Remediation"
+  },
+  {
+   "fieldname": "remediation_owner",
+   "fieldtype": "Link",
+   "label": "Remediation Owner",
+   "options": "User"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Internal Audit",
+ "name": "GRC QA Review Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1
+}

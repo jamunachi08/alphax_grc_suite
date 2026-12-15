@@ -1,0 +1,394 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-14 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "engagement",
+  "procedure_code",
+  "title",
+  "procedure_type",
+  "col1",
+  "status",
+  "assigned_to",
+  "due_date",
+  "sec_link",
+  "control",
+  "control_title",
+  "col2",
+  "risk",
+  "requirement",
+  "sec_steps",
+  "objective",
+  "steps",
+  "attributes",
+  "sec_sample",
+  "sampling_method",
+  "population",
+  "population_value",
+  "confidence_level",
+  "col3",
+  "tolerable_rate",
+  "expected_rate",
+  "sample_size",
+  "sample_basis",
+  "sec_result",
+  "design_conclusion",
+  "result",
+  "exceptions",
+  "col4",
+  "result_note",
+  "sec_refs",
+  "workpaper",
+  "control_test",
+  "col5",
+  "finding",
+  "analytic"
+ ],
+ "fields": [
+  {
+   "fieldname": "engagement",
+   "fieldtype": "Link",
+   "label": "Engagement",
+   "options": "GRC Audit Engagement",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "procedure_code",
+   "fieldtype": "Data",
+   "label": "Step Reference"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "procedure_type",
+   "fieldtype": "Select",
+   "label": "Procedure Type",
+   "options": "Walkthrough\nDesign Review\nTest of Operating Effectiveness\nSubstantive Test\nData Analytics\nInquiry\nInspection\nObservation\nRe-performance",
+   "default": "Test of Operating Effectiveness",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Not Started\nIn Progress\nReady for Review\nReviewed\nNot Applicable",
+   "default": "Not Started",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "assigned_to",
+   "fieldtype": "Link",
+   "label": "Assigned To",
+   "options": "User",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Due Date"
+  },
+  {
+   "fieldname": "sec_link",
+   "fieldtype": "Section Break",
+   "label": "Risk and Control"
+  },
+  {
+   "fieldname": "control",
+   "fieldtype": "Link",
+   "label": "Control",
+   "options": "GRC Control"
+  },
+  {
+   "fieldname": "control_title",
+   "fieldtype": "Data",
+   "label": "Control Title",
+   "fetch_from": "control.title",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "risk",
+   "fieldtype": "Link",
+   "label": "Risk",
+   "options": "GRC Risk"
+  },
+  {
+   "fieldname": "requirement",
+   "fieldtype": "Link",
+   "label": "Requirement",
+   "options": "GRC Requirement"
+  },
+  {
+   "fieldname": "sec_steps",
+   "fieldtype": "Section Break",
+   "label": "Procedure"
+  },
+  {
+   "fieldname": "objective",
+   "fieldtype": "Small Text",
+   "label": "Objective"
+  },
+  {
+   "fieldname": "steps",
+   "fieldtype": "Text",
+   "label": "Test Steps"
+  },
+  {
+   "fieldname": "attributes",
+   "fieldtype": "Small Text",
+   "label": "Test Attributes",
+   "description": "What each sample item is checked for, one per line"
+  },
+  {
+   "fieldname": "sec_sample",
+   "fieldtype": "Section Break",
+   "label": "Sampling",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "sampling_method",
+   "fieldtype": "Select",
+   "label": "Sampling Method",
+   "options": "Statistical - Attribute\nStatistical - Monetary Unit\nRandom\nSystematic\nJudgmental\nFull Population",
+   "default": "Random"
+  },
+  {
+   "fieldname": "population",
+   "fieldtype": "Int",
+   "label": "Population"
+  },
+  {
+   "fieldname": "population_value",
+   "fieldtype": "Currency",
+   "label": "Population Value (SAR)",
+   "description": "Monetary unit sampling only"
+  },
+  {
+   "fieldname": "confidence_level",
+   "fieldtype": "Select",
+   "label": "Confidence Level",
+   "options": "90\n95\n99",
+   "default": "95"
+  },
+  {
+   "fieldname": "col3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tolerable_rate",
+   "fieldtype": "Percent",
+   "label": "Tolerable Deviation / Misstatement %",
+   "default": "5"
+  },
+  {
+   "fieldname": "expected_rate",
+   "fieldtype": "Percent",
+   "label": "Expected Deviation %",
+   "default": "0"
+  },
+  {
+   "fieldname": "sample_size",
+   "fieldtype": "Int",
+   "label": "Sample Size",
+   "description": "Use Calculate Sample Size, or enter a judgmental size"
+  },
+  {
+   "fieldname": "sample_basis",
+   "fieldtype": "Small Text",
+   "label": "Sample Basis",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_result",
+   "fieldtype": "Section Break",
+   "label": "Result"
+  },
+  {
+   "fieldname": "design_conclusion",
+   "fieldtype": "Select",
+   "label": "Design Conclusion",
+   "options": "Not Assessed\nAdequate\nPartially Adequate\nInadequate",
+   "default": "Not Assessed"
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Select",
+   "label": "Result",
+   "options": "Not Tested\nEffective\nEffective with Exceptions\nIneffective",
+   "default": "Not Tested",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "exceptions",
+   "fieldtype": "Int",
+   "label": "Exceptions"
+  },
+  {
+   "fieldname": "col4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "result_note",
+   "fieldtype": "Small Text",
+   "label": "Result Note"
+  },
+  {
+   "fieldname": "sec_refs",
+   "fieldtype": "Section Break",
+   "label": "References"
+  },
+  {
+   "fieldname": "workpaper",
+   "fieldtype": "Link",
+   "label": "Workpaper",
+   "options": "GRC Audit Workpaper",
+   "read_only": 1
+  },
+  {
+   "fieldname": "control_test",
+   "fieldtype": "Link",
+   "label": "Control Test",
+   "options": "GRC Control Test",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "finding",
+   "fieldtype": "Link",
+   "label": "Finding",
+   "options": "GRC Finding"
+  },
+  {
+   "fieldname": "analytic",
+   "fieldtype": "Link",
+   "label": "Analytic",
+   "options": "GRC Audit Analytic"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Internal Audit",
+ "name": "GRC Audit Procedure",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Chief Audit Executive",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Audit Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Audit QA Reviewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:PRC-{engagement}-{###}",
+ "naming_rule": "Expression",
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "description": "The work programme: one row per test step, assigned and tracked."
+}

@@ -1,0 +1,352 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-14 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_r",
+  "engagement",
+  "title",
+  "report_type",
+  "audience",
+  "language",
+  "col1",
+  "status",
+  "report_date",
+  "overall_rating",
+  "sec_body",
+  "executive_summary",
+  "executive_summary_ar",
+  "background",
+  "objectives_scope",
+  "conclusion",
+  "sec_f",
+  "findings",
+  "critical_count",
+  "high_count",
+  "col2",
+  "medium_count",
+  "low_count",
+  "accepted_risks",
+  "tab_a",
+  "reviewed_by",
+  "reviewed_on",
+  "approved_by",
+  "approved_on",
+  "col3",
+  "issued_on",
+  "distribution",
+  "editorial_qa"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_r",
+   "fieldtype": "Tab Break",
+   "label": "Report"
+  },
+  {
+   "fieldname": "engagement",
+   "fieldtype": "Link",
+   "label": "Engagement",
+   "options": "GRC Audit Engagement",
+   "reqd": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "report_type",
+   "fieldtype": "Select",
+   "label": "Report Type",
+   "options": "Engagement Report\nFollow-up Report\nThematic Report\nAudit Committee Report\nRegulator Report",
+   "default": "Engagement Report",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "audience",
+   "fieldtype": "Select",
+   "label": "Audience",
+   "options": "Management\nAudit Committee\nBoard\nRegulator",
+   "default": "Management"
+  },
+  {
+   "fieldname": "language",
+   "fieldtype": "Select",
+   "label": "Language",
+   "options": "English\nArabic\nBilingual",
+   "default": "English"
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nManager Review\nCAE Approved\nIssued\nSuperseded",
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "report_date",
+   "fieldtype": "Date",
+   "label": "Report Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "overall_rating",
+   "fieldtype": "Select",
+   "label": "Overall Conclusion",
+   "options": "\nSatisfactory\nNeeds Minor Improvement\nNeeds Major Improvement\nUnsatisfactory"
+  },
+  {
+   "fieldname": "sec_body",
+   "fieldtype": "Section Break",
+   "label": "Content"
+  },
+  {
+   "fieldname": "executive_summary",
+   "fieldtype": "Text Editor",
+   "label": "Executive Summary"
+  },
+  {
+   "fieldname": "executive_summary_ar",
+   "fieldtype": "Text Editor",
+   "label": "Executive Summary (Arabic)"
+  },
+  {
+   "fieldname": "background",
+   "fieldtype": "Text Editor",
+   "label": "Background"
+  },
+  {
+   "fieldname": "objectives_scope",
+   "fieldtype": "Text Editor",
+   "label": "Objectives, Scope and Approach"
+  },
+  {
+   "fieldname": "conclusion",
+   "fieldtype": "Text Editor",
+   "label": "Engagement Conclusion"
+  },
+  {
+   "fieldname": "sec_f",
+   "fieldtype": "Section Break",
+   "label": "Findings and Agreed Actions"
+  },
+  {
+   "fieldname": "findings",
+   "fieldtype": "Table",
+   "label": "Findings",
+   "options": "GRC Report Finding"
+  },
+  {
+   "fieldname": "critical_count",
+   "fieldtype": "Int",
+   "label": "Critical Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "high_count",
+   "fieldtype": "Int",
+   "label": "High Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "medium_count",
+   "fieldtype": "Int",
+   "label": "Medium Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "low_count",
+   "fieldtype": "Int",
+   "label": "Low Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "accepted_risks",
+   "fieldtype": "Small Text",
+   "label": "Risks Accepted by Management",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_a",
+   "fieldtype": "Tab Break",
+   "label": "Review and Issue"
+  },
+  {
+   "fieldname": "reviewed_by",
+   "fieldtype": "Link",
+   "label": "Reviewed by (Audit Manager)",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reviewed_on",
+   "fieldtype": "Datetime",
+   "label": "Reviewed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved by (CAE)",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "issued_on",
+   "fieldtype": "Datetime",
+   "label": "Issued On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "distribution",
+   "fieldtype": "Small Text",
+   "label": "Distribution List"
+  },
+  {
+   "fieldname": "editorial_qa",
+   "fieldtype": "Small Text",
+   "label": "Editorial QA Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Internal Audit",
+ "name": "GRC Audit Report",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Chief Audit Executive",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Audit Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Audit QA Reviewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Audit Committee Member",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:RPT-{engagement}-{##}",
+ "naming_rule": "Expression",
+ "title_field": "title",
+ "show_title_field_in_link": 1
+}

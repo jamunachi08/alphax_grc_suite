@@ -32,7 +32,8 @@ def execute():
 	has_settings = _legacy_settings()
 	if not legacy and not has_settings:
 		return  # fresh 1.4 install or already moved
-	_ensure_trust_installed()
+	if not _ensure_trust_installed():
+		return
 	for old, new in PAIRS:
 		if frappe.db.table_exists(old):
 			_copy(old, new)
@@ -42,14 +43,15 @@ def execute():
 
 
 def _ensure_trust_installed():
+	"""From 2.0 AlphaX Trust is optional: without it on the bench the 1.3 trust tables simply stay as they are."""
 	if "alphax_trust" in frappe.get_installed_apps():
-		return
+		return True
 	if "alphax_trust" not in frappe.get_all_apps():
-		frappe.throw("AlphaX GRC Suite 1.4 moves the Trust Center to the AlphaX Trust app. Add alphax_trust to this bench "
-			"(bench get-app, or add it to the Frappe Cloud bench group), then run migrate again. No data has been changed.")
+		return False
 	from frappe.installer import install_app
 
 	install_app("alphax_trust", set_as_patched=True)
+	return True
 
 
 def _cols(doctype):

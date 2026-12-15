@@ -1,0 +1,551 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-14 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_profile",
+  "entity_name",
+  "entity_name_ar",
+  "entity_type",
+  "parent_grc_auditable_entity",
+  "is_group",
+  "col1",
+  "entity_owner",
+  "department",
+  "company",
+  "client",
+  "status",
+  "sec_desc",
+  "description",
+  "objectives",
+  "col2",
+  "tags",
+  "materiality",
+  "headcount",
+  "tab_risk",
+  "risk_factors",
+  "sec_score",
+  "inherent_score",
+  "inherent_rating",
+  "control_reliance",
+  "col3",
+  "residual_score",
+  "residual_rating",
+  "rating_confidence",
+  "sec_gaps",
+  "data_gaps",
+  "rerate_required",
+  "rerate_reason",
+  "col4",
+  "last_assessed_on",
+  "assessed_by",
+  "rating_approved_by",
+  "rating_approved_on",
+  "self_assessment_score",
+  "tab_coverage",
+  "audit_cycle_months",
+  "last_audited_on",
+  "last_engagement",
+  "last_opinion",
+  "col5",
+  "next_audit_due",
+  "rotation_status",
+  "sec_assurance",
+  "assurance_coverage",
+  "tab_links",
+  "linked_risks",
+  "linked_controls",
+  "sec_hist",
+  "open_findings",
+  "repeat_findings",
+  "col6",
+  "open_actions",
+  "overdue_actions",
+  "history_html",
+  "lft",
+  "rgt",
+  "old_parent"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_profile",
+   "fieldtype": "Tab Break",
+   "label": "Profile"
+  },
+  {
+   "fieldname": "entity_name",
+   "fieldtype": "Data",
+   "label": "Entity Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "entity_name_ar",
+   "fieldtype": "Data",
+   "label": "Entity Name (Arabic)"
+  },
+  {
+   "fieldname": "entity_type",
+   "fieldtype": "Select",
+   "label": "Entity Type",
+   "options": "Business Unit\nFunction\nProcess\nLocation\nLegal Entity\nIT System\nProject\nThird Party\nProgramme",
+   "default": "Process",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "parent_grc_auditable_entity",
+   "fieldtype": "Link",
+   "label": "Parent Entity",
+   "options": "GRC Auditable Entity"
+  },
+  {
+   "fieldname": "is_group",
+   "fieldtype": "Check",
+   "label": "Is Group"
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "entity_owner",
+   "fieldtype": "Link",
+   "label": "Entity Owner",
+   "options": "User"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "GRC Client Profile"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nInactive",
+   "default": "Active"
+  },
+  {
+   "fieldname": "sec_desc",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "objectives",
+   "fieldtype": "Small Text",
+   "label": "Business Objectives"
+  },
+  {
+   "fieldname": "col2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tags",
+   "fieldtype": "Data",
+   "label": "Tags",
+   "description": "Comma-separated custom tags, e.g. revenue, regulated, cloud"
+  },
+  {
+   "fieldname": "materiality",
+   "fieldtype": "Currency",
+   "label": "Annual Value at Stake (SAR)"
+  },
+  {
+   "fieldname": "headcount",
+   "fieldtype": "Int",
+   "label": "Headcount"
+  },
+  {
+   "fieldname": "tab_risk",
+   "fieldtype": "Tab Break",
+   "label": "Risk Assessment"
+  },
+  {
+   "fieldname": "risk_factors",
+   "fieldtype": "Table",
+   "label": "Risk Factors",
+   "options": "GRC Entity Risk Factor"
+  },
+  {
+   "fieldname": "sec_score",
+   "fieldtype": "Section Break",
+   "label": "Scores"
+  },
+  {
+   "fieldname": "inherent_score",
+   "fieldtype": "Float",
+   "label": "Inherent Score (0-100)",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "inherent_rating",
+   "fieldtype": "Select",
+   "label": "Inherent Rating",
+   "options": "\nCritical\nHigh\nMedium\nLow",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "control_reliance",
+   "fieldtype": "Select",
+   "label": "Control Reliance",
+   "options": "Strong\nAdequate\nWeak\nUnknown",
+   "default": "Unknown",
+   "description": "Strong reduces the score by 40%, Adequate by 20%, Weak by 0%."
+  },
+  {
+   "fieldname": "col3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "residual_score",
+   "fieldtype": "Float",
+   "label": "Residual Score (0-100)",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "residual_rating",
+   "fieldtype": "Select",
+   "label": "Residual Rating",
+   "options": "\nCritical\nHigh\nMedium\nLow",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "rating_confidence",
+   "fieldtype": "Select",
+   "label": "Rating Confidence",
+   "options": "\nHigh\nMedium\nLow",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_gaps",
+   "fieldtype": "Section Break",
+   "label": "Assessment Trail"
+  },
+  {
+   "fieldname": "data_gaps",
+   "fieldtype": "Small Text",
+   "label": "Data Gaps",
+   "description": "Factors without evidence are flagged here instead of being guessed."
+  },
+  {
+   "fieldname": "rerate_required",
+   "fieldtype": "Check",
+   "label": "Re-rating Required",
+   "description": "Set automatically by trigger events (new critical finding, incident, monitoring alert)."
+  },
+  {
+   "fieldname": "rerate_reason",
+   "fieldtype": "Small Text",
+   "label": "Rerate Reason"
+  },
+  {
+   "fieldname": "col4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_assessed_on",
+   "fieldtype": "Date",
+   "label": "Last Assessed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "assessed_by",
+   "fieldtype": "Link",
+   "label": "Assessed By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rating_approved_by",
+   "fieldtype": "Link",
+   "label": "Rating Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rating_approved_on",
+   "fieldtype": "Date",
+   "label": "Rating Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "self_assessment_score",
+   "fieldtype": "Percent",
+   "label": "Latest Self-Assessment Score",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_coverage",
+   "fieldtype": "Tab Break",
+   "label": "Coverage and Rotation"
+  },
+  {
+   "fieldname": "audit_cycle_months",
+   "fieldtype": "Int",
+   "label": "Audit Cycle Months",
+   "read_only": 1,
+   "description": "From GRC Settings by residual rating"
+  },
+  {
+   "fieldname": "last_audited_on",
+   "fieldtype": "Date",
+   "label": "Last Audited On"
+  },
+  {
+   "fieldname": "last_engagement",
+   "fieldtype": "Link",
+   "label": "Last Engagement",
+   "options": "GRC Audit Engagement",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_opinion",
+   "fieldtype": "Data",
+   "label": "Last Opinion",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "next_audit_due",
+   "fieldtype": "Date",
+   "label": "Next Audit Due",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rotation_status",
+   "fieldtype": "Select",
+   "label": "Rotation Status",
+   "options": "Never Audited\nNot Due\nDue This Year\nOverdue",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sec_assurance",
+   "fieldtype": "Section Break",
+   "label": "Assurance Map"
+  },
+  {
+   "fieldname": "assurance_coverage",
+   "fieldtype": "Table",
+   "label": "Assurance Coverage",
+   "options": "GRC Assurance Coverage"
+  },
+  {
+   "fieldname": "tab_links",
+   "fieldtype": "Tab Break",
+   "label": "Risks, Controls and History"
+  },
+  {
+   "fieldname": "linked_risks",
+   "fieldtype": "Table",
+   "label": "Risks",
+   "options": "GRC Entity Risk Link"
+  },
+  {
+   "fieldname": "linked_controls",
+   "fieldtype": "Table",
+   "label": "Controls",
+   "options": "GRC Entity Control Link"
+  },
+  {
+   "fieldname": "sec_hist",
+   "fieldtype": "Section Break",
+   "label": "History"
+  },
+  {
+   "fieldname": "open_findings",
+   "fieldtype": "Int",
+   "label": "Open Findings",
+   "read_only": 1
+  },
+  {
+   "fieldname": "repeat_findings",
+   "fieldtype": "Int",
+   "label": "Repeat Findings",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "open_actions",
+   "fieldtype": "Int",
+   "label": "Open Actions",
+   "read_only": 1
+  },
+  {
+   "fieldname": "overdue_actions",
+   "fieldtype": "Int",
+   "label": "Overdue Actions",
+   "read_only": 1
+  },
+  {
+   "fieldname": "history_html",
+   "fieldtype": "HTML",
+   "label": "History"
+  },
+  {
+   "fieldname": "lft",
+   "fieldtype": "Int",
+   "label": "Lft",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "rgt",
+   "fieldtype": "Int",
+   "label": "Rgt",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "old_parent",
+   "fieldtype": "Link",
+   "label": "Old Parent",
+   "options": "GRC Auditable Entity",
+   "hidden": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Internal Audit",
+ "name": "GRC Auditable Entity",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Chief Audit Executive",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Audit Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Audit Committee Member",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:entity_name",
+ "naming_rule": "By fieldname",
+ "is_tree": 1,
+ "nsm_parent_field": "parent_grc_auditable_entity",
+ "title_field": "entity_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "entity_type,residual_rating",
+ "description": "The audit universe: every auditable unit, its risk rating, assurance coverage and rotation."
+}

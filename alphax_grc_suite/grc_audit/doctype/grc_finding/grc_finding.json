@@ -7,10 +7,15 @@
  "field_order": [
   "tab_1_finding",
   "title",
+  "client",
   "severity",
   "source_type",
   "source_doctype",
   "source_name",
+  "engagement",
+  "auditable_entity",
+  "procedure",
+  "workpaper",
   "column_1",
   "status",
   "finding_owner",
@@ -31,6 +36,13 @@
   "effect",
   "recommendation",
   "management_response",
+  "sec_ia_rca",
+  "root_cause_category",
+  "theme",
+  "col_ia_rca",
+  "recurrence_of",
+  "is_draft_observation",
+  "accepted_risk_escalated",
   "closed_on",
   "open_actions",
   "tab_3_priority",
@@ -63,6 +75,14 @@
    "in_global_search": 1
   },
   {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "GRC Client Profile",
+   "in_standard_filter": 1,
+   "description": "Optional. Used when the GRC team serves several client organisations (consulting mode)."
+  },
+  {
    "fieldname": "severity",
    "fieldtype": "Select",
    "label": "Severity",
@@ -92,6 +112,30 @@
    "label": "Source Document",
    "options": "source_doctype",
    "read_only": 1
+  },
+  {
+   "fieldname": "engagement",
+   "fieldtype": "Link",
+   "label": "Engagement",
+   "options": "GRC Audit Engagement"
+  },
+  {
+   "fieldname": "auditable_entity",
+   "fieldtype": "Link",
+   "label": "Auditable Entity",
+   "options": "GRC Auditable Entity"
+  },
+  {
+   "fieldname": "procedure",
+   "fieldtype": "Link",
+   "label": "Procedure",
+   "options": "GRC Audit Procedure"
+  },
+  {
+   "fieldname": "workpaper",
+   "fieldtype": "Link",
+   "label": "Workpaper",
+   "options": "GRC Audit Workpaper"
   },
   {
    "fieldname": "column_1",
@@ -205,6 +249,44 @@
    "label": "Management Response"
   },
   {
+   "fieldname": "sec_ia_rca",
+   "fieldtype": "Section Break",
+   "label": "Root Cause and Theme"
+  },
+  {
+   "fieldname": "root_cause_category",
+   "fieldtype": "Select",
+   "label": "Root Cause Category",
+   "options": "\nPeople\nProcess\nTechnology\nGovernance and Oversight\nThird Party\nExternal Event"
+  },
+  {
+   "fieldname": "theme",
+   "fieldtype": "Data",
+   "label": "Theme",
+   "description": "Short theme used for thematic analysis, e.g. 'access management', 'vendor onboarding'"
+  },
+  {
+   "fieldname": "col_ia_rca",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "recurrence_of",
+   "fieldtype": "Link",
+   "label": "Recurrence Of",
+   "options": "GRC Finding"
+  },
+  {
+   "fieldname": "is_draft_observation",
+   "fieldtype": "Check",
+   "label": "Draft Observation (awaiting auditor confirmation)"
+  },
+  {
+   "fieldname": "accepted_risk_escalated",
+   "fieldtype": "Check",
+   "label": "Accepted Risk Escalated to Committee",
+   "read_only": 1
+  },
+  {
    "fieldname": "closed_on",
    "fieldtype": "Date",
    "label": "Closed On",
@@ -304,7 +386,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-30 15:00:00.000000",
+ "modified": "2026-12-14 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Audit",
  "name": "GRC Finding",

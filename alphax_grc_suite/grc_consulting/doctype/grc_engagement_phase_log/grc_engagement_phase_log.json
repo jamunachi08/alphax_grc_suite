@@ -1,0 +1,92 @@
+{
+ "actions": [],
+ "creation": "2026-05-03 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": [
+  "phase_number",
+  "phase_code",
+  "phase_label",
+  "status",
+  "started_at",
+  "completed_at",
+  "completion_pct",
+  "blocker_count",
+  "checklist_items"
+ ],
+ "fields": [
+  {
+   "fieldname": "phase_number",
+   "fieldtype": "Int",
+   "label": "#",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "phase_code",
+   "fieldtype": "Data",
+   "label": "Code",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "phase_label",
+   "fieldtype": "Data",
+   "label": "Phase",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Locked\nReady\nIn Progress\nCompleted\nSkipped",
+   "default": "Locked",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "started_at",
+   "fieldtype": "Datetime",
+   "label": "Started",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "completed_at",
+   "fieldtype": "Datetime",
+   "label": "Completed",
+   "columns": 2
+  },
+  {
+   "fieldname": "completion_pct",
+   "fieldtype": "Percent",
+   "label": "Done %",
+   "in_list_view": 1,
+   "columns": 1,
+   "default": 0
+  },
+  {
+   "fieldname": "blocker_count",
+   "fieldtype": "Int",
+   "label": "Blockers",
+   "default": 0
+  },
+  {
+   "fieldname": "checklist_items",
+   "fieldtype": "Long Text",
+   "label": "Checklist Items (JSON)",
+   "description": "Snapshot of checklist items at phase start"
+  }
+ ],
+ "links": [],
+ "modified": "2026-05-03 00:00:00",
+ "modified_by": "Administrator",
+ "module": "GRC Consulting",
+ "name": "GRC Engagement Phase Log",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "phase_number",
+ "sort_order": "ASC"
+}

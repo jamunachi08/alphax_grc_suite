@@ -1,0 +1,222 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:EVAL-{####}",
+ "creation": "2026-04-29 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_identity",
+  "rule",
+  "evaluated_at",
+  "client",
+  "column_break_1",
+  "framework",
+  "control_reference",
+  "trigger_type",
+  "section_results",
+  "pass_count",
+  "fail_count",
+  "pass_rate",
+  "column_break_2",
+  "evaluation_status",
+  "finding_created",
+  "section_details",
+  "failed_records",
+  "evaluation_log",
+  "section_integrity",
+  "prev_hash",
+  "snapshot_hash"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_identity",
+   "fieldtype": "Section Break",
+   "label": "Identity"
+  },
+  {
+   "fieldname": "rule",
+   "fieldtype": "Link",
+   "options": "GRC Evidence Rule",
+   "label": "Rule",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "evaluated_at",
+   "fieldtype": "Datetime",
+   "label": "Evaluated At",
+   "reqd": 1,
+   "in_list_view": 1,
+   "default": "now"
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "options": "GRC Client Profile",
+   "label": "Client",
+   "in_standard_filter": 1,
+   "in_list_view": 1,
+   "reqd": 0
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "framework",
+   "fieldtype": "Data",
+   "label": "Framework",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "control_reference",
+   "fieldtype": "Data",
+   "label": "Control"
+  },
+  {
+   "fieldname": "trigger_type",
+   "fieldtype": "Select",
+   "label": "Trigger",
+   "options": "Real-time Save\nDaily Scheduler\nManual\nAudit Pack Generation",
+   "default": "Manual",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "section_results",
+   "fieldtype": "Section Break",
+   "label": "Results"
+  },
+  {
+   "fieldname": "pass_count",
+   "fieldtype": "Int",
+   "label": "Pass Count",
+   "default": 0,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fail_count",
+   "fieldtype": "Int",
+   "label": "Fail Count",
+   "default": 0,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "pass_rate",
+   "fieldtype": "Percent",
+   "label": "Pass Rate",
+   "in_list_view": 1,
+   "default": 0
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "evaluation_status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Passed\nFailed\nWarning\nError",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "finding_created",
+   "fieldtype": "Link",
+   "options": "GRC Finding",
+   "label": "Finding Created"
+  },
+  {
+   "fieldname": "section_details",
+   "fieldtype": "Section Break",
+   "label": "Details",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "failed_records",
+   "fieldtype": "Code",
+   "options": "JSON",
+   "label": "Failed Record IDs",
+   "description": "List of source-doctype names that failed the rule"
+  },
+  {
+   "fieldname": "evaluation_log",
+   "fieldtype": "Long Text",
+   "label": "Evaluation Log"
+  },
+  {
+   "fieldname": "section_integrity",
+   "fieldtype": "Section Break",
+   "label": "Integrity",
+   "collapsible": 1,
+   "description": "v2.10.0 — each evaluation is chained to the previous one for this rule, so a result can't be silently edited after the fact without breaking the chain."
+  },
+  {
+   "fieldname": "prev_hash",
+   "fieldtype": "Data",
+   "label": "Previous Hash",
+   "read_only": 1
+  },
+  {
+   "fieldname": "snapshot_hash",
+   "fieldtype": "Data",
+   "label": "Snapshot Hash",
+   "read_only": 1,
+   "in_list_view": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-04-29 00:00:00",
+ "modified_by": "Administrator",
+ "module": "GRC Automation",
+ "name": "GRC Evidence Rule Evaluation",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "evaluated_at",
+ "sort_order": "DESC",
+ "title_field": "rule",
+ "track_changes": 0
+}

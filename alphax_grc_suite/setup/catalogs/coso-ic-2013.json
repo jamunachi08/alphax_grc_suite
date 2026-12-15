@@ -1,0 +1,256 @@
+{
+ "framework": {
+  "framework_code": "COSO-IC-2013",
+  "title": "COSO Internal Control - Integrated Framework (2013)",
+  "title_ar": "إطار كوسو للرقابة الداخلية 2013",
+  "version": "2013",
+  "issuer": "COSO",
+  "jurisdiction": "International",
+  "applies_to": "Internal control over operations, reporting and compliance; basis for ICFR and SOX assessments.",
+  "source_note": "References and titles with AlphaX summaries; the official text is copyright of the issuer and should be read in the source document."
+ },
+ "requirements": [
+  {
+   "ref": "CE",
+   "title": "Control Environment",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "P1",
+   "title": "Commitment to integrity and ethical values",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "CE",
+   "description": "Tone at the top, code of conduct and how deviations are handled.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "P2",
+   "title": "Board exercises oversight",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "CE",
+   "description": "An independent board oversees internal control.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "P3",
+   "title": "Structures, reporting lines and authority",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "CE",
+   "description": "Management sets structures and authorities under board oversight.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "P4",
+   "title": "Commitment to competence",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "CE",
+   "description": "Attract, develop and retain competent people.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "P5",
+   "title": "Accountability",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "CE",
+   "description": "People are held accountable for their internal control responsibilities.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "RA",
+   "title": "Risk Assessment",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "P6",
+   "title": "Suitable objectives",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "RA",
+   "description": "Objectives are clear enough to identify and assess risks.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "P7",
+   "title": "Identifies and analyses risk",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "RA",
+   "description": "Risks to objectives are identified and analysed across the entity.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "P8",
+   "title": "Assesses fraud risk",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "RA",
+   "description": "Fraud risk is considered explicitly.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "P9",
+   "title": "Identifies and analyses significant change",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "RA",
+   "description": "Changes that could affect internal control are assessed.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "CA",
+   "title": "Control Activities",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "P10",
+   "title": "Selects and develops control activities",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "CA",
+   "description": "Controls mitigate risks to acceptable levels.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "P11",
+   "title": "General controls over technology",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "CA",
+   "description": "IT general controls support achievement of objectives.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "P12",
+   "title": "Deploys through policies and procedures",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "CA",
+   "description": "Policies set expectations and procedures put them into action.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "IC",
+   "title": "Information and Communication",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "P13",
+   "title": "Uses relevant information",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "IC",
+   "description": "Quality information supports internal control.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "P14",
+   "title": "Communicates internally",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "IC",
+   "description": "Objectives and responsibilities are communicated inside the entity.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "P15",
+   "title": "Communicates externally",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "IC",
+   "description": "Matters affecting internal control are communicated with external parties.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "MA",
+   "title": "Monitoring Activities",
+   "level": "Domain",
+   "is_group": 1,
+   "parent": null,
+   "description": "",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "P16",
+   "title": "Ongoing and separate evaluations",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "MA",
+   "description": "Evaluations confirm components are present and functioning.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  },
+  {
+   "ref": "P17",
+   "title": "Evaluates and communicates deficiencies",
+   "level": "Control",
+   "is_group": 0,
+   "parent": "MA",
+   "description": "Deficiencies reach those responsible for corrective action in time.",
+   "guidance": "",
+   "evidence_hint": "",
+   "title_ar": null
+  }
+ ]
+}
