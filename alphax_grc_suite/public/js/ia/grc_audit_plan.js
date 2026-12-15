@@ -21,6 +21,11 @@ frappe.ui.form.on("GRC Audit Plan", {
 				alphax_grc.call("alphax_grc_suite.internal_audit.planning.create_engagement", { plan: frm.doc.name, row: rows[0].name })
 					.then((name) => frappe.set_route("Form", "GRC Audit Engagement", name));
 			}, __("Plan"));
+		frm.add_custom_button(__("Annual Audit Calendar"), () => frappe.set_route("grc-audit-calendar"), __("Plan"));
+		if (["Approved", "In Execution", "Closed"].includes(frm.doc.status))
+			frm.add_custom_button(__("Roll forward to next year"), () =>
+				frappe.call("alphax_grc_suite.api.dashboards.roll_forward_plan", { audit_plan: frm.doc.name })
+					.then((r) => frappe.set_route("Form", "GRC Audit Plan", r.message)), __("Plan"));
 		alphax_grc.ai.add(frm, "Plan Rationale", "plan_proposal");
 	},
 });

@@ -1,5 +1,50 @@
 # Changelog
 
+## 2.5.0 - 2026-12-15
+
+### GRC Maturity removed
+- The GRC Maturity module is no longer part of the Suite: its 27 DocTypes, the /grc-register and /grc-assessment portal, emails, report, print format, roles and menu entries are gone
+- On upgrade, the migrate saves every GRC Maturity record to a private file (grc-maturity-backup-<date>-<time>.json in the File list), then drops the module's tables, DocTypes, roles, report, print format, workspace and sidebar
+- Board Report maturity score now comes from framework assessments (average maturity, shown as a percentage)
+
+### Restored from the original apps (feature audit)
+- **Framework Dashboard**: one page for every framework (NCA ECC-2, SAMA CSF, PDPL, GDPR, ISO 27001 / 22301 / 42001, NIST CSF and the rest): readiness and its parts, status of requirements, compliance and control coverage by domain, gaps to close, open findings; optional client filter
+- **Consultant Cockpit**: every consulting engagement with phase, progress, blockers, overdue tasks and a health score; advance a phase from the list (the Engagement form's Consultant Inbox button pointed to this page, which did not exist)
+- **NCA Templates Library**: browse the NCA policy, standard, procedure and form templates; adopt one or many for a client or for your own organisation; adoption counts
+- **Aramco CCC**: engagements by stage, certificates with time to expiry and renewal status, control assessment status, incident notifications with overdue updates
+- **Annual Audit Calendar**: audits, compliance obligations and committee meetings month by month; roll an audit plan forward to next year (recurring audits copied, dates moved)
+- **Project Gantt**: Gantt chart of a project plan's tasks and milestones, with progress, today line, SPI and CPI
+- **Report Studio**: run and create report definitions (group by, count/sum/average, bar/donut/number, detail table, CSV); 12 ready-made reports (SAMA maturity by domain, DSR ageing, incidents past regulator notification, policy publication, risks above appetite, unclassified assets and more)
+- **KPI Dashboard**: quarterly targets against actuals per KPI, on track / off track
+- New reports: Asset Summary, ITGC Progress (any framework, defaults to SOX ITGC), AI Usage (calls, review decisions, acceptance, tokens, cost), Continuous Monitoring (checks, evidence rules and analytics in one list)
+- **Policy categories**: new GRC Policy Category list (12 seeded, bilingual) and a Category field on policies; adopted library policies keep their category
+- Buttons: Client Profile (adopt policy library, start questionnaire, NCA templates, dashboards), Assessment Template (start questionnaire run), Global Policy (adopt for client), Framework (open dashboard), Project Plan (Gantt), KPI (dashboard), Aramco Certificate (expiry banner), Audit Plan (calendar, roll forward), Evidence Rule (evaluate now)
+- Daily alerts: Aramco CCC certificate renewals at 180 / 90 / 30 days and on expiry (status and days-to-expiry kept current), overdue Aramco incident updates, third-party reassessments due in 30 and 7 days, exceptions and risk acceptances expiring in 14 days; Aramco incident status changes notify the team
+- Evidence rules set to "evaluate when the source record is saved" now run when Employees, invoices, payments, suppliers, customers, assets, users and the other listed ERPNext records are saved
+
+### Fixes
+- Questionnaire runs (GRC Assessment Run) were all given the same literal name, so only one could ever be saved; they now number GAR-<year>-00001 onwards
+- Evidence rule evaluation no longer commits the database by itself (it could commit part of a user's save); the nightly job commits per rule, and real-time evaluation runs in a savepoint that is undone if the rule fails
+- "Evaluate all evidence rules" now needs GRC Manager or System Manager when called from the browser; "Evaluate now" needs write access to the rule
+- Records the system assigns to someone (evidence requests, actions, workpaper reviews, incident validation, self-assessments) are now assigned even when the person who triggered it cannot open the new record
+- Consulting engagement blocker messages are translatable
+
+## 2.4.0 - 2026-12-15
+
+### Arabic and English throughout
+- Complete Arabic translation of the app: 5,254 entries covering every DocType name, field label, select option, section, help text, message, report column, workspace and sidebar label, page, print format and email (translations/ar.csv for v15, locale/ar.po for v16). The rest of the app's text (field labels, messages, pages, reports and print formats) has no strings left without Arabic
+- Seeded reference data (likelihood and impact levels, classifications, categories, questionnaire and policy names) shows in Arabic from the Arabic values already stored in the seed packs
+- GRC Process Map: lanes, steps, checkpoint rules, AI notes and outputs translated; the map mirrors right-to-left with the arrows following the mirrored layout
+- Cockpit and Process Map styles use logical (start/end) CSS so layouts mirror in Arabic; English framework names and codes keep their own direction inside Arabic text
+- Users switch with My Settings → Language → العربية (desk, forms, reports and prints follow the user's language)
+
+### Product website
+- /alphax-grc is bilingual with an English / العربية switch: the whole page flips to right-to-left, uses IBM Plex Sans Arabic, and mirrors the dashboard illustration. The choice is remembered and can be linked as /alphax-grc?lang=ar
+- Demo requests from the Arabic page get Arabic messages and set the Lead's language to Arabic
+
+### Fixes
+- Loss scenario: a treatment that is not stronger than the current controls now reports exactly zero risk reduction (it used to show small random differences), and the treated run uses the same rounding as the untreated run
+
 ## 2.3.2 - 2026-12-15
 
 - Cockpit overview carries its own styles, so a browser holding an old copy of the app stylesheet still shows it correctly

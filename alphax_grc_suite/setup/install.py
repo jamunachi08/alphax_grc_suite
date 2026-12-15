@@ -23,7 +23,7 @@ def seed_all():
 	steps = (_roles, _settings, _levels, _categories, _classifications, _frameworks, _controls,
 		_threats, _checks, _questionnaire, _policies, _category_appetite, _obligations,
 		_extra_catalogs, _new_controls, _extra_mappings, _checks, _v13_roles, _ingest_mappings, _courses,
-		_trust_link, _v15_mappings, _risk_library, _policy_pack, _consulting_packs, _internal_audit, _optional_trust_sidebar)
+		_trust_link, _v15_mappings, _risk_library, _policy_pack, _consulting_packs, _internal_audit, _optional_trust_sidebar, _policy_categories, _report_definitions)
 	for step in steps:
 		try:
 			step()
@@ -384,3 +384,24 @@ def load_demo_data():
 	from alphax_grc_suite.setup.demo import create_demo
 
 	return create_demo()
+
+
+POLICY_CATEGORIES = (("Information Security", "أمن المعلومات"), ("Cybersecurity", "الأمن السيبراني"), ("Privacy", "الخصوصية"),
+	("Risk", "المخاطر"), ("Compliance", "الامتثال"), ("Business Continuity", "استمرارية الأعمال"), ("HR", "الموارد البشرية"),
+	("Operations", "العمليات"), ("Finance", "المالية"), ("Governance", "الحوكمة"), ("Third Party", "الأطراف الخارجية"),
+	("Artificial Intelligence", "الذكاء الاصطناعي"))
+
+
+def _policy_categories():
+	if not frappe.db.exists("DocType", "GRC Policy Category"):
+		return
+	for en, ar in POLICY_CATEGORIES:
+		if not frappe.db.exists("GRC Policy Category", en):
+			frappe.get_doc({"doctype": "GRC Policy Category", "category_name": en, "category_name_ar": ar, "enabled": 1}).insert(
+				ignore_permissions=True)
+
+
+def _report_definitions():
+	from alphax_grc_suite.api.studio import seed
+
+	seed()

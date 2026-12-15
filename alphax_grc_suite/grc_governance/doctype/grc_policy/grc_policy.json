@@ -11,6 +11,7 @@
   "client",
   "title_ar",
   "document_type",
+  "policy_category",
   "column_1",
   "status",
   "version",
@@ -89,6 +90,13 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "default": "Policy"
+  },
+  {
+   "fieldname": "policy_category",
+   "fieldtype": "Link",
+   "label": "Category",
+   "options": "GRC Policy Category",
+   "in_standard_filter": 1
   },
   {
    "fieldname": "column_1",
@@ -289,7 +297,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-14 12:00:00.000000",
+ "modified": "2026-12-15 16:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Governance",
  "name": "GRC Policy",

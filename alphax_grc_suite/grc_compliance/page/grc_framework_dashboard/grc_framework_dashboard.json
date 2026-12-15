@@ -1,0 +1,51 @@
+{
+ "content": null,
+ "creation": "2026-12-15 16:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "layers",
+ "idx": 0,
+ "modified": "2026-12-15 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Compliance",
+ "name": "grc-framework-dashboard",
+ "owner": "Administrator",
+ "page_name": "grc-framework-dashboard",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "GRC Manager"
+  },
+  {
+   "role": "GRC Analyst"
+  },
+  {
+   "role": "GRC Viewer"
+  },
+  {
+   "role": "Chief Audit Executive"
+  },
+  {
+   "role": "Audit Manager"
+  },
+  {
+   "role": "Internal Auditor"
+  },
+  {
+   "role": "Control Owner"
+  },
+  {
+   "role": "Data Protection Officer"
+  },
+  {
+   "role": "Risk Owner"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Framework Dashboard"
+}

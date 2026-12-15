@@ -49,12 +49,18 @@ class GRCLossScenario(Document):
 				frappe.msgprint(_("Treated control strength ({0}) is not stronger than the current strength ({1}); "
 					"the treatment shows no risk reduction.").format(self.treated_strength, self.control_strength),
 					indicator="orange", alert=True)
-			tv = crq.vulnerability(self.threat_capability, max(current, target))
-			# same seed as the untreated run (common random numbers) so the difference reflects the treatment, not noise
-			treated = crq.simulate(self.tef * tv, flt(self.loss_min), flt(self.loss_most_likely), flt(self.loss_max),
-				self.iterations, key)
-			self.treated_ale_mean = treated["mean"]
-			self.risk_reduction = round(flt(self.ale_mean) - treated["mean"], 2)
+			if target <= current:
+				# no stronger control, so the treated loss is the current loss: report zero reduction, not sampling noise
+				self.treated_ale_mean = self.ale_mean
+				self.risk_reduction = 0
+			else:
+				tv = crq.vulnerability(self.threat_capability, target)
+				# same seed and the same rounding as the untreated run (common random numbers),
+				# so the difference reflects the treatment, not noise
+				treated = crq.simulate(round(self.tef * tv, 4), flt(self.loss_min), flt(self.loss_most_likely),
+					flt(self.loss_max), self.iterations, key)
+				self.treated_ale_mean = treated["mean"]
+				self.risk_reduction = round(flt(self.ale_mean) - treated["mean"], 2)
 			if flt(self.treatment_cost) > 0:
 				self.rosi = round((self.risk_reduction - flt(self.treatment_cost)) * 100.0 / flt(self.treatment_cost), 1)
 

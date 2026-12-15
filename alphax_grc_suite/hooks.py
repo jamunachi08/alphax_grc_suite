@@ -17,7 +17,7 @@ add_to_apps_screen = [
 ]
 
 app_include_css = "/assets/alphax_grc_suite/css/alphax_grc.css"
-app_include_js = ["/assets/alphax_grc_suite/js/alphax_grc_ai.js"]
+app_include_js = ["/assets/alphax_grc_suite/js/alphax_grc_ai.js", "/assets/alphax_grc_suite/js/axg_ui.js"]
 
 # Form scripts that extend Suite DocTypes with internal-audit actions
 doctype_js = {
@@ -31,11 +31,9 @@ doctype_js = {
 # Installation -------------------------------------------------------------
 after_install = [
 	"alphax_grc_suite.setup.install.after_install",
-	"alphax_grc_suite.maturity.setup.seed.after_install",
 ]
 after_migrate = [
 	"alphax_grc_suite.setup.install.after_migrate",
-	"alphax_grc_suite.maturity.setup.seed.after_migrate",
 ]
 before_uninstall = "alphax_grc_suite.setup.install.before_uninstall"
 
@@ -80,12 +78,19 @@ doc_events = {
 	"GRC Evidence": {
 		"on_update": "alphax_grc_suite.api.evidence_review.queue_pre_review",
 	},
-	# AlphaX GRC Maturity: clear the resolver cache when question-bank masters change
-	**{dt: {"on_update": "alphax_grc_suite.maturity.engine.resolver.on_master_change",
-		"on_trash": "alphax_grc_suite.maturity.engine.resolver.on_master_change"}
-		for dt in ("GRC Maturity Section", "GRC Maturity Topic", "GRC Maturity Regulator", "GRC Maturity Industry Type",
-			"GRC Maturity Industry Sector", "GRC Maturity Nationality", "GRC Maturity License Type", "GRC Maturity Question")},
+	"GRC Aramco Incident Notification": {"on_update": "alphax_grc_suite.consulting.alerts.aramco_incident_on_update"},
+	"GRC Evidence Rule": {"on_update": "alphax_grc_suite.consulting.alerts.clear_rule_cache",
+		"on_trash": "alphax_grc_suite.consulting.alerts.clear_rule_cache"},
 }
+
+# Evidence rules marked "evaluate when the source record is saved": added next to any existing hooks on these DocTypes.
+# Costs one cache read per save unless an active real-time rule targets the DocType.
+for _dt in ("Employee", "Employee Separation", "Sales Invoice", "Purchase Invoice", "Journal Entry", "Payment Entry",
+		"Purchase Order", "Asset", "Supplier", "Customer", "User", "User Permission", "Stock Entry", "Issue"):
+	_ev = doc_events.setdefault(_dt, {})
+	_cur = _ev.get("on_update")
+	_ev["on_update"] = ([_cur] if isinstance(_cur, str) else list(_cur or [])) + ["alphax_grc_suite.consulting.alerts.on_record_save"]
+del _dt, _ev, _cur
 
 # Scheduler ----------------------------------------------------------------
 scheduler_events = {
@@ -109,6 +114,7 @@ scheduler_events = {
 		"alphax_grc_suite.internal_audit.tasks.daily",
 		"alphax_grc_suite.internal_audit.analytics.daily",
 		"alphax_grc_suite.grc_automation.doctype.grc_evidence_rule.grc_evidence_rule.evaluate_all_active_rules",
+		"alphax_grc_suite.consulting.alerts.daily",
 	],
 	"weekly": [
 		"alphax_grc_suite.monitoring.runner.run_weekly",
@@ -158,5 +164,4 @@ has_permission = {
 	"GRC Training Record": "alphax_grc_suite.grc_governance.doctype.grc_training_record.grc_training_record.has_permission",
 }
 
-# AlphaX GRC Maturity respondent portal (/grc-register, /grc-assessment) ships in www/
 website_route_rules = []

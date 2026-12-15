@@ -34,7 +34,7 @@ const AXO_CSS = `
 .axo-chart { width: 100%; height: 170px; display: block; }
 .axo-legend .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin: 0 4px 0 8px; }
 .axo-legend .dot.g { background: #7fe0c0; margin-inline-start: 0; } .axo-legend .dot.r { background: #f26b4f; }
-.axo-draft { color: #dbe6f1; margin-bottom: 12px; }
+.axo-draft { color: #dbe6f1; margin-bottom: 12px; unicode-bidi: plaintext; }
 .axo-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .axo-btn { background: transparent; color: #dbe6f1; border: 1px solid #7f95ab; border-radius: 6px; padding: 5px 18px; }
 .axo-btn.ok { background: #1f8f6a; border-color: #1f8f6a; color: #fff; }

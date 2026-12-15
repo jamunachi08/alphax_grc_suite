@@ -20,7 +20,8 @@
    "label": "Cockpit",
    "link_type": "Page",
    "link_to": "grc-cockpit",
-   "icon": "gauge"
+   "icon": "gauge",
+   "idx": 1
   },
   {
    "added": 0,
@@ -35,7 +36,8 @@
    "type": "Link",
    "label": "Process Map",
    "link_type": "Page",
-   "link_to": "grc-process-map"
+   "link_to": "grc-process-map",
+   "idx": 2
   },
   {
    "added": 0,
@@ -51,7 +53,228 @@
    "label": "Home",
    "link_type": "Workspace",
    "link_to": "AlphaX GRC",
-   "icon": "house"
+   "icon": "house",
+   "idx": 3
+  },
+  {
+   "added": 0,
+   "child": 0,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 1,
+   "is_default_module": 0,
+   "keep_closed": 1,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Section Break",
+   "label": "Dashboards",
+   "link_type": "DocType",
+   "icon": "chart-column",
+   "idx": 4
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Framework Dashboard",
+   "link_type": "Page",
+   "link_to": "grc-framework-dashboard",
+   "idx": 5,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Consultant Cockpit",
+   "link_type": "Page",
+   "link_to": "grc-consultant-inbox",
+   "idx": 6,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Annual Audit Calendar",
+   "link_type": "Page",
+   "link_to": "grc-audit-calendar",
+   "idx": 7,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Report Studio",
+   "link_type": "Page",
+   "link_to": "grc-report-studio",
+   "idx": 8,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "KPI Dashboard",
+   "link_type": "Page",
+   "link_to": "grc-kpi-dashboard",
+   "idx": 9,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Project Gantt",
+   "link_type": "Page",
+   "link_to": "grc-project-gantt",
+   "idx": 10,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "NCA Templates Library",
+   "link_type": "Page",
+   "link_to": "grc-nca-templates",
+   "idx": 11,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Aramco CCC",
+   "link_type": "Page",
+   "link_to": "grc-aramco-ccc",
+   "idx": 12,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Continuous Monitoring",
+   "link_type": "Report",
+   "link_to": "GRC Continuous Monitoring",
+   "idx": 13,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "ITGC Progress",
+   "link_type": "Report",
+   "link_to": "GRC ITGC Progress",
+   "idx": 14,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Asset Summary",
+   "link_type": "Report",
+   "link_to": "GRC Asset Summary",
+   "idx": 15,
+   "icon": null
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "AI Usage",
+   "link_type": "Report",
+   "link_to": "GRC AI Usage",
+   "idx": 16,
+   "icon": null
   },
   {
    "added": 0,
@@ -66,7 +289,8 @@
    "type": "Section Break",
    "label": "Risk",
    "link_type": "DocType",
-   "icon": "triangle-alert"
+   "icon": "triangle-alert",
+   "idx": 17
   },
   {
    "added": 0,
@@ -81,7 +305,8 @@
    "type": "Link",
    "label": "Risks",
    "link_type": "DocType",
-   "link_to": "GRC Risk"
+   "link_to": "GRC Risk",
+   "idx": 18
   },
   {
    "added": 0,
@@ -96,7 +321,8 @@
    "type": "Link",
    "label": "Assets",
    "link_type": "DocType",
-   "link_to": "GRC Asset"
+   "link_to": "GRC Asset",
+   "idx": 19
   },
   {
    "added": 0,
@@ -111,7 +337,8 @@
    "type": "Link",
    "label": "Threats",
    "link_type": "DocType",
-   "link_to": "GRC Threat"
+   "link_to": "GRC Threat",
+   "idx": 20
   },
   {
    "added": 0,
@@ -126,7 +353,8 @@
    "type": "Link",
    "label": "Vulnerabilities",
    "link_type": "DocType",
-   "link_to": "GRC Vulnerability"
+   "link_to": "GRC Vulnerability",
+   "idx": 21
   },
   {
    "added": 0,
@@ -141,7 +369,8 @@
    "type": "Link",
    "label": "Risk Library",
    "link_type": "DocType",
-   "link_to": "GRC Risk Template"
+   "link_to": "GRC Risk Template",
+   "idx": 22
   },
   {
    "added": 0,
@@ -156,7 +385,8 @@
    "type": "Link",
    "label": "Emerging Risks",
    "link_type": "DocType",
-   "link_to": "GRC Emerging Risk"
+   "link_to": "GRC Emerging Risk",
+   "idx": 23
   },
   {
    "added": 0,
@@ -171,7 +401,8 @@
    "type": "Link",
    "label": "Risk Workshops",
    "link_type": "DocType",
-   "link_to": "GRC Risk Workshop"
+   "link_to": "GRC Risk Workshop",
+   "idx": 24
   },
   {
    "added": 0,
@@ -186,7 +417,8 @@
    "type": "Link",
    "label": "Risk Acceptances",
    "link_type": "DocType",
-   "link_to": "GRC Risk Acceptance"
+   "link_to": "GRC Risk Acceptance",
+   "idx": 25
   },
   {
    "added": 0,
@@ -201,7 +433,8 @@
    "type": "Link",
    "label": "KRI Forecast",
    "link_type": "Report",
-   "link_to": "GRC KRI Forecast"
+   "link_to": "GRC KRI Forecast",
+   "idx": 26
   },
   {
    "added": 0,
@@ -216,7 +449,8 @@
    "type": "Link",
    "label": "KRIs",
    "link_type": "DocType",
-   "link_to": "GRC KRI"
+   "link_to": "GRC KRI",
+   "idx": 27
   },
   {
    "added": 0,
@@ -231,7 +465,8 @@
    "type": "Link",
    "label": "Change Assessments",
    "link_type": "DocType",
-   "link_to": "GRC Change Assessment"
+   "link_to": "GRC Change Assessment",
+   "idx": 28
   },
   {
    "added": 0,
@@ -246,7 +481,8 @@
    "type": "Link",
    "label": "Loss Scenarios (SAR)",
    "link_type": "DocType",
-   "link_to": "GRC Loss Scenario"
+   "link_to": "GRC Loss Scenario",
+   "idx": 29
   },
   {
    "added": 0,
@@ -261,7 +497,8 @@
    "type": "Link",
    "label": "Business Impact Analysis",
    "link_type": "DocType",
-   "link_to": "GRC Business Impact Analysis"
+   "link_to": "GRC Business Impact Analysis",
+   "idx": 30
   },
   {
    "added": 0,
@@ -276,7 +513,8 @@
    "type": "Link",
    "label": "Continuity Plans",
    "link_type": "DocType",
-   "link_to": "GRC Continuity Plan"
+   "link_to": "GRC Continuity Plan",
+   "idx": 31
   },
   {
    "added": 0,
@@ -291,7 +529,8 @@
    "type": "Link",
    "label": "DR Tests",
    "link_type": "DocType",
-   "link_to": "GRC DR Test"
+   "link_to": "GRC DR Test",
+   "idx": 32
   },
   {
    "added": 0,
@@ -306,7 +545,8 @@
    "type": "Link",
    "label": "Continuity Invocations",
    "link_type": "DocType",
-   "link_to": "GRC Continuity Invocation"
+   "link_to": "GRC Continuity Invocation",
+   "idx": 33
   },
   {
    "added": 0,
@@ -321,7 +561,8 @@
    "type": "Link",
    "label": "Risk Register",
    "link_type": "Report",
-   "link_to": "GRC Risk Register"
+   "link_to": "GRC Risk Register",
+   "idx": 34
   },
   {
    "added": 0,
@@ -336,7 +577,8 @@
    "type": "Link",
    "label": "Quantified Risk",
    "link_type": "Report",
-   "link_to": "GRC Quantified Risk"
+   "link_to": "GRC Quantified Risk",
+   "idx": 35
   },
   {
    "added": 0,
@@ -351,7 +593,8 @@
    "type": "Section Break",
    "label": "Governance",
    "link_type": "DocType",
-   "icon": "landmark"
+   "icon": "landmark",
+   "idx": 36
   },
   {
    "added": 0,
@@ -366,7 +609,8 @@
    "type": "Link",
    "label": "Frameworks",
    "link_type": "DocType",
-   "link_to": "GRC Framework"
+   "link_to": "GRC Framework",
+   "idx": 37
   },
   {
    "added": 0,
@@ -381,7 +625,8 @@
    "type": "Link",
    "label": "Requirements",
    "link_type": "DocType",
-   "link_to": "GRC Requirement"
+   "link_to": "GRC Requirement",
+   "idx": 38
   },
   {
    "added": 0,
@@ -396,7 +641,8 @@
    "type": "Link",
    "label": "Controls",
    "link_type": "DocType",
-   "link_to": "GRC Control"
+   "link_to": "GRC Control",
+   "idx": 39
   },
   {
    "added": 0,
@@ -411,7 +657,25 @@
    "type": "Link",
    "label": "Policies",
    "link_type": "DocType",
-   "link_to": "GRC Policy"
+   "link_to": "GRC Policy",
+   "idx": 40
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "label": "Policy Categories",
+   "link_type": "DocType",
+   "link_to": "GRC Policy Category",
+   "idx": 41,
+   "icon": null
   },
   {
    "added": 0,
@@ -426,7 +690,8 @@
    "type": "Link",
    "label": "Acknowledgements",
    "link_type": "DocType",
-   "link_to": "GRC Policy Acknowledgement"
+   "link_to": "GRC Policy Acknowledgement",
+   "idx": 42
   },
   {
    "added": 0,
@@ -441,7 +706,8 @@
    "type": "Link",
    "label": "Training Courses",
    "link_type": "DocType",
-   "link_to": "GRC Training Course"
+   "link_to": "GRC Training Course",
+   "idx": 43
   },
   {
    "added": 0,
@@ -456,7 +722,8 @@
    "type": "Link",
    "label": "Training Records",
    "link_type": "DocType",
-   "link_to": "GRC Training Record"
+   "link_to": "GRC Training Record",
+   "idx": 44
   },
   {
    "added": 0,
@@ -471,7 +738,8 @@
    "type": "Link",
    "label": "ESG Metrics",
    "link_type": "DocType",
-   "link_to": "GRC ESG Metric"
+   "link_to": "GRC ESG Metric",
+   "idx": 45
   },
   {
    "added": 0,
@@ -486,7 +754,8 @@
    "type": "Link",
    "label": "Employee Compliance",
    "link_type": "Report",
-   "link_to": "GRC Employee Compliance"
+   "link_to": "GRC Employee Compliance",
+   "idx": 46
   },
   {
    "added": 0,
@@ -501,7 +770,8 @@
    "type": "Link",
    "label": "Framework Coverage",
    "link_type": "Report",
-   "link_to": "GRC Framework Coverage"
+   "link_to": "GRC Framework Coverage",
+   "idx": 47
   },
   {
    "added": 0,
@@ -516,7 +786,8 @@
    "type": "Link",
    "label": "Control Mapping Matrix",
    "link_type": "Report",
-   "link_to": "GRC Control Mapping Matrix"
+   "link_to": "GRC Control Mapping Matrix",
+   "idx": 48
   },
   {
    "added": 0,
@@ -531,7 +802,8 @@
    "type": "Link",
    "label": "Control Effectiveness",
    "link_type": "Report",
-   "link_to": "GRC Control Effectiveness"
+   "link_to": "GRC Control Effectiveness",
+   "idx": 49
   },
   {
    "added": 0,
@@ -546,7 +818,8 @@
    "type": "Section Break",
    "label": "Compliance",
    "link_type": "DocType",
-   "icon": "clipboard-check"
+   "icon": "clipboard-check",
+   "idx": 50
   },
   {
    "added": 0,
@@ -561,7 +834,8 @@
    "type": "Link",
    "label": "Assessments",
    "link_type": "DocType",
-   "link_to": "GRC Assessment"
+   "link_to": "GRC Assessment",
+   "idx": 51
   },
   {
    "added": 0,
@@ -576,7 +850,8 @@
    "type": "Link",
    "label": "Evidence",
    "link_type": "DocType",
-   "link_to": "GRC Evidence"
+   "link_to": "GRC Evidence",
+   "idx": 52
   },
   {
    "added": 0,
@@ -591,7 +866,8 @@
    "type": "Link",
    "label": "Evidence Requests",
    "link_type": "DocType",
-   "link_to": "GRC Evidence Request"
+   "link_to": "GRC Evidence Request",
+   "idx": 53
   },
   {
    "added": 0,
@@ -606,7 +882,8 @@
    "type": "Link",
    "label": "Control Tests",
    "link_type": "DocType",
-   "link_to": "GRC Control Test"
+   "link_to": "GRC Control Test",
+   "idx": 54
   },
   {
    "added": 0,
@@ -621,7 +898,8 @@
    "type": "Link",
    "label": "Recurring Obligations",
    "link_type": "DocType",
-   "link_to": "GRC Recurring Obligation"
+   "link_to": "GRC Recurring Obligation",
+   "idx": 55
   },
   {
    "added": 0,
@@ -636,7 +914,8 @@
    "type": "Link",
    "label": "Regulatory Changes",
    "link_type": "DocType",
-   "link_to": "GRC Regulatory Change"
+   "link_to": "GRC Regulatory Change",
+   "idx": 56
   },
   {
    "added": 0,
@@ -651,7 +930,8 @@
    "type": "Link",
    "label": "Statement of Applicability",
    "link_type": "Report",
-   "link_to": "GRC Statement of Applicability"
+   "link_to": "GRC Statement of Applicability",
+   "idx": 57
   },
   {
    "added": 0,
@@ -666,7 +946,8 @@
    "type": "Link",
    "label": "Compliance Calendar",
    "link_type": "Report",
-   "link_to": "GRC Compliance Calendar"
+   "link_to": "GRC Compliance Calendar",
+   "idx": 58
   },
   {
    "added": 0,
@@ -681,7 +962,8 @@
    "type": "Section Break",
    "label": "Monitoring",
    "link_type": "DocType",
-   "icon": "activity"
+   "icon": "activity",
+   "idx": 59
   },
   {
    "added": 0,
@@ -696,7 +978,8 @@
    "type": "Link",
    "label": "Automated Checks",
    "link_type": "DocType",
-   "link_to": "GRC Check"
+   "link_to": "GRC Check",
+   "idx": 60
   },
   {
    "added": 0,
@@ -711,7 +994,8 @@
    "type": "Link",
    "label": "Check Runs",
    "link_type": "DocType",
-   "link_to": "GRC Check Run"
+   "link_to": "GRC Check Run",
+   "idx": 61
   },
   {
    "added": 0,
@@ -726,7 +1010,8 @@
    "type": "Link",
    "label": "Exceptions",
    "link_type": "DocType",
-   "link_to": "GRC Exception"
+   "link_to": "GRC Exception",
+   "idx": 62
   },
   {
    "added": 0,
@@ -741,7 +1026,8 @@
    "type": "Link",
    "label": "Posture Snapshots",
    "link_type": "DocType",
-   "link_to": "GRC Posture Snapshot"
+   "link_to": "GRC Posture Snapshot",
+   "idx": 63
   },
   {
    "added": 0,
@@ -756,7 +1042,8 @@
    "type": "Link",
    "label": "Ingest Mappings",
    "link_type": "DocType",
-   "link_to": "GRC Ingest Mapping"
+   "link_to": "GRC Ingest Mapping",
+   "idx": 64
   },
   {
    "added": 0,
@@ -771,7 +1058,8 @@
    "type": "Link",
    "label": "Ingest Log",
    "link_type": "DocType",
-   "link_to": "GRC Ingest Log"
+   "link_to": "GRC Ingest Log",
+   "idx": 65
   },
   {
    "added": 0,
@@ -786,7 +1074,8 @@
    "type": "Link",
    "label": "Decision Ledger",
    "link_type": "Report",
-   "link_to": "GRC Decision Ledger"
+   "link_to": "GRC Decision Ledger",
+   "idx": 66
   },
   {
    "added": 0,
@@ -801,7 +1090,8 @@
    "type": "Section Break",
    "label": "Audit",
    "link_type": "DocType",
-   "icon": "search-check"
+   "icon": "search-check",
+   "idx": 67
   },
   {
    "added": 0,
@@ -816,7 +1106,8 @@
    "type": "Link",
    "label": "Audit Plans",
    "link_type": "DocType",
-   "link_to": "GRC Audit Plan"
+   "link_to": "GRC Audit Plan",
+   "idx": 68
   },
   {
    "added": 0,
@@ -831,7 +1122,8 @@
    "type": "Link",
    "label": "Engagements",
    "link_type": "DocType",
-   "link_to": "GRC Audit Engagement"
+   "link_to": "GRC Audit Engagement",
+   "idx": 69
   },
   {
    "added": 0,
@@ -846,7 +1138,8 @@
    "type": "Link",
    "label": "Findings",
    "link_type": "DocType",
-   "link_to": "GRC Finding"
+   "link_to": "GRC Finding",
+   "idx": 70
   },
   {
    "added": 0,
@@ -861,7 +1154,8 @@
    "type": "Link",
    "label": "Actions",
    "link_type": "DocType",
-   "link_to": "GRC Action"
+   "link_to": "GRC Action",
+   "idx": 71
   },
   {
    "added": 0,
@@ -876,7 +1170,8 @@
    "type": "Link",
    "label": "Management Reviews",
    "link_type": "DocType",
-   "link_to": "GRC Management Review"
+   "link_to": "GRC Management Review",
+   "idx": 72
   },
   {
    "added": 0,
@@ -891,7 +1186,8 @@
    "type": "Link",
    "label": "Tabletop Exercises",
    "link_type": "DocType",
-   "link_to": "GRC Exercise"
+   "link_to": "GRC Exercise",
+   "idx": 73
   },
   {
    "added": 0,
@@ -906,7 +1202,8 @@
    "type": "Link",
    "label": "Overdue Items",
    "link_type": "Report",
-   "link_to": "GRC Overdue Items"
+   "link_to": "GRC Overdue Items",
+   "idx": 74
   },
   {
    "added": 0,
@@ -921,7 +1218,8 @@
    "type": "Section Break",
    "label": "Internal Audit",
    "link_type": "DocType",
-   "icon": "clipboard-list"
+   "icon": "clipboard-list",
+   "idx": 75
   },
   {
    "added": 0,
@@ -936,7 +1234,8 @@
    "type": "Link",
    "label": "Audit Universe",
    "link_type": "DocType",
-   "link_to": "GRC Auditable Entity"
+   "link_to": "GRC Auditable Entity",
+   "idx": 76
   },
   {
    "added": 0,
@@ -951,7 +1250,8 @@
    "type": "Link",
    "label": "Audit Plans",
    "link_type": "DocType",
-   "link_to": "GRC Audit Plan"
+   "link_to": "GRC Audit Plan",
+   "idx": 77
   },
   {
    "added": 0,
@@ -966,7 +1266,8 @@
    "type": "Link",
    "label": "Engagements",
    "link_type": "DocType",
-   "link_to": "GRC Audit Engagement"
+   "link_to": "GRC Audit Engagement",
+   "idx": 78
   },
   {
    "added": 0,
@@ -981,7 +1282,8 @@
    "type": "Link",
    "label": "Work Programme",
    "link_type": "DocType",
-   "link_to": "GRC Audit Procedure"
+   "link_to": "GRC Audit Procedure",
+   "idx": 79
   },
   {
    "added": 0,
@@ -996,7 +1298,8 @@
    "type": "Link",
    "label": "Workpapers",
    "link_type": "DocType",
-   "link_to": "GRC Audit Workpaper"
+   "link_to": "GRC Audit Workpaper",
+   "idx": 80
   },
   {
    "added": 0,
@@ -1011,7 +1314,8 @@
    "type": "Link",
    "label": "Interviews",
    "link_type": "DocType",
-   "link_to": "GRC Audit Interview"
+   "link_to": "GRC Audit Interview",
+   "idx": 81
   },
   {
    "added": 0,
@@ -1026,7 +1330,8 @@
    "type": "Link",
    "label": "Data Analytics",
    "link_type": "DocType",
-   "link_to": "GRC Audit Analytic"
+   "link_to": "GRC Audit Analytic",
+   "idx": 82
   },
   {
    "added": 0,
@@ -1041,7 +1346,8 @@
    "type": "Link",
    "label": "Audit Reports",
    "link_type": "DocType",
-   "link_to": "GRC Audit Report"
+   "link_to": "GRC Audit Report",
+   "idx": 83
   },
   {
    "added": 0,
@@ -1056,7 +1362,8 @@
    "type": "Link",
    "label": "Findings",
    "link_type": "DocType",
-   "link_to": "GRC Finding"
+   "link_to": "GRC Finding",
+   "idx": 84
   },
   {
    "added": 0,
@@ -1071,7 +1378,8 @@
    "type": "Link",
    "label": "Action Tracker",
    "link_type": "DocType",
-   "link_to": "GRC Action"
+   "link_to": "GRC Action",
+   "idx": 85
   },
   {
    "added": 0,
@@ -1086,7 +1394,8 @@
    "type": "Link",
    "label": "Monitoring Alerts",
    "link_type": "DocType",
-   "link_to": "GRC Monitoring Alert"
+   "link_to": "GRC Monitoring Alert",
+   "idx": 86
   },
   {
    "added": 0,
@@ -1101,7 +1410,8 @@
    "type": "Link",
    "label": "Self-Assessments",
    "link_type": "DocType",
-   "link_to": "GRC Self Assessment"
+   "link_to": "GRC Self Assessment",
+   "idx": 87
   },
   {
    "added": 0,
@@ -1116,7 +1426,8 @@
    "type": "Link",
    "label": "QA Reviews (GIAS)",
    "link_type": "DocType",
-   "link_to": "GRC QA Review"
+   "link_to": "GRC QA Review",
+   "idx": 88
   },
   {
    "added": 0,
@@ -1131,7 +1442,8 @@
    "type": "Link",
    "label": "Committee Meetings",
    "link_type": "DocType",
-   "link_to": "GRC Audit Committee Meeting"
+   "link_to": "GRC Audit Committee Meeting",
+   "idx": 89
   },
   {
    "added": 0,
@@ -1146,7 +1458,8 @@
    "type": "Link",
    "label": "Board Oversight",
    "link_type": "DocType",
-   "link_to": "GRC Board Oversight Item"
+   "link_to": "GRC Board Oversight Item",
+   "idx": 90
   },
   {
    "added": 0,
@@ -1161,7 +1474,8 @@
    "type": "Link",
    "label": "Universe Coverage",
    "link_type": "Report",
-   "link_to": "GRC Audit Universe Coverage"
+   "link_to": "GRC Audit Universe Coverage",
+   "idx": 91
   },
   {
    "added": 0,
@@ -1176,7 +1490,8 @@
    "type": "Link",
    "label": "Finding Themes",
    "link_type": "Report",
-   "link_to": "GRC Finding Themes"
+   "link_to": "GRC Finding Themes",
+   "idx": 92
   },
   {
    "added": 0,
@@ -1191,7 +1506,8 @@
    "type": "Link",
    "label": "Closure Rate",
    "link_type": "Report",
-   "link_to": "GRC Action Closure Rate"
+   "link_to": "GRC Action Closure Rate",
+   "idx": 93
   },
   {
    "added": 0,
@@ -1206,7 +1522,8 @@
    "type": "Link",
    "label": "Resource Utilisation",
    "link_type": "Report",
-   "link_to": "GRC Audit Resource Utilisation"
+   "link_to": "GRC Audit Resource Utilisation",
+   "idx": 94
   },
   {
    "added": 0,
@@ -1221,7 +1538,8 @@
    "type": "Link",
    "label": "GIAS Conformance",
    "link_type": "Report",
-   "link_to": "GRC GIAS Conformance"
+   "link_to": "GRC GIAS Conformance",
+   "idx": 95
   },
   {
    "added": 0,
@@ -1236,7 +1554,8 @@
    "type": "Link",
    "label": "Document Archive",
    "link_type": "Report",
-   "link_to": "GRC Document Archive"
+   "link_to": "GRC Document Archive",
+   "idx": 96
   },
   {
    "added": 0,
@@ -1251,7 +1570,8 @@
    "type": "Section Break",
    "label": "Privacy & Incidents",
    "link_type": "DocType",
-   "icon": "lock"
+   "icon": "lock",
+   "idx": 97
   },
   {
    "added": 0,
@@ -1266,7 +1586,8 @@
    "type": "Link",
    "label": "Incidents",
    "link_type": "DocType",
-   "link_to": "GRC Incident"
+   "link_to": "GRC Incident",
+   "idx": 98
   },
   {
    "added": 0,
@@ -1281,7 +1602,8 @@
    "type": "Link",
    "label": "Processing Activities",
    "link_type": "DocType",
-   "link_to": "GRC Processing Activity"
+   "link_to": "GRC Processing Activity",
+   "idx": 99
   },
   {
    "added": 0,
@@ -1296,7 +1618,8 @@
    "type": "Link",
    "label": "Impact Assessments (DPIA)",
    "link_type": "DocType",
-   "link_to": "GRC DPIA"
+   "link_to": "GRC DPIA",
+   "idx": 100
   },
   {
    "added": 0,
@@ -1311,7 +1634,8 @@
    "type": "Link",
    "label": "Data Subject Requests",
    "link_type": "DocType",
-   "link_to": "GRC Data Subject Request"
+   "link_to": "GRC Data Subject Request",
+   "idx": 101
   },
   {
    "added": 0,
@@ -1326,7 +1650,8 @@
    "type": "Section Break",
    "label": "Trust & Assurance",
    "link_type": "DocType",
-   "icon": "shield-check"
+   "icon": "shield-check",
+   "idx": 102
   },
   {
    "added": 0,
@@ -1341,7 +1666,8 @@
    "type": "Link",
    "label": "AlphaX Trust",
    "link_type": "Workspace",
-   "link_to": "AlphaX Trust"
+   "link_to": "AlphaX Trust",
+   "idx": 103
   },
   {
    "added": 0,
@@ -1356,7 +1682,8 @@
    "type": "Link",
    "label": "Customer Questionnaires",
    "link_type": "DocType",
-   "link_to": "Trust Questionnaire"
+   "link_to": "Trust Questionnaire",
+   "idx": 104
   },
   {
    "added": 0,
@@ -1371,7 +1698,8 @@
    "type": "Link",
    "label": "Answer Library",
    "link_type": "DocType",
-   "link_to": "Trust Answer"
+   "link_to": "Trust Answer",
+   "idx": 105
   },
   {
    "added": 0,
@@ -1386,7 +1714,8 @@
    "type": "Link",
    "label": "Access Requests",
    "link_type": "DocType",
-   "link_to": "Trust Access Request"
+   "link_to": "Trust Access Request",
+   "idx": 106
   },
   {
    "added": 0,
@@ -1401,7 +1730,8 @@
    "type": "Link",
    "label": "Trust Center Settings",
    "link_type": "DocType",
-   "link_to": "Trust Center Settings"
+   "link_to": "Trust Center Settings",
+   "idx": 107
   },
   {
    "added": 0,
@@ -1416,7 +1746,8 @@
    "type": "Link",
    "label": "Auditor Access",
    "link_type": "DocType",
-   "link_to": "GRC Auditor Access"
+   "link_to": "GRC Auditor Access",
+   "idx": 108
   },
   {
    "added": 0,
@@ -1431,7 +1762,8 @@
    "type": "Section Break",
    "label": "Third Parties",
    "link_type": "DocType",
-   "icon": "handshake"
+   "icon": "handshake",
+   "idx": 109
   },
   {
    "added": 0,
@@ -1446,7 +1778,8 @@
    "type": "Link",
    "label": "Third Parties",
    "link_type": "DocType",
-   "link_to": "GRC Third Party"
+   "link_to": "GRC Third Party",
+   "idx": 110
   },
   {
    "added": 0,
@@ -1461,7 +1794,8 @@
    "type": "Link",
    "label": "Vendor Assessments",
    "link_type": "DocType",
-   "link_to": "GRC Vendor Assessment"
+   "link_to": "GRC Vendor Assessment",
+   "idx": 111
   },
   {
    "added": 0,
@@ -1476,7 +1810,8 @@
    "type": "Link",
    "label": "Questionnaires",
    "link_type": "DocType",
-   "link_to": "GRC Questionnaire Template"
+   "link_to": "GRC Questionnaire Template",
+   "idx": 112
   },
   {
    "added": 0,
@@ -1491,7 +1826,8 @@
    "type": "Section Break",
    "label": "Consulting & KSA Packs",
    "link_type": "DocType",
-   "icon": "briefcase"
+   "icon": "briefcase",
+   "idx": 113
   },
   {
    "added": 0,
@@ -1506,7 +1842,8 @@
    "type": "Link",
    "label": "Clients",
    "link_type": "DocType",
-   "link_to": "GRC Client Profile"
+   "link_to": "GRC Client Profile",
+   "idx": 114
   },
   {
    "added": 0,
@@ -1521,7 +1858,8 @@
    "type": "Link",
    "label": "Consulting Engagements",
    "link_type": "DocType",
-   "link_to": "GRC Engagement"
+   "link_to": "GRC Engagement",
+   "idx": 115
   },
   {
    "added": 0,
@@ -1536,7 +1874,8 @@
    "type": "Link",
    "label": "Project Plans",
    "link_type": "DocType",
-   "link_to": "GRC Project Plan"
+   "link_to": "GRC Project Plan",
+   "idx": 116
   },
   {
    "added": 0,
@@ -1551,7 +1890,8 @@
    "type": "Link",
    "label": "Implementation Tasks",
    "link_type": "DocType",
-   "link_to": "GRC Implementation Task"
+   "link_to": "GRC Implementation Task",
+   "idx": 117
   },
   {
    "added": 0,
@@ -1566,7 +1906,8 @@
    "type": "Link",
    "label": "Timesheets",
    "link_type": "DocType",
-   "link_to": "GRC Consultant Timesheet"
+   "link_to": "GRC Consultant Timesheet",
+   "idx": 118
   },
   {
    "added": 0,
@@ -1581,7 +1922,8 @@
    "type": "Link",
    "label": "Questionnaire Library",
    "link_type": "DocType",
-   "link_to": "GRC Assessment Template"
+   "link_to": "GRC Assessment Template",
+   "idx": 119
   },
   {
    "added": 0,
@@ -1596,7 +1938,8 @@
    "type": "Link",
    "label": "Questionnaire Runs",
    "link_type": "DocType",
-   "link_to": "GRC Assessment Run"
+   "link_to": "GRC Assessment Run",
+   "idx": 120
   },
   {
    "added": 0,
@@ -1611,7 +1954,8 @@
    "type": "Link",
    "label": "KPIs",
    "link_type": "DocType",
-   "link_to": "GRC KPI"
+   "link_to": "GRC KPI",
+   "idx": 121
   },
   {
    "added": 0,
@@ -1626,7 +1970,8 @@
    "type": "Link",
    "label": "Board Reports",
    "link_type": "DocType",
-   "link_to": "GRC Board Report"
+   "link_to": "GRC Board Report",
+   "idx": 122
   },
   {
    "added": 0,
@@ -1641,7 +1986,8 @@
    "type": "Link",
    "label": "Global Policy Library",
    "link_type": "DocType",
-   "link_to": "GRC Global Policy"
+   "link_to": "GRC Global Policy",
+   "idx": 123
   },
   {
    "added": 0,
@@ -1656,7 +2002,8 @@
    "type": "Link",
    "label": "ISMS Documents",
    "link_type": "DocType",
-   "link_to": "GRC ISMS Document Register"
+   "link_to": "GRC ISMS Document Register",
+   "idx": 124
   },
   {
    "added": 0,
@@ -1671,7 +2018,8 @@
    "type": "Link",
    "label": "NCA ECC Documents",
    "link_type": "DocType",
-   "link_to": "GRC NCA ECC Document"
+   "link_to": "GRC NCA ECC Document",
+   "idx": 125
   },
   {
    "added": 0,
@@ -1686,7 +2034,8 @@
    "type": "Link",
    "label": "NCA Template Libraries",
    "link_type": "DocType",
-   "link_to": "GRC NCA Policy Library"
+   "link_to": "GRC NCA Policy Library",
+   "idx": 126
   },
   {
    "added": 0,
@@ -1701,7 +2050,8 @@
    "type": "Link",
    "label": "NCA Review Calendar",
    "link_type": "DocType",
-   "link_to": "GRC NCA ECC Review Calendar"
+   "link_to": "GRC NCA ECC Review Calendar",
+   "idx": 127
   },
   {
    "added": 0,
@@ -1716,7 +2066,8 @@
    "type": "Link",
    "label": "SAMA Assessments",
    "link_type": "DocType",
-   "link_to": "GRC SAMA Assessment"
+   "link_to": "GRC SAMA Assessment",
+   "idx": 128
   },
   {
    "added": 0,
@@ -1731,7 +2082,8 @@
    "type": "Link",
    "label": "SAMA Waivers",
    "link_type": "DocType",
-   "link_to": "GRC SAMA Waiver"
+   "link_to": "GRC SAMA Waiver",
+   "idx": 129
   },
   {
    "added": 0,
@@ -1746,7 +2098,8 @@
    "type": "Link",
    "label": "Aramco CCC",
    "link_type": "DocType",
-   "link_to": "GRC Aramco CCC Engagement"
+   "link_to": "GRC Aramco CCC Engagement",
+   "idx": 130
   },
   {
    "added": 0,
@@ -1761,7 +2114,8 @@
    "type": "Link",
    "label": "Aramco SACS-002",
    "link_type": "DocType",
-   "link_to": "GRC Aramco SACS002 Control"
+   "link_to": "GRC Aramco SACS002 Control",
+   "idx": 131
   },
   {
    "added": 0,
@@ -1776,7 +2130,8 @@
    "type": "Link",
    "label": "Evidence Rules",
    "link_type": "DocType",
-   "link_to": "GRC Evidence Rule"
+   "link_to": "GRC Evidence Rule",
+   "idx": 132
   },
   {
    "added": 0,
@@ -1791,7 +2146,8 @@
    "type": "Link",
    "label": "Problem Records",
    "link_type": "DocType",
-   "link_to": "GRC Problem Record"
+   "link_to": "GRC Problem Record",
+   "idx": 133
   },
   {
    "added": 0,
@@ -1806,127 +2162,8 @@
    "type": "Link",
    "label": "Technology Controls",
    "link_type": "DocType",
-   "link_to": "GRC Technology Control"
-  },
-  {
-   "added": 0,
-   "child": 0,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 1,
-   "is_default_module": 0,
-   "keep_closed": 1,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Section Break",
-   "label": "Maturity Assessment",
-   "link_type": "DocType",
-   "icon": "gauge"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "Maturity Assessments",
-   "link_type": "DocType",
-   "link_to": "GRC Maturity Assessment"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "Registrations",
-   "link_type": "DocType",
-   "link_to": "GRC Maturity Registration"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "Question Bank",
-   "link_type": "DocType",
-   "link_to": "GRC Maturity Question"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "Weightage Profiles",
-   "link_type": "DocType",
-   "link_to": "GRC Maturity Weightage Profile"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "Brands",
-   "link_type": "DocType",
-   "link_to": "GRC Maturity Brand"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "Maturity Settings",
-   "link_type": "DocType",
-   "link_to": "GRC Maturity Settings"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "label": "Maturity Summary",
-   "link_type": "Report",
-   "link_to": "GRC Maturity Summary"
+   "link_to": "GRC Technology Control",
+   "idx": 134
   },
   {
    "added": 0,
@@ -1941,7 +2178,8 @@
    "type": "Section Break",
    "label": "AI Governance",
    "link_type": "DocType",
-   "icon": "bot"
+   "icon": "bot",
+   "idx": 135
   },
   {
    "added": 0,
@@ -1956,7 +2194,8 @@
    "type": "Link",
    "label": "AI Systems",
    "link_type": "DocType",
-   "link_to": "GRC AI System"
+   "link_to": "GRC AI System",
+   "idx": 136
   },
   {
    "added": 0,
@@ -1971,7 +2210,8 @@
    "type": "Link",
    "label": "AI Evaluations",
    "link_type": "DocType",
-   "link_to": "GRC AI Evaluation"
+   "link_to": "GRC AI Evaluation",
+   "idx": 137
   },
   {
    "added": 0,
@@ -1986,7 +2226,8 @@
    "type": "Section Break",
    "label": "Setup",
    "link_type": "DocType",
-   "icon": "settings"
+   "icon": "settings",
+   "idx": 138
   },
   {
    "added": 0,
@@ -2001,7 +2242,8 @@
    "type": "Link",
    "label": "Settings",
    "link_type": "DocType",
-   "link_to": "GRC Settings"
+   "link_to": "GRC Settings",
+   "idx": 139
   },
   {
    "added": 0,
@@ -2016,7 +2258,8 @@
    "type": "Link",
    "label": "Likelihood Levels",
    "link_type": "DocType",
-   "link_to": "GRC Likelihood Level"
+   "link_to": "GRC Likelihood Level",
+   "idx": 140
   },
   {
    "added": 0,
@@ -2031,7 +2274,8 @@
    "type": "Link",
    "label": "Impact Levels",
    "link_type": "DocType",
-   "link_to": "GRC Impact Level"
+   "link_to": "GRC Impact Level",
+   "idx": 141
   },
   {
    "added": 0,
@@ -2046,7 +2290,8 @@
    "type": "Link",
    "label": "Risk Categories",
    "link_type": "DocType",
-   "link_to": "GRC Risk Category"
+   "link_to": "GRC Risk Category",
+   "idx": 142
   },
   {
    "added": 0,
@@ -2061,7 +2306,8 @@
    "type": "Link",
    "label": "Data Classifications",
    "link_type": "DocType",
-   "link_to": "GRC Data Classification"
+   "link_to": "GRC Data Classification",
+   "idx": 143
   },
   {
    "added": 0,
@@ -2076,7 +2322,8 @@
    "type": "Link",
    "label": "AI Providers",
    "link_type": "DocType",
-   "link_to": "GRC AI Provider"
+   "link_to": "GRC AI Provider",
+   "idx": 144
   },
   {
    "added": 0,
@@ -2091,7 +2338,8 @@
    "type": "Link",
    "label": "AI Routes",
    "link_type": "DocType",
-   "link_to": "GRC AI Route"
+   "link_to": "GRC AI Route",
+   "idx": 145
   },
   {
    "added": 0,
@@ -2106,7 +2354,8 @@
    "type": "Link",
    "label": "AI Skills",
    "link_type": "DocType",
-   "link_to": "GRC AI Skill"
+   "link_to": "GRC AI Skill",
+   "idx": 146
   },
   {
    "added": 0,
@@ -2121,10 +2370,11 @@
    "type": "Link",
    "label": "AI Activity Log",
    "link_type": "DocType",
-   "link_to": "GRC AI Invocation"
+   "link_to": "GRC AI Invocation",
+   "idx": 147
   }
  ],
- "modified": "2026-12-14 12:00:00.000000",
+ "modified": "2026-12-15 16:30:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Monitoring",
  "name": "GRC Monitoring",

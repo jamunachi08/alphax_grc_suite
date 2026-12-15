@@ -2,11 +2,15 @@
 
 Governance, risk, compliance, audit, privacy, third-party and AI governance for **Frappe / ERPNext v15 and v16**, built for KSA and GCC organisations.
 
-**Publisher:** Neotec Integrated Solutions · **Version:** 2.3.2 · **Licence:** Commercial
+**Publisher:** Neotec Integrated Solutions · **Version:** 2.5.0 · **Licence:** Commercial
 
-2.0 is the master app: it replaces AlphaX GRC, GRC Pathway, AlphaX GRC Maturity and AlphaX GRC AI, and adds a full internal audit lifecycle (universe → plan → engagement → fieldwork → report → follow-up → monitoring → QA → audit committee) with an AI assistant that only ever produces drafts for an auditor to accept.
+2.0 is the master app: it replaces AlphaX GRC, GRC Pathway and AlphaX GRC AI, and adds a full internal audit lifecycle (universe → plan → engagement → fieldwork → report → follow-up → monitoring → QA → audit committee) with an AI assistant that only ever produces drafts for an auditor to accept.
 
 ---
+
+## Arabic and right-to-left
+
+The whole app is translated into Arabic. Each user picks a language in **My Settings → Language** (English or العربية); to make Arabic the default for new users, set **System Settings → Language** to Arabic. Desk pages, forms, reports, the Cockpit, the Process Map and print formats switch to right-to-left automatically. The public product page at `/alphax-grc` has its own English / العربية switch, and `/alphax-grc?lang=ar` opens it in Arabic.
 
 ## What's in the box
 
@@ -26,13 +30,13 @@ Governance, risk, compliance, audit, privacy, third-party and AI governance for 
 | **Internal audit (2.0)** | Audit universe tree with weighted, evidence-cited risk factors, assurance map and rotation; risk-based annual or multi-year plans generated from the universe with rationale, capacity and change control; engagement set-up with a launch checkpoint (objectives, scope, criteria, risks, independent team, letter, CAE approval); work programme and evidence requests built from controls; statistical sampling; workpapers with completeness QA, review notes and locked sign-off; full-population ERPNext analytics (exceptions, duplicates, weekend postings, round amounts, Benford); reports with manager review, CAE approval and issue; follow-up that closes only on verified evidence; monitoring alerts investigated and classified; control self-assessments; GIAS 2024 QA with 15 automated engagement tests; audit committee pack from live data with board-oversight tracking. |
 | **AI assistant (2.0)** | Provider-agnostic gateway (OpenAI-compatible incl. Gemini/Ollama/vLLM, Anthropic, Azure OpenAI) with data-classification ceilings and routing (e.g. Confidential → in-Kingdom model); 25 editable skills across the audit lifecycle; every call logged with the auditor's accept/edit/reject decision. |
 | **Consulting & KSA packs (2.0)** | Client profiles, phased consulting engagements (NCA, Aramco CCC, PDPL, GDPR), project plans on the KSA working week, implementation tasks, timesheets, KPIs, board reports, questionnaire library; Aramco SACS-002, SAMA CSF (36 sub-domains, 108 deliverables, waivers), NCA ECC documents, tool mappings, review calendar and template libraries; evidence rules, 83-policy global library, ISMS document register. |
-| **Maturity assessment (2.0)** | GRC maturity questionnaire with global and profile-specific questions and weightage (industry, sector, nationality, licence, regulator, legal form, size), white-label bilingual respondent portal at /grc-register and /grc-assessment. |
 | **Trust & assurance** | Provided by the optional **AlphaX Trust** app (when installed): public bilingual Trust Center, NDA document access, answer library and customer questionnaire automation. The Suite feeds the Trust Center live framework readiness, control areas with controls in operation, policies marked "Show on Trust Center" and third parties marked as public sub-processors; GRC Managers, Analysts and Viewers get access to AlphaX Trust records. The **auditor portal** (`/audit-portal`) stays in the Suite: external auditors get scoped, time-limited, logged evidence download, accept/return with feedback and auditor-raised requests. |
 | **Risk lifecycle (1.5)** | Review dates follow the residual rating (Critical and High 30 days, Medium 90, Low 180), a worse rating pulls the review forward. **Tolerance** above appetite, globally or per category, with one-time escalation to a role. **KRI alerts** when an indicator turns Amber or Red, reading frequency and overdue readings. **Risk library** of 30 starter risks with suggested controls and KRIs. **Emerging risks** watch list scored by impact, velocity, proximity and trend, escalated into the register in one step. **Risk workshops**: participants, candidate risks scored on the 5x5 scale or pulled from the library, then created, merged or discarded in one step. |
 | **Frameworks & policies (1.5)** | **SOC 2** Trust Services Criteria (61 criteria) and **NIST SP 800-53 Rev. 5** (20 families, 138 base controls) with the AlphaX controls mapped to both. **Control Mapping Matrix** report: each control against every framework. **Policy pack**: starter text for 20 policies and standards, written into empty drafts only. |
 | **Workforce & resilience (1.3)** | Policy **audiences** (role / department / designation), automatic acknowledgements for new joiners, periodic and new-version re-acknowledgement, due dates and manager escalation. **Training** courses and records with pass marks and renewals; employee compliance report. **Continuity plans** with teams and runbook steps, and **DR tests** that compare achieved RTO/RPO with BIA targets and raise findings. |
 | **Evidence ingest (1.3)** | `api.ingest.findings` accepts scanner and cloud-posture results in a canonical JSON shape, maps SCF / NIST CSF / ISO / ECC references to AlphaX controls (28 SCF families seeded; add your own), de-duplicates runs, applies exceptions, and turns failures into findings through external checks. |
 | **AI assistant ready** | `alphax_grc_suite.api.agent` publishes 19 tools with JSON schemas for an MCP bridge or any assistant. Write tools are two-step: they return a diff and a one-time token, and nothing changes until the user approves. |
+| **Dashboards and studio (2.5)** | Framework Dashboard for every framework, Consultant Cockpit, NCA Templates Library, Aramco CCC dashboard, Annual Audit Calendar with plan roll-forward, Project Gantt, Report Studio with 12 ready-made reports, KPI Dashboard; reports for assets, ITGC progress, AI usage and continuous monitoring; policy categories; Aramco certificate and third-party reminders. |
 
 Bilingual EN/AR: Arabic titles on every master and catalog record, plus `locale/ar.po` and `translations/ar.csv`.
 
@@ -46,7 +50,7 @@ bench --site <site> install-app alphax_grc_suite
 
 On Frappe Cloud: push to the linked branch; `after_migrate` seeds everything missing (idempotent, never overwrites edits).
 
-**Moving a site from the separate apps:** AlphaX GRC (`alphax_grc`) and the Suite both define `GRC Control`, `GRC Policy`, `GRC Evidence` and other DocTypes with different fields, so they cannot share a site. Sites on `alphax_grc` move by export/import (see `docs/MIGRATION.md`). Sites on `alphax_grc_maturity` should uninstall it after its data is exported; the Suite ships the same DocTypes and portal.
+**Moving a site from the separate apps:** AlphaX GRC (`alphax_grc`) and the Suite both define `GRC Control`, `GRC Policy`, `GRC Evidence` and other DocTypes with different fields, so they cannot share a site. Sites on `alphax_grc` move by export/import (see `docs/MIGRATION.md`). GRC Maturity is not part of the Suite (removed in 2.5); see `docs/MIGRATION.md`.
 
 Your public product page is at **/alphax-grc**. Then open **/app/grc-process-map** (start here), **/app/grc-cockpit**, set up **GRC AI Provider** if you want the assistant, and build the audit universe at **/app/grc-auditable-entity/view/tree**.
 
@@ -76,7 +80,6 @@ python3 -I verify_tree.py                                              # structu
 | Audit Manager | Audit managers | Reviews workpapers and reports, reopens signed-off work |
 | Audit QA Reviewer | QAIP reviewer | QA reviews against GIAS |
 | Audit Committee Member | Committee members | Read-only: universe, plan, reports, committee packs, oversight items |
-| GRC Maturity Manager / Consultant | Maturity assessment team | Question bank, profiles, assessments |
 | GRC External Auditor | External auditors (website user) | Audit portal only, for engagements granted through GRC Auditor Access |
 | GRC Integration | API user for scanners | Evidence ingest endpoint |
 

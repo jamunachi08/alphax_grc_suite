@@ -339,7 +339,7 @@ gpm.draw = function (page, state, map, counts) {
 		.gpm-lane{border-radius:0 0 8px 8px}
 		.gpm-node{position:relative;z-index:2;align-self:center;justify-self:center;width:92%}
 		.gpm-step{border:1.5px solid;border-radius:10px;padding:8px 10px;box-shadow:0 1px 3px rgba(0,0,0,.1);text-align:center}
-		.gpm-step-title{font-weight:700;font-size:12.5px;line-height:1.3;display:flex;gap:6px;align-items:flex-start;justify-content:center;text-align:left}
+		.gpm-step-title{font-weight:700;font-size:12.5px;line-height:1.3;display:flex;gap:6px;align-items:flex-start;justify-content:center;text-align:start}
 		.gpm-num{color:#fff;border-radius:50%;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex:none}
 		.gpm-step-desc{font-size:11px;margin:4px 0 6px;opacity:.92}
 		.gpm-ai{font-size:10.5px;margin-top:6px;color:#0c4552;background:#fff;border:1px dashed #167d93;border-radius:6px;padding:2px 6px;display:inline-block}
@@ -348,9 +348,9 @@ gpm.draw = function (page, state, map, counts) {
 		.gpm-chip{display:inline-flex;align-items:center;border:1px solid rgba(0,0,0,.18);border-radius:999px;overflow:hidden;font-size:11px;background:#fff}
 		.gpm-chip a{padding:2px 8px;text-decoration:none;font-weight:600;color:#12202f}
 		.gpm-chip-alt{border-style:dashed}
-		.gpm-chip a.gpm-new{border-left:1px solid rgba(0,0,0,.18);font-weight:800;padding:2px 7px}
+		.gpm-chip a.gpm-new{border-inline-start:1px solid rgba(0,0,0,.18);font-weight:800;padding:2px 7px}
 		.gpm-chip a:hover,.gpm-chip a:focus-visible{background:rgba(0,0,0,.07)}
-		.gpm-badge{background:#0b2e55;color:#fff;border-radius:999px;font-size:10px;font-weight:700;padding:0 6px;margin-right:4px;line-height:16px}
+		.gpm-badge{background:#0b2e55;color:#fff;border-radius:999px;font-size:10px;font-weight:700;padding:0 6px;margin-inline-end:4px;line-height:16px}
 		.gpm-bad{background:#d64527}
 		.gpm-pill{color:#fff;font-weight:700;text-align:center;border-radius:999px;padding:8px 0;width:130px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 		.gpm-start{background:#1f8a70}.gpm-end{background:#0b2e55}
@@ -365,7 +365,7 @@ gpm.draw = function (page, state, map, counts) {
 		.gpm-out-item{font-size:11.5px;text-decoration:none}.gpm-out-item:hover{text-decoration:underline}
 		.gpm-foot{font-size:11.5px;color:var(--text-muted);margin-top:10px}
 		.gpm-cp{border-bottom:1px dotted currentColor;cursor:help;position:relative;font-weight:700;white-space:nowrap;outline:none}
-		.gpm-tip{display:none;position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:260px;background:#12202f;color:#fff;font-size:11px;font-weight:400;line-height:1.45;padding:8px 10px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:50;white-space:normal;text-align:left;pointer-events:none}
+		.gpm-tip{display:none;position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:260px;background:#12202f;color:#fff;font-size:11px;font-weight:400;line-height:1.45;padding:8px 10px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:50;white-space:normal;text-align:start;pointer-events:none}
 		.gpm-cp:hover .gpm-tip,.gpm-cp:focus .gpm-tip{display:block}
 		:focus-visible{outline:2px solid #1f8a70;outline-offset:2px}
 	</style>

@@ -15,6 +15,7 @@ changes — just new template records.
 """
 
 import frappe
+from frappe import _
 import json
 from frappe.model.document import Document
 from frappe.utils import (
@@ -258,35 +259,31 @@ class GRCEngagement(Document):
         # Phase 1 (Discovery) blockers
         if self.current_phase_number == 1:
             if not self.executive_sponsor:
-                blockers.append("Executive sponsor not set")
+                blockers.append(_("Executive sponsor not set"))
             if not self.scope_summary:
-                blockers.append("Scope summary not written")
+                blockers.append(_("Scope summary not written"))
 
         # Phase 2 (Scoping) blockers
         if self.current_phase_number == 2:
             if not self.frameworks_in_scope:
-                blockers.append("No frameworks selected for scope")
+                blockers.append(_("No frameworks selected for scope"))
 
         # Phase 3 (Assessment) blockers — at least 50% of controls assessed
         if self.current_phase_number == 3:
             if not self._assessment_threshold_met(0.5):
-                blockers.append(
-                    "Less than 50% of in-scope controls have been assessed")
+                blockers.append(_("Less than 50% of in-scope controls have been assessed"))
 
         # Phase 4 (Risk Analysis) — every Not Implemented finding has a risk
         if self.current_phase_number == 4:
             unmapped = self._findings_without_risk()
             if unmapped:
-                blockers.append(
-                    f"{len(unmapped)} finding(s) without an associated "
-                    f"Risk Register entry")
+                blockers.append(_("{0} finding(s) without an associated risk register entry").format(len(unmapped)))
 
         # Phase 5 (Treatment Planning) — every High/Critical risk has a treatment
         if self.current_phase_number == 5:
             untreated = self._high_risks_without_treatment()
             if untreated:
-                blockers.append(
-                    f"{untreated} High/Critical risk(s) without treatment plan")
+                blockers.append(_("{0} High/Critical risk(s) without a treatment plan").format(untreated))
 
         # Generic blocker: any phase_log checklist item flagged is_blocker that's not done
         # (currently checklist items live in JSON field; future enhancement)

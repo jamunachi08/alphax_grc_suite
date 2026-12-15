@@ -13,7 +13,9 @@ INTERESTS = {"Internal audit", "Risk and controls", "Compliance and policies (NC
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
 @rate_limit(limit=5, seconds=60 * 60)
-def request_demo(name, organisation, email, interest=None, message=None, website=None):
+def request_demo(name, organisation, email, interest=None, message=None, website=None, lang=None):
+	if lang in ("ar", "en"):
+		frappe.local.lang = lang  # reply in the language the visitor chose on the page
 	if website:  # honeypot: real visitors never fill this hidden field
 		return {"ok": True}
 	name, organisation, email = cstr(name).strip()[:140], cstr(organisation).strip()[:140], cstr(email).strip()[:140]
@@ -21,11 +23,14 @@ def request_demo(name, organisation, email, interest=None, message=None, website
 		frappe.throw(_("Please add your name, organisation and a valid work email."))
 	interest = interest if interest in INTERESTS else "Whole suite"
 	message = cstr(message).strip()[:2000]
-	note = f"<p><b>Demo request from the AlphaX GRC website</b></p><p>Interest: {escape_html(interest)}</p><p>{escape_html(message)}</p>"
+	note = (f"<p><b>Demo request from the AlphaX GRC website</b></p><p>Interest: {escape_html(interest)}</p>"
+		f"<p>Page language: {'Arabic' if lang == 'ar' else 'English'}</p><p>{escape_html(message)}</p>")
 	if frappe.db.exists("DocType", "Lead"):
 		existing = frappe.db.get_value("Lead", {"email_id": email})
 		lead = frappe.get_doc("Lead", existing) if existing else frappe.get_doc({"doctype": "Lead", "first_name": name,
 			"company_name": organisation, "email_id": email, "status": "Lead", "request_type": "Product Enquiry"})
+		if not existing and lang == "ar" and lead.meta.has_field("language") and frappe.db.exists("Language", "ar"):
+			lead.language = "ar"
 		if frappe.db.exists("Lead Source", "Website"):
 			lead.source = lead.source or "Website"
 		lead.flags.ignore_permissions = True

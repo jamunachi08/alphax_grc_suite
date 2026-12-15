@@ -2,7 +2,7 @@
 # For license information, please see license.txt
 
 import frappe
-from frappe.desk.form.assign_to import add as assign
+from alphax_grc_suite.utils.assign import assign
 from frappe.model.document import Document
 from frappe.utils import getdate
 

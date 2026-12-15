@@ -3,7 +3,7 @@
 
 import frappe
 from frappe import _
-from frappe.desk.form.assign_to import add as assign
+from alphax_grc_suite.utils.assign import assign
 from frappe.utils import now_datetime, strip_html, today
 
 from alphax_grc_suite.internal_audit import IA_MANAGERS, has_any, require

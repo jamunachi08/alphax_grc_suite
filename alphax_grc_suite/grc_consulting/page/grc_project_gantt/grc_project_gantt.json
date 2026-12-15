@@ -1,0 +1,33 @@
+{
+ "content": null,
+ "creation": "2026-12-15 16:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "milestone",
+ "idx": 0,
+ "modified": "2026-12-15 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Consulting",
+ "name": "grc-project-gantt",
+ "owner": "Administrator",
+ "page_name": "grc-project-gantt",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "GRC Manager"
+  },
+  {
+   "role": "GRC Analyst"
+  },
+  {
+   "role": "GRC Viewer"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Project Gantt"
+}

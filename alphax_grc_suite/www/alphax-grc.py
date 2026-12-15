@@ -14,4 +14,5 @@ def get_context(context):
 			token = ""
 	context.csrf_token = token
 	context.title = "AlphaX GRC Suite"
+	context.axg_lang = "ar" if (frappe.local.lang or "").startswith("ar") else "en"
 	return context

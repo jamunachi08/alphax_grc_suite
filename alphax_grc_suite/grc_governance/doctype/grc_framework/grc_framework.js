@@ -26,3 +26,14 @@ frappe.ui.form.on("GRC Framework", {
 		});
 	},
 });
+
+// v2.5: open this framework on the Framework Dashboard
+frappe.ui.form.on('GRC Framework', {
+	refresh(frm) {
+		if (frm.is_new()) return;
+		frm.add_custom_button(__('Framework Dashboard'), () => {
+			frappe.route_options = { framework: frm.doc.name };
+			frappe.set_route('grc-framework-dashboard');
+		});
+	},
+});

@@ -113,7 +113,7 @@ class GRCEvidenceRule(Document):
                 frappe.log_error(frappe.get_traceback(),
                                  f"Failed to auto-create finding for rule {self.name}")
 
-        frappe.db.commit()
+        # No commit here: when this runs inside a user's save (real-time rules) the request commits or rolls back as a whole.
         return eval_doc
 
     def _evaluate_all(self):
@@ -252,6 +252,7 @@ class GRCEvidenceRule(Document):
 def evaluate_rule(rule_name):
     """Manually trigger evaluation of one rule. Returns the eval doc name."""
     rule = frappe.get_doc("GRC Evidence Rule", rule_name)
+    rule.check_permission("write")
     eval_doc = rule.evaluate(trigger_type="Manual")
     return eval_doc.name if eval_doc else None
 
@@ -259,6 +260,8 @@ def evaluate_rule(rule_name):
 @frappe.whitelist()
 def evaluate_all_active_rules():
     """Scheduler entry point — evaluates all active rules with evaluate_daily=1."""
+    if getattr(frappe.local, "request", None):
+        frappe.only_for(("System Manager", "GRC Manager"))
     rules = frappe.get_all("GRC Evidence Rule",
         filters={"is_active": 1, "evaluate_daily": 1}, pluck="name")
     succeeded, failed = 0, 0
@@ -266,8 +269,10 @@ def evaluate_all_active_rules():
         try:
             rule = frappe.get_doc("GRC Evidence Rule", r)
             rule.evaluate(trigger_type="Daily Scheduler")
+            frappe.db.commit()
             succeeded += 1
         except Exception:
+            frappe.db.rollback()
             failed += 1
             frappe.log_error(frappe.get_traceback(),
                              f"Daily evaluation failed for rule {r}")

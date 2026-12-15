@@ -107,7 +107,7 @@ function showBlockersModal(blockers) {
             <p style="color: #A32D2D; font-weight: 600; margin-bottom: 12px;">
                 ${__('Cannot advance — these blockers must be resolved first:')}
             </p>
-            <ul style="padding-left: 20px;">
+            <ul style="padding-inline-start: 20px;">
                 ${blockers.map(b => `<li style="margin: 4px 0; color: #1E293B;">${frappe.utils.escape_html(b)}</li>`).join('')}
             </ul>
             <p style="margin-top: 16px; font-size: 11px; color: #687178;">
@@ -256,7 +256,7 @@ function drawCockpit(frm, data) {
                 margin-top: 14px; padding: 12px 14px;
                 background: rgba(255,255,255,0.1);
                 border-radius: 8px; font-size: 12px;
-                border-left: 3px solid #C9A227;
+                border-inline-start: 3px solid #C9A227;
             }
             .grc-engagement-cockpit .next-action .head {
                 font-size: 10px; opacity: 0.8;
@@ -285,7 +285,7 @@ function drawCockpit(frm, data) {
                 display: inline-block; background: #791F1F; color: white;
                 padding: 2px 8px; border-radius: 999px;
                 font-size: 10px; font-weight: 700;
-                margin-left: 8px;
+                margin-inline-start: 8px;
             }
         </style>
 
@@ -374,16 +374,16 @@ function renderAdvisorDialog(m) {
     const rec = recColors[m.recommendation] || recColors['review'];
     const confidencePct = Math.round((m.confidence || 0) * 100);
     const blockersHtml = (m.blockers && m.blockers.length)
-        ? `<div style="margin-top:14px;padding:10px;background:rgba(163,45,45,0.05);border-left:3px solid #A32D2D;border-radius:0 4px 4px 0;">
+        ? `<div style="margin-top:14px;padding:10px;background:rgba(163,45,45,0.05);border-inline-start:3px solid #A32D2D;border-radius:0 4px 4px 0;">
              <div style="font-size:10px;color:#791F1F;font-weight:700;text-transform:uppercase;margin-bottom:6px;">${__('Blockers')}</div>
-             <ul style="margin:0;padding-left:18px;font-size:12px;">
+             <ul style="margin:0;padding-inline-start:18px;font-size:12px;">
                ${m.blockers.map(b => `<li style="margin:2px 0;">${frappe.utils.escape_html(b)}</li>`).join('')}
              </ul>
            </div>`
         : '';
     const aiBadge = m.ai_used
-        ? `<span style="background:#185FA5;color:white;padding:2px 7px;border-radius:999px;font-size:9px;font-weight:700;margin-left:8px;">${__('AI')}</span>`
-        : `<span style="background:#9C9C9C;color:white;padding:2px 7px;border-radius:999px;font-size:9px;font-weight:700;margin-left:8px;">${__('RULE-BASED')}</span>`;
+        ? `<span style="background:#185FA5;color:white;padding:2px 7px;border-radius:999px;font-size:9px;font-weight:700;margin-inline-start:8px;">${__('AI')}</span>`
+        : `<span style="background:#9C9C9C;color:white;padding:2px 7px;border-radius:999px;font-size:9px;font-weight:700;margin-inline-start:8px;">${__('RULE-BASED')}</span>`;
     const html = `
       <div style="padding:8px;">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
@@ -391,7 +391,7 @@ function renderAdvisorDialog(m) {
             <div style="font-size:10px;color:#687178;text-transform:uppercase;letter-spacing:0.04em;">${__('Recommendation for phase')} ${m.current_phase}</div>
             <div style="font-size:14px;font-weight:600;color:var(--grc-primary,#0F1F40);margin-top:4px;">${frappe.utils.escape_html(m.current_phase_label)}</div>
           </div>
-          <div style="text-align:right;">
+          <div style="text-align:end;">
             <span style="background:${rec.bg};color:white;padding:6px 14px;border-radius:6px;font-size:13px;font-weight:700;letter-spacing:0.04em;">${rec.label}</span>${aiBadge}
             <div style="font-size:10px;color:#687178;margin-top:6px;">${confidencePct}% ${__('confidence')}</div>
           </div>

@@ -31,7 +31,8 @@ class GRCBoardReport(Document):
             "status": ["not in", ["Closed", "Risk Accepted"]],
         })
         self.compliance_score = _avg("GRC Assessment", "compliance_pct")
-        self.maturity_score = _avg("GRC Maturity Assessment", "overall_percentage", {"status": ["!=", "Draft"]})
+        # average CMMI maturity (0-5) of framework assessments, shown as a percentage
+        self.maturity_score = round(_avg("GRC Assessment", "maturity_avg", {"status": ["!=", "Planned"]}) * 20, 2)
         self.overdue_actions = _count("GRC Action", {
             "status": ["not in", ["Closed", "Cancelled"]],
             "due_date": ["<", frappe.utils.today()],

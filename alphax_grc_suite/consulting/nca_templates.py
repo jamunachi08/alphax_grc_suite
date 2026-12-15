@@ -25,6 +25,7 @@ def adopt_template_for_client(client, kind, template_code):
 		code = f"NCA-{t.template_code}" + (f"-{frappe.scrub(client).upper()[:12]}" if client else "")
 		doc = frappe.get_doc({"doctype": "GRC Policy", "policy_code": code[:60], "title": t.template_name, "client": client,
 			"document_type": kind, "version": "1.0", "status": "Draft",
+			"policy_category": "Cybersecurity" if frappe.db.exists("GRC Policy Category", "Cybersecurity") else None,
 			"change_summary": _("Adopted from the NCA template library ({0}); ECC controls {1}").format(t.template_code, t.ecc_controls or "-")})
 	else:
 		filters = {"document_title": t.template_name}

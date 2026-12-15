@@ -39,3 +39,6 @@
 .axg-trend { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border-color); }
 .axg-trend:last-child { border-bottom: none; }
 
+/* Right-to-left: English names (frameworks, codes) inside Arabic layouts keep their own direction */
+.axg-ready-label, .axg-table td, .axo-draft { unicode-bidi: plaintext; }
+[dir="rtl"] .axg-heat-y { text-align: start; }

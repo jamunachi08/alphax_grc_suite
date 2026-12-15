@@ -7,12 +7,12 @@
  "track_changes": 1,
  "engine": "InnoDB",
  "creation": "2026-04-22 00:00:00.000000",
- "modified": "2026-04-22 00:00:00.000000",
+ "modified": "2026-12-15 16:30:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "sort_field": "modified",
  "sort_order": "DESC",
- "autoname": "format:GAR-.YYYY.-.#####",
+ "autoname": "format:GAR-{YYYY}-{#####}",
  "title_field": "assessment_title",
  "search_fields": "assessment_title,customer_name,status",
  "states": [],
@@ -207,5 +207,6 @@
   "total_weight",
   "executive_summary",
   "responses"
- ]
+ ],
+ "naming_rule": "Expression"
 }

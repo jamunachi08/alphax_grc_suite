@@ -6,3 +6,4 @@ alphax_grc_suite.patches.v1_1.backfill_priority
 alphax_grc_suite.patches.v1_4.retire_grc_trust_module
 alphax_grc_suite.patches.v1_5.risk_tolerance_and_cadence
 alphax_grc_suite.patches.v2_0.master_consolidation
+alphax_grc_suite.patches.v2_5.remove_grc_maturity

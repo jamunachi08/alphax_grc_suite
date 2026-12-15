@@ -1,7 +1,7 @@
 {
  "app": "alphax_grc_suite",
  "charts": [],
- "content": "[{\"id\": \"scpmap01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Process Map (start here)\", \"col\": 4}}, {\"id\": \"scweb01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Product Website\", \"col\": 4}}, {\"id\": \"hdr0000001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>AlphaX GRC</b></span>\", \"col\": 12}}, {\"id\": \"sc00000000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"GRC Cockpit\", \"col\": 4}}, {\"id\": \"sc00000001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Risks\", \"col\": 4}}, {\"id\": \"sc00000002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Controls\", \"col\": 4}}, {\"id\": \"sc00000003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Assessments\", \"col\": 4}}, {\"id\": \"sc00000004\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Findings\", \"col\": 4}}, {\"id\": \"sc00000005\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Incidents\", \"col\": 4}}, {\"id\": \"sciaCommit\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Committee\", \"col\": 4}}, {\"id\": \"sciaAudit\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Audit Reports\", \"col\": 4}}, {\"id\": \"sciaAudit\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Audit Universe\", \"col\": 4}}, {\"id\": \"spc0000001\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd00000000\", \"type\": \"card\", \"data\": {\"card_name\": \"Governance\", \"col\": 4}}, {\"id\": \"cd00000001\", \"type\": \"card\", \"data\": {\"card_name\": \"Risk\", \"col\": 4}}, {\"id\": \"cd00000002\", \"type\": \"card\", \"data\": {\"card_name\": \"Compliance & Assurance\", \"col\": 4}}, {\"id\": \"cd00000003\", \"type\": \"card\", \"data\": {\"card_name\": \"Audit & Remediation\", \"col\": 4}}, {\"id\": \"cd00000004\", \"type\": \"card\", \"data\": {\"card_name\": \"Privacy & Incidents\", \"col\": 4}}, {\"id\": \"cd00000005\", \"type\": \"card\", \"data\": {\"card_name\": \"Third Parties\", \"col\": 4}}, {\"id\": \"cd00000006\", \"type\": \"card\", \"data\": {\"card_name\": \"Trust & Assurance\", \"col\": 4}}, {\"id\": \"cd00000007\", \"type\": \"card\", \"data\": {\"card_name\": \"AI Governance\", \"col\": 4}}, {\"id\": \"cd00000008\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"cd00000009\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"cardia0000\", \"type\": \"card\", \"data\": {\"card_name\": \"Internal Audit\", \"col\": 4}}, {\"id\": \"cardia0001\", \"type\": \"card\", \"data\": {\"card_name\": \"Consulting & KSA Packs\", \"col\": 4}}, {\"id\": \"cardia0002\", \"type\": \"card\", \"data\": {\"card_name\": \"Maturity Assessment\", \"col\": 4}}, {\"id\": \"cardia0003\", \"type\": \"card\", \"data\": {\"card_name\": \"AI Assist\", \"col\": 4}}, {\"id\": \"cardv21res\", \"type\": \"card\", \"data\": {\"card_name\": \"Resilience, Regulation & ESG\", \"col\": 4}}]",
+ "content": "[{\"id\": \"scpmap01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Process Map (start here)\", \"col\": 4}}, {\"id\": \"scweb01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Product Website\", \"col\": 4}}, {\"id\": \"hdr0000001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>AlphaX GRC</b></span>\", \"col\": 12}}, {\"id\": \"sc00000000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"GRC Cockpit\", \"col\": 4}}, {\"id\": \"scfwd25\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Framework Dashboard\", \"col\": 4}}, {\"id\": \"sc00000001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Risks\", \"col\": 4}}, {\"id\": \"sc00000002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Controls\", \"col\": 4}}, {\"id\": \"sc00000003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Assessments\", \"col\": 4}}, {\"id\": \"sc00000004\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Findings\", \"col\": 4}}, {\"id\": \"sc00000005\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Incidents\", \"col\": 4}}, {\"id\": \"sciaCommit\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Committee\", \"col\": 4}}, {\"id\": \"sciaAudit\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Audit Reports\", \"col\": 4}}, {\"id\": \"sciaAudit\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Audit Universe\", \"col\": 4}}, {\"id\": \"spc0000001\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"carddash25\", \"type\": \"card\", \"data\": {\"card_name\": \"Dashboards and Studio\", \"col\": 4}}, {\"id\": \"cd00000000\", \"type\": \"card\", \"data\": {\"card_name\": \"Governance\", \"col\": 4}}, {\"id\": \"cd00000001\", \"type\": \"card\", \"data\": {\"card_name\": \"Risk\", \"col\": 4}}, {\"id\": \"cd00000002\", \"type\": \"card\", \"data\": {\"card_name\": \"Compliance & Assurance\", \"col\": 4}}, {\"id\": \"cd00000003\", \"type\": \"card\", \"data\": {\"card_name\": \"Audit & Remediation\", \"col\": 4}}, {\"id\": \"cd00000004\", \"type\": \"card\", \"data\": {\"card_name\": \"Privacy & Incidents\", \"col\": 4}}, {\"id\": \"cd00000005\", \"type\": \"card\", \"data\": {\"card_name\": \"Third Parties\", \"col\": 4}}, {\"id\": \"cd00000006\", \"type\": \"card\", \"data\": {\"card_name\": \"Trust & Assurance\", \"col\": 4}}, {\"id\": \"cd00000007\", \"type\": \"card\", \"data\": {\"card_name\": \"AI Governance\", \"col\": 4}}, {\"id\": \"cd00000008\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"cd00000009\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"cardia0000\", \"type\": \"card\", \"data\": {\"card_name\": \"Internal Audit\", \"col\": 4}}, {\"id\": \"cardia0001\", \"type\": \"card\", \"data\": {\"card_name\": \"Consulting & KSA Packs\", \"col\": 4}}, {\"id\": \"cardia0003\", \"type\": \"card\", \"data\": {\"card_name\": \"AI Assist\", \"col\": 4}}, {\"id\": \"cardv21res\", \"type\": \"card\", \"data\": {\"card_name\": \"Resilience, Regulation & ESG\", \"col\": 4}}]",
  "creation": "2026-11-22 12:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -16,10 +16,164 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Governance",
-   "link_count": 7,
+   "label": "Dashboards and Studio",
+   "link_count": 12,
    "onboard": 0,
-   "type": "Card Break"
+   "type": "Card Break",
+   "idx": 1
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Framework Dashboard",
+   "link_count": 0,
+   "link_to": "grc-framework-dashboard",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": "",
+   "idx": 2
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Consultant Cockpit",
+   "link_count": 0,
+   "link_to": "grc-consultant-inbox",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": "",
+   "idx": 3
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Annual Audit Calendar",
+   "link_count": 0,
+   "link_to": "grc-audit-calendar",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": "",
+   "idx": 4
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Report Studio",
+   "link_count": 0,
+   "link_to": "grc-report-studio",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": "",
+   "idx": 5
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "KPI Dashboard",
+   "link_count": 0,
+   "link_to": "grc-kpi-dashboard",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": "",
+   "idx": 6
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Project Gantt",
+   "link_count": 0,
+   "link_to": "grc-project-gantt",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": "",
+   "idx": 7
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "NCA Templates Library",
+   "link_count": 0,
+   "link_to": "grc-nca-templates",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": "",
+   "idx": 8
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Aramco CCC",
+   "link_count": 0,
+   "link_to": "grc-aramco-ccc",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": "",
+   "idx": 9
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Continuous Monitoring",
+   "link_count": 0,
+   "link_to": "GRC Continuous Monitoring",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": "",
+   "idx": 10
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "ITGC Progress",
+   "link_count": 0,
+   "link_to": "GRC ITGC Progress",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": "",
+   "idx": 11
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Asset Summary",
+   "link_count": 0,
+   "link_to": "GRC Asset Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": "",
+   "idx": 12
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "AI Usage",
+   "link_count": 0,
+   "link_to": "GRC AI Usage",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": "",
+   "idx": 13
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Governance",
+   "link_count": 8,
+   "onboard": 0,
+   "type": "Card Break",
+   "idx": 14
   },
   {
    "hidden": 0,
@@ -30,7 +184,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 15
   },
   {
    "hidden": 0,
@@ -41,7 +196,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 16
   },
   {
    "hidden": 0,
@@ -52,7 +208,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 17
   },
   {
    "hidden": 0,
@@ -63,7 +220,20 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 18
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Policy Categories",
+   "link_count": 0,
+   "link_to": "GRC Policy Category",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": "",
+   "idx": 19
   },
   {
    "hidden": 0,
@@ -74,7 +244,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 20
   },
   {
    "hidden": 0,
@@ -85,7 +256,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 21
   },
   {
    "hidden": 0,
@@ -96,7 +268,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 22
   },
   {
    "hidden": 0,
@@ -104,7 +277,8 @@
    "label": "Risk",
    "link_count": 14,
    "onboard": 0,
-   "type": "Card Break"
+   "type": "Card Break",
+   "idx": 23
   },
   {
    "hidden": 0,
@@ -115,7 +289,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 24
   },
   {
    "hidden": 0,
@@ -126,7 +301,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 25
   },
   {
    "hidden": 0,
@@ -137,7 +313,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 26
   },
   {
    "hidden": 0,
@@ -148,7 +325,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 27
   },
   {
    "hidden": 0,
@@ -159,7 +337,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 28
   },
   {
    "hidden": 0,
@@ -170,7 +349,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 29
   },
   {
    "hidden": 0,
@@ -181,7 +361,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 30
   },
   {
    "hidden": 0,
@@ -192,7 +373,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 31
   },
   {
    "hidden": 0,
@@ -203,7 +385,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 32
   },
   {
    "hidden": 0,
@@ -214,7 +397,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 33
   },
   {
    "hidden": 0,
@@ -225,7 +409,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 34
   },
   {
    "hidden": 0,
@@ -236,7 +421,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 35
   },
   {
    "hidden": 0,
@@ -247,7 +433,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 36
   },
   {
    "hidden": 0,
@@ -258,7 +445,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 37
   },
   {
    "hidden": 0,
@@ -266,7 +454,8 @@
    "label": "Compliance & Assurance",
    "link_count": 12,
    "onboard": 0,
-   "type": "Card Break"
+   "type": "Card Break",
+   "idx": 38
   },
   {
    "hidden": 0,
@@ -277,7 +466,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 39
   },
   {
    "hidden": 0,
@@ -288,7 +478,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 40
   },
   {
    "hidden": 0,
@@ -299,7 +490,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 41
   },
   {
    "hidden": 0,
@@ -310,7 +502,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 42
   },
   {
    "hidden": 0,
@@ -321,7 +514,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 43
   },
   {
    "hidden": 0,
@@ -332,7 +526,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 44
   },
   {
    "hidden": 0,
@@ -343,7 +538,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 45
   },
   {
    "hidden": 0,
@@ -354,7 +550,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 46
   },
   {
    "hidden": 0,
@@ -365,7 +562,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 47
   },
   {
    "hidden": 0,
@@ -376,7 +574,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 48
   },
   {
    "hidden": 0,
@@ -387,7 +586,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 49
   },
   {
    "hidden": 0,
@@ -398,7 +598,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 50
   },
   {
    "hidden": 0,
@@ -406,7 +607,8 @@
    "label": "Audit & Remediation",
    "link_count": 6,
    "onboard": 0,
-   "type": "Card Break"
+   "type": "Card Break",
+   "idx": 51
   },
   {
    "hidden": 0,
@@ -417,7 +619,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 52
   },
   {
    "hidden": 0,
@@ -428,7 +631,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 53
   },
   {
    "hidden": 0,
@@ -439,7 +643,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 54
   },
   {
    "hidden": 0,
@@ -450,7 +655,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 55
   },
   {
    "hidden": 0,
@@ -461,7 +667,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 56
   },
   {
    "hidden": 0,
@@ -472,7 +679,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 57
   },
   {
    "hidden": 0,
@@ -480,7 +688,8 @@
    "label": "Privacy & Incidents",
    "link_count": 4,
    "onboard": 0,
-   "type": "Card Break"
+   "type": "Card Break",
+   "idx": 58
   },
   {
    "hidden": 0,
@@ -491,7 +700,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 59
   },
   {
    "hidden": 0,
@@ -502,7 +712,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 60
   },
   {
    "hidden": 0,
@@ -513,7 +724,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 61
   },
   {
    "hidden": 0,
@@ -524,7 +736,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 62
   },
   {
    "hidden": 0,
@@ -532,7 +745,8 @@
    "label": "Third Parties",
    "link_count": 3,
    "onboard": 0,
-   "type": "Card Break"
+   "type": "Card Break",
+   "idx": 63
   },
   {
    "hidden": 0,
@@ -543,7 +757,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 64
   },
   {
    "hidden": 0,
@@ -554,7 +769,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 65
   },
   {
    "hidden": 0,
@@ -565,7 +781,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 66
   },
   {
    "hidden": 0,
@@ -573,7 +790,8 @@
    "label": "Trust & Assurance",
    "link_count": 7,
    "onboard": 0,
-   "type": "Card Break"
+   "type": "Card Break",
+   "idx": 67
   },
   {
    "hidden": 0,
@@ -584,7 +802,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 68
   },
   {
    "hidden": 0,
@@ -595,7 +814,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 69
   },
   {
    "hidden": 0,
@@ -606,7 +826,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 70
   },
   {
    "hidden": 0,
@@ -617,7 +838,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 71
   },
   {
    "hidden": 0,
@@ -628,7 +850,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 72
   },
   {
    "hidden": 0,
@@ -639,7 +862,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 73
   },
   {
    "hidden": 0,
@@ -650,7 +874,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 74
   },
   {
    "hidden": 0,
@@ -658,7 +883,8 @@
    "label": "AI Governance",
    "link_count": 2,
    "onboard": 0,
-   "type": "Card Break"
+   "type": "Card Break",
+   "idx": 75
   },
   {
    "hidden": 0,
@@ -669,7 +895,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 76
   },
   {
    "hidden": 0,
@@ -680,7 +907,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 77
   },
   {
    "hidden": 0,
@@ -688,7 +916,8 @@
    "label": "Reports",
    "link_count": 10,
    "onboard": 0,
-   "type": "Card Break"
+   "type": "Card Break",
+   "idx": 78
   },
   {
    "hidden": 0,
@@ -699,7 +928,8 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 79
   },
   {
    "hidden": 0,
@@ -710,7 +940,8 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 80
   },
   {
    "hidden": 0,
@@ -721,7 +952,8 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 81
   },
   {
    "hidden": 0,
@@ -732,7 +964,8 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 82
   },
   {
    "hidden": 0,
@@ -743,7 +976,8 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 83
   },
   {
    "hidden": 0,
@@ -754,7 +988,8 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 84
   },
   {
    "hidden": 0,
@@ -765,7 +1000,8 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 85
   },
   {
    "hidden": 0,
@@ -776,7 +1012,8 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 86
   },
   {
    "hidden": 0,
@@ -787,7 +1024,8 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 87
   },
   {
    "hidden": 0,
@@ -798,7 +1036,8 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 88
   },
   {
    "hidden": 0,
@@ -806,7 +1045,8 @@
    "label": "Setup",
    "link_count": 5,
    "onboard": 0,
-   "type": "Card Break"
+   "type": "Card Break",
+   "idx": 89
   },
   {
    "hidden": 0,
@@ -817,7 +1057,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 90
   },
   {
    "hidden": 0,
@@ -828,7 +1069,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 91
   },
   {
    "hidden": 0,
@@ -839,7 +1081,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 92
   },
   {
    "hidden": 0,
@@ -850,7 +1093,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 93
   },
   {
    "hidden": 0,
@@ -861,7 +1105,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 94
   },
   {
    "hidden": 0,
@@ -869,7 +1114,8 @@
    "label": "Internal Audit",
    "link_count": 20,
    "onboard": 0,
-   "type": "Card Break"
+   "type": "Card Break",
+   "idx": 95
   },
   {
    "hidden": 0,
@@ -880,7 +1126,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 96
   },
   {
    "hidden": 0,
@@ -891,7 +1138,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 97
   },
   {
    "hidden": 0,
@@ -902,7 +1150,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 98
   },
   {
    "hidden": 0,
@@ -913,7 +1162,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 99
   },
   {
    "hidden": 0,
@@ -924,7 +1174,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 100
   },
   {
    "hidden": 0,
@@ -935,7 +1186,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 101
   },
   {
    "hidden": 0,
@@ -946,7 +1198,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 102
   },
   {
    "hidden": 0,
@@ -957,7 +1210,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 103
   },
   {
    "hidden": 0,
@@ -968,7 +1222,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 104
   },
   {
    "hidden": 0,
@@ -979,7 +1234,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 105
   },
   {
    "hidden": 0,
@@ -990,7 +1246,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 106
   },
   {
    "hidden": 0,
@@ -1001,7 +1258,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 107
   },
   {
    "hidden": 0,
@@ -1012,7 +1270,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 108
   },
   {
    "hidden": 0,
@@ -1023,7 +1282,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 109
   },
   {
    "hidden": 0,
@@ -1034,7 +1294,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 110
   },
   {
    "hidden": 0,
@@ -1045,7 +1306,8 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 111
   },
   {
    "hidden": 0,
@@ -1056,7 +1318,8 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 112
   },
   {
    "hidden": 0,
@@ -1067,7 +1330,8 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 113
   },
   {
    "hidden": 0,
@@ -1078,7 +1342,8 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 114
   },
   {
    "hidden": 0,
@@ -1089,7 +1354,8 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 115
   },
   {
    "hidden": 0,
@@ -1097,7 +1363,8 @@
    "label": "Consulting & KSA Packs",
    "link_count": 21,
    "onboard": 0,
-   "type": "Card Break"
+   "type": "Card Break",
+   "idx": 116
   },
   {
    "hidden": 0,
@@ -1108,7 +1375,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 117
   },
   {
    "hidden": 0,
@@ -1119,7 +1387,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 118
   },
   {
    "hidden": 0,
@@ -1130,7 +1399,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 119
   },
   {
    "hidden": 0,
@@ -1141,7 +1411,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 120
   },
   {
    "hidden": 0,
@@ -1152,7 +1423,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 121
   },
   {
    "hidden": 0,
@@ -1163,7 +1435,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 122
   },
   {
    "hidden": 0,
@@ -1174,7 +1447,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 123
   },
   {
    "hidden": 0,
@@ -1185,7 +1459,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 124
   },
   {
    "hidden": 0,
@@ -1196,7 +1471,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 125
   },
   {
    "hidden": 0,
@@ -1207,7 +1483,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 126
   },
   {
    "hidden": 0,
@@ -1218,7 +1495,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 127
   },
   {
    "hidden": 0,
@@ -1229,7 +1507,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 128
   },
   {
    "hidden": 0,
@@ -1240,7 +1519,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 129
   },
   {
    "hidden": 0,
@@ -1251,7 +1531,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 130
   },
   {
    "hidden": 0,
@@ -1262,7 +1543,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 131
   },
   {
    "hidden": 0,
@@ -1273,7 +1555,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 132
   },
   {
    "hidden": 0,
@@ -1284,7 +1567,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 133
   },
   {
    "hidden": 0,
@@ -1295,7 +1579,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 134
   },
   {
    "hidden": 0,
@@ -1306,7 +1591,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 135
   },
   {
    "hidden": 0,
@@ -1317,7 +1603,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 136
   },
   {
    "hidden": 0,
@@ -1328,92 +1615,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Maturity Assessment",
-   "link_count": 7,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Maturity Assessments",
-   "link_count": 0,
-   "link_to": "GRC Maturity Assessment",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link",
-   "dependencies": ""
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Registrations",
-   "link_count": 0,
-   "link_to": "GRC Maturity Registration",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link",
-   "dependencies": ""
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Question Bank",
-   "link_count": 0,
-   "link_to": "GRC Maturity Question",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link",
-   "dependencies": ""
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Weightage Profiles",
-   "link_count": 0,
-   "link_to": "GRC Maturity Weightage Profile",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link",
-   "dependencies": ""
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Brands",
-   "link_count": 0,
-   "link_to": "GRC Maturity Brand",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link",
-   "dependencies": ""
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Maturity Settings",
-   "link_count": 0,
-   "link_to": "GRC Maturity Settings",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link",
-   "dependencies": ""
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "Maturity Summary",
-   "link_count": 0,
-   "link_to": "GRC Maturity Summary",
-   "link_type": "Report",
-   "onboard": 0,
-   "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 137
   },
   {
    "hidden": 0,
@@ -1421,7 +1624,8 @@
    "label": "AI Assist",
    "link_count": 4,
    "onboard": 0,
-   "type": "Card Break"
+   "type": "Card Break",
+   "idx": 138
   },
   {
    "hidden": 0,
@@ -1432,7 +1636,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 139
   },
   {
    "hidden": 0,
@@ -1443,7 +1648,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 140
   },
   {
    "hidden": 0,
@@ -1454,7 +1660,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 141
   },
   {
    "hidden": 0,
@@ -1465,7 +1672,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 142
   },
   {
    "hidden": 0,
@@ -1473,7 +1681,8 @@
    "label": "Resilience, Regulation & ESG",
    "link_count": 5,
    "onboard": 0,
-   "type": "Card Break"
+   "type": "Card Break",
+   "idx": 143
   },
   {
    "hidden": 0,
@@ -1484,7 +1693,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 144
   },
   {
    "hidden": 0,
@@ -1495,7 +1705,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 145
   },
   {
    "hidden": 0,
@@ -1506,7 +1717,8 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 146
   },
   {
    "hidden": 0,
@@ -1517,7 +1729,8 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 147
   },
   {
    "hidden": 0,
@@ -1528,10 +1741,11 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link",
-   "dependencies": ""
+   "dependencies": "",
+   "idx": 148
   }
  ],
- "modified": "2026-12-15 12:00:00.000000",
+ "modified": "2026-12-15 16:30:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Setup",
  "name": "AlphaX GRC",
@@ -1621,6 +1835,13 @@
    "label": "Committee",
    "link_to": "GRC Audit Committee Meeting",
    "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Framework Dashboard",
+   "link_to": "grc-framework-dashboard",
+   "type": "Page"
   }
  ],
  "title": "AlphaX GRC",

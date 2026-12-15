@@ -43,6 +43,7 @@ class GRCGlobalPolicy(Document):
 			"review_months": self.review_cycle_months or 12,
 			"requires_acknowledgement": self.acknowledgement_required or 0,
 			"content": self.summary or self.purpose or "",
+			"policy_category": self.category if self.category and frappe.db.exists("GRC Policy Category", self.category) else None,
 		})
 		policy.flags.ignore_permissions = True
 		policy.flags.ignore_mandatory = True
