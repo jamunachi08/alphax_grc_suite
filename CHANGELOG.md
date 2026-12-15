@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.3.0 - 2026-12-15
+
+- **Product website inside the app** at `/alphax-grc` on every site: public page with the modules, internal audit flow and enforced checkpoints, AI agents, frameworks, deployment options and a demo form; Sign in goes to the Process Map
+- Demo requests create an **ERPNext Lead** (source Website when that Lead Source exists; existing leads matched by email get a comment), notify GRC Managers, are rate-limited to 5 per hour per visitor and filtered by a hidden honeypot field
+- "Product Website" shortcut on the AlphaX GRC workspace and button on the Process Map
+- Page classes and ids are prefixed so Frappe's own website CSS and markup cannot clash with them
+
+## 2.2.0 - 2026-12-15
+
+- **GRC Process Map** (`/app/grc-process-map`, first shortcut on the workspace and in every sidebar): interactive swimlane flow charts of the three AlphaX processes, switchable by tab and bookmarkable (#audit, #risk, #incident)
+  - **Internal audit lifecycle**: 15 steps across Audit Committee, CAE and audit managers, audit team, auditee and system/AI lanes, with decision diamonds for plan approval, the launch checkpoint and review-note clearance, each with its revision loop
+  - **Risk and compliance cycle**: 11 steps from frameworks and regulatory change through risk appetite, controls, policies, evidence, automated checks and third parties to board reporting
+  - **Incident and business continuity**: 6 steps with branches for personal-data breach notification, continuity plan invocation and internal-audit validation
+  - Every step lists its records: open the list, create a new record (shown only when the user may create), or open the related report. Live badges show open and overdue counts, computed with the user's own permissions
+  - Each CP-xx code shows, on hover or keyboard focus, the exact rule the system enforces at that point (17 checkpoints, matching the code)
+  - AI-assist tags show where an agent can draft for that step; a "Key outputs at each stage" strip links to the deliverables
+- `alphax_grc_suite.api.process_map.get_counts` (whitelisted)
+
 ## 2.1.0 - 2026-12-14
 
 Closes the remaining gaps found in a review of comparable GRC platforms. 191 DocTypes.

@@ -1,0 +1,267 @@
+{% extends "templates/base.html" %}
+{% block title %}AlphaX GRC Suite{% endblock %}
+{% block head_include %}
+<meta name="description" content="AlphaX GRC Suite: internal audit, risk, compliance, policies, incidents and business continuity on Frappe and ERPNext, built for Saudi Arabia and the GCC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#0b2e55;--deep:#071d38;--green:#1f8a70;--mint:#7fe0c4;--coral:#ff6b4a;--bg:light-dark(#ffffff,#08182d);--alt:light-dark(#eef4f8,#0c2341);--ink:light-dark(#12202f,#e8eff6);--mute:light-dark(#4f6073,#9fb3c8);--line:light-dark(#d8e2ea,#1e3a5c);--card:light-dark(#ffffff,#0f2747)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans","Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:19px;line-height:1.25}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
+.ar{font-family:"IBM Plex Sans Arabic",sans-serif;direction:rtl}
+.axl{font-size:18px;color:var(--mute);max-width:62ch}
+.axb{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:8px;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+.axb.p{background:var(--coral);color:#fff}.axb.s{border:1.5px solid currentColor;background:transparent}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>
+body.axg-site{margin:0!important;padding:0!important}
+.axg-site h1,.axg-site h2,.axg-site h3{font-family:inherit;color:inherit;font-weight:700}
+.axg-site a:hover{text-decoration:none}.axg-site .axb:hover{filter:brightness(1.07)}
+</style>
+{% endblock %}
+{% block navbar %}{% endblock %}
+{% block banner %}{% endblock %}
+{% block content %}
+<script>window.AXG_CSRF = {{ csrf_token | tojson }};document.body.classList.add("axg-site");</script>
+
+
+<style>
+nav{position:sticky;top:0;z-index:9;background:var(--deep);color:#fff;padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px}
+nav ul a{text-decoration:none;opacity:.85}nav ul a:hover{opacity:1}
+nav .axb{min-height:40px;padding:0 16px;margin-left:8px}
+@media(max-width:860px){nav ul{display:none}nav .axb{margin-left:auto}}
+nav .axb{white-space:nowrap}@media(max-width:480px){nav .axb.s{display:none}}
+</style>
+<nav><div class="wrap">
+<a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 8v8c0 7-5 11-12 13C8 27 3 23 3 16V8z" fill="#1f8a70"/><path d="M9 16l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>AlphaX GRC</a>
+<ul><li><a href="#modules">Modules</a></li><li><a href="#audit">Internal audit</a></li><li><a href="#ai">AI agents</a></li><li><a href="#frameworks">Frameworks</a></li><li><a href="#deploy">Deployment</a></li></ul>
+<a class="axb s" href="/app/grc-process-map" style="color:#fff">Sign in</a><a class="axb p" href="#demo">Book a demo</a>
+</div></nav>
+
+<style>
+.hero{background:linear-gradient(160deg,var(--navy),var(--deep) 70%);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,54px);margin-bottom:.35em}
+.hero .axl{color:#c9d8e8}.hero .ar{color:var(--mint);font-size:20px;margin:0 0 18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.facts{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;font-size:14px;color:#c9d8e8}
+.facts b{display:block;font-size:28px;color:#fff}
+.shot{background:#0f2747;border-radius:14px;box-shadow:0 30px 60px -20px #000a;border:1px solid #23466f;overflow:hidden}
+.shot svg{display:block;width:100%;height:auto}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="hero band" id="top"><div class="wrap">
+<div>
+<p class="ar">الحوكمة والمخاطر والامتثال والتدقيق الداخلي في منصة واحدة</p>
+<h1>Audit, risk and compliance on the ERP you already run</h1>
+<p class="axl">AlphaX GRC Suite runs inside Frappe and ERPNext. It tests controls on your live ERP data, carries every audit from plan to committee pack, and keeps KSA regulations, policies and evidence in one place. Bilingual English and Arabic throughout.</p>
+<div class="cta"><a class="axb p" href="#demo">Book a demo</a><a class="axb s" href="#modules">See the modules</a></div>
+<div class="facts"><span><b>17</b>frameworks seeded</span><span><b>52</b>GIAS standards tested</span><span><b>26</b>AI skills with human sign-off</span><span><b>3</b>ways to deploy</span></div>
+</div>
+<div class="shot" aria-label="Illustration of the AlphaX GRC cockpit">
+<svg viewBox="0 0 640 430" role="img">
+<rect width="640" height="430" fill="#0f2747"/>
+<rect width="640" height="34" fill="#0b2140"/><circle cx="18" cy="17" r="5" fill="#ff6b4a"/><circle cx="34" cy="17" r="5" fill="#f2c14e"/><circle cx="50" cy="17" r="5" fill="#1f8a70"/>
+<text x="74" y="22" fill="#9fb3c8" font-size="12" font-family="IBM Plex Sans,Arial">GRC Cockpit</text>
+<rect x="0" y="34" width="118" height="396" fill="#0b2140"/>
+<g font-family="IBM Plex Sans,Arial" font-size="11" fill="#9fb3c8">
+<text x="16" y="66" fill="#fff">Cockpit</text><text x="16" y="92">Audit universe</text><text x="16" y="118">Engagements</text><text x="16" y="144">Risks</text><text x="16" y="170">Controls</text><text x="16" y="196">Compliance</text><text x="16" y="222">Incidents</text><text x="16" y="248">Continuity</text><text x="16" y="274">Reg. changes</text><text x="16" y="300">AI activity</text></g>
+<rect x="8" y="54" width="102" height="20" rx="4" fill="#1f8a70" opacity=".35"/>
+<g font-family="IBM Plex Sans,Arial">
+<rect x="134" y="50" width="114" height="66" rx="8" fill="#163459"/><text x="146" y="72" fill="#9fb3c8" font-size="10">Framework readiness</text><text x="146" y="102" fill="#fff" font-size="24" font-weight="700">81%</text>
+<rect x="258" y="50" width="114" height="66" rx="8" fill="#163459"/><text x="270" y="72" fill="#9fb3c8" font-size="10">Open audit findings</text><text x="270" y="102" fill="#fff" font-size="24" font-weight="700">14</text>
+<rect x="382" y="50" width="114" height="66" rx="8" fill="#163459"/><text x="394" y="72" fill="#9fb3c8" font-size="10">Overdue actions</text><text x="394" y="102" fill="#ff6b4a" font-size="24" font-weight="700">3</text>
+<rect x="506" y="50" width="120" height="66" rx="8" fill="#163459"/><text x="518" y="72" fill="#9fb3c8" font-size="10">Controls tested</text><text x="518" y="102" fill="#7fe0c4" font-size="24" font-weight="700">212</text>
+<rect x="134" y="128" width="238" height="190" rx="8" fill="#163459"/><text x="146" y="150" fill="#fff" font-size="12" font-weight="600">Residual risk heat map</text>
+</g>
+<g id="axheat"></g>
+<g font-family="IBM Plex Sans,Arial">
+<rect x="382" y="128" width="244" height="190" rx="8" fill="#163459"/><text x="394" y="150" fill="#fff" font-size="12" font-weight="600">Continuous monitoring</text>
+<polyline points="396,290 426,270 456,276 486,240 516,250 546,214 576,226 610,186" fill="none" stroke="#7fe0c4" stroke-width="3"/>
+<polyline points="396,300 426,296 456,288 486,292 516,280 546,284 576,270 610,266" fill="none" stroke="#ff6b4a" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="396" y="176" fill="#9fb3c8" font-size="10">Transactions tested vs exceptions</text>
+<rect x="134" y="330" width="492" height="86" rx="8" fill="#163459"/><text x="146" y="352" fill="#fff" font-size="12" font-weight="600">AI draft awaiting your review</text>
+<text x="146" y="374" fill="#c9d8e8" font-size="11">Observation: 3 of 60 purchase orders approved by the requester</text>
+<rect x="146" y="386" width="64" height="20" rx="4" fill="#1f8a70"/><text x="158" y="400" fill="#fff" font-size="10">Apply</text>
+<rect x="218" y="386" width="64" height="20" rx="4" fill="none" stroke="#9fb3c8"/><text x="232" y="400" fill="#c9d8e8" font-size="10">Reject</text>
+<text x="300" y="400" fill="#9fb3c8" font-size="10">Logged to AI activity with your decision</text>
+</g>
+</svg>
+</div>
+</div></header>
+
+<style>
+.alt{background:var(--alt)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;margin-top:34px}
+.axc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.axc p{margin:0;color:var(--mute);font-size:15px}.axc ul{margin:12px 0 0;padding-left:18px;font-size:15px}
+.ico{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--navy);margin-bottom:14px}
+.ico svg{width:22px;height:22px;stroke:#7fe0c4;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<section class="band alt" id="modules"><div class="wrap">
+<h2>Every line of defence, one data model</h2>
+<p class="axl">Risk, control, policy and audit records share one universe, so a control tested once counts for every framework and every team.</p>
+<div class="grid" id="axmods"></div>
+</div></section>
+
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-weight:700}
+.steps b{display:block}.steps span{color:var(--mute);font-size:15px}
+.gate{background:var(--navy);color:#fff;border-radius:12px;padding:26px}
+.gate h3{color:var(--mint)}.gate ul{margin:0;padding-left:18px}.gate li{margin-bottom:8px}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+</style>
+<section class="band" id="audit"><div class="wrap split">
+<div>
+<h2>Internal audit from universe to committee pack</h2>
+<p class="axl">Built around the IIA Global Internal Audit Standards (2024). Each step hands the next one its data, so nothing is re-keyed.</p>
+<ol class="steps" id="axsteps"></ol>
+</div>
+<div class="gate">
+<h3>Checkpoints the system enforces</h3>
+<ul>
+<li>Engagements cannot launch until objectives, scope, criteria, an independent team, the engagement letter and CAE approval are in place.</li>
+<li>The preparer cannot sign off their own workpaper; signed-off work is locked.</li>
+<li>Reports go through manager review, then CAE approval; every finding needs an agreed action or recorded risk acceptance.</li>
+<li>Audit findings close only on evidence reviewed as sufficient by someone other than the owner.</li>
+<li>Nothing reaches the audit committee until the CAE approves the pack.</li>
+<li>15 automated GIAS tests run on every engagement file before and after issue.</li>
+</ul>
+</div>
+</div></section>
+
+<style>
+.ai{background:var(--deep);color:#fff}
+.ai .axl{color:#c9d8e8}
+.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:30px}
+.agent{border:1px solid #23466f;border-radius:10px;padding:16px;background:#0f2747}
+.agent b{display:block;color:var(--mint);margin-bottom:4px}.agent span{font-size:14px;color:#c9d8e8}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;align-items:center;font-size:15px}
+.flow span{background:#163459;border-radius:999px;padding:8px 14px}.flow i{color:var(--coral);font-style:normal}
+</style>
+<section class="band ai" id="ai"><div class="wrap">
+<h2>AI agents that draft, people who decide</h2>
+<p class="axl">Every agent works from your live records and cites them. Output is always a draft: the auditor applies, edits or rejects it, and that decision is logged with the prompt, the model and the cost.</p>
+<div class="agents" id="axagents"></div>
+<div class="flow" aria-label="How an AI request flows"><span>Your record</span><i>→</i><span>Route by data classification</span><i>→</i><span>Approved model (cloud, in-Kingdom or on-prem)</span><i>→</i><span>Draft with citations</span><i>→</i><span>Auditor decision, logged</span></div>
+</div></section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-size:15px}
+.chip.k{border-color:var(--green);font-weight:600}
+</style>
+<section class="band alt" id="frameworks"><div class="wrap">
+<h2>Saudi regulation first, global standards included</h2>
+<p class="axl">Frameworks arrive loaded and mapped to one internal control library. KSA packs, highlighted, add the regulator's own templates, deliverables and review calendars.</p>
+<div class="chips" id="axfw"></div>
+</div></section>
+
+<style>
+.deploy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:30px}
+.deploy .axc h3{display:flex;align-items:center;gap:10px}
+.tag{font-size:12px;background:var(--green);color:#fff;border-radius:6px;padding:2px 8px;font-weight:600}
+</style>
+<section class="band" id="deploy"><div class="wrap">
+<h2>Runs where your data must stay</h2>
+<p class="axl">One app on Frappe and ERPNext v15 or v16. Configuration lives in records, not code, so it survives every upgrade.</p>
+<div class="deploy">
+<div class="axc"><h3>Frappe Cloud <span class="tag">SaaS</span></h3><p>Managed hosting with each company on its own site and database; updates by push to your branch.</p></div>
+<div class="axc"><h3>Your cloud tenancy</h3><p>Deploy on your own cloud account, including in-Kingdom regions, under your keys and policies.</p></div>
+<div class="axc"><h3>On-premises</h3><p>Full install on your servers. Point the AI gateway at a local model (Ollama or vLLM) so no data leaves the building.</p></div>
+</div>
+</div></section>
+
+<style>
+.demo{background:var(--green);color:#fff}
+.demo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.demo .axl{color:#e3f6ef}
+form{background:var(--card);color:var(--ink);border-radius:12px;padding:24px;display:grid;gap:14px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:46px}
+.ok{background:#e3f6ef;color:#0b4a3b;border-radius:8px;padding:12px;font-size:15px}
+@media(max-width:860px){.demo .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band demo" id="demo"><div class="wrap">
+<div>
+<h2>See it on your own data</h2>
+<p class="axl">A demo walks one engagement end to end: rate an entity, generate the plan, launch, test a full population in ERPNext, issue the report and build the committee pack.</p>
+<p class="axl">Neotec Integrated Solutions · Riyadh<br>Email: info@neotec.ai</p>
+<p class="ar" style="font-size:18px">احجز عرضاً توضيحياً على بياناتك</p>
+</div>
+<form id="axform" novalidate>
+<label for="axn">Name<input id="axn" required autocomplete="name"></label>
+<label for="axorg">Organisation<input id="axorg" required autocomplete="organization"></label>
+<label for="axem">Work email<input id="axem" type="email" required autocomplete="email"></label>
+<label for="axint">Main interest<select id="axint"><option>Internal audit</option><option>Risk and controls</option><option>Compliance and policies (NCA, SAMA, PDPL)</option><option>Business continuity</option><option>Whole suite</option></select></label>
+<label for="axmsg">Anything we should know<textarea id="axmsg" rows="3"></textarea></label>
+<button class="axb p" type="submit">Request demo</button>
+<input id="axweb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<div id="axout" aria-live="polite"></div>
+</form>
+</div></section>
+
+<style>
+footer{background:var(--deep);color:#9fb3c8;font-size:14px;padding-inline:max(5vw,16px);padding-block:30px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+</style>
+<footer><div class="wrap"><span>AlphaX GRC Suite · Neotec Integrated Solutions · IRSAA Business Solution</span><span>Frappe and ERPNext are trademarks of their owners. Framework texts belong to their issuers.</span></div></footer>
+
+<script>
+{
+const ic={audit:'<path d="M4 4h12l4 4v12H4z"/><path d="M8 12l3 3 5-6"/>',risk:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>',comp:'<path d="M12 3 4 6v6c0 5 3 8 8 9 5-1 8-4 8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+bcm:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>',inc:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16v.5"/>',anl:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+reg:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/>',esg:'<path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z"/><path d="M12 8v8"/>',board:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>'};
+const mods=[
+['audit','Audit management','Universe, risk-based multi-year plans, engagements, workpapers, reports, follow-up, QA against GIAS, budgets, expenses and auditor utilisation.'],
+['risk','Risk and controls','Live risk register on a 5x5 matrix, risk library, emerging risks, appetite and tolerance, KRIs with alerts and forecasts, many-to-many risk-control links.'],
+['comp','Compliance and policy','Framework assessments with automatic scores, statement of applicability, evidence with integrity hashes, policy review, approval, publishing and acknowledgement.'],
+['bcm','Business continuity','Impact analysis, continuity and DR plans with runbooks, tabletop exercises, DR tests against RTO and RPO, and a live invocation log.'],
+['inc','Incident management','Report from any device, triage by type and severity, PDPL 72-hour and NCA notification clocks, routing to internal audit and independent validation before closure.'],
+['anl','Audit analytics','Full-population tests on ERPNext data: exceptions, duplicates, weekend postings, round amounts, outliers, aging, Benford, scheduled with alerts.'],
+['reg','Regulatory change','Track new rules and circulars from NCA, SAMA, SDAIA and CMA, assess impact on controls and policies, and turn it into tracked actions.'],
+['esg','ESG metrics','Environmental, social and governance indicators with targets, readings, evidence and verification, ready for disclosure.'],
+['board','Boards and committees','Audit, risk and board meeting packs built from live data, anticipated questions, decisions turned into actions, oversight obligations tracked.']];
+document.getElementById('axmods').innerHTML=mods.map(m=>`<div class="axc"><div class="ico"><svg viewBox="0 0 24 24">${ic[m[0]]}</svg></div><h3>${m[1]}</h3><p>${m[2]}</p></div>`).join('');
+const steps=[['Audit universe','Every entity rated on weighted risk factors with cited evidence, assurance map and rotation.'],['Risk-based plan','Annual or multi-year plan generated from the universe with a reason per audit and change control.'],
+['Engagement set-up','Objectives, scope, criteria, team independence, scoping memo, letter and evidence requests on day one.'],['Fieldwork','Work programme, statistical sampling, full-population analytics, workpapers with review notes.'],
+['Reporting','Findings with condition, criteria, cause and effect, management actions, bilingual report.'],['Follow-up and monitoring','Closure on verified evidence, extensions tracked, monitoring alerts investigated between audits.'],
+['Committee and QA','Live committee pack, GIAS Domain III oversight and a conformance statement for the CAE.']];
+document.getElementById('axsteps').innerHTML=steps.map(s=>`<li><div><b>${s[0]}</b><span>${s[1]}</span></div></li>`).join('');
+const ag=[['Audit planning','Plan rationale and coverage gaps'],['Risk assessment','Factor ratings with citations'],['Engagement set-up','Scope, criteria, memo and letter'],['Control testing','Design review, test steps, data filters'],['Workpapers and findings','QA, interview questions, observations'],
+['Reporting','Report draft, editorial QA, Arabic'],['Follow-up','Closure evidence review'],['Continuous monitoring','Alert triage'],['Audit committee','Narrative and likely questions'],['Regulatory change','Impact on your controls and policies']];
+document.getElementById('axagents').innerHTML=ag.map(a=>`<div class="agent"><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
+const fw=[['NCA ECC-2:2024',1],['SAMA CSF',1],['Saudi PDPL',1],['Aramco SACS-002',1],['NCA policy templates',1],['ISO/IEC 27001:2022'],['ISO 22301'],['ISO/IEC 42001'],['ISO 31000'],['ISO 37301'],['NIST CSF 2.0'],['NIST SP 800-53'],['SOC 2'],['PCI DSS 4.0'],['COSO Internal Control'],['SOX ITGC / ICFR'],['EU GDPR'],['EU DORA'],['UAE IAS'],['IIA GIAS 2024']];
+document.getElementById('axfw').innerHTML=fw.map(f=>`<span class="chip${f[1]?' k':''}">${f[0]}</span>`).join('');
+const heat=document.getElementById('axheat');const cols=['#1f8a70','#7fbf5a','#f2c14e','#f08a3c','#ff6b4a'];let h='';
+for(let r=0;r<5;r++)for(let c=0;c<5;c++){const v=Math.min(4,Math.floor((r+c)/2));h+=`<rect x="${150+c*42}" y="${162+(4-r)*29}" width="38" height="25" rx="3" fill="${cols[v]}" opacity=".85"/>`}
+h+='<circle cx="317" cy="190" r="8" fill="#fff"/><text x="313" y="194" font-size="10" fill="#0b2e55" font-family="Arial">3</text><circle cx="233" cy="248" r="8" fill="#fff"/><text x="229" y="252" font-size="10" fill="#0b2e55" font-family="Arial">5</text>';
+heat.innerHTML=h;
+const f=document.getElementById('axform'),out=document.getElementById('axout');
+const say=(t,bad)=>{const d=document.createElement('div');d.className='ok';if(bad){d.style.background='#ffe3dc';d.style.color='#7a1f0c'}d.textContent=t;out.replaceChildren(d)};
+f.addEventListener('submit',e=>{e.preventDefault();const em=document.getElementById('axem').value.trim();
+if(!document.getElementById('axn').value.trim()||!document.getElementById('axorg').value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){say('Please add your name, organisation and a valid work email.',1);return}
+const btn=f.querySelector('button[type=submit]');btn.disabled=true;
+const body=new URLSearchParams({name:document.getElementById('axn').value,organisation:document.getElementById('axorg').value,email:em,interest:document.getElementById('axint').value,message:document.getElementById('axmsg').value,website:document.getElementById('axweb').value});
+fetch('/api/method/alphax_grc_suite.api.website.request_demo',{method:'POST',headers:{'Accept':'application/json','X-Frappe-CSRF-Token':window.AXG_CSRF||''},body})
+.then(r=>r.json().then(j=>({ok:r.ok,j})))
+.then(({ok,j})=>{if(ok){f.reset();say('Thank you. Your request has reached our team and we will contact you shortly.')}else{let m='We could not send your request. Please email info@neotec.ai.';try{m=JSON.parse(JSON.parse(j._server_messages)[0]).message||m}catch(x){}say(m,1)}})
+.catch(()=>say('We could not send your request. Please email info@neotec.ai.',1)).finally(()=>btn.disabled=false)})
+}
+</script>
+
+{% endblock %}
+{% block footer %}{% endblock %}

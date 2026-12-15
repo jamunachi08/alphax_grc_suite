@@ -2,7 +2,7 @@
 
 Governance, risk, compliance, audit, privacy, third-party and AI governance for **Frappe / ERPNext v15 and v16**, built for KSA and GCC organisations.
 
-**Publisher:** Neotec Integrated Solutions · **Version:** 2.1.0 · **Licence:** Commercial
+**Publisher:** Neotec Integrated Solutions · **Version:** 2.3.0 · **Licence:** Commercial
 
 2.0 is the master app: it replaces AlphaX GRC, GRC Pathway, AlphaX GRC Maturity and AlphaX GRC AI, and adds a full internal audit lifecycle (universe → plan → engagement → fieldwork → report → follow-up → monitoring → QA → audit committee) with an AI assistant that only ever produces drafts for an auditor to accept.
 
@@ -48,7 +48,7 @@ On Frappe Cloud: push to the linked branch; `after_migrate` seeds everything mis
 
 **Moving a site from the separate apps:** AlphaX GRC (`alphax_grc`) and the Suite both define `GRC Control`, `GRC Policy`, `GRC Evidence` and other DocTypes with different fields, so they cannot share a site. Sites on `alphax_grc` move by export/import (see `docs/MIGRATION.md`). Sites on `alphax_grc_maturity` should uninstall it after its data is exported; the Suite ships the same DocTypes and portal.
 
-Then open **/app/grc-cockpit**, set up **GRC AI Provider** if you want the assistant, and build the audit universe at **/app/grc-auditable-entity/view/tree**.
+Your public product page is at **/alphax-grc**. Then open **/app/grc-process-map** (start here), **/app/grc-cockpit**, set up **GRC AI Provider** if you want the assistant, and build the audit universe at **/app/grc-auditable-entity/view/tree**.
 
 ## Tests
 

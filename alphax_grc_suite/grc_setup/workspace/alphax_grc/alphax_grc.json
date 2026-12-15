@@ -1,7 +1,7 @@
 {
  "app": "alphax_grc_suite",
  "charts": [],
- "content": "[{\"id\": \"hdr0000001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>AlphaX GRC</b></span>\", \"col\": 12}}, {\"id\": \"sc00000000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"GRC Cockpit\", \"col\": 4}}, {\"id\": \"sc00000001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Risks\", \"col\": 4}}, {\"id\": \"sc00000002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Controls\", \"col\": 4}}, {\"id\": \"sc00000003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Assessments\", \"col\": 4}}, {\"id\": \"sc00000004\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Findings\", \"col\": 4}}, {\"id\": \"sc00000005\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Incidents\", \"col\": 4}}, {\"id\": \"sciaCommit\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Committee\", \"col\": 4}}, {\"id\": \"sciaAudit\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Audit Reports\", \"col\": 4}}, {\"id\": \"sciaAudit\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Audit Universe\", \"col\": 4}}, {\"id\": \"spc0000001\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd00000000\", \"type\": \"card\", \"data\": {\"card_name\": \"Governance\", \"col\": 4}}, {\"id\": \"cd00000001\", \"type\": \"card\", \"data\": {\"card_name\": \"Risk\", \"col\": 4}}, {\"id\": \"cd00000002\", \"type\": \"card\", \"data\": {\"card_name\": \"Compliance & Assurance\", \"col\": 4}}, {\"id\": \"cd00000003\", \"type\": \"card\", \"data\": {\"card_name\": \"Audit & Remediation\", \"col\": 4}}, {\"id\": \"cd00000004\", \"type\": \"card\", \"data\": {\"card_name\": \"Privacy & Incidents\", \"col\": 4}}, {\"id\": \"cd00000005\", \"type\": \"card\", \"data\": {\"card_name\": \"Third Parties\", \"col\": 4}}, {\"id\": \"cd00000006\", \"type\": \"card\", \"data\": {\"card_name\": \"Trust & Assurance\", \"col\": 4}}, {\"id\": \"cd00000007\", \"type\": \"card\", \"data\": {\"card_name\": \"AI Governance\", \"col\": 4}}, {\"id\": \"cd00000008\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"cd00000009\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"cardia0000\", \"type\": \"card\", \"data\": {\"card_name\": \"Internal Audit\", \"col\": 4}}, {\"id\": \"cardia0001\", \"type\": \"card\", \"data\": {\"card_name\": \"Consulting & KSA Packs\", \"col\": 4}}, {\"id\": \"cardia0002\", \"type\": \"card\", \"data\": {\"card_name\": \"Maturity Assessment\", \"col\": 4}}, {\"id\": \"cardia0003\", \"type\": \"card\", \"data\": {\"card_name\": \"AI Assist\", \"col\": 4}}, {\"id\": \"cardv21res\", \"type\": \"card\", \"data\": {\"card_name\": \"Resilience, Regulation & ESG\", \"col\": 4}}]",
+ "content": "[{\"id\": \"scpmap01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Process Map (start here)\", \"col\": 4}}, {\"id\": \"scweb01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Product Website\", \"col\": 4}}, {\"id\": \"hdr0000001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>AlphaX GRC</b></span>\", \"col\": 12}}, {\"id\": \"sc00000000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"GRC Cockpit\", \"col\": 4}}, {\"id\": \"sc00000001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Risks\", \"col\": 4}}, {\"id\": \"sc00000002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Controls\", \"col\": 4}}, {\"id\": \"sc00000003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Assessments\", \"col\": 4}}, {\"id\": \"sc00000004\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Findings\", \"col\": 4}}, {\"id\": \"sc00000005\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Incidents\", \"col\": 4}}, {\"id\": \"sciaCommit\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Committee\", \"col\": 4}}, {\"id\": \"sciaAudit\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Audit Reports\", \"col\": 4}}, {\"id\": \"sciaAudit\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Audit Universe\", \"col\": 4}}, {\"id\": \"spc0000001\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd00000000\", \"type\": \"card\", \"data\": {\"card_name\": \"Governance\", \"col\": 4}}, {\"id\": \"cd00000001\", \"type\": \"card\", \"data\": {\"card_name\": \"Risk\", \"col\": 4}}, {\"id\": \"cd00000002\", \"type\": \"card\", \"data\": {\"card_name\": \"Compliance & Assurance\", \"col\": 4}}, {\"id\": \"cd00000003\", \"type\": \"card\", \"data\": {\"card_name\": \"Audit & Remediation\", \"col\": 4}}, {\"id\": \"cd00000004\", \"type\": \"card\", \"data\": {\"card_name\": \"Privacy & Incidents\", \"col\": 4}}, {\"id\": \"cd00000005\", \"type\": \"card\", \"data\": {\"card_name\": \"Third Parties\", \"col\": 4}}, {\"id\": \"cd00000006\", \"type\": \"card\", \"data\": {\"card_name\": \"Trust & Assurance\", \"col\": 4}}, {\"id\": \"cd00000007\", \"type\": \"card\", \"data\": {\"card_name\": \"AI Governance\", \"col\": 4}}, {\"id\": \"cd00000008\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"cd00000009\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"cardia0000\", \"type\": \"card\", \"data\": {\"card_name\": \"Internal Audit\", \"col\": 4}}, {\"id\": \"cardia0001\", \"type\": \"card\", \"data\": {\"card_name\": \"Consulting & KSA Packs\", \"col\": 4}}, {\"id\": \"cardia0002\", \"type\": \"card\", \"data\": {\"card_name\": \"Maturity Assessment\", \"col\": 4}}, {\"id\": \"cardia0003\", \"type\": \"card\", \"data\": {\"card_name\": \"AI Assist\", \"col\": 4}}, {\"id\": \"cardv21res\", \"type\": \"card\", \"data\": {\"card_name\": \"Resilience, Regulation & ESG\", \"col\": 4}}]",
  "creation": "2026-11-22 12:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -1531,7 +1531,7 @@
    "dependencies": ""
   }
  ],
- "modified": "2026-12-14 12:00:00.000000",
+ "modified": "2026-12-15 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Setup",
  "name": "AlphaX GRC",
@@ -1544,6 +1544,21 @@
  "roles": [],
  "sequence_id": 30.0,
  "shortcuts": [
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Process Map (start here)",
+   "link_to": "grc-process-map",
+   "type": "Page"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Product Website",
+   "link_to": null,
+   "type": "URL",
+   "url": "/alphax-grc"
+  },
   {
    "color": "Cyan",
    "doc_view": "",
