@@ -466,6 +466,9 @@ msgstr "إضافة دليل"
 msgid "Add findings or an overall conclusion first."
 msgstr "أضف ملاحظات أو استنتاجًا عامًا أولًا."
 
+msgid "Add or strengthen controls, or accept the risk"
+msgstr "إضافة ضوابط أو تقويتها، أو قبول الخطر"
+
 msgid "Add participants first."
 msgstr "أضف المشاركين أولًا."
 
@@ -555,6 +558,9 @@ msgstr "تكتيكات الخصوم من MITRE ATT&CK® (المؤسسات)."
 
 msgid "Adversary techniques from MITRE ATT&CK® (Enterprise)."
 msgstr "تقنيات الخصوم من MITRE ATT&CK® (المؤسسات)."
+
+msgid "Advisories with KEV and EPSS"
+msgstr "نشرات مع KEV وEPSS"
 
 msgid "Advisory"
 msgstr "استشاري"
@@ -762,6 +768,9 @@ msgstr "حقل المبلغ"
 
 msgid "An asset cannot be its own parent."
 msgstr "لا يمكن أن يكون الأصل أصلًا أبًا لنفسه."
+
+msgid "An assignee answers only the requirements assigned to them; anything short of fully implemented needs an explanation. Results copied from another framework never overwrite answers unless asked, and partial mappings prove at most Partially Implemented."
+msgstr "يجيب المكلَّف عن المتطلبات المسندة إليه فقط؛ وأي إجابة دون التطبيق الكامل تحتاج توضيحاً. النتائج المنقولة من إطار آخر لا تستبدل الإجابات إلا عند الطلب، والربط الجزئي لا يثبت أكثر من \"مطبق جزئياً\"."
 
 msgid "An incident routed to internal audit closes only after an auditor, independent of the lead and reporter, validates the resolution report."
 msgstr "تُغلق الحادثة المحالة إلى التدقيق الداخلي فقط بعد أن يتحقق مدقق مستقل عن القائد والمبلّغ من تقرير الحل."
@@ -1390,6 +1399,9 @@ msgstr "الأصل"
 msgid "Asset / Service"
 msgstr "الأصل / الخدمة"
 
+msgid "Asset and Control Owners"
+msgstr "مالكو الأصول والضوابط"
+
 msgid "Asset at Risk"
 msgstr "الأصل المعرض للخطر"
 
@@ -1478,6 +1490,9 @@ msgid "At Risk"
 msgstr "معرّض للخطر"
 
 msgid "ATT&CK Coverage"
+msgstr "تغطية ATT&CK"
+
+msgid "ATT&CK coverage"
 msgstr "تغطية ATT&CK"
 
 msgid "ATT&CK Coverage Matrix"
@@ -2182,6 +2197,9 @@ msgstr "نوع الحملة"
 msgid "Campaign {0}; target {1}: {2}"
 msgstr "الحملة {0}؛ الهدف {1}: {2}"
 
+msgid "Campaigns across entities, owners answer their own requirements (CP-18)"
+msgstr "حملات عبر الجهات، ويجيب المالكون عن متطلباتهم (CP-18)"
+
 msgid "Can Accept / Return Evidence"
 msgstr "يمكنه قبول / إعادة الأدلة"
 
@@ -2436,6 +2454,9 @@ msgstr "اختر المهمة قيد المراجعة."
 
 msgid "Circular / Guidance"
 msgstr "تعميم / إرشادات"
+
+msgid "CISO and Management"
+msgstr "مدير الأمن السيبراني والإدارة"
 
 msgid "CISO Approval"
 msgstr "اعتماد رئيس أمن المعلومات"
@@ -3208,6 +3229,9 @@ msgstr "الضوابط المطلوب إعادة تقييمها"
 msgid "Controls used against the same threats"
 msgstr "ضوابط مستخدمة ضد التهديدات نفسها"
 
+msgid "Controls with mitigations"
+msgstr "ضوابط مع تخفيفاتها"
+
 msgid "Coordination and Reliance"
 msgstr "التنسيق والاعتماد"
 
@@ -3282,6 +3306,9 @@ msgstr "ملاحظة التغطية"
 
 msgid "Coverage report"
 msgstr "تقرير التغطية"
+
+msgid "Coverage, P1 backlog, trends"
+msgstr "التغطية، ورصيد P1، والاتجاهات"
 
 msgid "covered"
 msgstr "مغطاة"
@@ -5482,6 +5509,9 @@ msgstr "اسم الشركة (بالعربية)"
 msgid "First 500 of {0}"
 msgstr "أول 500 من {0}"
 
+msgid "Fix by the catalogue due date (CP-19)"
+msgstr "المعالجة قبل موعد الكتالوج (CP-19)"
+
 msgid "Fix in Progress"
 msgstr "الإصلاح جارٍ"
 
@@ -5556,9 +5586,6 @@ msgstr "اعتماد إطار"
 
 msgid "Framework Assessment"
 msgstr "تقييم الإطار"
-
-msgid "Framework assessments, compliance scores"
-msgstr "تقييمات الأطر ودرجات الامتثال"
 
 msgid "Framework Code"
 msgstr "رمز الإطار"
@@ -6976,6 +7003,9 @@ msgstr "طُبق بواسطة"
 msgid "Implements Controls"
 msgstr "تطبق الضوابط"
 
+msgid "Import and prioritise vulnerabilities"
+msgstr "استيراد الثغرات وترتيب أولوياتها"
+
 msgid "Import CSV"
 msgstr "استيراد CSV"
 
@@ -7335,6 +7365,9 @@ msgstr "فشل في السلامة"
 
 msgid "Integrity-hashed, expiry tracked"
 msgstr "محمية بالتجزئة، ومتابعة انتهاء صلاحيتها"
+
+msgid "Intelligence"
+msgstr "المعلومات"
 
 msgid "Intended Purpose"
 msgstr "الغرض المقصود"
@@ -7900,6 +7933,9 @@ msgstr "فشل الانطلاق"
 msgid "Kind"
 msgstr "النوع"
 
+msgid "Known\nexploited (P1)?"
+msgstr "مستغلة\nفعلياً (P1)؟"
+
 msgid "Known Error"
 msgstr "خطأ معروف"
 
@@ -7920,6 +7956,12 @@ msgstr "تكرار مشكلة معروفة"
 
 msgid "Known Ransomware Use"
 msgstr "مستخدمة في هجمات الفدية"
+
+msgid "Known-exploited list and EPSS weekly; ATT&CK catalogue"
+msgstr "قائمة الثغرات المستغلة وEPSS أسبوعياً؛ كتالوج ATT&CK"
+
+msgid "Known-exploited vulnerabilities are P1 and their fix date is pulled forward to the catalogue due date; the quality scan raises an error while one stays open."
+msgstr "الثغرات المستغلة فعلياً أولويتها P1 ويُقدَّم موعد معالجتها إلى موعد الكتالوج؛ ويُظهر فحص الجودة خطأً ما دامت إحداها مفتوحة."
 
 msgid "KPI"
 msgstr "مؤشر أداء رئيسي"
@@ -8293,6 +8335,9 @@ msgstr "اربط الملاحظة التي يكررها هذا التنبيه."
 msgid "Link the risk (with an approved acceptance) when a finding is risk-accepted."
 msgstr "اربط الخطر (مع قبول معتمد) عند قبول خطر الملاحظة."
 
+msgid "Link threats to ATT&CK techniques"
+msgstr "ربط التهديدات بتقنيات ATT&CK"
+
 msgid "Linked Assessment"
 msgstr "التقييم المرتبط"
 
@@ -8370,6 +8415,9 @@ msgstr "اذكر القيم المراد استثناؤها لهذا الفحص 
 
 msgid "Live"
 msgstr "فعّال"
+
+msgid "Live exploit intelligence and MITRE ATT&CK® drive which controls to build and which vulnerabilities to fix first"
+msgstr "معلومات الاستغلال الحية وMITRE ATT&CK® تحددان الضوابط التي تُبنى والثغرات التي تُعالج أولاً"
 
 msgid "Live pack, quarter comparison, Domain III items (CP-11)"
 msgstr "حزمة حية، ومقارنة ربعية، وبنود المجال الثالث (CP-11)"
@@ -8577,6 +8625,9 @@ msgstr "مراجعة يدوية"
 
 msgid "Manual Workarounds"
 msgstr "الحلول اليدوية البديلة"
+
+msgid "Map controls to ATT&CK mitigations"
+msgstr "ربط الضوابط بتخفيفات ATT&CK"
 
 msgid "Mapped"
 msgstr "مربوط"
@@ -9766,6 +9817,9 @@ msgstr "حوادث مفتوحة"
 msgid "Open incidents & notification clocks"
 msgstr "الحوادث المفتوحة ومهل الإبلاغ"
 
+msgid "Open KEV items, stale evidence, ownerless assets (CP-20)"
+msgstr "عناصر KEV المفتوحة، والأدلة القديمة، والأصول بلا مالك (CP-20)"
+
 msgid "Open Only"
 msgstr "المفتوحة فقط"
 
@@ -10057,6 +10111,12 @@ msgstr "احتمال (≥1 خسارة)"
 msgid "P1 - Act now"
 msgstr "P1 - تصرّف الآن"
 
+msgid "P1 to P4 from exploitation, EPSS, CVSS and asset criticality"
+msgstr "من P1 إلى P4 حسب الاستغلال وEPSS وCVSS وأهمية الأصل"
+
+msgid "P1 vulnerabilities"
+msgstr "ثغرات بأولوية P1"
+
 msgid "P2 - High"
 msgstr "P2 - عالية"
 
@@ -10206,6 +10266,9 @@ msgstr "الامتثال للتحديثات الأمنية"
 
 msgid "Patch Management"
 msgstr "إدارة التحديثات والإصلاحات"
+
+msgid "Patch, re-scan, close with evidence"
+msgstr "التحديث وإعادة الفحص والإغلاق بالدليل"
 
 msgid "Payload"
 msgstr "البيانات المرسلة"
@@ -10720,6 +10783,9 @@ msgstr "فعلي الربع الرابع للسنة السابقة"
 msgid "Prioritised List"
 msgstr "القائمة حسب الأولوية"
 
+msgid "Prioritised vulnerabilities"
+msgstr "ثغرات مرتبة حسب الأولوية"
+
 msgid "Priority"
 msgstr "الأولوية"
 
@@ -11142,6 +11208,9 @@ msgstr "مراجعة الجودة مقابل المعايير العالمية"
 
 msgid "Quality Scan"
 msgstr "فحص الجودة"
+
+msgid "Quality scan errors"
+msgstr "أخطاء فحص الجودة"
 
 msgid "Quantified Risk"
 msgstr "المخاطر المحددة كميًا"
@@ -11719,6 +11788,9 @@ msgstr "إعادة تحميل الالتزامات"
 msgid "Remarks"
 msgstr "ملاحظات"
 
+msgid "Remediate and verify"
+msgstr "المعالجة والتحقق"
+
 msgid "Remediated"
 msgstr "تمت المعالجة"
 
@@ -11866,6 +11938,9 @@ msgstr "قالب تقرير"
 msgid "Report the incident"
 msgstr "الإبلاغ عن الحادثة"
 
+msgid "Report threat posture"
+msgstr "رفع تقرير وضع التهديدات"
+
 msgid "Report Title"
 msgstr "عنوان التقرير"
 
@@ -11985,6 +12060,9 @@ msgstr "المتطلبات"
 
 msgid "Requirements met by these controls"
 msgstr "المتطلبات المستوفاة بهذه الضوابط"
+
+msgid "Requirements waiting for me"
+msgstr "متطلبات بانتظار إجابتي"
 
 msgid "Requires Employee Acknowledgement"
 msgstr "يتطلب إقرار الموظفين"
@@ -12216,6 +12294,9 @@ msgstr "مراجعة تقارير التدقيق"
 
 msgid "Review Cadence by Residual Rating (days)"
 msgstr "دورية المراجعة حسب تصنيف المخاطر المتبقية (أيام)"
+
+msgid "Review coverage gaps"
+msgstr "مراجعة فجوات التغطية"
 
 msgid "Review Cycle"
 msgstr "دورة المراجعة"
@@ -12751,6 +12832,9 @@ msgstr "تشغيل الفحص"
 msgid "Run Test"
 msgstr "تشغيل الاختبار"
 
+msgid "Run the quality scan"
+msgstr "تشغيل فحص الجودة"
+
 msgid "Run the same framework assessment across several companies, entities or clients and compare them."
 msgstr "تشغيل تقييم الإطار نفسه عبر عدة شركات أو جهات أو عملاء ومقارنتها."
 
@@ -13032,6 +13116,9 @@ msgstr "المراقبة الأمنية / SIEM"
 
 msgid "Security Objectives"
 msgstr "أهداف أمن المعلومات"
+
+msgid "Security Operations"
+msgstr "العمليات الأمنية"
 
 msgid "Security Whitepaper"
 msgstr "الورقة البيضاء الأمنية"
@@ -13810,6 +13897,9 @@ msgstr "الأعراض"
 msgid "Sync Now"
 msgstr "مزامنة الآن"
 
+msgid "Sync threat intelligence"
+msgstr "مزامنة معلومات التهديد"
+
 msgid "Sync Threat Intelligence Weekly"
 msgstr "مزامنة معلومات التهديد أسبوعياً"
 
@@ -13953,6 +14043,9 @@ msgstr "معرّف التقنية"
 
 msgid "Techniques"
 msgstr "التقنيات"
+
+msgid "Techniques with no implemented mitigation"
+msgstr "تقنيات بلا تخفيف مطبق"
 
 msgid "Technological"
 msgstr "تقنية"
@@ -14149,6 +14242,9 @@ msgstr "لا يجوز لمُعدّ ورقة العمل اعتمادها بنفس
 msgid "The process owner or a GRC Manager approves the BIA."
 msgstr "يعتمد مالك العملية أو مدير الحوكمة تحليل أثر الأعمال."
 
+msgid "The quality scan must show no errors before compliance is reported to management."
+msgstr "يجب ألا يُظهر فحص الجودة أي أخطاء قبل رفع تقرير الامتثال إلى الإدارة."
+
 msgid "The report is not awaiting manager review."
 msgstr "التقرير ليس بانتظار مراجعة المدير."
 
@@ -14323,8 +14419,20 @@ msgstr "معلومات التهديدات"
 msgid "Threat intelligence sync queued. The result appears in GRC Settings when it finishes."
 msgstr "تمت جدولة مزامنة معلومات التهديد. تظهر النتيجة في إعدادات GRC عند انتهائها."
 
+msgid "Threat register in ATT&CK terms"
+msgstr "سجل التهديدات بمصطلحات ATT&CK"
+
+msgid "Threat techniques\nuncovered?"
+msgstr "تقنيات تهديد\nغير مغطاة؟"
+
 msgid "Threat techniques uncovered"
 msgstr "تقنيات تهديد غير مغطاة"
+
+msgid "Threat-informed defence"
+msgstr "دفاع مبني على التهديدات"
+
+msgid "Threat-Informed Defence"
+msgstr "دفاع مبني على التهديدات"
 
 msgid "Threats"
 msgstr "التهديدات"
@@ -15106,6 +15214,9 @@ msgstr "موضع الخطة اليوم وفق الجدول، بناءً على �
 msgid "Which CCC service classes this firm is accredited to audit"
 msgstr "فئات خدمة شهادة CCC المعتمدة للشركة لتدقيقها"
 
+msgid "Which mitigations each control implements"
+msgstr "التخفيفات التي يطبقها كل ضابط"
+
 msgid "Which of the 5 service classes apply (network, infra, data, software, cloud)"
 msgstr "أي من فئات الخدمة الخمس تنطبق (الشبكات، البنية التحتية، البيانات، البرمجيات، الحوسبة السحابية)"
 
@@ -15282,6 +15393,9 @@ msgstr "وصولك إلى مستنداتنا الأمنية"
 
 msgid "Your decision is logged in AI activity"
 msgstr "يُسجل قرارك في نشاط الذكاء الاصطناعي"
+
+msgid "Your threat register in the attacker's terms"
+msgstr "سجل تهديداتك بمصطلحات المهاجم"
 
 msgid "Zero"
 msgstr "صفر"

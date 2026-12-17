@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.6.1 - 2026-12-17
+
+### 2.6 features surfaced everywhere
+- **GRC Process Map**: new fourth map, **Threat-Informed Defence** (sync intelligence → link threats to ATT&CK → map controls to mitigations → review gaps → prioritise and fix vulnerabilities → quality scan → report), with three new checkpoints (CP-18 to CP-20). The Risk and Compliance cycle now links crosswalks, context issues, interested parties, journeys, RACI matrices, the ATT&CK matrix, the quality scan, contracts, the outsourcing register, campaigns, My Requirements and security objectives. Live open and overdue counts cover the new records
+- **GRC Cockpit**: second row of figures in the overview band: quality-scan errors, open P1 vulnerabilities, ATT&CK coverage and requirements waiting for you, each opening its page or list; navigation adds Quality Scan, ATT&CK Coverage and Journeys
+- **Product website** (/alphax-grc): new "Threat-informed assurance" section in English and Arabic with an ATT&CK coverage illustration, a prioritised vulnerability sample and six feature cards; menu entry; two new demo-request interests (threat intelligence, third-party and outsourcing risk)
+- Arabic: 5,209 entries
+
 ## 2.6.0 - 2026-12-17
 
 ### Quality Scan

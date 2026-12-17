@@ -40,12 +40,21 @@ OPEN = {
 	"GRC Management Review": {"status": "Scheduled"},
 	"GRC Third Party": {"status": ["in", ["Onboarding", "Under Review"]]},
 	"GRC Vendor Assessment": {"status": ["!=", "Completed"]},
+	"GRC Vulnerability": {"status": ["in", ["Open", "In Remediation"]]},
+	"GRC Assessment Campaign": {"status": ["in", ["Draft", "Launched"]]},
+	"GRC Journey": {"status": "Active"},
+	"GRC Third Party Contract": {"status": "Expiring"},
+	"GRC Security Objective": {"status": ["in", ["Planned", "On Track", "At Risk"]]},
+	"GRC Responsibility Matrix": {"status": "Draft"},
+	"GRC Context Issue": {"status": "Active"},
 }
 DUE = {"GRC Auditable Entity": "next_audit_due", "GRC Audit Engagement": "end_date", "GRC Audit Procedure": "due_date",
 	"GRC Evidence Request": "due_date", "GRC Finding": "due_date", "GRC Action": "due_date", "GRC Board Oversight Item": "next_due_on",
 	"GRC Self Assessment": "due_date", "GRC Regulatory Change": "effective_on", "GRC Risk": "next_review_date",
 	"GRC Policy": "next_review_date", "GRC Policy Acknowledgement": "due_date", "GRC Assessment": "end_date",
-	"GRC Incident": "notify_deadline", "GRC Data Subject Request": "due_date"}
+	"GRC Incident": "notify_deadline", "GRC Data Subject Request": "due_date", "GRC Vulnerability": "due_date",
+	"GRC Assessment Campaign": "due_date", "GRC Journey": "target_date", "GRC Third Party Contract": "end_date",
+	"GRC Security Objective": "target_date", "GRC Context Issue": "next_review"}
 
 
 def _count(doctype, filters):

@@ -152,6 +152,7 @@ Add at least one target.,أضف هدفاً واحداً على الأقل.
 Add Candidates from Risk Library,إضافة مرشحين من مكتبة المخاطر
 Add Evidence,إضافة دليل
 Add findings or an overall conclusion first.,أضف ملاحظات أو استنتاجًا عامًا أولًا.
+"Add or strengthen controls, or accept the risk",إضافة ضوابط أو تقويتها، أو قبول الخطر
 Add participants first.,أضف المشاركين أولًا.
 Add to Audit Plan,إضافة إلى خطة التدقيق
 Add to the risk register,إضافة إلى سجل المخاطر
@@ -182,6 +183,7 @@ Adversarial,عدائي
 Adversarial Prompts,موجهات عدائية
 Adversary tactics from MITRE ATT&CK® (Enterprise).,تكتيكات الخصوم من MITRE ATT&CK® (المؤسسات).
 Adversary techniques from MITRE ATT&CK® (Enterprise).,تقنيات الخصوم من MITRE ATT&CK® (المؤسسات).
+Advisories with KEV and EPSS,نشرات مع KEV وEPSS
 Advisory,استشاري
 Affected Assets,الأصول المتأثرة
 Agent,الوكيل
@@ -251,6 +253,7 @@ Amount,المبلغ
 Amount (SAR),المبلغ (ريال)
 Amount Field,حقل المبلغ
 An asset cannot be its own parent.,لا يمكن أن يكون الأصل أصلًا أبًا لنفسه.
+"An assignee answers only the requirements assigned to them; anything short of fully implemented needs an explanation. Results copied from another framework never overwrite answers unless asked, and partial mappings prove at most Partially Implemented.","يجيب المكلَّف عن المتطلبات المسندة إليه فقط؛ وأي إجابة دون التطبيق الكامل تحتاج توضيحاً. النتائج المنقولة من إطار آخر لا تستبدل الإجابات إلا عند الطلب، والربط الجزئي لا يثبت أكثر من ""مطبق جزئياً""."
 "An incident routed to internal audit closes only after an auditor, independent of the lead and reporter, validates the resolution report.",تُغلق الحادثة المحالة إلى التدقيق الداخلي فقط بعد أن يتحقق مدقق مستقل عن القائد والمبلّغ من تقرير الحل.
 An issued report cannot be edited. Create a new report version instead.,لا يمكن تعديل تقرير صادر. أنشئ إصدارًا جديدًا من التقرير.
 Analyses and Potential Engagement Findings,التحليل والنتائج المحتملة
@@ -460,6 +463,7 @@ Assessor,المقيّم
 Assessor Notes,ملاحظات المقيّم
 Asset,الأصل
 Asset / Service,الأصل / الخدمة
+Asset and Control Owners,مالكو الأصول والضوابط
 Asset at Risk,الأصل المعرض للخطر
 Asset Code,رمز الأصل
 Asset Disposal and Media Sanitisation Policy,سياسة إتلاف الأصول وتطهير الوسائط
@@ -490,6 +494,7 @@ Assurance Tools,أدوات التأكيد
 At risk,معرضة للخطر
 At Risk,معرّض للخطر
 ATT&CK Coverage,تغطية ATT&CK
+ATT&CK coverage,تغطية ATT&CK
 ATT&CK Coverage Matrix,مصفوفة تغطية ATT&CK
 ATT&CK Coverage Report,تقرير تغطية ATT&CK
 "ATT&CK loaded from {0}: {1} tactics, {2} techniques, {3} mitigations ({4} new records).",تم تحميل ATT&CK من {0}: {1} تكتيك، و{2} تقنية، و{3} تخفيف ({4} سجل جديد).
@@ -724,6 +729,7 @@ Campaign,الحملة
 Campaign Owner,مالك الحملة
 Campaign Type,نوع الحملة
 Campaign {0}; target {1}: {2},الحملة {0}؛ الهدف {1}: {2}
+"Campaigns across entities, owners answer their own requirements (CP-18)",حملات عبر الجهات، ويجيب المالكون عن متطلباتهم (CP-18)
 Can Accept / Return Evidence,يمكنه قبول / إعادة الأدلة
 Can Raise Evidence Requests,يمكنه إنشاء طلبات أدلة
 Cancelled,ملغى
@@ -809,6 +815,7 @@ Choose one of: {0},اختر واحداً مما يلي: {0}
 Choose the engagement to review.,اختر المهمة المراد مراجعتها.
 Choose the engagement under review.,اختر المهمة قيد المراجعة.
 Circular / Guidance,تعميم / إرشادات
+CISO and Management,مدير الأمن السيبراني والإدارة
 CISO Approval,اعتماد رئيس أمن المعلومات
 CISO Approved On,تاريخ اعتماد مدير أمن المعلومات
 Class,الفئة
@@ -1066,6 +1073,7 @@ Controls Assessed,الضوابط المقيّمة
 Controls tested,الضوابط المختبرة
 Controls to Reassess,الضوابط المطلوب إعادة تقييمها
 Controls used against the same threats,ضوابط مستخدمة ضد التهديدات نفسها
+Controls with mitigations,ضوابط مع تخفيفاتها
 Coordination and Reliance,التنسيق والاعتماد
 Copy,نسخة
 Correction,تصحيح
@@ -1091,6 +1099,7 @@ Coverage,التغطية
 Coverage and Rotation,التغطية والتدوير
 Coverage Note,ملاحظة التغطية
 Coverage report,تقرير التغطية
+"Coverage, P1 backlog, trends",التغطية، ورصيد P1، والاتجاهات
 covered,مغطاة
 Covered by a control,مغطاة بضابط
 Covered by controls,مغطى بالضوابط
@@ -1824,6 +1833,7 @@ Firm Code,رمز الشركة
 Firm Name,اسم الشركة
 Firm Name (Arabic),اسم الشركة (بالعربية)
 First 500 of {0},أول 500 من {0}
+Fix by the catalogue due date (CP-19),المعالجة قبل موعد الكتالوج (CP-19)
 Fix in Progress,الإصلاح جارٍ
 Fix Owner,مالك الإصلاح
 Fixes,الإصلاحات
@@ -1849,7 +1859,6 @@ Fourth Parties (Subcontractors),الأطراف الرابعة (المتعاقد�
 Framework,الإطار
 Framework Adoption,اعتماد إطار
 Framework Assessment,تقييم الإطار
-"Framework assessments, compliance scores",تقييمات الأطر ودرجات الامتثال
 Framework Code,رمز الإطار
 Framework Control / Section,ضابط / قسم الإطار
 Framework Coverage,تغطية الأطر
@@ -2322,6 +2331,7 @@ Implementation Tasks,مهام التنفيذ
 Implemented,مطبق
 Implemented by,طُبق بواسطة
 Implements Controls,تطبق الضوابط
+Import and prioritise vulnerabilities,استيراد الثغرات وترتيب أولوياتها
 Import CSV,استيراد CSV
 Import KEV File (offline),استيراد ملف KEV (دون اتصال)
 Import Requirements,استيراد المتطلبات
@@ -2442,6 +2452,7 @@ Integrity,السلامة
 Integrity (1-5),السلامة (1-5)
 Integrity failure,فشل في السلامة
 "Integrity-hashed, expiry tracked",محمية بالتجزئة، ومتابعة انتهاء صلاحيتها
+Intelligence,المعلومات
 Intended Purpose,الغرض المقصود
 Interacts directly with people (chat/voice),يتفاعل مباشرة مع الأشخاص (محادثة/صوت)
 Interested Parties,الأطراف المعنية
@@ -2630,6 +2641,7 @@ Kickoff,الانطلاق
 Kickoff Date,تاريخ الانطلاق
 Kickoff failed,فشل الانطلاق
 Kind,النوع
+Known\nexploited (P1)?,مستغلة\nفعلياً (P1)؟
 Known Error,خطأ معروف
 Known Error (KEDB Entry),خطأ معروف (قيد قاعدة الأخطاء المعروفة)
 known exploited,مستغلة فعلياً
@@ -2637,6 +2649,8 @@ Known Exploited (KEV),مستغلة فعلياً (KEV)
 Known Exploited Vulnerabilities Feed URL,رابط مصدر الثغرات المستغلة فعلياً
 Known Issue Recurrence,تكرار مشكلة معروفة
 Known Ransomware Use,مستخدمة في هجمات الفدية
+Known-exploited list and EPSS weekly; ATT&CK catalogue,قائمة الثغرات المستغلة وEPSS أسبوعياً؛ كتالوج ATT&CK
+Known-exploited vulnerabilities are P1 and their fix date is pulled forward to the catalogue due date; the quality scan raises an error while one stays open.,الثغرات المستغلة فعلياً أولويتها P1 ويُقدَّم موعد معالجتها إلى موعد الكتالوج؛ ويُظهر فحص الجودة خطأً ما دامت إحداها مفتوحة.
 KPI,مؤشر أداء رئيسي
 KPI (Arabic),المؤشر (بالعربية)
 KPI Dashboard,لوحة مؤشرات الأداء
@@ -2761,6 +2775,7 @@ Link the control first.,اربط الضابط أولًا.
 "Link the exception to a check, finding or control.",اربط الاستثناء بفحص أو ملاحظة أو ضابط.
 Link the finding this alert repeats.,اربط الملاحظة التي يكررها هذا التنبيه.
 Link the risk (with an approved acceptance) when a finding is risk-accepted.,اربط الخطر (مع قبول معتمد) عند قبول خطر الملاحظة.
+Link threats to ATT&CK techniques,ربط التهديدات بتقنيات ATT&CK
 Linked Assessment,التقييم المرتبط
 Linked Asset,الأصل المرتبط
 Linked Controls (comma-sep),الضوابط المرتبطة (مفصولة بفواصل)
@@ -2787,6 +2802,7 @@ List of source-doctype names that failed the rule,قائمة بأسماء مست
 List the conditions for proceeding.,اذكر شروط المضي قدمًا.
 List the values to suppress for this check (one per line).,اذكر القيم المراد استثناؤها لهذا الفحص (قيمة في كل سطر).
 Live,فعّال
+Live exploit intelligence and MITRE ATT&CK® drive which controls to build and which vulnerabilities to fix first,معلومات الاستغلال الحية وMITRE ATT&CK® تحددان الضوابط التي تُبنى والثغرات التي تُعالج أولاً
 "Live pack, quarter comparison, Domain III items (CP-11)",حزمة حية، ومقارنة ربعية، وبنود المجال الثالث (CP-11)
 Live Summary,ملخص حي
 Load / Update ATT&CK Catalogue,تحميل / تحديث كتالوج ATT&CK
@@ -2856,6 +2872,7 @@ Manual,يدوي
 Manual review,مراجعة يدوية
 Manual Review,مراجعة يدوية
 Manual Workarounds,الحلول اليدوية البديلة
+Map controls to ATT&CK mitigations,ربط الضوابط بتخفيفات ATT&CK
 Mapped,مربوط
 Mapped Controls,الضوابط المرتبطة
 Mapped ECC Controls,ضوابط ECC المرتبطة
@@ -3252,6 +3269,7 @@ Open high or critical finding has no action,ملاحظة مفتوحة عالية
 Open incident notifications,إشعارات الحوادث المفتوحة
 Open incidents,حوادث مفتوحة
 Open incidents & notification clocks,الحوادث المفتوحة ومهل الإبلاغ
+"Open KEV items, stale evidence, ownerless assets (CP-20)",عناصر KEV المفتوحة، والأدلة القديمة، والأصول بلا مالك (CP-20)
 Open Only,المفتوحة فقط
 Open plan,فتح الخطة
 Open Policy,فتح السياسة
@@ -3349,6 +3367,8 @@ Owner Role,دور المالك
 "Owner, due date, or formal risk acceptance (CP-06)",المالك وتاريخ الاستحقاق، أو قبول رسمي للخطر (CP-06)
 P(≥1 loss),احتمال (≥1 خسارة)
 P1 - Act now,P1 - تصرّف الآن
+"P1 to P4 from exploitation, EPSS, CVSS and asset criticality",من P1 إلى P4 حسب الاستغلال وEPSS وCVSS وأهمية الأصل
+P1 vulnerabilities,ثغرات بأولوية P1
 P2 - High,P2 - عالية
 P3 - Planned,P3 - مخططة
 P4 - Low,P4 - منخفضة
@@ -3399,6 +3419,7 @@ Passing Score,درجة النجاح
 Password and Authentication Standard,معيار كلمات المرور والمصادقة
 Patch Compliance,الامتثال للتحديثات الأمنية
 Patch Management,إدارة التحديثات والإصلاحات
+"Patch, re-scan, close with evidence",التحديث وإعادة الفحص والإغلاق بالدليل
 Payload,البيانات المرسلة
 PCI DSS,PCI DSS
 PCI DSS v4.0,معيار أمان بيانات صناعة بطاقات الدفع 4.0
@@ -3570,6 +3591,7 @@ Principle,المبدأ
 Prior consultation,استشارة مسبقة
 Prior Year Q4 Actual,فعلي الربع الرابع للسنة السابقة
 Prioritised List,القائمة حسب الأولوية
+Prioritised vulnerabilities,ثغرات مرتبة حسب الأولوية
 Priority,الأولوية
 Priority Basis,أساس الأولوية
 Priority Changed,تغيرت الأولوية
@@ -3711,6 +3733,7 @@ Quality (Second Line),الجودة (خط الدفاع الثاني)
 Quality Assurance,ضمان الجودة
 Quality review against GIAS,مراجعة الجودة مقابل المعايير العالمية
 Quality Scan,فحص الجودة
+Quality scan errors,أخطاء فحص الجودة
 Quantified Risk,المخاطر المحددة كميًا
 Quantified risk (SAR),المخاطر المقدرة مالياً (ريال)
 Quarter,الربع
@@ -3903,6 +3926,7 @@ Reliance,الاعتماد على العمل
 Relied Upon,معتمد عليه
 Reload Obligations,إعادة تحميل الالتزامات
 Remarks,ملاحظات
+Remediate and verify,المعالجة والتحقق
 Remediated,تمت المعالجة
 Remediated On,تاريخ المعالجة
 Remediation,المعالجة
@@ -3952,6 +3976,7 @@ Report Studio,استوديو التقارير
 Report Studio reports only on AlphaX GRC records.,لا يعرض استوديو التقارير إلا سجلات ألفاإكس للحوكمة.
 Report Template,قالب تقرير
 Report the incident,الإبلاغ عن الحادثة
+Report threat posture,رفع تقرير وضع التهديدات
 Report Title,عنوان التقرير
 Report Type,نوع التقرير
 Report Writing,كتابة التقارير
@@ -3992,6 +4017,7 @@ Requirement marked Implemented with no evidence,"متطلب مُعلَّم ""م�
 Requirement Text,نص المتطلب
 Requirements,المتطلبات
 Requirements met by these controls,المتطلبات المستوفاة بهذه الضوابط
+Requirements waiting for me,متطلبات بانتظار إجابتي
 Requires Employee Acknowledgement,يتطلب إقرار الموظفين
 Requires In-Kingdom Hosting,يتطلب الاستضافة داخل المملكة
 Requires Staff Acknowledgement,يتطلب إقرار الموظفين
@@ -4069,6 +4095,7 @@ Review,المراجعة
 Review and Issue,المراجعة والإصدار
 review audit reports,مراجعة تقارير التدقيق
 Review Cadence by Residual Rating (days),دورية المراجعة حسب تصنيف المخاطر المتبقية (أيام)
+Review coverage gaps,مراجعة فجوات التغطية
 Review Cycle,دورة المراجعة
 Review Cycle (months),دورة المراجعة (أشهر)
 Review Cycle (Months),دورة المراجعة (أشهر)
@@ -4247,6 +4274,7 @@ Run On,وقت التشغيل
 Run Pre-Review,تشغيل المراجعة المسبقة
 Run Scan,تشغيل الفحص
 Run Test,تشغيل الاختبار
+Run the quality scan,تشغيل فحص الجودة
 "Run the same framework assessment across several companies, entities or clients and compare them.",تشغيل تقييم الإطار نفسه عبر عدة شركات أو جهات أو عملاء ومقارنتها.
 Running checks,جارٍ تشغيل الفحوص
 SaaS - In Kingdom,برمجيات كخدمة - داخل المملكة
@@ -4341,6 +4369,7 @@ Security incident handled poorly,سوء التعامل مع حادث أمني
 Security Measures,التدابير الأمنية
 Security Monitoring / SIEM,المراقبة الأمنية / SIEM
 Security Objectives,أهداف أمن المعلومات
+Security Operations,العمليات الأمنية
 Security Whitepaper,الورقة البيضاء الأمنية
 Seed (blank = new random seed),البذرة (فارغ = بذرة عشوائية جديدة)
 Seeded as the summary of every GRC Policy adopted from this entry,يُستخدم ملخصًا لكل سياسة معتمدة من هذا القيد
@@ -4600,6 +4629,7 @@ Suppress Violations Matching,استثناء المخالفات المطابقة 
 Suspended,موقوفة
 Symptoms,الأعراض
 Sync Now,مزامنة الآن
+Sync threat intelligence,مزامنة معلومات التهديد
 Sync Threat Intelligence Weekly,مزامنة معلومات التهديد أسبوعياً
 System,النظام
 System Access,الوصول إلى الأنظمة
@@ -4648,6 +4678,7 @@ Technical Vulnerabilities Management Requirements,متطلبات إدارة ال
 Technique,التقنية
 Technique ID,معرّف التقنية
 Techniques,التقنيات
+Techniques with no implemented mitigation,تقنيات بلا تخفيف مطبق
 Technological,تقنية
 Technological Resources,الموارد التقنية
 Technology,التقنية
@@ -4713,6 +4744,7 @@ The population file has no data rows.,لا يحتوي ملف المجتمع عل
 "The preparer cannot sign off their own workpaper, open review notes block sign-off, and a signed-off workpaper is locked until an audit manager reopens it with a reason.",لا يجوز لمُعد ورقة العمل اعتمادها بنفسه، وتمنع ملاحظات المراجعة المفتوحة الاعتماد، وتُقفل ورقة العمل المعتمدة حتى يعيد مدير التدقيق فتحها مع ذكر السبب.
 The preparer cannot sign off their own workpaper.,لا يجوز لمُعدّ ورقة العمل اعتمادها بنفسه.
 The process owner or a GRC Manager approves the BIA.,يعتمد مالك العملية أو مدير الحوكمة تحليل أثر الأعمال.
+The quality scan must show no errors before compliance is reported to management.,يجب ألا يُظهر فحص الجودة أي أخطاء قبل رفع تقرير الامتثال إلى الإدارة.
 The report is not awaiting manager review.,التقرير ليس بانتظار مراجعة المدير.
 The requester cannot approve their own acceptance.,لا يجوز لمقدم الطلب اعتماد طلب القبول الخاص به.
 The requester cannot approve their own exception.,لا يجوز لمقدم الطلب اعتماد استثنائه.
@@ -4771,7 +4803,11 @@ Threat Event Frequency (/yr),تكرار حدث التهديد (سنويًا)
 Threat Intel Updated,تاريخ تحديث معلومات التهديد
 Threat Intelligence,معلومات التهديدات
 Threat intelligence sync queued. The result appears in GRC Settings when it finishes.,تمت جدولة مزامنة معلومات التهديد. تظهر النتيجة في إعدادات GRC عند انتهائها.
+Threat register in ATT&CK terms,سجل التهديدات بمصطلحات ATT&CK
+Threat techniques\nuncovered?,تقنيات تهديد\nغير مغطاة؟
 Threat techniques uncovered,تقنيات تهديد غير مغطاة
+Threat-informed defence,دفاع مبني على التهديدات
+Threat-Informed Defence,دفاع مبني على التهديدات
 Threats,التهديدات
 Tickmark,علامة التدقيق
 Tier,الفئة
@@ -5032,6 +5068,7 @@ Where the authoritative text lives. Seeded catalogs carry structure and AlphaX s
 Where the evidence for this factor normally comes from,المصدر المعتاد لأدلة هذا العامل
 "Where the schedule says the plan should be today, based on elapsed working days.",موضع الخطة اليوم وفق الجدول، بناءً على أيام العمل المنقضية.
 Which CCC service classes this firm is accredited to audit,فئات خدمة شهادة CCC المعتمدة للشركة لتدقيقها
+Which mitigations each control implements,التخفيفات التي يطبقها كل ضابط
 "Which of the 5 service classes apply (network, infra, data, software, cloud)",أي من فئات الخدمة الخمس تنطبق (الشبكات، البنية التحتية، البيانات، البرمجيات، الحوسبة السحابية)
 Which published framework or methodology this plan follows,الإطار أو المنهجية المنشورة التي تتبعها هذه الخطة
 who,\b(owner|manager|administrator|admin|team|officer|analyst|engineer|committee|department|ciso|cio|dpo|lead|custodian|auditor)\b|مدير|فريق|مسؤول|لجنة|إدارة
@@ -5091,6 +5128,7 @@ You have {0} policy acknowledgement(s) pending.,لديك {0} إقرار سياس
 You must accept the NDA terms to request access.,يجب قبول شروط اتفاقية عدم الإفصاح لطلب الوصول.
 Your access to our security documents,وصولك إلى مستنداتنا الأمنية
 Your decision is logged in AI activity,يُسجل قرارك في نشاط الذكاء الاصطناعي
+Your threat register in the attacker's terms,سجل تهديداتك بمصطلحات المهاجم
 Zero,صفر
 Zero Trust Architecture,بنية انعدام الثقة
 {0} (projected from {1}),{0} (مُسقط من {1})

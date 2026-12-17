@@ -156,8 +156,10 @@ class AlphaXGRCCockpit {
 			[__("Controls"), ["List", "GRC Control"]], [__("Compliance"), ["List", "GRC Assessment"]],
 			[__("Incidents"), ["List", "GRC Incident"]], [__("Continuity"), ["List", "GRC Continuity Plan"]],
 			[__("Reg. changes"), ["List", "GRC Regulatory Change"]], [__("AI activity"), ["List", "GRC AI Invocation"]],
-			[__("Process Map"), ["grc-process-map"]],
+			[__("Quality Scan"), ["grc-quality-scan"]], [__("ATT&CK Coverage"), ["grc-attack-matrix"]],
+			[__("Journeys"), ["List", "GRC Journey"]], [__("Process Map"), ["grc-process-map"]],
 		];
+		const a = o.assurance || {};
 		const ver = `<div class="axo-ver">AlphaX GRC ${frappe.utils.escape_html(d.version || "")}</div>`;
 		const kpi = (label, value, route, tone) => `<div class="axo-kpi" data-route='${JSON.stringify(route)}'>
 			<div class="axo-kpi-l">${label}</div><div class="axo-kpi-v ${tone || ""}">${value}</div></div>`;
@@ -169,6 +171,12 @@ class AlphaXGRCCockpit {
 					${kpi(__("Open audit findings"), o.open_audit_findings || 0, ["List", "GRC Finding", { engagement: ["is", "set"], status: ["not in", ["Closed", "Risk Accepted"]] }], "")}
 					${kpi(__("Overdue actions"), k.overdue_actions || 0, ["List", "GRC Action", { is_overdue: 1 }], k.overdue_actions ? "bad" : "")}
 					${kpi(__("Controls tested"), o.controls_tested || 0, ["List", "GRC Control Test", { docstatus: 1 }], "good")}
+				</div>
+				<div class="axo-kpis">
+					${kpi(__("Quality scan errors"), a.quality_errors == null ? "–" : a.quality_errors, ["grc-quality-scan"], a.quality_errors ? "bad" : "good")}
+					${kpi(__("P1 vulnerabilities"), a.p1_vulns || 0, ["List", "GRC Vulnerability", { priority: ["like", "P1%"], status: ["in", ["Open", "In Remediation"]] }], a.p1_vulns ? "bad" : "good")}
+					${kpi(__("ATT&CK coverage"), a.attack_coverage == null ? "–" : a.attack_coverage + "%", ["grc-attack-matrix"], "")}
+					${kpi(__("Requirements waiting for me"), a.my_requirements || 0, ["grc-my-requirements"], "")}
 				</div>
 				<div class="axo-row">
 					<div class="axo-card"><div class="axo-h">${__("Residual risk heat map")}</div>${this.mini_heat(d.heatmap.residual)}</div>

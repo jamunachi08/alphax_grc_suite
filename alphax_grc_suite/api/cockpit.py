@@ -86,7 +86,36 @@ def overview():
 		"controls_tested": len(tested),
 		"monitoring": monitoring_series(today),
 		"ai_draft": ai_draft(),
+		"assurance": assurance(),
 	}
+
+
+def assurance():
+	"""2.6 figures: quality-scan errors, P1 vulnerabilities, ATT&CK coverage, requirements waiting for the user."""
+	out = {}
+	try:
+		from alphax_grc_suite.api.quality import run_scan
+
+		issues, _f = run_scan(severity="Error")
+		out["quality_errors"] = len(issues)
+	except Exception:
+		frappe.log_error(title="Cockpit quality figure failed")
+	try:
+		out["p1_vulns"] = len(frappe.get_list("GRC Vulnerability", filters={"status": ("in", ("Open", "In Remediation")),
+			"priority": ("like", "P1%")}, pluck="name", limit_page_length=1000))
+	except Exception:
+		pass
+	try:
+		if frappe.db.count("GRC ATTACK Technique"):
+			from alphax_grc_suite.api.threat_intel import coverage
+
+			parents = [c for c in coverage().values() if not c["sub"]]
+			out["attack_coverage"] = round(sum(1 for c in parents if c["level"]) * 100.0 / len(parents), 1) if parents else 0
+	except Exception:
+		frappe.log_error(title="Cockpit ATT&CK figure failed")
+	out["my_requirements"] = frappe.db.count("GRC Assessment Item", {"assigned_to": frappe.session.user, "answered_on": ("is", "not set"),
+		"parenttype": "GRC Assessment"})
+	return out
 
 
 def monitoring_series(today=None, weeks=12):

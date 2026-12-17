@@ -67,7 +67,7 @@ html[dir=rtl] .hero .other{text-align:right}
 .steps li::before{counter-increment:s;content:counter(s);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-weight:700}
 .steps b{display:block}.steps span{color:var(--mute);font-size:15px}
 .gate{background:var(--navy);color:#fff;border-radius:12px;padding:26px}
-.gate h3{color:var(--mint)}.gate ul{margin:0;padding:0;padding-inline-start:18px}.gate li{margin-bottom:8px}
+.gate h3{color:var(--mint)}#axas{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}.axmx{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:14px 0 10px}.axmx b{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:#cfe0ef;line-height:1.2;min-height:28px;overflow-wrap:anywhere}.axmx i{display:block;height:16px;border-radius:3px;background:#22405f}.axmx i.l1{background:#e3b23c}.axmx i.l2{background:#7cc596}.axmx i.l3{background:#2e9d5b}.axmx i.th{box-shadow:inset 3px 0 0 var(--coral)}[dir=rtl] .axmx i.th{box-shadow:inset -3px 0 0 var(--coral)}.axleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#cfe0ef}.axleg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;background:var(--c)}.axkev{margin-top:16px;border-top:1px solid #23466b;padding-top:14px;display:grid;gap:8px}.axkev div{display:flex;justify-content:space-between;gap:10px;font-size:14px}.axkev em{font-style:normal;font-weight:700;border-radius:999px;padding:1px 10px;font-size:12px;white-space:nowrap}.axkev .p1{background:var(--coral);color:#fff}.axkev .p2{background:#e3b23c;color:#1b1b1b}.axkev .p3{background:#7cc596;color:#0b2e55}.gate ul{margin:0;padding:0;padding-inline-start:18px}.gate li{margin-bottom:8px}
 @media(max-width:860px){.split{grid-template-columns:1fr}}
 
 .ai{background:var(--deep);color:#fff}.ai .axl{color:#c9d8e8}
@@ -104,7 +104,7 @@ footer.axf .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-betw
 <div class="axg-page">
 <nav class="axn"><div class="wrap">
 <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 8v8c0 7-5 11-12 13C8 27 3 23 3 16V8z" fill="#1f8a70"/><path d="M9 16l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AlphaX GRC</span></a>
-<ul><li><a href="#modules" data-i="n_mod">Modules</a></li><li><a href="#audit" data-i="n_aud">Internal audit</a></li><li><a href="#ai" data-i="n_ai">AI agents</a></li><li><a href="#frameworks" data-i="n_fw">Frameworks</a></li><li><a href="#deploy" data-i="n_dep">Deployment</a></li></ul>
+<ul><li><a href="#modules" data-i="n_mod">Modules</a></li><li><a href="#audit" data-i="n_aud">Internal audit</a></li><li><a href="#ai" data-i="n_ai">AI agents</a></li><li><a href="#assure" data-i="n_as">Threat and assurance</a></li><li><a href="#frameworks" data-i="n_fw">Frameworks</a></li><li><a href="#deploy" data-i="n_dep">Deployment</a></li></ul>
 <button class="lang" type="button" id="axlang" lang="ar">العربية</button>
 <a class="axb s" href="/app/grc-process-map" data-i="signin">Sign in</a><a class="axb p" href="#demo" data-i="book">Book a demo</a>
 </div></nav>
@@ -145,13 +145,27 @@ footer.axf .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-betw
 <div class="flow" id="axflow"></div>
 </div></section>
 
-<section class="band alt" id="frameworks"><div class="wrap">
+<section class="band alt" id="assure"><div class="wrap split">
+<div>
+<h2 data-i="as_h">Threat-informed assurance</h2>
+<p class="axl" data-i="as_p">Live exploit intelligence decides what to fix first, MITRE ATT&amp;CK® shows what your controls really cover, and a quality scan catches what an auditor would challenge before they do.</p>
+</div>
+<div class="gate">
+<h3 data-i="mx_h">ATT&amp;CK coverage at a glance</h3>
+<div class="axmx" id="axmx" role="img"></div>
+<div class="axleg" id="axleg"></div>
+<div class="axkev" id="axkev"></div>
+</div>
+</div>
+<div class="wrap"><div class="grid" id="axas"></div></div></section>
+
+<section class="band" id="frameworks"><div class="wrap">
 <h2 data-i="fw_h">Saudi regulation first, global standards included</h2>
 <p class="axl" data-i="fw_p">Frameworks arrive loaded and mapped to one internal control library. KSA packs, highlighted, add the regulator's own templates, deliverables and review calendars.</p>
 <div class="chips" id="axfw"></div>
 </div></section>
 
-<section class="band" id="deploy"><div class="wrap">
+<section class="band alt" id="deploy"><div class="wrap">
 <h2 data-i="dep_h">Runs where your data must stay</h2>
 <p class="axl" data-i="dep_p">One app on Frappe and ERPNext v15 or v16. Configuration lives in records, not code, so it survives every upgrade.</p>
 <div class="deploy">
@@ -211,7 +225,7 @@ en: {
 	demo_p: "A demo walks one engagement end to end: rate an entity, generate the plan, launch, test a full population in ERPNext, issue the report and build the committee pack.",
 	company: "Neotec Integrated Solutions · Riyadh", email_l: "Email:",
 	l_name: "Name", l_org: "Organisation", l_email: "Work email", l_int: "Main interest", l_msg: "Anything we should know", submit: "Request demo",
-	interests: ["Internal audit", "Risk and controls", "Compliance and policies (NCA, SAMA, PDPL)", "Business continuity", "Whole suite"],
+	interests: ["Internal audit", "Risk and controls", "Compliance and policies (NCA, SAMA, PDPL)", "Threat intelligence and vulnerabilities", "Third-party and outsourcing risk", "Business continuity", "Whole suite"],
 	foot1: "AlphaX GRC Suite · Neotec Integrated Solutions · IRSAA Business Solution",
 	foot2: "Frappe and ERPNext are trademarks of their owners. Framework texts belong to their issuers.",
 	m_invalid: "Please add your name, organisation and a valid work email.",
@@ -220,6 +234,21 @@ en: {
 	m_preview: "This preview cannot send requests. Copy your request and email it to info@neotec.ai.",
 	m_copy: "Copy request", m_copied: "Copied", m_copyfail: "Copy failed - select and copy manually",
 	mail_head: "Demo request", mail_keys: ["Name", "Organisation", "Email", "Interest", "Notes"],
+	n_as: "Threat and assurance",
+	as_h: "Threat-informed assurance",
+	as_p: "Live exploit intelligence decides what to fix first, MITRE ATT&CK® shows what your controls really cover, and a quality scan catches what an auditor would challenge before they do.",
+	mx_h: "ATT&CK coverage at a glance",
+	mx_label: "Illustration of an ATT&CK coverage matrix",
+	mx_tac: ["Access", "Execute", "Persist", "Escalate", "Evade", "Credentials", "Lateral", "Impact"],
+	mx_leg: ["No control", "Partly mitigated", "Mostly mitigated", "Fully mitigated", "In your threat register"],
+	kev: [["CVE in a VPN gateway · known exploited, ransomware", "P1"], ["Mail server flaw · EPSS 41%", "P2"], ["Library update · CVSS 5.3", "P3"]],
+	as_cards: [
+		["Vulnerabilities by real-world risk", "Known-exploited vulnerabilities and EPSS scores set P1 to P4 priorities, and the fix date moves up to the catalogue deadline."],
+		["ATT&CK coverage", "Link controls to ATT&CK mitigations and threats to techniques; see every technique you leave uncovered."],
+		["Quality scan", "51 rules flag contradictions: Implemented with no evidence, expired evidence still valid, processors without a DPA, material outsourcing never notified."],
+		["Crosswalks and campaigns", "Carry an ISO 27001 result to NCA ECC-2 with documented mappings, run one assessment across every entity, and let owners answer only their own requirements."],
+		["Guided journeys", "Step-by-step programmes for NCA ECC-2, SAMA CSF, PDPL, ISO 27001, ISO 22301 and internal audit set-up, with RACI matrices and ISO objectives."],
+		["Third parties and outsourcing", "Contracts with materiality, regulator notification, right to audit and exit plans; fourth parties; outsourcing register with spend concentration."]],
 	mods: [
 		["audit", "Audit management", "Universe, risk-based multi-year plans, engagements, workpapers, reports, follow-up, QA against GIAS, budgets, expenses and auditor utilisation."],
 		["risk", "Risk and controls", "Live risk register on a 5x5 matrix, risk library, emerging risks, appetite and tolerance, KRIs with alerts and forecasts, many-to-many risk-control links."],
@@ -283,7 +312,7 @@ ar: {
 	demo_p: "يستعرض العرض التوضيحي مهمة تدقيق كاملة: تصنيف جهة، وإعداد الخطة، والإطلاق، واختبار مجتمع كامل في ERPNext، وإصدار التقرير، وإعداد حزمة اللجنة.",
 	company: "نيوتك للحلول المتكاملة · الرياض", email_l: "البريد الإلكتروني:",
 	l_name: "الاسم", l_org: "المنشأة", l_email: "بريد العمل", l_int: "الاهتمام الرئيسي", l_msg: "أي معلومات تود إخبارنا بها", submit: "اطلب عرضًا توضيحيًا",
-	interests: ["التدقيق الداخلي", "المخاطر والضوابط", "الامتثال والسياسات (الهيئة الوطنية للأمن السيبراني، ساما، نظام حماية البيانات)", "استمرارية الأعمال", "المنظومة كاملة"],
+	interests: ["التدقيق الداخلي", "المخاطر والضوابط", "الامتثال والسياسات (الهيئة الوطنية للأمن السيبراني، ساما، نظام حماية البيانات)", "معلومات التهديدات والثغرات", "مخاطر الأطراف الثالثة والإسناد", "استمرارية الأعمال", "المنظومة كاملة"],
 	foot1: "ألفاإكس للحوكمة · نيوتك للحلول المتكاملة · إرساء لحلول الأعمال",
 	foot2: "Frappe وERPNext علامتان تجاريتان لمالكيهما. نصوص الأطر مملوكة لجهات إصدارها.",
 	m_invalid: "يرجى إضافة اسمك والمنشأة وبريد عمل صالح.",
@@ -292,6 +321,21 @@ ar: {
 	m_preview: "لا تستطيع هذه المعاينة إرسال الطلبات. انسخ طلبك وأرسله إلى info@neotec.ai.",
 	m_copy: "نسخ الطلب", m_copied: "تم النسخ", m_copyfail: "تعذر النسخ - حدد النص وانسخه يدويًا",
 	mail_head: "طلب عرض توضيحي", mail_keys: ["الاسم", "المنشأة", "البريد", "الاهتمام", "ملاحظات"],
+	n_as: "التهديدات والتأكيد",
+	as_h: "تأكيد مبني على التهديدات",
+	as_p: "معلومات الاستغلال الحية تحدد ما يُعالج أولًا، وMITRE ATT&CK® يبيّن ما تغطيه ضوابطك فعلًا، وفحص الجودة يلتقط ما سيعترض عليه المدقق قبل أن يفعل.",
+	mx_h: "تغطية ATT&CK في لمحة",
+	mx_label: "رسم توضيحي لمصفوفة تغطية ATT&CK",
+	mx_tac: ["الوصول", "التنفيذ", "الاستمرار", "التصعيد", "التهرب", "الاعتماد", "التنقل", "الأثر"],
+	mx_leg: ["لا يوجد ضابط", "مخففة جزئيًا", "مخففة في الغالب", "مخففة بالكامل", "في سجل تهديداتك"],
+	kev: [["ثغرة في بوابة VPN · مستغلة فعليًا وفي هجمات الفدية", "P1"], ["ثغرة في خادم البريد · EPSS ‏41%", "P2"], ["تحديث مكتبة · CVSS ‏5.3", "P3"]],
+	as_cards: [
+		["الثغرات حسب خطرها الفعلي", "الثغرات المستغلة فعليًا ودرجات EPSS تحدد الأولويات من P1 إلى P4، ويتبع موعد المعالجة موعد الكتالوج."],
+		["تغطية ATT&CK", "اربط الضوابط بتخفيفات ATT&CK والتهديدات بالتقنيات، واعرف كل تقنية تبقى دون تغطية."],
+		["فحص الجودة", "51 قاعدة تكشف التناقضات: مطبق بلا دليل، ودليل منتهٍ ما يزال صالحًا، ومعالجون بلا اتفاقية معالجة بيانات، وإسناد جوهري لم يُخطر به المنظم."],
+		["ربط الأطر والحملات", "انقل نتيجة ISO 27001 إلى ضوابط ECC-2 بروابط موثقة، وشغّل تقييمًا واحدًا عبر كل الجهات، ودع المالكين يجيبون عن متطلباتهم فقط."],
+		["مسارات موجهة", "برامج خطوة بخطوة لضوابط ECC-2 وإطار ساما ونظام حماية البيانات الشخصية وISO 27001 وISO 22301 وتأسيس التدقيق الداخلي، مع مصفوفات RACI وأهداف ISO."],
+		["الأطراف الثالثة والإسناد", "عقود بجوهرية الإسناد وإخطار المنظم وحق التدقيق وخطط الخروج، والأطراف الرابعة، وسجل إسناد يبيّن تركّز الإنفاق."]],
 	mods: [
 		["audit", "إدارة التدقيق", "نطاق التدقيق الشامل، وخطط متعددة السنوات مبنية على المخاطر، والمهام، وأوراق العمل، والتقارير، والمتابعة، وضمان الجودة وفق المعايير العالمية، والميزانيات والمصروفات واستغلال المدققين."],
 		["risk", "المخاطر والضوابط", "سجل مخاطر حي على مصفوفة 5×5، ومكتبة مخاطر، ومخاطر ناشئة، ورغبة في المخاطرة وحدود تحمل، ومؤشرات مخاطر رئيسية مع تنبيهات وتوقعات، وربط متعدد بين المخاطر والضوابط."],
@@ -380,6 +424,15 @@ function apply(l) {
 	$("axmods").innerHTML = t.mods.map((m) => `<div class="axc"><div class="ico"><svg viewBox="0 0 24 24">${ic[m[0]]}</svg></div><h3>${esc(m[1])}</h3><p>${esc(m[2])}</p></div>`).join("");
 	$("axsteps").innerHTML = t.steps.map((s) => `<li><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join("");
 	$("axgate").innerHTML = t.gate.map((g) => `<li>${esc(g)}</li>`).join("");
+	$("axas").innerHTML = t.as_cards.map((c) => `<div class="axc"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join("");
+	// illustrative coverage matrix: fixed pattern, 6 techniques per tactic
+	const LV = [[3,2,0,1,3,2],[2,3,1,0,2,0],[1,3,2,2,0,1],[0,1,2,3,1,0],[1,0,0,2,1,3],[3,1,0,0,2,1],[2,2,0,1,0,3],[3,3,2,1,0,1]], TH = ["0-2","3-0","5-2","5-3","6-2","7-4","4-1"];
+	$("axmx").setAttribute("aria-label", t.mx_label);
+	$("axmx").innerHTML = t.mx_tac.map((n) => `<b>${esc(n)}</b>`).join("") +
+		[0,1,2,3,4,5].map((r) => LV.map((col, c) => `<i class="l${col[r]}${TH.includes(c + "-" + r) ? " th" : ""}"></i>`).join("")).join("");
+	const LC = ["#22405f", "#e3b23c", "#7cc596", "#2e9d5b", "#ff6b4a"];
+	$("axleg").innerHTML = t.mx_leg.map((x, i) => `<span style="--c:${LC[i]}">${esc(x)}</span>`).join("");
+	$("axkev").innerHTML = t.kev.map(([x, p]) => `<div><span>${esc(x)}</span><em class="${p.toLowerCase()}">${p}</em></div>`).join("");
 	$("axagents").innerHTML = t.agents.map((a) => `<div class="agent"><b>${esc(a[0])}</b><span>${esc(a[1])}</span></div>`).join("");
 	$("axflow").innerHTML = t.flow.map((f) => `<span>${esc(f)}</span>`).join('<i aria-hidden="true">→</i>'); $("axflow").setAttribute("aria-label", t.flow_label);
 	$("axfw").innerHTML = t.fw.map((f) => `<span class="chip${f[1] ? " k" : ""}">${esc(f[0])}</span>`).join("");
