@@ -1,0 +1,228 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "cve_id",
+  "vendor",
+  "product",
+  "advisory_name",
+  "cb1",
+  "known_exploited",
+  "kev_date_added",
+  "kev_due_date",
+  "ransomware_use",
+  "sd",
+  "epss_score",
+  "epss_percentile",
+  "cwes",
+  "cb2",
+  "required_action",
+  "description",
+  "source",
+  "updated_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "cve_id",
+   "fieldtype": "Data",
+   "label": "CVE",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "vendor",
+   "fieldtype": "Data",
+   "label": "Vendor",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "product",
+   "fieldtype": "Data",
+   "label": "Product",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "advisory_name",
+   "fieldtype": "Data",
+   "label": "Name"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "known_exploited",
+   "fieldtype": "Check",
+   "label": "Known Exploited (KEV)",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kev_date_added",
+   "fieldtype": "Date",
+   "label": "Added to KEV"
+  },
+  {
+   "fieldname": "kev_due_date",
+   "fieldtype": "Date",
+   "label": "KEV Remediation Due"
+  },
+  {
+   "fieldname": "ransomware_use",
+   "fieldtype": "Check",
+   "label": "Known Ransomware Use",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sd",
+   "fieldtype": "Section Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "epss_score",
+   "fieldtype": "Float",
+   "label": "EPSS Score",
+   "precision": "4",
+   "description": "Probability of exploitation in the next 30 days (0-1)"
+  },
+  {
+   "fieldname": "epss_percentile",
+   "fieldtype": "Float",
+   "label": "EPSS Percentile",
+   "precision": "4"
+  },
+  {
+   "fieldname": "cwes",
+   "fieldtype": "Data",
+   "label": "CWEs"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "required_action",
+   "fieldtype": "Small Text",
+   "label": "Required Action"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Data",
+   "label": "Source"
+  },
+  {
+   "fieldname": "updated_on",
+   "fieldtype": "Datetime",
+   "label": "Updated On",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-17 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Risk",
+ "name": "GRC Security Advisory",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Control Owner",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Risk Owner",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:cve_id",
+ "naming_rule": "By fieldname",
+ "title_field": "cve_id",
+ "show_title_field_in_link": 1,
+ "search_fields": "vendor,product,advisory_name",
+ "description": "Security advisories from the known-exploited vulnerabilities catalogue and EPSS, used to prioritise vulnerabilities."
+}

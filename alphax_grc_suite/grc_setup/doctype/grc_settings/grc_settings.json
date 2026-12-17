@@ -92,7 +92,18 @@
   "ia_due_soon_days",
   "ia_charter_approved_on",
   "ia_last_eqa",
-  "ia_defaults_applied"
+  "ia_defaults_applied",
+  "tab_ti",
+  "sec_ti",
+  "ti_enabled",
+  "ti_kev_url",
+  "ti_epss_url",
+  "ti_attack_url",
+  "col_ti",
+  "ti_epss_p1",
+  "ti_kev_sla_override",
+  "ti_last_sync",
+  "ti_last_result"
  ],
  "fields": [
   {
@@ -587,11 +598,75 @@
    "label": "Ia Defaults Applied",
    "hidden": 1,
    "read_only": 1
+  },
+  {
+   "fieldname": "tab_ti",
+   "fieldtype": "Tab Break",
+   "label": "Threat Intelligence"
+  },
+  {
+   "fieldname": "sec_ti",
+   "fieldtype": "Section Break",
+   "label": "Feeds"
+  },
+  {
+   "fieldname": "ti_enabled",
+   "fieldtype": "Check",
+   "label": "Sync Threat Intelligence Weekly",
+   "default": "1"
+  },
+  {
+   "fieldname": "ti_kev_url",
+   "fieldtype": "Data",
+   "label": "Known Exploited Vulnerabilities Feed URL",
+   "default": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+  },
+  {
+   "fieldname": "ti_epss_url",
+   "fieldtype": "Data",
+   "label": "EPSS API URL",
+   "default": "https://api.first.org/data/v1/epss"
+  },
+  {
+   "fieldname": "ti_attack_url",
+   "fieldtype": "Data",
+   "label": "ATT&CK STIX URL (optional online update)",
+   "default": "https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json"
+  },
+  {
+   "fieldname": "col_ti",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ti_epss_p1",
+   "fieldtype": "Float",
+   "label": "EPSS Threshold for High Priority",
+   "default": "0.1",
+   "precision": "3"
+  },
+  {
+   "fieldname": "ti_kev_sla_override",
+   "fieldtype": "Check",
+   "label": "Use KEV Due Date When Earlier",
+   "default": "1",
+   "description": "Pull a vulnerability's remediation date forward to the known-exploited catalogue's due date"
+  },
+  {
+   "fieldname": "ti_last_sync",
+   "fieldtype": "Datetime",
+   "label": "Last Sync",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ti_last_result",
+   "fieldtype": "Small Text",
+   "label": "Last Result",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-14 12:00:00.000000",
+ "modified": "2026-12-17 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Setup",
  "name": "GRC Settings",

@@ -1,5 +1,45 @@
 # Changelog
 
+## 2.6.0 - 2026-12-17
+
+### Quality Scan
+- New **Quality Scan** page: 51 rules find gaps and contradictions across risks, controls, assessments, evidence, actions, risk acceptances, exceptions, policies, third parties, contracts, vulnerabilities, assets, findings, privacy and governance records. Each issue is rated Error (cannot be true, or blocks assurance), Warning (an auditor would challenge it) or Info (worth tidying), and links straight to the record
+- Examples: residual risk lowered with no control linked; requirement marked Implemented with no evidence or no control; nonconformity with no finding; evidence past its validity date still marked Valid; control rated effective while its last automated check failed; processor with personal data but no DPA; material outsourcing with no regulator notification; open known-exploited vulnerability; asset that must stay in the Kingdom hosted outside
+- Users see issues only on records they can open; GRC Managers get a weekly digest
+
+### Framework crosswalks
+- **Requirement Mapping Set**: map one framework's requirements to another's (Equal, Subset, Superset, Intersect, Not Related) with rationale and strength; target coverage %
+- Build mappings by hand, import them from CSV (source_ref, target_ref, relationship, strength, rationale) or have them suggested from requirements that share a control
+- **Project an assessment** onto the other framework: full coverage (Equal, Superset) carries the result as is, partial coverage can prove at most Partially Implemented, and a partial gap never claims the whole target is missing. Answers already entered are kept unless you choose to overwrite, and every projected item records where it came from
+
+### Assessment campaigns and assignment
+- **Assessment Campaign**: launch the same framework assessment for several companies, auditable entities or clients at once; roll-up of compliance and progress per target and a compliance-by-domain comparison chart
+- **Assign Requirements** on an assessment: give a whole domain (or every requirement) to a person with an answer date; they are notified
+- **My Requirements** page: each person sees only the requirements assigned to them with guidance and evidence hints, answers them and attaches evidence, without needing edit rights on the assessment. Anything short of fully implemented needs an explanation
+- Assessment items can carry a graded **audit result** for certification and external audits: Conformity, Major or Minor Nonconformity, Observation, Opportunity for Improvement
+
+### Threat intelligence
+- **Security Advisories** catalogue filled from the known-exploited vulnerabilities feed (weekly, URL configurable, or import the file on offline sites) and from EPSS exploit-probability scores
+- Vulnerabilities with a CVE link to their advisory and get a **priority P1 to P4** that puts active exploitation ahead of theoretical severity: known exploited, ransomware use, EPSS, CVSS and asset criticality. The remediation date moves forward to the catalogue's due date when that is earlier (setting)
+- **MITRE ATT&CK®** Enterprise catalogue bundled (14 tactics plus reconnaissance, 706 techniques and sub-techniques, 44 mitigations; optional online update). Link techniques to threats and mitigations to controls
+- **ATT&CK Coverage Matrix** page: tactics by columns, every technique shaded by how much of its mitigation your implemented controls cover, techniques tied to your threat register marked; **ATT&CK Coverage** report lists the missing mitigations
+
+### Guided journeys
+- **Journey Templates** with ordered, bilingual steps that open the right list, form, page or report; starting a journey can create the readiness assessment for its framework
+- Six seeded: NCA ECC-2 Compliance, SAMA Cyber Security Framework, PDPL Readiness, ISO 27001 Certification, ISO 22301 Business Continuity, Internal Audit Function Setup
+- Progress by step and phase, completed automatically when every required step is done
+
+### Governance and third parties
+- **Responsibility Matrix (RACI)**: activities with Responsible, Accountable, Consulted and Informed; exactly one Accountable per activity and no one both consulted and responsible; matrix view with workload per actor; approval stamp; example matrix seeded
+- **ISO management-system context**: Context Issues (clause 4.1), Interested Parties and their needs (4.2) and measurable Security Objectives with owner, resources and evaluation (6.2); the Management Review now pulls them in as inputs
+- **Third-Party Contracts**: outsourcing arrangements with materiality, service criticality, data location, regulator notification, SLA, right to audit, security clauses and exit plan; safeguard gaps listed on the contract; status moves to Expiring at the renewal-notice date and owners are warned
+- **Fourth parties** (subcontractors) on each third party, with data location and whether they support a critical service
+- **Outsourcing Register** report with notice dates, days left and spend concentration per provider
+
+### Fixes
+- Dashboard charts no longer throw a script error when the window is resized (redraw animation raced the resize observer); chart legends no longer overlap their labels in Arabic
+- Arabic: 5,171 entries, including every new screen, rule message and setting
+
 ## 2.5.0 - 2026-12-15
 
 ### GRC Maturity removed

@@ -1,0 +1,222 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "objective",
+  "objective_ar",
+  "framework",
+  "objective_owner",
+  "cb1",
+  "status",
+  "target_date",
+  "progress",
+  "sm",
+  "measure",
+  "target_value",
+  "current_value",
+  "kri",
+  "cb2",
+  "resources",
+  "evaluation_method",
+  "last_evaluated_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "objective",
+   "fieldtype": "Data",
+   "label": "Objective",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "objective_ar",
+   "fieldtype": "Data",
+   "label": "Objective (Arabic)"
+  },
+  {
+   "fieldname": "framework",
+   "fieldtype": "Link",
+   "label": "Management System",
+   "options": "GRC Framework"
+  },
+  {
+   "fieldname": "objective_owner",
+   "fieldtype": "Link",
+   "label": "Owner",
+   "options": "User",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Planned\nOn Track\nAt Risk\nAchieved\nNot Achieved\nCancelled",
+   "default": "Planned",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "target_date",
+   "fieldtype": "Date",
+   "label": "Target Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "progress",
+   "fieldtype": "Percent",
+   "label": "Progress"
+  },
+  {
+   "fieldname": "sm",
+   "fieldtype": "Section Break",
+   "label": "Measurement (clause 6.2)"
+  },
+  {
+   "fieldname": "measure",
+   "fieldtype": "Small Text",
+   "label": "What Will Be Measured",
+   "reqd": 1
+  },
+  {
+   "fieldname": "target_value",
+   "fieldtype": "Data",
+   "label": "Target"
+  },
+  {
+   "fieldname": "current_value",
+   "fieldtype": "Data",
+   "label": "Current Value"
+  },
+  {
+   "fieldname": "kri",
+   "fieldtype": "Link",
+   "label": "Linked Indicator",
+   "options": "GRC KRI"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "resources",
+   "fieldtype": "Small Text",
+   "label": "Resources Needed"
+  },
+  {
+   "fieldname": "evaluation_method",
+   "fieldtype": "Small Text",
+   "label": "How Results Are Evaluated"
+  },
+  {
+   "fieldname": "last_evaluated_on",
+   "fieldtype": "Date",
+   "label": "Last Evaluated On"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-17 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Governance",
+ "name": "GRC Security Objective",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Chief Audit Executive",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Audit Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:OBJ-{YYYY}-{###}",
+ "naming_rule": "Expression",
+ "title_field": "objective",
+ "show_title_field_in_link": 1,
+ "description": "Measurable management-system objectives with owner, resources, target date and evaluation (clause 6.2)."
+}

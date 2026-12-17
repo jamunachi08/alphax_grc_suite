@@ -28,6 +28,7 @@ axg.ui = {
 		.axd-pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:600;white-space:nowrap}
 		.axd-pill.green{background:#e3f6ec;color:#1d6b44}.axd-pill.orange{background:#fdf0dc;color:#8a5208}.axd-pill.red{background:#fde4e1;color:#9b2a1d}
 		.axd-pill.gray{background:var(--subtle-fg,#eef1f4);color:var(--text-muted)}.axd-pill.blue{background:#e3eefb;color:#1d4f86}
+				[dir=rtl] .axd .frappe-chart, [dir=rtl] .axd .chart-container{direction:ltr}
 		</style>`).appendTo("head");
 	},
 	esc: (s) => frappe.utils.escape_html(s == null ? "" : String(s)),
@@ -60,7 +61,9 @@ axg.ui = {
 		if (!labels || !labels.length || !total) { el.innerHTML = `<div class="axd-empty">${this.esc(__("Nothing to show"))}</div>`; return; }
 		try {
 			return new frappe.Chart(el, Object.assign({ type, height: opts.height || 220, data: { labels, datasets }, colors: opts.colors,
-				axisOptions: { xIsSeries: 0, shortenYAxisNumbers: 1 }, barOptions: opts.barOptions || { spaceRatio: 0.4 }, truncateLegends: 1 }, opts.extra || {}));
+				axisOptions: { xIsSeries: 0, shortenYAxisNumbers: 1 }, barOptions: opts.barOptions || { spaceRatio: 0.4 }, truncateLegends: 1,
+				// no redraw animation: on resize the window and ResizeObserver both fire, and an animated redraw races the second one
+				animate: 0, disableEntryAnimation: 1 }, opts.extra || {}));
 		} catch (e) { console.warn("chart", e); }
 	},
 	bind($root) {

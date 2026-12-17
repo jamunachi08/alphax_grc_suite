@@ -2,7 +2,7 @@
 
 Governance, risk, compliance, audit, privacy, third-party and AI governance for **Frappe / ERPNext v15 and v16**, built for KSA and GCC organisations.
 
-**Publisher:** Neotec Integrated Solutions · **Version:** 2.5.0 · **Licence:** Commercial
+**Publisher:** Neotec Integrated Solutions · **Version:** 2.6.0 · **Licence:** Commercial
 
 2.0 is the master app: it replaces AlphaX GRC, GRC Pathway and AlphaX GRC AI, and adds a full internal audit lifecycle (universe → plan → engagement → fieldwork → report → follow-up → monitoring → QA → audit committee) with an AI assistant that only ever produces drafts for an auditor to accept.
 
@@ -37,8 +37,11 @@ The whole app is translated into Arabic. Each user picks a language in **My Sett
 | **Evidence ingest (1.3)** | `api.ingest.findings` accepts scanner and cloud-posture results in a canonical JSON shape, maps SCF / NIST CSF / ISO / ECC references to AlphaX controls (28 SCF families seeded; add your own), de-duplicates runs, applies exceptions, and turns failures into findings through external checks. |
 | **AI assistant ready** | `alphax_grc_suite.api.agent` publishes 19 tools with JSON schemas for an MCP bridge or any assistant. Write tools are two-step: they return a diff and a one-time token, and nothing changes until the user approves. |
 | **Dashboards and studio (2.5)** | Framework Dashboard for every framework, Consultant Cockpit, NCA Templates Library, Aramco CCC dashboard, Annual Audit Calendar with plan roll-forward, Project Gantt, Report Studio with 12 ready-made reports, KPI Dashboard; reports for assets, ITGC progress, AI usage and continuous monitoring; policy categories; Aramco certificate and third-party reminders. |
+| **Assurance and threat intelligence (2.6)** | Quality Scan with 51 consistency rules; framework crosswalks that project an assessment onto another framework; assessment campaigns across companies, entities or clients; requirement assignment with a My Requirements page; graded audit results; known-exploited and EPSS vulnerability prioritisation (P1 to P4); MITRE ATT&CK® catalogue with a coverage matrix; six guided journeys (NCA ECC-2, SAMA CSF, PDPL, ISO 27001, ISO 22301, internal audit); RACI matrices; ISO context, interested parties and objectives; third-party contracts, fourth parties and an outsourcing register. |
 
 Bilingual EN/AR: Arabic titles on every master and catalog record, plus `locale/ar.po` and `translations/ar.csv`.
+
+MITRE ATT&CK® content: © The MITRE Corporation, reproduced and distributed with the permission of The MITRE Corporation. Known-exploited vulnerability data is public U.S. Government information; EPSS scores are provided by FIRST.
 
 ## Install
 

@@ -1,0 +1,108 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "step_title",
+  "step_title_ar",
+  "phase",
+  "route_type",
+  "route_target",
+  "guidance",
+  "guidance_ar",
+  "optional",
+  "status",
+  "notes",
+  "done_by",
+  "done_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "step_title",
+   "fieldtype": "Data",
+   "label": "Step",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "step_title_ar",
+   "fieldtype": "Data",
+   "label": "Step (Arabic)"
+  },
+  {
+   "fieldname": "phase",
+   "fieldtype": "Data",
+   "label": "Phase",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "route_type",
+   "fieldtype": "Select",
+   "label": "Opens",
+   "options": "List\nNew\nPage\nReport\nURL"
+  },
+  {
+   "fieldname": "route_target",
+   "fieldtype": "Data",
+   "label": "Target"
+  },
+  {
+   "fieldname": "guidance",
+   "fieldtype": "Small Text",
+   "label": "Guidance"
+  },
+  {
+   "fieldname": "guidance_ar",
+   "fieldtype": "Small Text",
+   "label": "Guidance (Arabic)"
+  },
+  {
+   "fieldname": "optional",
+   "fieldtype": "Check",
+   "label": "Optional"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "To Do\nIn Progress\nDone\nSkipped",
+   "default": "To Do",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "done_by",
+   "fieldtype": "Link",
+   "label": "Done By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "done_on",
+   "fieldtype": "Date",
+   "label": "Done On",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-17 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Setup",
+ "name": "GRC Journey Step",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1
+}

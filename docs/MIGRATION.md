@@ -33,3 +33,14 @@ Carried over unchanged (same names): client profile, consulting engagement and p
 ## Upgrading to 2.5: GRC Maturity removed
 
 The migrate after updating to 2.5 saves every GRC Maturity record to a private file named `grc-maturity-backup-<date>-<time>.json` (File list), then deletes the module's tables, DocTypes, roles (GRC Maturity Manager, Consultant, Respondent), report, print format, workspace and sidebar. The /grc-register and /grc-assessment pages are gone. Portal users created for respondents are kept as Website Users with no GRC role.
+
+
+## Upgrading to 2.6
+
+Nothing to move by hand. `bench migrate` adds the new DocTypes and fields, sets the threat-intelligence defaults in GRC Settings, and seeds the ATT&CK catalogue, six journey templates and an example responsibility matrix (only what is missing; your edits are kept).
+
+After the upgrade:
+1. **Threat intelligence:** GRC Settings → Threat Intelligence → Sync Now. The site needs outbound access to the feed URLs (GitHub raw content for the known-exploited list, api.first.org for EPSS). Without internet, download the known-exploited JSON elsewhere and use Import KEV File.
+2. **ATT&CK coverage:** on each control, add the ATT&CK mitigations it implements; on threats, add the techniques. The coverage matrix fills in from those links.
+3. **Contracts:** existing third parties keep their contract end date; add Third-Party Contracts to track outsourcing, notice periods and safeguards. The third party's end date then follows its latest active contract.
+4. Run the **Quality Scan** once and work through the Errors first.

@@ -1,0 +1,214 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "source_framework",
+  "target_framework",
+  "is_active",
+  "bidirectional",
+  "cb1",
+  "provenance",
+  "coverage_pct",
+  "mapped_targets",
+  "sm",
+  "mappings",
+  "sp",
+  "last_projected_on",
+  "last_projection"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "source_framework",
+   "fieldtype": "Link",
+   "label": "Source Framework",
+   "options": "GRC Framework",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "target_framework",
+   "fieldtype": "Link",
+   "label": "Target Framework",
+   "options": "GRC Framework",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "bidirectional",
+   "fieldtype": "Check",
+   "label": "Use in both directions",
+   "description": "Equal and Intersect mappings also project from target to source"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "provenance",
+   "fieldtype": "Small Text",
+   "label": "Source / Provenance",
+   "description": "Who produced the crosswalk (regulator, standards body, your team) and its version"
+  },
+  {
+   "fieldname": "coverage_pct",
+   "fieldtype": "Percent",
+   "label": "Target Coverage %",
+   "read_only": 1,
+   "description": "Share of target requirements with at least one mapping"
+  },
+  {
+   "fieldname": "mapped_targets",
+   "fieldtype": "Int",
+   "label": "Target Requirements Mapped",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sm",
+   "fieldtype": "Section Break",
+   "label": "Mappings"
+  },
+  {
+   "fieldname": "mappings",
+   "fieldtype": "Table",
+   "label": "Mappings",
+   "options": "GRC Requirement Mapping"
+  },
+  {
+   "fieldname": "sp",
+   "fieldtype": "Section Break",
+   "label": "Projections",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "last_projected_on",
+   "fieldtype": "Datetime",
+   "label": "Last Projected On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_projection",
+   "fieldtype": "Small Text",
+   "label": "Last Projection",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-17 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Compliance",
+ "name": "GRC Requirement Mapping Set",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Chief Audit Executive",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Audit Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:XWALK-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "source_framework,target_framework",
+ "description": "Crosswalk from one framework's requirements to another's. Use it to project an assessment onto the other framework."
+}

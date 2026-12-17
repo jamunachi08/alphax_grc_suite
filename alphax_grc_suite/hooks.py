@@ -40,7 +40,14 @@ before_uninstall = "alphax_grc_suite.setup.install.before_uninstall"
 # Document events -----------------------------------------------------------
 doc_events = {
 	"GRC Control": {
-		"on_update": "alphax_grc_suite.utils.scoring.propagate_control_effectiveness",
+		"on_update": [
+			"alphax_grc_suite.utils.scoring.propagate_control_effectiveness",
+			"alphax_grc_suite.api.threat_intel.update_mitigation_controls",
+		],
+	},
+	"GRC Vulnerability": {
+		"before_validate": "alphax_grc_suite.api.threat_intel.enrich_vulnerability",
+		"validate": "alphax_grc_suite.api.threat_intel.apply_kev_due",
 	},
 	"GRC Action": {
 		"validate": "alphax_grc_suite.internal_audit.followup.on_action_validate",
@@ -115,11 +122,14 @@ scheduler_events = {
 		"alphax_grc_suite.internal_audit.analytics.daily",
 		"alphax_grc_suite.grc_automation.doctype.grc_evidence_rule.grc_evidence_rule.evaluate_all_active_rules",
 		"alphax_grc_suite.consulting.alerts.daily",
+		"alphax_grc_suite.grc_third_party.doctype.grc_third_party_contract.grc_third_party_contract.daily_status_refresh",
 	],
 	"weekly": [
 		"alphax_grc_suite.monitoring.runner.run_weekly",
 		"alphax_grc_suite.tasks.weekly_digest",
 		"alphax_grc_suite.internal_audit.analytics.weekly",
+		"alphax_grc_suite.api.quality.weekly_digest",
+		"alphax_grc_suite.api.threat_intel.weekly_sync",
 	],
 	"monthly": [
 		"alphax_grc_suite.monitoring.runner.run_monthly",

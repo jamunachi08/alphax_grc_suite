@@ -46,6 +46,7 @@
   "evidence_guidance",
   "tab_4_framework_mapping",
   "mappings",
+  "attack_mitigations",
   "mapped_frameworks"
  ],
  "fields": [
@@ -296,6 +297,13 @@
    "options": "GRC Control Mapping"
   },
   {
+   "fieldname": "attack_mitigations",
+   "fieldtype": "Table MultiSelect",
+   "label": "ATT&CK Mitigations",
+   "options": "GRC Control ATTACK Mitigation",
+   "description": "ATT&CK mitigations this control implements; drives the ATT&CK coverage matrix"
+  },
+  {
    "fieldname": "mapped_frameworks",
    "fieldtype": "Small Text",
    "label": "Frameworks Covered",
@@ -304,7 +312,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-30 15:00:00.000000",
+ "modified": "2026-12-17 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Governance",
  "name": "GRC Control",

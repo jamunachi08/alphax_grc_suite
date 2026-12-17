@@ -23,7 +23,7 @@ def seed_all():
 	steps = (_roles, _settings, _levels, _categories, _classifications, _frameworks, _controls,
 		_threats, _checks, _questionnaire, _policies, _category_appetite, _obligations,
 		_extra_catalogs, _new_controls, _extra_mappings, _checks, _v13_roles, _ingest_mappings, _courses,
-		_trust_link, _v15_mappings, _risk_library, _policy_pack, _consulting_packs, _internal_audit, _optional_trust_sidebar, _policy_categories, _report_definitions)
+		_trust_link, _v15_mappings, _risk_library, _policy_pack, _consulting_packs, _internal_audit, _optional_trust_sidebar, _policy_categories, _report_definitions, _v26)
 	for step in steps:
 		try:
 			step()
@@ -405,3 +405,11 @@ def _report_definitions():
 	from alphax_grc_suite.api.studio import seed
 
 	seed()
+
+
+def _v26():
+	from alphax_grc_suite.patches.v2_6.threat_intel_defaults import execute as ti_defaults
+	from alphax_grc_suite.setup.v26_seed import seed_v26
+
+	ti_defaults()
+	seed_v26()

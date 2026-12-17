@@ -1,0 +1,51 @@
+{
+ "content": null,
+ "creation": "2026-12-17 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "assign",
+ "idx": 0,
+ "modified": "2026-12-17 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Compliance",
+ "name": "grc-my-requirements",
+ "owner": "Administrator",
+ "page_name": "grc-my-requirements",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "GRC Manager"
+  },
+  {
+   "role": "GRC Analyst"
+  },
+  {
+   "role": "GRC Viewer"
+  },
+  {
+   "role": "Chief Audit Executive"
+  },
+  {
+   "role": "Audit Manager"
+  },
+  {
+   "role": "Internal Auditor"
+  },
+  {
+   "role": "Control Owner"
+  },
+  {
+   "role": "Risk Owner"
+  },
+  {
+   "role": "Data Protection Officer"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "My Requirements"
+}

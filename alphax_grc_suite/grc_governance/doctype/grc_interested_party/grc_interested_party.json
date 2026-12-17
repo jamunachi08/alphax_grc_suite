@@ -1,0 +1,186 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "party",
+  "party_ar",
+  "party_type",
+  "cb1",
+  "relevance",
+  "owner_user",
+  "sn",
+  "needs",
+  "addressed_by",
+  "legal_requirement",
+  "framework"
+ ],
+ "fields": [
+  {
+   "fieldname": "party",
+   "fieldtype": "Data",
+   "label": "Interested Party",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "party_ar",
+   "fieldtype": "Data",
+   "label": "Interested Party (Arabic)"
+  },
+  {
+   "fieldname": "party_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Regulator\nCustomer\nShareholder or Board\nEmployee\nSupplier or Partner\nPublic\nOther",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "relevance",
+   "fieldtype": "Select",
+   "label": "Relevance",
+   "options": "High\nMedium\nLow",
+   "default": "Medium",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "owner_user",
+   "fieldtype": "Link",
+   "label": "Relationship Owner",
+   "options": "User"
+  },
+  {
+   "fieldname": "sn",
+   "fieldtype": "Section Break",
+   "label": "Needs and Expectations"
+  },
+  {
+   "fieldname": "needs",
+   "fieldtype": "Small Text",
+   "label": "Needs and Expectations",
+   "reqd": 1
+  },
+  {
+   "fieldname": "addressed_by",
+   "fieldtype": "Small Text",
+   "label": "Addressed Through the Management System"
+  },
+  {
+   "fieldname": "legal_requirement",
+   "fieldtype": "Check",
+   "label": "Legal, Regulatory or Contractual"
+  },
+  {
+   "fieldname": "framework",
+   "fieldtype": "Link",
+   "label": "Related Framework",
+   "options": "GRC Framework"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-17 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Governance",
+ "name": "GRC Interested Party",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Chief Audit Executive",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Audit Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:IP-{####}",
+ "naming_rule": "Expression",
+ "title_field": "party",
+ "show_title_field_in_link": 1,
+ "description": "Interested parties and their requirements (clause 4.2)."
+}

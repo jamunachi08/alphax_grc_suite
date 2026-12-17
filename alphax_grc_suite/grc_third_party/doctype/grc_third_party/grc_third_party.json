@@ -36,7 +36,9 @@
   "risk_score",
   "risk_tier",
   "last_assessed_on",
-  "next_assessment_due"
+  "next_assessment_due",
+  "sfp",
+  "fourth_parties"
  ],
  "fields": [
   {
@@ -234,11 +236,23 @@
    "fieldname": "next_assessment_due",
    "fieldtype": "Date",
    "label": "Next Assessment Due"
+  },
+  {
+   "fieldname": "sfp",
+   "fieldtype": "Section Break",
+   "label": "Fourth Parties (Subcontractors)",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "fourth_parties",
+   "fieldtype": "Table",
+   "label": "Fourth Parties",
+   "options": "GRC Fourth Party"
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-14 12:00:00.000000",
+ "modified": "2026-12-17 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Third Party",
  "name": "GRC Third Party",

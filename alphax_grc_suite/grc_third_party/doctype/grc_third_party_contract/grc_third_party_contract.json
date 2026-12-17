@@ -1,0 +1,308 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "contract_title",
+  "third_party",
+  "contract_ref",
+  "service",
+  "contract_owner",
+  "cb1",
+  "status",
+  "start_date",
+  "end_date",
+  "auto_renew",
+  "notice_days",
+  "annual_value",
+  "so",
+  "is_outsourcing",
+  "is_material",
+  "service_criticality",
+  "regulator_notified_on",
+  "cb2",
+  "data_location",
+  "sub_outsourcing_allowed",
+  "sc",
+  "has_sla",
+  "right_to_audit",
+  "security_clauses",
+  "cb3",
+  "exit_plan",
+  "exit_plan_doc",
+  "contract_file",
+  "gaps"
+ ],
+ "fields": [
+  {
+   "fieldname": "contract_title",
+   "fieldtype": "Data",
+   "label": "Contract",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "third_party",
+   "fieldtype": "Link",
+   "label": "Third Party",
+   "options": "GRC Third Party",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "contract_ref",
+   "fieldtype": "Data",
+   "label": "Contract Reference"
+  },
+  {
+   "fieldname": "service",
+   "fieldtype": "Small Text",
+   "label": "Service / Solution"
+  },
+  {
+   "fieldname": "contract_owner",
+   "fieldtype": "Link",
+   "label": "Contract Owner",
+   "options": "User"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nActive\nExpiring\nExpired\nTerminated",
+   "default": "Active",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date"
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "auto_renew",
+   "fieldtype": "Check",
+   "label": "Auto Renews"
+  },
+  {
+   "fieldname": "notice_days",
+   "fieldtype": "Int",
+   "label": "Renewal Notice (days)",
+   "default": "90"
+  },
+  {
+   "fieldname": "annual_value",
+   "fieldtype": "Currency",
+   "label": "Annual Value"
+  },
+  {
+   "fieldname": "so",
+   "fieldtype": "Section Break",
+   "label": "Outsourcing"
+  },
+  {
+   "fieldname": "is_outsourcing",
+   "fieldtype": "Check",
+   "label": "Outsourcing Arrangement",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "is_material",
+   "fieldtype": "Check",
+   "label": "Material Outsourcing",
+   "in_standard_filter": 1,
+   "depends_on": "is_outsourcing",
+   "description": "Supports a critical function; regulators (e.g. SAMA) expect notification or approval"
+  },
+  {
+   "fieldname": "service_criticality",
+   "fieldtype": "Select",
+   "label": "Service Criticality",
+   "options": "Low\nMedium\nHigh\nCritical",
+   "default": "Medium",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "regulator_notified_on",
+   "fieldtype": "Date",
+   "label": "Regulator Notified On",
+   "depends_on": "is_material"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "data_location",
+   "fieldtype": "Select",
+   "label": "Data Location",
+   "options": "In Kingdom\nOutside Kingdom\nMixed\nNo Data",
+   "default": "In Kingdom"
+  },
+  {
+   "fieldname": "sub_outsourcing_allowed",
+   "fieldtype": "Check",
+   "label": "Sub-outsourcing Allowed"
+  },
+  {
+   "fieldname": "sc",
+   "fieldtype": "Section Break",
+   "label": "Contract Safeguards"
+  },
+  {
+   "fieldname": "has_sla",
+   "fieldtype": "Check",
+   "label": "Service Levels Defined"
+  },
+  {
+   "fieldname": "right_to_audit",
+   "fieldtype": "Check",
+   "label": "Right to Audit"
+  },
+  {
+   "fieldname": "security_clauses",
+   "fieldtype": "Check",
+   "label": "Security and Confidentiality Clauses"
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "exit_plan",
+   "fieldtype": "Check",
+   "label": "Exit Plan in Place"
+  },
+  {
+   "fieldname": "exit_plan_doc",
+   "fieldtype": "Attach",
+   "label": "Exit Plan",
+   "depends_on": "exit_plan"
+  },
+  {
+   "fieldname": "contract_file",
+   "fieldtype": "Attach",
+   "label": "Contract File"
+  },
+  {
+   "fieldname": "gaps",
+   "fieldtype": "Small Text",
+   "label": "Safeguard Gaps",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-17 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Third Party",
+ "name": "GRC Third Party Contract",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Chief Audit Executive",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Audit Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:TPC-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "contract_title",
+ "show_title_field_in_link": 1,
+ "search_fields": "third_party,contract_ref",
+ "description": "Contracts and outsourcing arrangements with third parties: dates, renewal notice, outsourcing materiality and safeguards."
+}

@@ -1,0 +1,92 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "source_requirement",
+  "source_ref",
+  "relationship",
+  "target_requirement",
+  "target_ref",
+  "strength",
+  "rationale",
+  "origin"
+ ],
+ "fields": [
+  {
+   "fieldname": "source_requirement",
+   "fieldtype": "Link",
+   "label": "Source Requirement",
+   "options": "GRC Requirement",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "source_ref",
+   "fieldtype": "Data",
+   "label": "Source Ref",
+   "fetch_from": "source_requirement.ref_id",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "relationship",
+   "fieldtype": "Select",
+   "label": "Relationship",
+   "options": "Equal\nSubset\nSuperset\nIntersect\nNot Related",
+   "reqd": 1,
+   "default": "Equal",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "target_requirement",
+   "fieldtype": "Link",
+   "label": "Target Requirement",
+   "options": "GRC Requirement",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "target_ref",
+   "fieldtype": "Data",
+   "label": "Target Ref",
+   "fetch_from": "target_requirement.ref_id",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "strength",
+   "fieldtype": "Int",
+   "label": "Strength (1-10)",
+   "description": "How much of the target the source covers, when the relationship is partial"
+  },
+  {
+   "fieldname": "rationale",
+   "fieldtype": "Small Text",
+   "label": "Rationale"
+  },
+  {
+   "fieldname": "origin",
+   "fieldtype": "Select",
+   "label": "Origin",
+   "options": "Manual\nImported\nSuggested from shared controls",
+   "default": "Manual"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-17 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Compliance",
+ "name": "GRC Requirement Mapping",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1
+}

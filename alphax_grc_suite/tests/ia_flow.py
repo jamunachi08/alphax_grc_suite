@@ -67,6 +67,9 @@ def run():
 	mgr = _user("mgr@iatest.local", ["Audit Manager"])
 	a1 = _user("aud1@iatest.local", ["Internal Auditor"])
 	a2 = _user("aud2@iatest.local", ["Internal Auditor", "Control Owner"])
+	# meetings left by earlier runs would shift the committee reporting window
+	for m in frappe.get_all("GRC Audit Committee Meeting", filters={"title": ["like", "[IA-TEST]%"]}, pluck="name"):
+		frappe.delete_doc("GRC Audit Committee Meeting", m, force=True, ignore_permissions=True)
 	frappe.db.commit()
 
 	# 1. Universe ---------------------------------------------------------------------------

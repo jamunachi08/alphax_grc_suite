@@ -1,0 +1,186 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "technique_id",
+  "technique_name",
+  "primary_tactic",
+  "tactics",
+  "is_subtechnique",
+  "parent_technique",
+  "cb1",
+  "platforms",
+  "mitigations",
+  "url",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "technique_id",
+   "fieldtype": "Data",
+   "label": "Technique ID",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "technique_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "primary_tactic",
+   "fieldtype": "Link",
+   "label": "Primary Tactic",
+   "options": "GRC ATTACK Tactic",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "tactics",
+   "fieldtype": "Small Text",
+   "label": "All Tactics"
+  },
+  {
+   "fieldname": "is_subtechnique",
+   "fieldtype": "Check",
+   "label": "Sub-technique",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "parent_technique",
+   "fieldtype": "Link",
+   "label": "Parent Technique",
+   "options": "GRC ATTACK Technique"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "platforms",
+   "fieldtype": "Small Text",
+   "label": "Platforms"
+  },
+  {
+   "fieldname": "mitigations",
+   "fieldtype": "Small Text",
+   "label": "Mitigation IDs",
+   "description": "Comma-separated ATT&CK mitigation IDs"
+  },
+  {
+   "fieldname": "url",
+   "fieldtype": "Data",
+   "label": "URL",
+   "options": "URL"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-17 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Risk",
+ "name": "GRC ATTACK Technique",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Control Owner",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Risk Owner",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:technique_id",
+ "naming_rule": "By fieldname",
+ "title_field": "technique_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "technique_name,primary_tactic",
+ "description": "Adversary techniques from MITRE ATT&CK® (Enterprise)."
+}

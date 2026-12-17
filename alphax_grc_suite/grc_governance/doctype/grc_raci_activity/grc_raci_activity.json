@@ -1,0 +1,79 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-17 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "activity",
+  "activity_ar",
+  "requirement",
+  "responsible",
+  "accountable",
+  "consulted",
+  "informed"
+ ],
+ "fields": [
+  {
+   "fieldname": "activity",
+   "fieldtype": "Data",
+   "label": "Activity",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "activity_ar",
+   "fieldtype": "Data",
+   "label": "Activity (Arabic)"
+  },
+  {
+   "fieldname": "requirement",
+   "fieldtype": "Link",
+   "label": "Requirement",
+   "options": "GRC Requirement"
+  },
+  {
+   "fieldname": "responsible",
+   "fieldtype": "Data",
+   "label": "Responsible (R)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Comma-separated roles or people"
+  },
+  {
+   "fieldname": "accountable",
+   "fieldtype": "Data",
+   "label": "Accountable (A)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Exactly one role or person"
+  },
+  {
+   "fieldname": "consulted",
+   "fieldtype": "Data",
+   "label": "Consulted (C)",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "informed",
+   "fieldtype": "Data",
+   "label": "Informed (I)",
+   "in_list_view": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-17 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Governance",
+ "name": "GRC RACI Activity",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1
+}
