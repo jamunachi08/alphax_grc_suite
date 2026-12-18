@@ -3,7 +3,7 @@ name = "alphax_grc_suite"
 authors = [
     { name = "Neotec Integrated Solutions", email = "info@neotec.ai" }
 ]
-description = "AlphaX GRC Suite - Governance, Risk, Compliance, Audit, Privacy, Third-Party and AI governance for Frappe/ERPNext"
+description = "AlphaX GRC Suite - Governance, Risk, Compliance, Audit, Privacy, Third-Party and AI governance for your ERP"
 requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]

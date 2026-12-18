@@ -1,7 +1,7 @@
 app_name = "alphax_grc_suite"
 app_title = "AlphaX GRC Suite"
 app_publisher = "Neotec Integrated Solutions"
-app_description = "Governance, Risk, Compliance, Audit, Privacy, Third-Party and AI governance for ERPNext"
+app_description = "Governance, Risk, Compliance, Audit, Privacy, Third-Party and AI governance for your ERP"
 app_email = "info@neotec.ai"
 app_license = "Commercial"
 required_apps = ["frappe", "erpnext"]  # AlphaX Trust is optional: when installed, the Suite feeds its Trust Center
@@ -103,6 +103,7 @@ del _dt, _ev, _cur
 # Scheduler ----------------------------------------------------------------
 scheduler_events = {
 	"hourly": [
+		"alphax_grc_suite.grc_setup.doctype.grc_insight_post.grc_insight_post.publish_scheduled",
 		"alphax_grc_suite.monitoring.runner.run_hourly",
 		"alphax_grc_suite.tasks.incident_deadlines",
 	],
@@ -175,4 +176,4 @@ has_permission = {
 	"GRC Training Record": "alphax_grc_suite.grc_governance.doctype.grc_training_record.grc_training_record.has_permission",
 }
 
-website_route_rules = []
+website_route_rules = [{"from_route": "/grc-insights/<slug>", "to_route": "grc-insights-post"}]

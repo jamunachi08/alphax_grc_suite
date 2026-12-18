@@ -1,0 +1,52 @@
+{# Shared shell for the Insights pages (English/Arabic, right-to-left aware). #}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body.axi-site{margin:0!important;padding:0!important;background:light-dark(#ffffff,#08182d)}
+.axi{--navy:#0b2e55;--deep:#071d38;--green:#1f8a70;--mint:#7fe0c4;--coral:#ff6b4a;--bg:light-dark(#ffffff,#08182d);--alt:light-dark(#eef4f8,#0c2341);
+ --ink:light-dark(#12202f,#e8eff6);--mute:light-dark(#4f6073,#9fb3c8);--line:light-dark(#d8e2ea,#1e3a5c);--card:light-dark(#ffffff,#0f2747);color-scheme:light dark;
+ font-family:"IBM Plex Sans Arabic","IBM Plex Sans","Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;min-height:100vh}
+.axi *{box-sizing:border-box}.axi a{color:inherit}
+.axi .wrap{max-width:1120px;margin:0 auto;padding-inline:24px}
+.axi-nav{background:var(--deep);color:#fff;position:sticky;top:0;z-index:5}
+.axi-nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.axi-nav .logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:#fff;font-size:18px}
+.axi-nav .sp{flex:1}.axi-nav a.lk{color:#cfe0ef;text-decoration:none;font-size:15px}.axi-nav a.lk:hover{color:#fff}
+.axi-nav .lang{background:transparent;border:1px solid #2f5580;color:#fff;border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;text-decoration:none}
+.axi-hero{background:linear-gradient(160deg,var(--deep),var(--navy));color:#fff;padding:56px 0 44px}
+.axi-hero h1{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:0 0 10px}.axi-hero p{color:#cfe0ef;margin:0;max-width:680px;font-size:17px}
+.axi-filters{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px}
+.axi-filters a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px;color:var(--mute)}
+.axi-filters a.on{background:var(--green);border-color:var(--green);color:#fff}
+.axi-search{display:flex;gap:8px;margin:14px 0 6px;max-width:460px}
+.axi-search input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:var(--card);color:var(--ink)}
+.axi-search button,.axi-btn{background:var(--green);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;text-decoration:none;display:inline-block;cursor:pointer}
+.axi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px;padding:20px 0 56px}
+.axi-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .15s}
+.axi-card:hover{transform:translateY(-2px)}
+.axi-card .img{aspect-ratio:16/8;background:linear-gradient(135deg,var(--navy),var(--green));background-size:cover;background-position:center}
+.axi-card .img.art{position:relative;display:flex;align-items:flex-end;padding:16px 18px;color:#fff;font-weight:700;font-size:15px;letter-spacing:.2px;
+ background-image:radial-gradient(circle at 85% 20%,rgba(255,255,255,.18) 0 18%,transparent 19%),radial-gradient(circle at 100% 100%,rgba(255,255,255,.10) 0 30%,transparent 31%),var(--g)}
+[dir=rtl] .axi-card .img.art{background-image:radial-gradient(circle at 15% 20%,rgba(255,255,255,.18) 0 18%,transparent 19%),radial-gradient(circle at 0 100%,rgba(255,255,255,.10) 0 30%,transparent 31%),var(--g)}
+.axi-card .img.art span{background:rgba(7,29,56,.35);border-radius:8px;padding:4px 10px}
+.art.reg{--g:linear-gradient(135deg,#0b2e55,#1f8a70)}.art.guide{--g:linear-gradient(135deg,#123d6b,#3a7bd5)}.art.prod{--g:linear-gradient(135deg,#1f8a70,#7fe0c4)}
+.art.event{--g:linear-gradient(135deg,#5b2a86,#c86dd7)}.art.case{--g:linear-gradient(135deg,#7a3e00,#e39b3c)}.art.news{--g:linear-gradient(135deg,#3b4a5c,#7d93ab)}
+.axi-card .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.axi-card h2{font-size:19px;line-height:1.35;margin:0}.axi-card p{margin:0;color:var(--mute);font-size:15px}
+.axi-meta{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:13px;color:var(--mute);align-items:center}
+.axi-tag{background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green);border-radius:999px;padding:2px 10px;font-weight:600;font-size:12px}
+.axi-empty{padding:48px 0;color:var(--mute)}
+.axi-more{display:flex;gap:10px;justify-content:center;padding-bottom:56px}
+.axi-art{max-width:760px;margin:0 auto;padding:36px 24px 64px}
+.axi-art .cover{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:14px;margin-bottom:24px}
+.axi-art h1{font-size:clamp(28px,4vw,40px);line-height:1.25;margin:10px 0 12px}
+.axi-art .lead{font-size:19px;color:var(--mute);margin:0 0 22px}
+.axi-art .body{font-size:17px}.axi-art .body h2,.axi-art .body h3{margin:28px 0 8px;line-height:1.3}
+.axi-art .body img{max-width:100%;border-radius:10px}.axi-art .body a{color:var(--green)}
+.axi-art .src{margin-top:28px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:var(--alt)}
+.axi-art .cta{margin-top:26px}
+.axi-related{border-top:1px solid var(--line);margin-top:40px;padding-top:24px}
+.axi-related h3{margin:0 0 12px}.axi-related a{display:block;padding:8px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.axi-foot{background:var(--deep);color:#9fb3c8;padding:22px 0;font-size:14px}
+@media (max-width:640px){.axi-nav a.lk{display:none}}
+</style>

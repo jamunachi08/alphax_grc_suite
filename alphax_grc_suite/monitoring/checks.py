@@ -1,4 +1,4 @@
-"""Built-in continuous control checks that run against live Frappe/ERPNext data.
+"""Built-in continuous control checks that run against live ERP data.
 
 Each check returns a list of violation dicts (empty list = pass). A check that
 cannot run on this site (doctype or column missing) raises SkipCheck.
@@ -106,7 +106,7 @@ def iam_session_expiry():
 	return [] if 0 < hours <= 12 else [{"setting": "session_expiry", "value": raw}]
 
 
-# ── Segregation of duties (ERPNext) ───────────────────────────────────────
+# ── Segregation of duties (ERP) ──────────────────────────────────────────
 
 def _self_approved(doctype, days=30, amount_field=None, min_amount=0):
 	_need(doctype)
@@ -142,7 +142,7 @@ def sod_journal_entry():
 	return _self_approved("Journal Entry", amount_field="total_debit")
 
 
-# ── Financial controls (ERPNext) ──────────────────────────────────────────
+# ── Financial controls (ERP) ─────────────────────────────────────────────
 
 @check("fin_duplicate_supplier_invoice", "Possible duplicate supplier invoices",
 	"Submitted Purchase Invoices from the same supplier with the same supplier invoice number.")
@@ -202,7 +202,7 @@ def fin_backdated_entries():
 		)
 		out += [{"doctype": dt, **{k: str(v) for k, v in r.items()}} for r in rows]
 	if not out and not frappe.db.exists("DocType", "Journal Entry"):
-		raise SkipCheck("ERPNext accounting not installed")
+		raise SkipCheck("ERP accounting not installed")
 	return out
 
 

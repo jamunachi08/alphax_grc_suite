@@ -307,7 +307,7 @@
     "default_offset_days": 7
    },
    {
-    "task_description": "Evidence Rules active for ERPNext-integrated controls",
+    "task_description": "Evidence Rules active for ERP-integrated controls",
     "task_type": "Auto-check",
     "responsible_team": "GRC Team",
     "default_offset_days": 14

@@ -112,7 +112,8 @@
    "fieldname": "source_url",
    "fieldtype": "Data",
    "label": "Source Link",
-   "options": "URL"
+   "options": "URL",
+   "length": 500
   },
   {
    "fieldname": "attachment",
@@ -155,7 +156,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-14 12:00:00.000000",
+ "modified": "2026-12-18 20:30:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Compliance",
  "name": "GRC Regulatory Change",

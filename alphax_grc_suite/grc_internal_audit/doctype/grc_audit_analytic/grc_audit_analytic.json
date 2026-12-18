@@ -331,5 +331,5 @@
  "naming_rule": "Expression",
  "title_field": "title",
  "show_title_field_in_link": 1,
- "description": "Full-population tests over ERPNext data, run with the user's own read permissions."
+ "description": "Full-population tests over ERP data, run with the user's own read permissions."
 }

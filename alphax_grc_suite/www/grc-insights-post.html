@@ -1,0 +1,43 @@
+{% extends "templates/base.html" %}
+{% block title %}{{ title }} · AlphaX GRC{% endblock %}
+{% block head_include %}
+<meta name="description" content="{{ meta }}">
+<meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ meta }}"><meta property="og:type" content="article">
+{% if cover_url %}<meta property="og:image" content="{{ cover_url }}">{% endif %}
+<link rel="alternate" hreflang="en" href="/grc-insights/{{ p.route_slug }}?lang=en"><link rel="alternate" hreflang="ar" href="/grc-insights/{{ p.route_slug }}?lang=ar">
+{% include "templates/includes/axg_insights_base.html" %}
+{% endblock %}
+{% block navbar %}{% endblock %}
+{% block banner %}{% endblock %}
+{% block content %}
+<script>document.body.classList.add("axi-site");document.documentElement.setAttribute("dir","{{ dir }}");document.documentElement.setAttribute("lang","{{ lang }}");</script>
+<div class="axi" dir="{{ dir }}" lang="{{ lang }}">
+<nav class="axi-nav"><div class="wrap">
+	<a class="logo" href="/alphax-grc?lang={{ lang }}"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 8v8c0 7-5 11-12 13C8 27 3 23 3 16V8z" fill="#1f8a70"/><path d="M9 16l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AlphaX GRC</span></a>
+	<span class="sp"></span>
+	<a class="lk" href="/grc-insights?lang={{ lang }}">{{ t.back }}</a>
+	<a class="lang" href="?lang={{ other_lang }}" lang="{{ other_lang }}">{{ t.lang }}</a>
+	<a class="axi-btn" href="/alphax-grc?lang={{ lang }}#demo">{{ t.demo }}</a>
+</div></nav>
+<article class="axi-art">
+	<div class="axi-meta"><span class="axi-tag">{{ cat }}</span><span>{{ date }}</span><span>{{ p.reading_minutes or 1 }} {% if (p.reading_minutes or 1) <= 1 or (p.reading_minutes or 1) > 10 %}{{ t.min1 }}{% else %}{{ t.min }}{% endif %}</span>{% if p.author_name %}<span>{{ p.author_name }}</span>{% endif %}</div>
+	<h1>{{ title }}</h1>
+	{% if summary %}<p class="lead">{{ summary }}</p>{% endif %}
+	{% if p.cover_image %}<img class="cover" src="{{ p.cover_image }}" alt="">{% endif %}
+	<div class="body">{{ body }}</div>
+	{% if p.source_url or p.regulator %}
+	<div class="src">
+		{% if p.regulator %}<div><b>{{ t.regulator }}:</b> {{ p.regulator }}</div>{% endif %}
+		{% if p.source_url %}<div><b>{{ t.source }}:</b> <a href="{{ p.source_url }}" rel="noopener nofollow" target="_blank">{{ p.source_url | truncate(70, True) }}</a></div>{% endif %}
+		{% if p.category == "Regulatory Update" %}<div style="margin-top:6px;color:var(--mute)">{{ t.notice }}</div>{% endif %}
+	</div>
+	{% endif %}
+	{% if p.cta_label and p.cta_url %}<div class="cta"><a class="axi-btn" href="{{ p.cta_url }}">{{ p.cta_label }}</a></div>{% endif %}
+	{% if related %}
+	<div class="axi-related"><h3>{{ t.related }}</h3>{% for r in related %}<a href="{{ r.url }}">{{ r.t }}</a>{% endfor %}</div>
+	{% endif %}
+</article>
+<footer class="axi-foot"><div class="wrap">{{ t.rights }}</div></footer>
+</div>
+{% endblock %}
+{% block footer %}{% endblock %}

@@ -18,7 +18,7 @@ def create_demo():
 		return {"status": "exists"}
 	user = frappe.session.user
 	assets = [
-		("AST-ERP", "ERPNext production", "Application", "Secret", "Cloud - In Kingdom", 4, 5, 5, 1),
+		("AST-ERP", "ERP production", "Application", "Secret", "Cloud - In Kingdom", 4, 5, 5, 1),
 		("AST-HRDATA", "Employee records", "Information & Data", "Secret", "Cloud - In Kingdom", 5, 4, 3, 1),
 		("AST-CRM", "Customer portal (SaaS)", "Cloud Service", "Restricted", "SaaS - Outside Kingdom", 4, 3, 3, 1),
 		("AST-WMS", "Warehouse management system", "Application", "Restricted", "On-Premises", 3, 4, 5, 0),

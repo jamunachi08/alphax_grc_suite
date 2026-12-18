@@ -51,3 +51,12 @@ After the upgrade:
 `bench migrate` adds the demo-data DocTypes and the client field on context issues, interested parties and objectives. No data changes.
 
 To present: Cockpit → menu → Load sector demo data, choose the sectors. Run GRC Settings → Threat Intelligence → Sync Now first (or afterwards) so the demo CVEs show as known exploited (P1). Remove the packs before going live.
+
+
+## Upgrading to 2.8
+
+`bench migrate` adds the Insight Post DocType and seeds the new frameworks, the ECC-2 → NCNICC crosswalk, the regulatory watch and six starter posts (only what is missing).
+
+- Posting: Setup sidebar → Website and Insights → Insight Posts → New. Fill title, summary and content (Arabic optional), then Publish Now or Schedule.
+- The public pages are /grc-insights and /grc-insights/<slug>. The product page /alphax-grc shows the three latest posts.
+- Give the built-in Website Manager role to people who should write posts without wider GRC rights.

@@ -1,5 +1,5 @@
 # Copyright (c) 2026, Neotec Integrated Solutions
-"""Full-population data analytics over ERPNext records. Every query runs through frappe.get_list with
+"""Full-population data analytics over ERP records. Every query runs through frappe.get_list with
 the user's own permissions; filters are JSON (never raw SQL) and are checked against the DocType's fields."""
 
 import json

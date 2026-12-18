@@ -1,5 +1,5 @@
 # Copyright (c) 2026, Neotec Integrated Solutions
-"""Public product page (/alphax-grc): demo requests become ERPNext Leads."""
+"""Public product page (/alphax-grc): demo requests become CRM Leads."""
 
 import re
 

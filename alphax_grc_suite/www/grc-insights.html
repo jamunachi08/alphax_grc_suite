@@ -1,0 +1,63 @@
+{% extends "templates/base.html" %}
+{% block title %}{{ t.title }} · AlphaX GRC{% endblock %}
+{% block head_include %}
+<meta name="description" content="{{ t.lead }}">
+<link rel="alternate" hreflang="en" href="/grc-insights?lang=en"><link rel="alternate" hreflang="ar" href="/grc-insights?lang=ar">
+{% include "templates/includes/axg_insights_base.html" %}
+{% endblock %}
+{% block navbar %}{% endblock %}
+{% block banner %}{% endblock %}
+{% macro qs(extra) -%}
+?lang={{ lang }}{% if cat %}&category={{ cat | urlencode }}{% endif %}{% if q %}&q={{ q | urlencode }}{% endif %}{{ extra }}
+{%- endmacro %}
+{% block content %}
+<script>document.body.classList.add("axi-site");document.documentElement.setAttribute("dir","{{ dir }}");document.documentElement.setAttribute("lang","{{ lang }}");</script>
+<div class="axi" dir="{{ dir }}" lang="{{ lang }}">
+<nav class="axi-nav"><div class="wrap">
+	<a class="logo" href="/alphax-grc?lang={{ lang }}"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 8v8c0 7-5 11-12 13C8 27 3 23 3 16V8z" fill="#1f8a70"/><path d="M9 16l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AlphaX GRC</span></a>
+	<span class="sp"></span>
+	<a class="lk" href="/alphax-grc?lang={{ lang }}">{{ t.product }}</a>
+	<a class="lang" href="?lang={{ other_lang }}{% if cat %}&category={{ cat | urlencode }}{% endif %}" lang="{{ other_lang }}">{{ t.lang }}</a>
+	<a class="axi-btn" href="/alphax-grc?lang={{ lang }}#demo">{{ t.demo }}</a>
+</div></nav>
+<header class="axi-hero"><div class="wrap"><h1>{{ t.title }}</h1><p>{{ t.lead }}</p></div></header>
+<main class="wrap">
+	<form class="axi-search" method="get" action="/grc-insights" role="search">
+		<input type="hidden" name="lang" value="{{ lang }}">
+		<input type="search" name="q" value="{{ q }}" placeholder="{{ t.search }}" aria-label="{{ t.search }}">
+		<button type="submit">{{ t.go }}</button>
+	</form>
+	{% if categories %}
+	<div class="axi-filters">
+		<a href="?lang={{ lang }}" class="{% if not cat %}on{% endif %}">{{ t.all }}</a>
+		{% for c, label in categories %}<a href="?lang={{ lang }}&category={{ c | urlencode }}" class="{% if cat == c %}on{% endif %}">{{ label }}</a>{% endfor %}
+	</div>
+	{% endif %}
+	{% if posts %}
+	<div class="axi-grid">
+		{% for p in posts %}
+		<a class="axi-card" href="{{ p.url }}">
+			{% if p.cover_image %}<div class="img" style="background-image:url('{{ p.cover_image }}')"></div>
+			{% else %}<div class="img art {{ p.cls }}" aria-hidden="true"><span>{{ p.cat }}</span></div>{% endif %}
+			<div class="b">
+				<div class="axi-meta"><span class="axi-tag">{{ p.cat }}</span><span>{{ p.date }}</span><span>{{ p.reading_minutes or 1 }} {% if (p.reading_minutes or 1) <= 1 or (p.reading_minutes or 1) > 10 %}{{ t.min1 }}{% else %}{{ t.min }}{% endif %}</span></div>
+				<h2>{{ p.t }}</h2>
+				<p>{{ p.s }}</p>
+			</div>
+		</a>
+		{% endfor %}
+	</div>
+	{% if page > 1 or more %}
+	<div class="axi-more">
+		{% if page > 1 %}<a class="axi-btn" href="{{ qs('&page=' ~ (page - 1)) }}">{{ t.newer }}</a>{% endif %}
+		{% if more %}<a class="axi-btn" href="{{ qs('&page=' ~ (page + 1)) }}">{{ t.older }}</a>{% endif %}
+	</div>
+	{% endif %}
+	{% else %}
+	<p class="axi-empty">{{ t.empty }}</p>
+	{% endif %}
+</main>
+<footer class="axi-foot"><div class="wrap">{{ t.rights }}</div></footer>
+</div>
+{% endblock %}
+{% block footer %}{% endblock %}

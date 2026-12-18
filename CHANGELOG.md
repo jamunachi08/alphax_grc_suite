@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.8.0 - 2026-12-18
+
+### Insights (blog) for the website
+- **GRC Insight Post**: write posts in English and Arabic with category, tags, cover image, source link, regulator, related framework and an optional call-to-action button
+- Statuses Draft, Scheduled, Published and Archived. Scheduled posts go live on their own (checked every hour), so a week of updates can be queued at once
+- Public pages: **/grc-insights** (category filters, search, paging, English and Arabic with right-to-left layout) and **/grc-insights/<slug>** (article with source box, related posts, search and social preview tags, view count)
+- The product page shows the three latest posts and has an Insights menu link
+- **Create Insight Post** on any regulatory change drafts a post from it in one click; **Draft with AI** writes a bilingual draft when an AI provider is set up; Publish Now, Schedule and View on Website buttons on the form
+- Six starter posts: NCA private-sector controls, draft PDPL amendments, AI risk management, NCA risk framework, reusing ECC-2 work, and this release
+
+### KSA regulatory coverage
+- 14 new requirement sets with Arabic titles: NCA private-sector controls (NCNICC-1:2025, with Category A and B applicability), Cloud (CCC-2:2024), Data (DCC-1:2022), OT (OTCC-1:2022), Critical Systems (CSCC-1:2019) and the National Framework for Cybersecurity Risk Management; SAMA Business Continuity, IT Governance, Counter-Fraud and Cyber Resilience Fundamental Requirements; NDMO data management and personal data protection standards (15 domains); SDAIA AI ethics principles and AI risk management; CST cloud regulations (customer duties); DGA risk management controls
+- **ECC-2 → NCNICC crosswalk** (26 mappings, full coverage), so existing ECC-2 assessments can be carried across
+- **Regulatory watch** seeded with eight 2026 developments, including the draft PDPL amendments (storage in the Kingdom, wider registration, 20-business-day answers to SDAIA), SDAIA's compliance verification forms, the draft Responsible AI Policy and NCA's licensing consultation
+- New requirement levels: Requirement, Principle, Process Step. Source links on regulatory changes allow 500 characters
+- New test suite (43 checks); 484 checks in total
+
+## 2.7.1 - 2026-12-18
+
+- The ERP product name is removed from everything users see: website (text, Arabic text, page description), field labels (ERP Asset, ERP Supplier, ERP Customer), descriptions, Process Map steps, demo data, app description and README. A patch corrects the texts this app seeded on existing sites; text users wrote is not touched
+- The technical dependency on the ERP app stays in hooks.py and pyproject.toml: it is required for installation and is not shown to users
+
 ## 2.7.0 - 2026-12-18
 
 ### Sector demo data
@@ -78,7 +100,7 @@
 - **Policy categories**: new GRC Policy Category list (12 seeded, bilingual) and a Category field on policies; adopted library policies keep their category
 - Buttons: Client Profile (adopt policy library, start questionnaire, NCA templates, dashboards), Assessment Template (start questionnaire run), Global Policy (adopt for client), Framework (open dashboard), Project Plan (Gantt), KPI (dashboard), Aramco Certificate (expiry banner), Audit Plan (calendar, roll forward), Evidence Rule (evaluate now)
 - Daily alerts: Aramco CCC certificate renewals at 180 / 90 / 30 days and on expiry (status and days-to-expiry kept current), overdue Aramco incident updates, third-party reassessments due in 30 and 7 days, exceptions and risk acceptances expiring in 14 days; Aramco incident status changes notify the team
-- Evidence rules set to "evaluate when the source record is saved" now run when Employees, invoices, payments, suppliers, customers, assets, users and the other listed ERPNext records are saved
+- Evidence rules set to "evaluate when the source record is saved" now run when Employees, invoices, payments, suppliers, customers, assets, users and the other listed ERP records are saved
 
 ### Fixes
 - Questionnaire runs (GRC Assessment Run) were all given the same literal name, so only one could ever be saved; they now number GAR-<year>-00001 onwards
@@ -116,7 +138,7 @@
 ## 2.3.0 - 2026-12-15
 
 - **Product website inside the app** at `/alphax-grc` on every site: public page with the modules, internal audit flow and enforced checkpoints, AI agents, frameworks, deployment options and a demo form; Sign in goes to the Process Map
-- Demo requests create an **ERPNext Lead** (source Website when that Lead Source exists; existing leads matched by email get a comment), notify GRC Managers, are rate-limited to 5 per hour per visitor and filtered by a hidden honeypot field
+- Demo requests create an **ERP Lead** (source Website when that Lead Source exists; existing leads matched by email get a comment), notify GRC Managers, are rate-limited to 5 per hour per visitor and filtered by a hidden honeypot field
 - "Product Website" shortcut on the AlphaX GRC workspace and button on the Process Map
 - Page classes and ids are prefixed so Frappe's own website CSS and markup cannot clash with them
 
@@ -154,7 +176,7 @@ One app instead of six. AlphaX GRC Suite 2.0 absorbs AlphaX GRC 2.11, GRC Pathwa
 - **Audit universe** (tree): auditable entities with weighted risk factors (8 seeded), evidence citation and confidence per rating, data gaps flagged instead of guessed, control-reliance adjustment to residual, rating approval, assurance map (first/second line, external audit, regulator, certification), linked risks and controls, rotation by residual rating with next-due date, history of engagements, findings, alerts and self-assessments. Trigger events (new critical/high finding, monitoring alert) flag the entity for re-rating
 - **Risk-based planning**: annual or multi-year rolling plans generated from the universe (rating threshold, overdue/never-audited rotation, repeat findings, trigger events) with a written rationale per item, quarter allocation against available days, utilisation and high-risk coverage gaps; CAE approval and committee link; once approved, every add/remove needs a change record (trigger, reason, significance) and bumps the plan version; ad hoc / emerging-risk audits in one step; engagements created straight from a plan row
 - **Engagement set-up and launch checkpoint**: objectives, scope, criteria, out-of-scope, engagement risk assessment, team with roles, hours and independence confirmation, milestones, scoping memo and engagement letter; launch is blocked until every item is met and the CAE approves; work programme and first evidence requests built from the entity's controls; procedures assigned to auditors on launch
-- **Fieldwork**: work-programme procedures (walkthrough, design review, operating effectiveness, substantive, analytics...) with statistical sample sizes (attribute and monetary-unit, Poisson; finite population correction) and the 1.x frequency-based sizes; workpapers generated from procedures with completeness QA, evidence and tickmarks, review notes (raise, respond, clear), sign-off by someone other than the preparer, and a lock after sign-off (manager reopen with reason); interviews; full-population data analytics over any ERPNext DocType (exception filters, duplicates, weekend/holiday postings, round amounts, Benford first-digit with MAD conformity) using the user's own permissions and field-checked JSON filters
+- **Fieldwork**: work-programme procedures (walkthrough, design review, operating effectiveness, substantive, analytics...) with statistical sample sizes (attribute and monetary-unit, Poisson; finite population correction) and the 1.x frequency-based sizes; workpapers generated from procedures with completeness QA, evidence and tickmarks, review notes (raise, respond, clear), sign-off by someone other than the preparer, and a lock after sign-off (manager reopen with reason); interviews; full-population data analytics over any ERP DocType (exception filters, duplicates, weekend/holiday postings, round amounts, Benford first-digit with MAD conformity) using the user's own permissions and field-checked JSON filters
 - **Reporting**: audit reports with findings pulled from the engagement, severity counts, management responses and owners, overall conclusion; manager review, CAE approval and issue; issue requires an action plan or recorded risk acceptance per finding, moves findings to Action Planned and the engagement to Follow-up, and escalates accepted high/critical risk to the CAE and committee (GIAS 11.5); bilingual report, engagement letter and committee pack print formats
 - **Follow-up**: audit-finding actions close only on evidence reviewed as Sufficient, verified by someone other than the owner; due-date extensions need a reason and are counted; closure recommendation (close/reject/extend) recorded
 - **Continuous monitoring**: failed automated checks become monitoring alerts with the underlying records; investigation, classification (false positive / known-issue recurrence / new issue), decision, draft observation or re-rating in one click
@@ -181,7 +203,7 @@ One app instead of six. AlphaX GRC Suite 2.0 absorbs AlphaX GRC 2.11, GRC Pathwa
 - AlphaX Trust is now optional: the Suite installs without it and feeds its Trust Center when present; Trust sidebar links are hidden and the 1.4 trust migration is skipped where it is absent
 - Fixed while porting (these failed silently in AlphaX GRC 2.11): NCA template URLs longer than 140 characters, PDPL phase templates, CISO KPI types and domains, checklist teams
 - Upgrade patch back-fills engagement links on audit findings, plan item status and original due dates
-- Tests: Suite 177 end-to-end checks + 54 internal-audit lifecycle checks (`alphax_grc_suite.tests.ia_flow.run`) on ERPNext 15
+- Tests: Suite 177 end-to-end checks + 54 internal-audit lifecycle checks (`alphax_grc_suite.tests.ia_flow.run`) on ERP 15
 
 ## 1.5.0 — 2026-11-30
 
@@ -278,7 +300,7 @@ First release of AlphaX GRC Suite.
 - Seeded catalogs: ISO/IEC 27001:2022 (clauses and 93 Annex A controls), NCA ECC-2:2024 (4 domains, 28 subdomains), NIST CSF 2.0 (6 functions, 22 categories), Saudi PDPL (17 obligations)
 - 42-control AlphaX library with 248 cross-framework mappings covering every seeded requirement
 - Residual risk engine: likelihood reduced by preventive/directive controls and impact by detective/corrective controls, capped, with audited override
-- 19 built-in continuous control checks on ERPNext data, plus no-code record-count checks with relative dates (`-30d`, `-2m`)
+- 19 built-in continuous control checks on ERP data, plus no-code record-count checks with relative dates (`-30d`, `-2m`)
 - Automatic findings on failed checks, automatic evidence on passed checks, KRI feeds
 - Policy lifecycle with versioning and per-user acknowledgement (row-level permissions)
 - Assessments with control-based prefill, Statement of Applicability, gap findings

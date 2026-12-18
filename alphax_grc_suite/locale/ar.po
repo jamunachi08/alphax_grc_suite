@@ -1273,7 +1273,7 @@ msgstr "هل يتم تحديد وقياس مستويات الخدمة ومؤشر
 msgid "Are societal impacts (bias, discrimination, misinformation) assessed for AI outputs?"
 msgstr "هل يتم تقييم التأثيرات المجتمعية (التحيز، التمييز، المعلومات المضللة) لمخرجات الذكاء الاصطناعي؟"
 
-msgid "Are SoD conflicts detected and remediated in ERP (SAP, Oracle, ERPNext) and financial systems?"
+msgid "Are SoD conflicts detected and remediated in ERP (SAP, Oracle and others) and financial systems?"
 msgstr "هل يتم اكتشاف ومعالجة تعارضات فصل المهام في أنظمة ERP والأنظمة المالية؟"
 
 msgid "Are third-party AI tools and LLMs assessed for privacy, data leakage, and compliance risks before use?"
@@ -1711,6 +1711,12 @@ msgstr "المدقق {0} {1} الأدلة. {2}"
 msgid "Audits"
 msgstr "عمليات التدقيق"
 
+msgid "Author"
+msgstr "الكاتب"
+
+msgid "Author Display Name"
+msgstr "اسم الكاتب الظاهر"
+
 msgid "Authorised users"
 msgstr "إرسال أو تداول خاطئ لمعلومات حساسة"
 
@@ -1996,6 +2002,9 @@ msgstr "العوائق"
 msgid "Blocking Issues"
 msgstr "القضايا المعيقة"
 
+msgid "Blog and regulatory updates shown on the public Insights pages in English and Arabic."
+msgstr "مقالات وتحديثات تنظيمية تظهر في صفحات الرؤى العامة بالعربية والإنجليزية."
+
 msgid "Board"
 msgstr "مجلس الإدارة"
 
@@ -2185,6 +2194,12 @@ msgstr "الرئيس التنفيذي للتدقيق: اعتماد البيان"
 msgid "Calculate Sample Size"
 msgstr "حساب حجم العينة"
 
+msgid "Call-to-Action Label"
+msgstr "نص زر الإجراء"
+
+msgid "Call-to-Action URL"
+msgstr "رابط زر الإجراء"
+
 msgid "Calls"
 msgstr "الاستدعاءات"
 
@@ -2238,6 +2253,9 @@ msgstr "يُنقل إلى أي خطة تُنشأ من هذا القالب"
 
 msgid "Case"
 msgstr "الحالة"
+
+msgid "Case Study"
+msgstr "دراسة حالة"
 
 msgid "Categories that group policies, standards and procedures."
 msgstr "فئات تجمع السياسات والمعايير والإجراءات."
@@ -2700,6 +2718,9 @@ msgstr "مفصولة بفواصل، مثل A.5.1، A.8.1"
 
 msgid "Comma-separated, e.g. NCA ECC-2:2024, ISO 27001"
 msgstr "مفصولة بفواصل، مثل NCA ECC-2:2024، ISO 27001"
+
+msgid "Comma-separated, e.g. NCA, PDPL, SAMA"
+msgstr "مفصولة بفواصل، مثل NCA وPDPL وSAMA"
 
 msgid "Comma-separated, e.g. supplier,bill_no"
 msgstr "مفصولة بفواصل، مثل supplier,bill_no"
@@ -3304,6 +3325,9 @@ msgstr "الدورة"
 msgid "Course (Arabic)"
 msgstr "الدورة (بالعربية)"
 
+msgid "Cover Image"
+msgstr "صورة الغلاف"
+
 msgid "Coverage"
 msgstr "التغطية"
 
@@ -3357,6 +3381,9 @@ msgstr "إنشاء المهام"
 
 msgid "Create finding: {0}"
 msgstr "إنشاء ملاحظة: {0}"
+
+msgid "Create Insight Post"
+msgstr "إنشاء مقال في الرؤى"
 
 msgid "Create new"
 msgstr "إنشاء جديد"
@@ -3916,6 +3943,9 @@ msgstr "المزود الافتراضي"
 msgid "Default Working Week"
 msgstr "أسبوع العمل الافتراضي"
 
+msgid "Defaults to the summary"
+msgstr "يستخدم الملخص إذا تُرك فارغاً"
+
 msgid "Defense"
 msgstr "الدفاع"
 
@@ -3997,8 +4027,8 @@ msgstr "فعالية التصميم"
 msgid "Design Review"
 msgstr "مراجعة التصميم"
 
-msgid "Design review, sampling, ERPNext analytics (CP-04)"
-msgstr "مراجعة التصميم، وأخذ العينات، وتحليلات ERPNext (CP-04)"
+msgid "Design review, sampling, ERP analytics (CP-04)"
+msgstr "مراجعة التصميم، والعينات، وتحليلات نظام تخطيط الموارد (CP-04)"
 
 msgid "Designation"
 msgstr "المسمى"
@@ -4285,11 +4315,17 @@ msgstr "مسودة ملاحظة: أكدها مع الجهة الخاضعة لل�
 msgid "Draft Report Date"
 msgstr "تاريخ مسودة التقرير"
 
+msgid "Draft with AI"
+msgstr "صياغة بالذكاء الاصطناعي"
+
 msgid "Draft {0} created"
 msgstr "أُنشئت المسودة {0}"
 
 msgid "Drafted"
 msgstr "مُصاغ"
+
+msgid "Drafting…"
+msgstr "جارٍ الصياغة…"
 
 msgid "drafts narrative and likely questions"
 msgstr "يصوغ السرد والأسئلة المتوقعة"
@@ -4777,20 +4813,20 @@ msgstr "تم الاستئصال"
 msgid "ERP & Finance"
 msgstr "تخطيط الموارد والمالية"
 
-msgid "ERPNext Asset"
-msgstr "أصل ERPNext"
+msgid "ERP Asset"
+msgstr "أصل في نظام تخطيط الموارد"
 
-msgid "ERPNext Customer"
-msgstr "عميل ERPNext"
+msgid "ERP Customer"
+msgstr "عميل في نظام تخطيط الموارد"
 
-msgid "ERPNext data tested on schedule"
-msgstr "اختبار بيانات ERPNext وفق جدول"
+msgid "ERP data tested on schedule"
+msgstr "اختبار بيانات نظام تخطيط الموارد وفق جدول"
 
-msgid "ERPNext or Frappe doctype to evaluate, e.g. Employee, Sales Invoice, Asset"
-msgstr "نوع مستند ERPNext أو Frappe المراد تقييمه، مثل الموظف أو فاتورة المبيعات أو الأصل"
+msgid "ERP doctype to evaluate, e.g. Employee, Sales Invoice, Asset"
+msgstr "نوع مستند نظام تخطيط الموارد المراد تقييمه، مثل الموظف أو فاتورة المبيعات أو الأصل"
 
-msgid "ERPNext Supplier"
-msgstr "مورد ERPNext"
+msgid "ERP Supplier"
+msgstr "مورد في نظام تخطيط الموارد"
 
 msgid "Error"
 msgstr "خطأ"
@@ -5356,6 +5392,9 @@ msgstr "لا يمكن أن تتجاوز حالات الرفض الخاطئة ا�
 msgid "Fast"
 msgstr "سريع"
 
+msgid "Featured"
+msgstr "مميز"
+
 msgid "Feed Risk Assessment"
 msgstr "تغذية تقييم المخاطر"
 
@@ -5596,6 +5635,9 @@ msgstr "للمستند"
 msgid "For KPIs: the value you aim for. Status still uses the amber/red thresholds."
 msgstr "لمؤشرات الأداء: القيمة المستهدفة. تبقى الحالة معتمدة على حدَّي الكهرماني والأحمر."
 
+msgid "For Scheduled posts: goes live automatically at this time (checked every hour)."
+msgstr "للمقالات المجدولة: تُنشر تلقائياً في هذا الوقت (يُفحص كل ساعة)."
+
 msgid "Force-advance ignores blocking criteria. This will be logged in the Decision Log. Continue?"
 msgstr "فرض الانتقال يتجاهل المعايير المعيقة. سيُسجل ذلك في سجل القرارات. متابعة؟"
 
@@ -5743,8 +5785,8 @@ msgstr "كامل المجتمع"
 msgid "Full Snapshot"
 msgstr "اللقطة الكاملة"
 
-msgid "Full-population tests over ERPNext data, run with the user's own read permissions."
-msgstr "اختبارات على كامل المجتمع لبيانات ERPNext، تُشغّل بصلاحيات القراءة الخاصة بالمستخدم."
+msgid "Full-population tests over ERP data, run with the user's own read permissions."
+msgstr "اختبارات على كامل المجتمع لبيانات نظام تخطيط الموارد، تُنفَّذ بصلاحيات القراءة الخاصة بالمستخدم."
 
 msgid "Fully compliant"
 msgstr "ممتثل بالكامل"
@@ -6274,6 +6316,9 @@ msgstr "سجل استيراد الأدلة"
 msgid "GRC Ingest Mapping"
 msgstr "ربط مصادر الأدلة"
 
+msgid "GRC Insight Post"
+msgstr "مقال الرؤى"
+
 msgid "GRC Interested Party"
 msgstr "طرف معني"
 
@@ -6636,6 +6681,9 @@ msgstr "الإرشاد"
 
 msgid "Guidance (Arabic)"
 msgstr "الإرشاد (عربي)"
+
+msgid "Guide"
+msgstr "دليل"
 
 msgid "Guideline"
 msgstr "دليل إرشادي"
@@ -7371,6 +7419,9 @@ msgstr "إساءة استخدام البيانات من الداخل"
 
 msgid "Insiders / attackers"
 msgstr "تسريب البيانات"
+
+msgid "Insight Posts"
+msgstr "مقالات الرؤى"
 
 msgid "Insignificant"
 msgstr "ضئيل"
@@ -9262,6 +9313,9 @@ msgstr "إصدار جديد"
 msgid "New {0} finding {1}"
 msgstr "ملاحظة {0} جديدة {1}"
 
+msgid "News"
+msgstr "أخبار"
+
 msgid "Next Assessment Due"
 msgstr "التقييم القادم المستحق"
 
@@ -9745,6 +9799,9 @@ msgstr "ضابط واحد يحقق أطرًا متعددة"
 msgid "One domain per line (e.g. existing customers). Others wait for approval."
 msgstr "نطاق واحد في كل سطر (مثل العملاء الحاليين). البقية تنتظر الاعتماد."
 
+msgid "One or two sentences for cards and search results"
+msgstr "جملة أو جملتان للبطاقات ونتائج البحث"
+
 msgid "One value per line (e.g. a service account email or a document number). A check violation containing any of these values is suppressed while the exception is active."
 msgstr "قيمة في كل سطر (مثل بريد حساب خدمة أو رقم مستند). تُستثنى أي مخالفة فحص تحتوي إحدى هذه القيم أثناء سريان الاستثناء."
 
@@ -9969,6 +10026,9 @@ msgstr "فرصة للتحسين"
 
 msgid "Optional"
 msgstr "اختياري"
+
+msgid "Optional button at the end, e.g. Book a demo"
+msgstr "زر اختياري في النهاية، مثل احجز عرضاً"
 
 msgid "Optional. Holidays are skipped as well."
 msgstr "اختياري. تُتجاوز العطلات أيضًا."
@@ -10828,6 +10888,9 @@ msgstr "وقائي"
 msgid "Preventive Effectiveness"
 msgstr "فعالية الضوابط الوقائية"
 
+msgid "Preview"
+msgstr "معاينة"
+
 msgid "Previous"
 msgstr "السابق"
 
@@ -10993,6 +11056,9 @@ msgstr "خريطة العمليات"
 msgid "Process Map (start here)"
 msgstr "خريطة العمليات (ابدأ من هنا)"
 
+msgid "Process Step"
+msgstr "خطوة إجرائية"
+
 msgid "Process, function or framework the matrix covers"
 msgstr "العملية أو الوظيفة أو الإطار الذي تغطيه المصفوفة"
 
@@ -11016,6 +11082,9 @@ msgstr "جهة المعالجة"
 
 msgid "Product"
 msgstr "المنتج"
+
+msgid "Product Update"
+msgstr "تحديث المنتج"
 
 msgid "Product Website"
 msgstr "موقع المنتج"
@@ -11170,8 +11239,17 @@ msgstr "الملخص العام (بالعربية)"
 msgid "Publish"
 msgstr "نشر"
 
+msgid "Publish Now"
+msgstr "نشر الآن"
+
+msgid "Publish On"
+msgstr "موعد النشر"
+
 msgid "Publish the policy before requesting acknowledgements."
 msgstr "انشر السياسة قبل طلب الإقرارات."
+
+msgid "Publish the post to see it on the website. Until then it is visible only here."
+msgstr "انشر المقال لتراه على الموقع. حتى ذلك الحين يظهر هنا فقط."
 
 msgid "Publish this policy? The previous version will be retired."
 msgstr "نشر هذه السياسة؟ سيتم إيقاف الإصدار السابق."
@@ -11515,6 +11593,9 @@ msgstr "الجاهزية {0}%"
 msgid "Reading Overdue"
 msgstr "القراءة متأخرة"
 
+msgid "Reading Time (min)"
+msgstr "مدة القراءة (دقائق)"
+
 msgid "Readings"
 msgstr "القراءات"
 
@@ -11817,6 +11898,12 @@ msgstr "التغييرات التنظيمية"
 
 msgid "Regulatory exposure"
 msgstr "التعرض التنظيمي"
+
+msgid "Regulatory Update"
+msgstr "تحديث تنظيمي"
+
+msgid "Regulatory Watch"
+msgstr "المتابعة التنظيمية"
 
 msgid "Reject"
 msgstr "رفض"
@@ -13063,6 +13150,9 @@ msgstr "الجدولة (الرقابة المستمرة)"
 msgid "Schedule index (SPI)"
 msgstr "مؤشر أداء الجدول (SPI)"
 
+msgid "Schedule Post"
+msgstr "جدولة المقال"
+
 msgid "Scheduled"
 msgstr "مجدول"
 
@@ -13143,6 +13233,12 @@ msgstr "نظام حماية البيانات الشخصية (سدايا)"
 
 msgid "Search"
 msgstr "بحث"
+
+msgid "Search and Stats"
+msgstr "البحث والإحصاءات"
+
+msgid "Search Description"
+msgstr "وصف محركات البحث"
 
 msgid "Second Escalation After (days)"
 msgstr "التصعيد الثاني بعد (أيام)"
@@ -13339,6 +13435,9 @@ msgstr "يُحدد تلقائيًا عندما يتطلب التصنيف الا�
 msgid "Set likelihood and impact first for: {0}"
 msgstr "حدد الاحتمالية والأثر أولًا لـ: {0}"
 
+msgid "Set Publish On for a scheduled post."
+msgstr "حدد موعد النشر للمقال المجدول."
+
 msgid "Set the auditable entity first."
 msgstr "حدد الجهة الخاضعة للتدقيق أولًا."
 
@@ -13443,6 +13542,9 @@ msgstr "أظهر متطلبات إطار ثانٍ التي تحققها الضو
 
 msgid "Showing {0} of {1}"
 msgstr "عرض {0} من {1}"
+
+msgid "Shown first on the product page"
+msgstr "يظهر أولاً في صفحة المنتج"
 
 msgid "Shown to respondents before they submit"
 msgstr "يُعرض على المستجيبين قبل الإرسال"
@@ -13573,6 +13675,9 @@ msgstr "المصدر / المرجعية"
 msgid "Source / Tool"
 msgstr "المصدر / الأداة"
 
+msgid "Source and Links"
+msgstr "المصدر والروابط"
+
 msgid "Source and target frameworks must be different."
 msgstr "يجب أن يختلف الإطار المصدر عن الإطار الهدف."
 
@@ -13629,6 +13734,9 @@ msgstr "المرجع المصدر"
 
 msgid "Source Requirement"
 msgstr "المتطلب المصدر"
+
+msgid "Source URL"
+msgstr "رابط المصدر"
 
 msgid "Source Version"
 msgstr "إصدار المصدر"
@@ -13932,6 +14040,9 @@ msgstr "مجموع الخسارة السنوية المتوقعة لسيناري
 
 msgid "Summary"
 msgstr "الملخص"
+
+msgid "Summary (Arabic)"
+msgstr "الملخص (عربي)"
 
 msgid "Summary / Boilerplate"
 msgstr "الملخص / النص القياسي"
@@ -14254,6 +14365,9 @@ msgstr "شكرًا لك. سنراجع طلبك ونرسل لك رابطًا خا
 msgid "The AI provider returned an error: {0}"
 msgstr "أعاد مزود الذكاء الاصطناعي خطأ: {0}"
 
+msgid "The AI reply could not be read. Try again."
+msgstr "تعذرت قراءة رد الذكاء الاصطناعي. حاول مرة أخرى."
+
 msgid "The answer library has no approved answers yet."
 msgstr "لا تحتوي مكتبة الإجابات على إجابات معتمدة بعد."
 
@@ -14277,6 +14391,9 @@ msgstr "مهمة العميل التي يتبع لها هذا السجل."
 
 msgid "The download limit for this link has been reached."
 msgstr "تم بلوغ حد التنزيل لهذا الرابط."
+
+msgid "The draft replaces the summary and content in English and Arabic. Review it before publishing."
+msgstr "تستبدل المسودة الملخص والمحتوى بالعربية والإنجليزية. راجعها قبل النشر."
 
 msgid "The extended due date must be after the original due date."
 msgstr "يجب أن يكون تاريخ الاستحقاق الممدد بعد تاريخ الاستحقاق الأصلي."
@@ -14950,6 +15067,9 @@ msgstr "عند التغيير"
 msgid "URL or doctype reference"
 msgstr "رابط أو مرجع نوع مستند"
 
+msgid "URL Slug"
+msgstr "رابط المقال المختصر"
+
 msgid "Usage"
 msgstr "الاستخدام"
 
@@ -15112,6 +15232,15 @@ msgstr "منخفض جدًا"
 msgid "View"
 msgstr "عرض"
 
+msgid "View in Arabic"
+msgstr "عرض بالعربية"
+
+msgid "View on Website"
+msgstr "عرض على الموقع"
+
+msgid "Views"
+msgstr "المشاهدات"
+
 msgid "Violations"
 msgstr "المخالفات"
 
@@ -15205,6 +15334,9 @@ msgstr "عاصفة رملية تؤثر على المرافق"
 msgid "Web & App Security"
 msgstr "أمن الويب والتطبيقات"
 
+msgid "Web address: /grc-insights/<slug>. Filled from the title when empty."
+msgstr "عنوان الصفحة: /grc-insights/<slug>. يُملأ من العنوان إذا تُرك فارغاً."
+
 msgid "Web Application"
 msgstr "تطبيقات الويب"
 
@@ -15213,6 +15345,9 @@ msgstr "حماية تطبيقات الويب"
 
 msgid "Website"
 msgstr "الموقع الإلكتروني"
+
+msgid "Website and Insights"
+msgstr "الموقع والرؤى"
 
 msgid "Weekend or Holiday Posting"
 msgstr "ترحيل في عطلة نهاية الأسبوع أو الإجازات"
@@ -15258,6 +15393,9 @@ msgstr "ما الذي حدث؟ (عنوان مختصر)"
 
 msgid "What it tests"
 msgstr "ما الذي يختبره"
+
+msgid "What should the post say?"
+msgstr "ماذا يجب أن يقول المقال؟"
 
 msgid "What the audit committee must see or approve under GIAS Domain III, with due dates."
 msgstr "ما يجب أن تطلع عليه لجنة المراجعة أو تعتمده وفق المجال الثالث من المعايير العالمية، مع تواريخ الاستحقاق."

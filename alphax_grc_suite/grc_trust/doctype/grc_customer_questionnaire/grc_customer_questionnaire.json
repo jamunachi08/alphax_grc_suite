@@ -58,7 +58,7 @@
   {
    "fieldname": "customer",
    "fieldtype": "Link",
-   "label": "ERPNext Customer",
+   "label": "ERP Customer",
    "options": "Customer"
   },
   {

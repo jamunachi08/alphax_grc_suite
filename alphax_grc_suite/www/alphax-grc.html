@@ -1,7 +1,7 @@
 {% extends "templates/base.html" %}
 {% block title %}AlphaX GRC Suite{% endblock %}
 {% block head_include %}
-<meta name="description" content="AlphaX GRC Suite: internal audit, risk, compliance, policies, incidents and business continuity on Frappe and ERPNext, built for Saudi Arabia and the GCC. Available in English and Arabic.">
+<meta name="description" content="AlphaX GRC Suite: internal audit, risk, compliance, policies, incidents and business continuity inside your ERP, built for Saudi Arabia and the GCC. Available in English and Arabic.">
 <link rel="alternate" hreflang="en" href="/alphax-grc?lang=en"><link rel="alternate" hreflang="ar" href="/alphax-grc?lang=ar">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -67,7 +67,7 @@ html[dir=rtl] .hero .other{text-align:right}
 .steps li::before{counter-increment:s;content:counter(s);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-weight:700}
 .steps b{display:block}.steps span{color:var(--mute);font-size:15px}
 .gate{background:var(--navy);color:#fff;border-radius:12px;padding:26px}
-.gate h3{color:var(--mint)}#axas{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}.axmx{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:14px 0 10px}.axmx b{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:#cfe0ef;line-height:1.2;min-height:28px;overflow-wrap:anywhere}.axmx i{display:block;height:16px;border-radius:3px;background:#22405f}.axmx i.l1{background:#e3b23c}.axmx i.l2{background:#7cc596}.axmx i.l3{background:#2e9d5b}.axmx i.th{box-shadow:inset 3px 0 0 var(--coral)}[dir=rtl] .axmx i.th{box-shadow:inset -3px 0 0 var(--coral)}.axleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#cfe0ef}.axleg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;background:var(--c)}.axkev{margin-top:16px;border-top:1px solid #23466b;padding-top:14px;display:grid;gap:8px}.axkev div{display:flex;justify-content:space-between;gap:10px;font-size:14px}.axkev em{font-style:normal;font-weight:700;border-radius:999px;padding:1px 10px;font-size:12px;white-space:nowrap}.axkev .p1{background:var(--coral);color:#fff}.axkev .p2{background:#e3b23c;color:#1b1b1b}.axkev .p3{background:#7cc596;color:#0b2e55}.gate ul{margin:0;padding:0;padding-inline-start:18px}.gate li{margin-bottom:8px}
+.gate h3{color:var(--mint)}#axins[hidden]{display:none}.axins-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}.axins-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px}.axins-c:hover{border-color:var(--green)}.axins-c b{font-size:18px;line-height:1.35}.axins-c p{margin:0;color:var(--mute);font-size:15px}.axins-m{display:flex;gap:10px;font-size:13px;color:var(--mute)}.axins-m span:first-child{color:var(--green);font-weight:600}#axins .axins-all{display:inline-block;margin-top:18px;color:var(--green);font-weight:600}#axas{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}.axmx{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:14px 0 10px}.axmx b{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:#cfe0ef;line-height:1.2;min-height:28px;overflow-wrap:anywhere}.axmx i{display:block;height:16px;border-radius:3px;background:#22405f}.axmx i.l1{background:#e3b23c}.axmx i.l2{background:#7cc596}.axmx i.l3{background:#2e9d5b}.axmx i.th{box-shadow:inset 3px 0 0 var(--coral)}[dir=rtl] .axmx i.th{box-shadow:inset -3px 0 0 var(--coral)}.axleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#cfe0ef}.axleg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;background:var(--c)}.axkev{margin-top:16px;border-top:1px solid #23466b;padding-top:14px;display:grid;gap:8px}.axkev div{display:flex;justify-content:space-between;gap:10px;font-size:14px}.axkev em{font-style:normal;font-weight:700;border-radius:999px;padding:1px 10px;font-size:12px;white-space:nowrap}.axkev .p1{background:var(--coral);color:#fff}.axkev .p2{background:#e3b23c;color:#1b1b1b}.axkev .p3{background:#7cc596;color:#0b2e55}.gate ul{margin:0;padding:0;padding-inline-start:18px}.gate li{margin-bottom:8px}
 @media(max-width:860px){.split{grid-template-columns:1fr}}
 
 .ai{background:var(--deep);color:#fff}.ai .axl{color:#c9d8e8}
@@ -104,7 +104,7 @@ footer.axf .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-betw
 <div class="axg-page">
 <nav class="axn"><div class="wrap">
 <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 8v8c0 7-5 11-12 13C8 27 3 23 3 16V8z" fill="#1f8a70"/><path d="M9 16l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AlphaX GRC</span></a>
-<ul><li><a href="#modules" data-i="n_mod">Modules</a></li><li><a href="#audit" data-i="n_aud">Internal audit</a></li><li><a href="#ai" data-i="n_ai">AI agents</a></li><li><a href="#assure" data-i="n_as">Threat and assurance</a></li><li><a href="#frameworks" data-i="n_fw">Frameworks</a></li><li><a href="#deploy" data-i="n_dep">Deployment</a></li></ul>
+<ul><li><a href="#modules" data-i="n_mod">Modules</a></li><li><a href="#audit" data-i="n_aud">Internal audit</a></li><li><a href="#ai" data-i="n_ai">AI agents</a></li><li><a href="#assure" data-i="n_as">Threat and assurance</a></li><li><a href="#frameworks" data-i="n_fw">Frameworks</a></li><li><a href="#deploy" data-i="n_dep">Deployment</a></li><li><a href="/grc-insights" id="axinsnav" data-i="n_ins">Insights</a></li></ul>
 <button class="lang" type="button" id="axlang" lang="ar">العربية</button>
 <a class="axb s" href="/app/grc-process-map" data-i="signin">Sign in</a><a class="axb p" href="#demo" data-i="book">Book a demo</a>
 </div></nav>
@@ -113,7 +113,7 @@ footer.axf .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-betw
 <div>
 <p class="other" id="axother" lang="ar" dir="rtl">الحوكمة والمخاطر والامتثال والتدقيق الداخلي في منصة واحدة</p>
 <h1 data-i="h1">Audit, risk and compliance on the ERP you already run</h1>
-<p class="axl" data-i="hero_p">AlphaX GRC Suite runs inside Frappe and ERPNext. It tests controls on your live ERP data, carries every audit from plan to committee pack, and keeps KSA regulations, policies and evidence in one place. Bilingual English and Arabic throughout.</p>
+<p class="axl" data-i="hero_p">AlphaX GRC Suite runs inside your ERP. It tests controls on your live ERP data, carries every audit from plan to committee pack, and keeps KSA regulations, policies and evidence in one place. Bilingual English and Arabic throughout.</p>
 <div class="cta"><a class="axb p" href="#demo" data-i="book">Book a demo</a><a class="axb s" href="#modules" data-i="see_mod">See the modules</a></div>
 <div class="facts"><span><b>17</b><i data-i="f1" style="font-style:normal">frameworks seeded</i></span><span><b>52</b><i data-i="f2" style="font-style:normal">GIAS standards tested</i></span><span><b>26</b><i data-i="f3" style="font-style:normal">AI skills with human sign-off</i></span><span><b>3</b><i data-i="f4" style="font-style:normal">ways to deploy</i></span></div>
 </div>
@@ -159,6 +159,13 @@ footer.axf .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-betw
 </div>
 <div class="wrap"><div class="grid" id="axas"></div></div></section>
 
+<section class="band alt" id="axins" hidden><div class="wrap">
+<h2 data-i="ins_h">Latest insights</h2>
+<p class="axl" data-i="ins_p">Regulatory updates and practical guides, published regularly.</p>
+<div class="axins-grid" id="axinsgrid"></div>
+<a class="axins-all" id="axinsall" href="/grc-insights" data-i="ins_all">All insights</a>
+</div></section>
+
 <section class="band" id="frameworks"><div class="wrap">
 <h2 data-i="fw_h">Saudi regulation first, global standards included</h2>
 <p class="axl" data-i="fw_p">Frameworks arrive loaded and mapped to one internal control library. KSA packs, highlighted, add the regulator's own templates, deliverables and review calendars.</p>
@@ -167,7 +174,7 @@ footer.axf .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-betw
 
 <section class="band alt" id="deploy"><div class="wrap">
 <h2 data-i="dep_h">Runs where your data must stay</h2>
-<p class="axl" data-i="dep_p">One app on Frappe and ERPNext v15 or v16. Configuration lives in records, not code, so it survives every upgrade.</p>
+<p class="axl" data-i="dep_p">One app inside your ERP, on version 15 or 16. Configuration lives in records, not code, so it survives every upgrade.</p>
 <div class="deploy">
 <div class="axc"><h3><span data-i="d1_h">Frappe Cloud</span> <span class="tag">SaaS</span></h3><p data-i="d1_p">Managed hosting with each company on its own site and database; updates by push to your branch.</p></div>
 <div class="axc"><h3 data-i="d2_h">Your cloud tenancy</h3><p data-i="d2_p">Deploy on your own cloud account, including in-Kingdom regions, under your keys and policies.</p></div>
@@ -178,7 +185,7 @@ footer.axf .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-betw
 <section class="band demo" id="demo"><div class="wrap">
 <div>
 <h2 data-i="demo_h">See it on your own data</h2>
-<p class="axl" data-i="demo_p">A demo walks one engagement end to end: rate an entity, generate the plan, launch, test a full population in ERPNext, issue the report and build the committee pack.</p>
+<p class="axl" data-i="demo_p">A demo walks one engagement end to end: rate an entity, generate the plan, launch, test a full population in your ERP, issue the report and build the committee pack.</p>
 <p class="axl"><span data-i="company">Neotec Integrated Solutions · Riyadh</span><br><span data-i="email_l">Email:</span> <span dir="ltr">info@neotec.ai</span></p>
 </div>
 <form id="axform" novalidate>
@@ -193,7 +200,7 @@ footer.axf .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-betw
 </form>
 </div></section>
 
-<footer class="axf"><div class="wrap"><span data-i="foot1">AlphaX GRC Suite · Neotec Integrated Solutions · IRSAA Business Solution</span><span data-i="foot2">Frappe and ERPNext are trademarks of their owners. Framework texts belong to their issuers.</span></div></footer>
+<footer class="axf"><div class="wrap"><span data-i="foot1">AlphaX GRC Suite · Neotec Integrated Solutions · IRSAA Business Solution</span><span data-i="foot2">Framework texts belong to their issuers.</span></div></footer>
 </div>
 
 <script>
@@ -204,7 +211,7 @@ en: {
 	n_mod: "Modules", n_aud: "Internal audit", n_ai: "AI agents", n_fw: "Frameworks", n_dep: "Deployment",
 	signin: "Sign in", book: "Book a demo", see_mod: "See the modules",
 	h1: "Audit, risk and compliance on the ERP you already run",
-	hero_p: "AlphaX GRC Suite runs inside Frappe and ERPNext. It tests controls on your live ERP data, carries every audit from plan to committee pack, and keeps KSA regulations, policies and evidence in one place. Bilingual English and Arabic throughout.",
+	hero_p: "AlphaX GRC Suite runs inside your ERP. It tests controls on your live ERP data, carries every audit from plan to committee pack, and keeps KSA regulations, policies and evidence in one place. Bilingual English and Arabic throughout.",
 	f1: "frameworks seeded", f2: "GIAS standards tested", f3: "AI skills with human sign-off", f4: "ways to deploy",
 	shot_label: "Illustration of the AlphaX GRC cockpit",
 	mod_h: "Every line of defence, one data model",
@@ -217,17 +224,17 @@ en: {
 	fw_h: "Saudi regulation first, global standards included",
 	fw_p: "Frameworks arrive loaded and mapped to one internal control library. KSA packs, highlighted, add the regulator's own templates, deliverables and review calendars.",
 	dep_h: "Runs where your data must stay",
-	dep_p: "One app on Frappe and ERPNext v15 or v16. Configuration lives in records, not code, so it survives every upgrade.",
+	dep_p: "One app inside your ERP, on version 15 or 16. Configuration lives in records, not code, so it survives every upgrade.",
 	d1_h: "Frappe Cloud", d1_p: "Managed hosting with each company on its own site and database; updates by push to your branch.",
 	d2_h: "Your cloud tenancy", d2_p: "Deploy on your own cloud account, including in-Kingdom regions, under your keys and policies.",
 	d3_h: "On-premises", d3_p: "Full install on your servers. Point the AI gateway at a local model (Ollama or vLLM) so no data leaves the building.",
 	demo_h: "See it on your own data",
-	demo_p: "A demo walks one engagement end to end: rate an entity, generate the plan, launch, test a full population in ERPNext, issue the report and build the committee pack.",
+	demo_p: "A demo walks one engagement end to end: rate an entity, generate the plan, launch, test a full population in your ERP, issue the report and build the committee pack.",
 	company: "Neotec Integrated Solutions · Riyadh", email_l: "Email:",
 	l_name: "Name", l_org: "Organisation", l_email: "Work email", l_int: "Main interest", l_msg: "Anything we should know", submit: "Request demo",
 	interests: ["Internal audit", "Risk and controls", "Compliance and policies (NCA, SAMA, PDPL)", "Threat intelligence and vulnerabilities", "Third-party and outsourcing risk", "Business continuity", "Whole suite"],
 	foot1: "AlphaX GRC Suite · Neotec Integrated Solutions · IRSAA Business Solution",
-	foot2: "Frappe and ERPNext are trademarks of their owners. Framework texts belong to their issuers.",
+	foot2: "Framework texts belong to their issuers.",
 	m_invalid: "Please add your name, organisation and a valid work email.",
 	m_ok: "Thank you. Your request has reached our team and we will contact you shortly.",
 	m_fail: "We could not send your request. Please email info@neotec.ai.",
@@ -235,6 +242,10 @@ en: {
 	m_copy: "Copy request", m_copied: "Copied", m_copyfail: "Copy failed - select and copy manually",
 	mail_head: "Demo request", mail_keys: ["Name", "Organisation", "Email", "Interest", "Notes"],
 	n_as: "Threat and assurance",
+	n_ins: "Insights",
+	ins_h: "Latest insights",
+	ins_p: "Regulatory updates and practical guides, published regularly.",
+	ins_all: "All insights",
 	as_h: "Threat-informed assurance",
 	as_p: "Live exploit intelligence decides what to fix first, MITRE ATT&CK® shows what your controls really cover, and a quality scan catches what an auditor would challenge before they do.",
 	mx_h: "ATT&CK coverage at a glance",
@@ -255,7 +266,7 @@ en: {
 		["comp", "Compliance and policy", "Framework assessments with automatic scores, statement of applicability, evidence with integrity hashes, policy review, approval, publishing and acknowledgement."],
 		["bcm", "Business continuity", "Impact analysis, continuity and DR plans with runbooks, tabletop exercises, DR tests against RTO and RPO, and a live invocation log."],
 		["inc", "Incident management", "Report from any device, triage by type and severity, PDPL 72-hour and NCA notification clocks, routing to internal audit and independent validation before closure."],
-		["anl", "Audit analytics", "Full-population tests on ERPNext data: exceptions, duplicates, weekend postings, round amounts, outliers, aging, Benford, scheduled with alerts."],
+		["anl", "Audit analytics", "Full-population tests on your ERP data: exceptions, duplicates, weekend postings, round amounts, outliers, aging, Benford, scheduled with alerts."],
 		["reg", "Regulatory change", "Track new rules and circulars from NCA, SAMA, SDAIA and CMA, assess impact on controls and policies, and turn it into tracked actions."],
 		["esg", "ESG metrics", "Environmental, social and governance indicators with targets, readings, evidence and verification, ready for disclosure."],
 		["board", "Boards and committees", "Audit, risk and board meeting packs built from live data, anticipated questions, decisions turned into actions, oversight obligations tracked."]],
@@ -291,7 +302,7 @@ ar: {
 	n_mod: "الوحدات", n_aud: "التدقيق الداخلي", n_ai: "وكلاء الذكاء الاصطناعي", n_fw: "الأطر", n_dep: "النشر",
 	signin: "تسجيل الدخول", book: "احجز عرضًا توضيحيًا", see_mod: "استعرض الوحدات",
 	h1: "التدقيق والمخاطر والامتثال على نظام تخطيط الموارد الذي تستخدمه بالفعل",
-	hero_p: "يعمل ألفاإكس للحوكمة داخل Frappe وERPNext. يختبر الضوابط على بياناتك الحية، ويرافق كل عملية تدقيق من الخطة حتى حزمة اللجنة، ويجمع الأنظمة السعودية والسياسات والأدلة في مكان واحد. واجهة ثنائية اللغة بالعربية والإنجليزية بالكامل.",
+	hero_p: "يعمل ألفاإكس للحوكمة داخل نظام تخطيط الموارد لديك. يختبر الضوابط على بياناتك الحية، ويرافق كل عملية تدقيق من الخطة حتى حزمة اللجنة، ويجمع الأنظمة السعودية والسياسات والأدلة في مكان واحد. واجهة ثنائية اللغة بالعربية والإنجليزية بالكامل.",
 	f1: "إطارًا محملًا مسبقًا", f2: "معيارًا من المعايير العالمية للتدقيق الداخلي", f3: "مهارة ذكاء اصطناعي باعتماد بشري", f4: "طرق للنشر",
 	shot_label: "رسم توضيحي للوحة قيادة ألفاإكس للحوكمة",
 	mod_h: "كل خطوط الدفاع في نموذج بيانات واحد",
@@ -304,17 +315,17 @@ ar: {
 	fw_h: "الأنظمة السعودية أولًا، والمعايير العالمية مشمولة",
 	fw_p: "تصل الأطر محملة ومربوطة بمكتبة ضوابط داخلية واحدة. وتضيف الحزم السعودية المميزة قوالب الجهة التنظيمية ومخرجاتها وتقاويم مراجعتها.",
 	dep_h: "يعمل حيث يجب أن تبقى بياناتك",
-	dep_p: "تطبيق واحد على Frappe وERPNext الإصدار 15 أو 16. الإعدادات محفوظة في السجلات لا في الشيفرة، فتبقى مع كل ترقية.",
+	dep_p: "تطبيق واحد داخل نظام تخطيط الموارد لديك، على الإصدار 15 أو 16. الإعدادات محفوظة في السجلات لا في الشيفرة، فتبقى مع كل ترقية.",
 	d1_h: "Frappe Cloud", d1_p: "استضافة مُدارة، لكل شركة موقعها وقاعدة بياناتها الخاصة؛ والتحديثات بالدفع إلى فرعك.",
 	d2_h: "حسابك السحابي", d2_p: "انشر على حسابك السحابي الخاص، بما في ذلك المناطق داخل المملكة، بمفاتيحك وسياساتك.",
 	d3_h: "داخل منشأتك", d3_p: "تثبيت كامل على خوادمك. وجّه بوابة الذكاء الاصطناعي إلى نموذج محلي (Ollama أو vLLM) فلا تغادر البيانات المبنى.",
 	demo_h: "شاهده على بياناتك",
-	demo_p: "يستعرض العرض التوضيحي مهمة تدقيق كاملة: تصنيف جهة، وإعداد الخطة، والإطلاق، واختبار مجتمع كامل في ERPNext، وإصدار التقرير، وإعداد حزمة اللجنة.",
+	demo_p: "يستعرض العرض التوضيحي مهمة تدقيق كاملة: تصنيف جهة، وإعداد الخطة، والإطلاق، واختبار مجتمع كامل في نظام تخطيط الموارد لديك، وإصدار التقرير، وإعداد حزمة اللجنة.",
 	company: "نيوتك للحلول المتكاملة · الرياض", email_l: "البريد الإلكتروني:",
 	l_name: "الاسم", l_org: "المنشأة", l_email: "بريد العمل", l_int: "الاهتمام الرئيسي", l_msg: "أي معلومات تود إخبارنا بها", submit: "اطلب عرضًا توضيحيًا",
 	interests: ["التدقيق الداخلي", "المخاطر والضوابط", "الامتثال والسياسات (الهيئة الوطنية للأمن السيبراني، ساما، نظام حماية البيانات)", "معلومات التهديدات والثغرات", "مخاطر الأطراف الثالثة والإسناد", "استمرارية الأعمال", "المنظومة كاملة"],
 	foot1: "ألفاإكس للحوكمة · نيوتك للحلول المتكاملة · إرساء لحلول الأعمال",
-	foot2: "Frappe وERPNext علامتان تجاريتان لمالكيهما. نصوص الأطر مملوكة لجهات إصدارها.",
+	foot2: "نصوص الأطر مملوكة لجهات إصدارها.",
 	m_invalid: "يرجى إضافة اسمك والمنشأة وبريد عمل صالح.",
 	m_ok: "شكرًا لك. وصل طلبك إلى فريقنا وسنتواصل معك قريبًا.",
 	m_fail: "تعذر إرسال طلبك. يرجى مراسلتنا على info@neotec.ai.",
@@ -322,6 +333,10 @@ ar: {
 	m_copy: "نسخ الطلب", m_copied: "تم النسخ", m_copyfail: "تعذر النسخ - حدد النص وانسخه يدويًا",
 	mail_head: "طلب عرض توضيحي", mail_keys: ["الاسم", "المنشأة", "البريد", "الاهتمام", "ملاحظات"],
 	n_as: "التهديدات والتأكيد",
+	n_ins: "الرؤى",
+	ins_h: "أحدث الرؤى",
+	ins_p: "تحديثات تنظيمية وأدلة عملية تُنشر بانتظام.",
+	ins_all: "كل المقالات",
 	as_h: "تأكيد مبني على التهديدات",
 	as_p: "معلومات الاستغلال الحية تحدد ما يُعالج أولًا، وMITRE ATT&CK® يبيّن ما تغطيه ضوابطك فعلًا، وفحص الجودة يلتقط ما سيعترض عليه المدقق قبل أن يفعل.",
 	mx_h: "تغطية ATT&CK في لمحة",
@@ -342,7 +357,7 @@ ar: {
 		["comp", "الامتثال والسياسات", "تقييمات للأطر بدرجات آلية، وبيان قابلية التطبيق، وأدلة محمية بالتجزئة، ومراجعة السياسات واعتمادها ونشرها والإقرار بها."],
 		["bcm", "استمرارية الأعمال", "تحليل أثر الأعمال، وخطط الاستمرارية والتعافي مع أدلة التشغيل، وتمارين المحاكاة، واختبارات التعافي مقابل زمن ونقطة الاستعادة، وسجل تفعيل حي."],
 		["inc", "إدارة الحوادث", "الإبلاغ من أي جهاز، والفرز حسب النوع والخطورة، ومواعيد إبلاغ 72 ساعة وفق نظام حماية البيانات والهيئة الوطنية للأمن السيبراني، والإحالة إلى التدقيق الداخلي والتحقق المستقل قبل الإغلاق."],
-		["anl", "تحليلات التدقيق", "اختبارات على كامل المجتمع لبيانات ERPNext: الاستثناءات، والتكرارات، والترحيل في العطل، والمبالغ المقربة، والقيم الشاذة، والأعمار، وبنفورد، مع جدولة وتنبيهات."],
+		["anl", "تحليلات التدقيق", "اختبارات على كامل المجتمع لبيانات نظام تخطيط الموارد لديك: الاستثناءات، والتكرارات، والترحيل في العطل، والمبالغ المقربة، والقيم الشاذة، والأعمار، وبنفورد، مع جدولة وتنبيهات."],
 		["reg", "التغيير التنظيمي", "متابعة الأنظمة والتعاميم الجديدة من الهيئة الوطنية للأمن السيبراني وساما وسدايا وهيئة السوق المالية، وتقييم أثرها على الضوابط والسياسات، وتحويلها إلى إجراءات متابَعة."],
 		["esg", "مؤشرات الاستدامة", "مؤشرات بيئية واجتماعية وحوكمة مع مستهدفات وقراءات وأدلة وتحقق، جاهزة للإفصاح."],
 		["board", "المجالس واللجان", "حزم اجتماعات لجان المراجعة والمخاطر ومجلس الإدارة مبنية من بيانات حية، وأسئلة متوقعة، وقرارات تتحول إلى إجراءات، ومتابعة التزامات الإشراف."]],
@@ -411,6 +426,24 @@ function shot(t, rtl) {
 	return o + "</svg>";
 }
 
+// Latest insights: only on the live site (the posts come from the app); the section stays hidden otherwise
+const insCache = {};
+function loadInsights(l) {
+	const sec = $("axins"), nav = $("axinsnav");
+	const q = l === "ar" ? "?lang=ar" : "";
+	$("axinsall").href = "/grc-insights" + q;
+	if (!window.AXG_LIVE) { sec.hidden = true; nav.parentNode.hidden = true; return; }
+	nav.href = "/grc-insights" + q;
+	const draw = (rows) => {
+		if (!rows || !rows.length) { sec.hidden = true; return; }
+		$("axinsgrid").innerHTML = rows.map((p) => `<a class="axins-c" href="${esc(p.url)}"><div class="axins-m"><span>${esc(p.cat)}</span><span>${esc(p.date)}</span></div><b>${esc(p.t)}</b><p>${esc(p.s || "")}</p></a>`).join("");
+		sec.hidden = false;
+	};
+	if (insCache[l]) return draw(insCache[l]);
+	fetch("/api/method/alphax_grc_suite.api.insights.latest?limit=3&lang=" + l, { headers: { Accept: "application/json" } })
+		.then((r) => r.ok ? r.json() : null).then((j) => { insCache[l] = (j && j.message) || []; draw(insCache[l]); }).catch(() => { sec.hidden = true; });
+}
+
 let lang = "en";
 function apply(l) {
 	lang = T[l] ? l : "en";
@@ -433,6 +466,7 @@ function apply(l) {
 	const LC = ["#22405f", "#e3b23c", "#7cc596", "#2e9d5b", "#ff6b4a"];
 	$("axleg").innerHTML = t.mx_leg.map((x, i) => `<span style="--c:${LC[i]}">${esc(x)}</span>`).join("");
 	$("axkev").innerHTML = t.kev.map(([x, p]) => `<div><span>${esc(x)}</span><em class="${p.toLowerCase()}">${p}</em></div>`).join("");
+	loadInsights(lang);
 	$("axagents").innerHTML = t.agents.map((a) => `<div class="agent"><b>${esc(a[0])}</b><span>${esc(a[1])}</span></div>`).join("");
 	$("axflow").innerHTML = t.flow.map((f) => `<span>${esc(f)}</span>`).join('<i aria-hidden="true">→</i>'); $("axflow").setAttribute("aria-label", t.flow_label);
 	$("axfw").innerHTML = t.fw.map((f) => `<span class="chip${f[1] ? " k" : ""}">${esc(f[0])}</span>`).join("");

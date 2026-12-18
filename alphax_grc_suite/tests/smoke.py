@@ -354,7 +354,7 @@ def _run_v11(analyst, manager):
 
 	# Narrative maturity
 	c = frappe.get_doc("GRC Control", "AXC-IAM-01")
-	c.implementation_narrative = ("The IT Security Manager runs a quarterly user access review for all users of ERPNext and Entra ID in production. "
+	c.implementation_narrative = ("The IT Security Manager runs a quarterly user access review for all users of the ERP and Entra ID in production. "
 		"Access requests are approved in the ServiceDesk workflow by the system owner before the administrator grants them. "
 		"Review results and sign-off are recorded in a signed report retained in the GRC evidence library, and revocations are ticketed.")
 	c.save()

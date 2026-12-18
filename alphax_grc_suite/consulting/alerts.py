@@ -111,7 +111,7 @@ def daily():
 			frappe.log_error(title=f"AlphaX GRC daily alert failed: {fn.__name__}")
 
 
-# ── Evidence rules evaluated when an ERPNext record is saved ─────────────────
+# ── Evidence rules evaluated when an ERP record is saved ────────────────────
 
 CACHE_KEY = "axg_realtime_rule_doctypes"
 
@@ -126,7 +126,7 @@ def realtime_doctypes():
 
 
 def on_record_save(doc, method=None):
-	"""doc_events hook for ERPNext records. Costs one cache read unless an active real-time rule targets this DocType."""
+	"""doc_events hook for ERP records. Costs one cache read unless an active real-time rule targets this DocType."""
 	if frappe.flags.in_install or frappe.flags.in_migrate or frappe.flags.in_patch or doc.doctype not in realtime_doctypes():
 		return
 	for rule in frappe.get_all("GRC Evidence Rule", filters={"is_active": 1, "evaluate_on_save": 1, "source_doctype": doc.doctype},

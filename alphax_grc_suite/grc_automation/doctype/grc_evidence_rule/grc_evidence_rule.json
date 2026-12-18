@@ -109,7 +109,7 @@
    "options": "DocType",
    "label": "Source Doctype",
    "reqd": 1,
-   "description": "ERPNext or Frappe doctype to evaluate, e.g. Employee, Sales Invoice, Asset"
+   "description": "ERP doctype to evaluate, e.g. Employee, Sales Invoice, Asset"
   },
   {
    "fieldname": "source_filters",

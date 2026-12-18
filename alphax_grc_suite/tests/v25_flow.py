@@ -164,7 +164,7 @@ def run():
 	raises("builder rejects unknown group field", lambda: studio.create_definition("[V25] bad", "GRC Risk", group_by="no_such_field"))
 	raises("builder rejects non-GRC doctypes", lambda: studio.create_definition("[V25] users", "User"))
 
-	# ── Real-time evidence rule on an ERPNext record
+	# ── Real-time evidence rule on an ERP record
 	if frappe.db.exists("DocType", "Supplier"):
 		rule = _new({"doctype": "GRC Evidence Rule", "rule_name": "[V25] Supplier has a tax ID", "framework": "NCA ECC-2:2024",
 			"control_reference": "4-1-2", "source_doctype": "Supplier", "evaluation_type": "Field Must Be Set", "field_to_check": "tax_id",

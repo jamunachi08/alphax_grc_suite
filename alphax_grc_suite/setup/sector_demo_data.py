@@ -53,7 +53,7 @@ NPO = {
 		("NPO-DONOR", "Donor CRM", "Cloud Service", "Secret", "SaaS - Outside Kingdom", 5, 4, 3, 1, "Critical"),
 		("NPO-PAY", "Online donation gateway", "Application", "Secret", "SaaS - In Kingdom", 5, 5, 4, 1, "Critical"),
 		("NPO-BEN", "Beneficiary case files", "Information & Data", "Secret", "Cloud - In Kingdom", 5, 4, 3, 1, "High"),
-		("NPO-ERP", "Finance and grants ledger (ERPNext)", "Application", "Restricted", "Cloud - In Kingdom", 4, 5, 4, 0, "High"),
+		("NPO-ERP", "Finance and grants ledger (ERP)", "Application", "Restricted", "Cloud - In Kingdom", 4, 5, 4, 0, "High"),
 		("NPO-M365", "Email and file sharing", "Cloud Service", "Restricted", "SaaS - Outside Kingdom", 4, 3, 4, 1, "High"),
 		("NPO-VOL", "Volunteer portal", "Application", "Restricted", "SaaS - In Kingdom", 3, 3, 3, 1, "Medium"),
 	],
@@ -256,7 +256,7 @@ FINANCE = {
 	"assets": [
 		("FIN-CORE", "Core lending system", "Application", "Secret", "On-Premises", 5, 5, 5, 1, "Critical"),
 		("FIN-LOS", "Loan origination portal", "Application", "Secret", "Cloud - In Kingdom", 5, 5, 4, 1, "Critical"),
-		("FIN-GL", "General ledger (ERPNext)", "Application", "Secret", "Cloud - In Kingdom", 4, 5, 4, 0, "High"),
+		("FIN-GL", "General ledger (ERP)", "Application", "Secret", "Cloud - In Kingdom", 4, 5, 4, 0, "High"),
 		("FIN-AD", "Directory and privileged access", "IT Infrastructure", "Secret", "On-Premises", 5, 5, 5, 0, "Critical"),
 		("FIN-COLL", "Collections dialler", "Application", "Restricted", "SaaS - In Kingdom", 4, 3, 4, 1, "Medium"),
 		("FIN-FT", "Managed file transfer", "IT Infrastructure", "Secret", "On-Premises", 5, 4, 4, 1, "High"),

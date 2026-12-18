@@ -66,7 +66,7 @@
   {
    "fieldname": "supplier",
    "fieldtype": "Link",
-   "label": "ERPNext Supplier",
+   "label": "ERP Supplier",
    "options": "Supplier"
   },
   {
