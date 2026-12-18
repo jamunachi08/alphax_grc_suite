@@ -44,3 +44,10 @@ After the upgrade:
 2. **ATT&CK coverage:** on each control, add the ATT&CK mitigations it implements; on threats, add the techniques. The coverage matrix fills in from those links.
 3. **Contracts:** existing third parties keep their contract end date; add Third-Party Contracts to track outsourcing, notice periods and safeguards. The third party's end date then follows its latest active contract.
 4. Run the **Quality Scan** once and work through the Errors first.
+
+
+## Upgrading to 2.7
+
+`bench migrate` adds the demo-data DocTypes and the client field on context issues, interested parties and objectives. No data changes.
+
+To present: Cockpit → menu → Load sector demo data, choose the sectors. Run GRC Settings → Threat Intelligence → Sync Now first (or afterwards) so the demo CVEs show as known exploited (P1). Remove the packs before going live.

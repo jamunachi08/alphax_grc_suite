@@ -17,7 +17,8 @@ add_to_apps_screen = [
 ]
 
 app_include_css = "/assets/alphax_grc_suite/css/alphax_grc.css"
-app_include_js = ["/assets/alphax_grc_suite/js/alphax_grc_ai.js", "/assets/alphax_grc_suite/js/axg_ui.js"]
+app_include_js = ["/assets/alphax_grc_suite/js/alphax_grc_ai.js", "/assets/alphax_grc_suite/js/axg_ui.js",
+	"/assets/alphax_grc_suite/js/axg_demo.js"]
 
 # Form scripts that extend Suite DocTypes with internal-audit actions
 doctype_js = {

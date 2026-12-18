@@ -338,7 +338,9 @@ def _run_v11(analyst, manager):
 	exc.submit()
 	frappe.set_user("Administrator")
 	run = execute("CHK-GRC-RESIDENCY")
-	ok("approved exception suppresses the violation", run.status == "Pass" and "suppressed" in run.message, run.message)
+	# other data on the site (e.g. sector demo packs) may hold more residency issues; the exception must suppress exactly AST-CRM
+	ok("approved exception suppresses the violation", "1 suppressed" in run.message
+		and (run.status == "Pass" or frappe.db.count("GRC Demo Dataset")), run.message)
 
 	# Simulator
 	from alphax_grc_suite.api.simulator import simulate

@@ -57,7 +57,9 @@ class AlphaXGRCCockpit {
 		page.set_primary_action(__("New Risk"), () => frappe.new_doc("GRC Risk"), "add");
 		page.add_inner_button(__("Refresh"), () => this.refresh());
 		page.add_menu_item(__("Run all daily checks"), () => this.run_all());
-		page.add_menu_item(__("Load demo data"), () =>
+		page.add_menu_item(__("Load sector demo data"), () => axg.demo_dialog("load", () => this.refresh()));
+		page.add_menu_item(__("Remove sector demo data"), () => axg.demo_dialog("remove", () => this.refresh()));
+		page.add_menu_item(__("Load sample company (logistics)"), () =>
 			frappe.confirm(__("Create the demo dataset? It is tagged [DEMO] and can be deleted later."), () =>
 				frappe.call("alphax_grc_suite.setup.install.load_demo_data").then(() => this.refresh())
 			)

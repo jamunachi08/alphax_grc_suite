@@ -232,6 +232,7 @@ All issues,جميع المشكلات
 All Organisations,جميع المنشآت
 All report definitions,جميع تعريفات التقارير
 All requirements,جميع المتطلبات
+All sector demo packs are already loaded.,جميع حزم البيانات التجريبية للقطاعات محمّلة بالفعل.
 All Tactics,جميع التكتيكات
 All Team Members Confirmed Independence,أكّد جميع أعضاء الفريق استقلاليتهم
 All Tiers,جميع الفئات
@@ -809,6 +810,7 @@ Chief Audit Executive,الرئيس التنفيذي للتدقيق
 Chief Audit Executive and Audit Managers,الرئيس التنفيذي للتدقيق ومديرو التدقيق
 Chief Audit Executive Qualifications,مؤهلات رئيس التدقيق
 Chief Audit Executive's overview,نظرة عامة من الرئيس التنفيذي للتدقيق
+Child Row,سطر فرعي
 "Choose a main record type, not a table.",اختر نوع سجل رئيسي، لا جدولًا فرعيًا.
 Choose a reviewer first.,اختر مراجعًا أولًا.
 Choose one of: {0},اختر واحداً مما يلي: {0}
@@ -849,6 +851,7 @@ Client Name,اسم العميل
 Client Name (Arabic),اسم العميل (بالعربية)
 Client Side,جانب العميل
 Client Specific,خاص بالعميل
+Client {0} already exists. Remove it before loading the {1} demo.,العميل {0} موجود بالفعل. أزله قبل تحميل البيانات التجريبية لقطاع {1}.
 Client {0} not found.,لم يُعثر على العميل {0}.
 Clients,العملاء
 Close,إغلاق
@@ -1121,6 +1124,7 @@ Create Risk,إنشاء مخاطرة
 Create Risk from This,إنشاء مخاطرة من هذا
 Create the demo dataset? It is tagged [DEMO] and can be deleted later.,إنشاء البيانات التجريبية؟ تُوسم بـ [DEMO] ويمكن حذفها لاحقًا.
 Create Workpaper,إنشاء ورقة عمل
+Created,أُنشئ
 Created by journey {0},أُنشئ بواسطة المسار {0}
 Created Risk,الخطر المُنشأ
 Created Since,أُنشئت منذ
@@ -1129,6 +1133,7 @@ Creates 35 GRC Policy records (one per NCA policy template) in Draft status. Onl
 Creates 4 ISMS Document Register records for NCA procedures.,ينشئ 4 سجلات في سجل مستندات نظام إدارة أمن المعلومات لإجراءات الهيئة.
 Creates 6 ISMS Document Register records for NCA forms.,ينشئ 6 سجلات في سجل مستندات نظام إدارة أمن المعلومات لنماذج الهيئة.
 Creates a draft policy for this client from each active library entry. Policies that already exist are kept.,ينشئ مسودة سياسة لهذا العميل من كل قيد نشط في المكتبة. تبقى السياسات الموجودة كما هي.
+Creating demo data…,جارٍ إنشاء البيانات التجريبية…
 Credit Bureau,مكتب ائتمان
 Crisis and Senior Management,إدارة الأزمات والإدارة العليا
 Crisis Communication,التواصل في الأزمات
@@ -1305,6 +1310,9 @@ Deletion,إتلاف
 Deliverable,المُخرج
 Deliverable / Evidence,المخرج / الدليل
 Delivery,التسليم
+Demo Data,البيانات التجريبية
+Demo data loaded for a sector. Removing it deletes exactly these records and restores shared records it changed.,بيانات تجريبية محمّلة لقطاع. إزالتها تحذف هذه السجلات بالضبط وتعيد السجلات المشتركة التي غيّرتها.
+Demo Data Packs,حزم البيانات التجريبية
 Demo request: {0} from {1} ({2}),طلب عرض توضيحي: {0} من {1} ({2})
 Department,الإدارة
 Dependencies,الاعتماديات
@@ -1466,6 +1474,7 @@ e.g. SACS-002 v3.0 or 'Public summary',"مثال: SACS-002 v3.0 أو ""ملخص 
 "e.g. Tadawul ESG Disclosure Guidelines, GRI 305-1",مثال: إرشادات تداول للإفصاح البيئي والاجتماعي والحوكمة، GRI 305-1
 "e.g. UC-AUTH-001 (when alphax_soc is installed, this becomes a Link)",مثال: UC-AUTH-001 (يصبح رابطًا عند تثبيت alphax_soc)
 "Each processing activity relies on consent or another basis the Law permits, recorded before processing starts.",الأساس النظامي للمعالجة
+"Each sector is a fictional organisation set up as a client, with assets, risks, an assessment, journey, third parties, contracts, vulnerabilities, incidents, findings, privacy records, policies and more. Everything can be removed later.",كل قطاع منظمة افتراضية مُعدّة كعميل، تشمل الأصول والمخاطر وتقييماً ومساراً وأطرافاً ثالثة وعقوداً وثغرات وحوادث وملاحظات وسجلات خصوصية وسياسات وغيرها. يمكن إزالة كل شيء لاحقاً.
 Early Warning,إنذار مبكر
 Earned Value (v2.10.0),القيمة المكتسبة
 ECC Control,ضابط ECC
@@ -1807,6 +1816,7 @@ Finance,المالية
 Financial,مالي
 Financial Market Infrastructure,البنية التحتية للسوق المالية
 Financial materiality,الأهمية المالية
+Financial Organization,مؤسسة مالية
 Financial Resource Management,إدارة الموارد المالية
 Financing Company,شركة تمويل
 Finding,ملاحظة
@@ -1829,6 +1839,7 @@ Findings Raised,الملاحظات المنشأة
 Findings with a recommendation and an agreed action or accepted risk,ملاحظات تتضمن توصية وإجراءً متفقًا عليه أو خطرًا مقبولًا
 "Findings with condition, criteria, cause, effect and rating",ملاحظات تتضمن الحالة والمعيار والسبب والأثر والتصنيف
 "Findings, incidents and alerts re-rate the universe",الملاحظات والحوادث والتنبيهات تعيد تصنيف نطاق التدقيق
+Fintech,التقنية المالية
 Firm Code,رمز الشركة
 Firm Name,اسم الشركة
 Firm Name (Arabic),اسم الشركة (بالعربية)
@@ -2033,6 +2044,8 @@ GRC Customer Questionnaire,استبيان العميل
 GRC Data Classification,تصنيف البيانات
 GRC Data Subject Request,طلب صاحب البيانات
 GRC Decision Ledger,سجل القرارات
+GRC Demo Dataset,مجموعة بيانات تجريبية
+GRC Demo Record,سجل بيانات تجريبية
 GRC Detection Coverage,تغطية الكشف
 GRC Document Archive,أرشيف المستندات
 GRC Document Publication,نشر المستند
@@ -2805,14 +2818,21 @@ Live,فعّال
 Live exploit intelligence and MITRE ATT&CK® drive which controls to build and which vulnerabilities to fix first,معلومات الاستغلال الحية وMITRE ATT&CK® تحددان الضوابط التي تُبنى والثغرات التي تُعالج أولاً
 "Live pack, quarter comparison, Domain III items (CP-11)",حزمة حية، ومقارنة ربعية، وبنود المجال الثالث (CP-11)
 Live Summary,ملخص حي
+Load,تحميل
 Load / Update ATT&CK Catalogue,تحميل / تحديث كتالوج ATT&CK
 Load ATT&CK Catalogue,تحميل كتالوج ATT&CK
-Load demo data,تحميل بيانات تجريبية
 Load frameworks and obligations,تحميل الأطر والالتزامات
 Load Requirements,تحميل المتطلبات
 Load Risk Factors,تحميل عوامل المخاطر
+Load sample company (logistics),تحميل شركة نموذجية (لوجستيات)
+Load Sector Demo Data,تحميل بيانات تجريبية للقطاعات
+Load sector demo data,تحميل بيانات تجريبية للقطاعات
 "Load tasks from a template, then edit freely",حمّل المهام من قالب ثم عدّلها بحرية
 Load the bundled MITRE ATT&CK catalogue (and update from MITRE if the site can reach it)?,تحميل كتالوج MITRE ATT&CK المرفق (والتحديث من MITRE إذا كان الموقع يستطيع الوصول إليه)؟
+Loaded,محمّلة
+Loaded By,حمّلها
+Loaded On,تاريخ التحميل
+Loaded Packs,الحزم المحمّلة
 Loading…,جارٍ التحميل…
 Location,الموقع
 Location / Region,الموقع / المنطقة
@@ -2982,6 +3002,7 @@ Model,النموذج
 Model or Azure deployment name,النموذج أو اسم نشر Azure
 Model Version,إصدار النموذج
 Moderate,معتدل
+Modified,عُدّل
 Mon-Fri,الاثنين-الجمعة
 Monetary unit sampling only,لأخذ العينات بالوحدة النقدية فقط
 Monitor,متابعة
@@ -3128,6 +3149,7 @@ No reviewed engagements in the period,لا توجد مهام مراجَعة خل
 no right to audit,لا يوجد حق تدقيق
 No rows.,لا توجد صفوف.
 No Score,درجة لا
+No sector demo pack is loaded.,لا توجد حزمة بيانات تجريبية محمّلة.
 no security clauses,لا توجد بنود أمنية
 no service levels,لا توجد مستويات خدمة
 No Solution,لا يوجد حل
@@ -3136,6 +3158,8 @@ No templates match.,لا توجد قوالب مطابقة.
 No work programme,لا يوجد برنامج عمل
 "Non-bank types exclude sub-domains 3.2.3, 3.3.12 and 3.3.13 (SAMA CSF 1.4)",تستثني الأنواع غير البنكية المجالات الفرعية 3.2.3 و3.3.12 و3.3.13 (إطار ساما 1.4)
 Non-Compliant,غير ممتثل
+Non-Profit,غير ربحي
+Non-Profit Organization,منظمة غير ربحية
 Non-working days are skipped when dates are calculated,تُتجاوز أيام العطلة عند حساب التواريخ
 None,لا شيء
 Not Achieved,غير متحقق
@@ -3306,6 +3330,7 @@ Organization's Ethical Expectations,التوقعات الأخلاقية للمن
 Organizational Independence,الاستقلال التنظيمي
 Origin,المصدر
 Original Due Date,تاريخ الاستحقاق الأصلي
+Original Values,القيم الأصلية
 OT / ICS,التقنيات التشغيلية / أنظمة التحكم الصناعي
 OT ICS Cybersecurity Questionnaire,استبيان الأمن السيبراني للأنظمة التشغيلية والتحكم الصناعي
 OT/ICS,التقنيات التشغيلية / أنظمة التحكم الصناعي
@@ -3386,6 +3411,7 @@ Page,صفحة
 Parallel Test,اختبار متوازٍ
 Parent,الأصل
 Parent Asset,الأصل الأب
+Parent DocType,نوع المستند الأب
 Parent Entity,الجهة الأم
 Parent requirement belongs to a different framework.,المتطلب الأب ينتمي إلى إطار مختلف.
 Parent Technique,التقنية الأم
@@ -3944,8 +3970,13 @@ Remote Access and Teleworking Policy,سياسة الوصول عن بُعد وا�
 Remote biometric identification,التعرف البيومتري عن بعد
 Remote Support,الدعم عن بعد
 Removable Media Policy,سياسة الوسائط القابلة للإزالة
+Remove,إزالة
+Remove Sector Demo Data,إزالة البيانات التجريبية للقطاعات
+Remove sector demo data,إزالة البيانات التجريبية للقطاعات
 Removed,محذوف
+Removes exactly the records each pack created and puts back any shared controls or threats it changed.,يحذف السجلات التي أنشأتها كل حزمة بالضبط، ويعيد أي ضوابط أو تهديدات مشتركة غيّرتها إلى حالتها.
 "Removes or replaces a security tool (EDR, SIEM, WAF, backup)",يزيل أو يستبدل أداة أمنية (EDR أو SIEM أو WAF أو النسخ الاحتياطي)
+Removing demo data…,جارٍ إزالة البيانات التجريبية…
 "Renew Every (months, 0 = once)",التجديد كل (أشهر، 0 = مرة واحدة)
 Renewal,التجديد
 Renewal Due,التجديد مستحق
@@ -4386,6 +4417,7 @@ Self-Assessment Due,موعد التقييم الذاتي
 Self-Assessments,التقييمات الذاتية
 Self-Identified,محددة ذاتيًا
 Semi-Annually,نصف سنوي
+Semi-Government,شبه حكومي
 Send,إرسال
 Send at most 500 documents per call.,أرسل 500 مستند كحد أقصى في كل طلب.
 Send back to Draft,إعادة إلى مسودة
@@ -4926,6 +4958,7 @@ Unknown auditable entity,جهة خاضعة للتدقيق غير معروفة
 Unknown built-in check {0}. Available: {1},فحص مدمج غير معروف {0}. المتاح: {1}
 Unknown built-in report {0},تقرير مدمج غير معروف {0}
 Unknown decision.,قرار غير معروف.
+Unknown demo pack {0},حزمة تجريبية غير معروفة {0}
 Unknown field(s) on {0}: {1},حقول غير معروفة في {0}: {1}
 Unknown template kind {0},نوع قالب غير معروف {0}
 Unknown tool {0},أداة غير معروفة {0}
@@ -5189,6 +5222,8 @@ Zero Trust Architecture,بنية انعدام الثقة
 "{0} risks created, {1} merged.",أُنشئ {0} خطر، ودُمج {1}.
 {0} sample exceptions recorded: the result cannot be a clean Pass.,سُجلت {0} استثناءات في العينة: لا يمكن أن تكون النتيجة ناجحة دون تحفظ.
 {0} sample item(s) are not tested yet.,{0} من بنود العينة لم تُختبر بعد.
+"{0} sector pack(s) loaded, {1} records",تم تحميل {0} حزمة قطاع، {1} سجل
+{0} sector pack(s) removed,تمت إزالة {0} حزمة قطاع
 {0} shared control(s); confirm the relationship.,{0} ضابط مشترك؛ أكّد العلاقة.
 "{0} updated, {1} kept, {2} with no mapping.",تم تحديث {0}، والإبقاء على {1}، و{2} بلا ربط.
 {0} violation(s) detected by {1}. See run {2}.,رُصدت {0} مخالفة بواسطة {1}. راجع التشغيل {2}.

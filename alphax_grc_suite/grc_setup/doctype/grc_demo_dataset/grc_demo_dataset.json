@@ -1,0 +1,142 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-18 06:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "pack",
+  "pack_label",
+  "client",
+  "status",
+  "cb",
+  "loaded_on",
+  "loaded_by",
+  "record_count",
+  "summary",
+  "sr",
+  "records"
+ ],
+ "fields": [
+  {
+   "fieldname": "pack",
+   "fieldtype": "Data",
+   "label": "Pack",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "pack_label",
+   "fieldtype": "Data",
+   "label": "Sector",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "GRC Client Profile",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Loaded\nFailed",
+   "default": "Loaded",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "loaded_on",
+   "fieldtype": "Datetime",
+   "label": "Loaded On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "loaded_by",
+   "fieldtype": "Link",
+   "label": "Loaded By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "record_count",
+   "fieldtype": "Int",
+   "label": "Records",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "summary",
+   "fieldtype": "Small Text",
+   "label": "Summary",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sr",
+   "fieldtype": "Section Break",
+   "label": "Records",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "records",
+   "fieldtype": "Table",
+   "label": "Records",
+   "options": "GRC Demo Record",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-18 06:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Setup",
+ "name": "GRC Demo Dataset",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:pack",
+ "naming_rule": "By fieldname",
+ "title_field": "pack_label",
+ "show_title_field_in_link": 1,
+ "description": "Demo data loaded for a sector. Removing it deletes exactly these records and restores shared records it changed."
+}

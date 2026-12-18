@@ -101,7 +101,7 @@
    "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "options": "Government\nBanking & Finance\nAramco Supply Chain\nHealthcare\nEnergy & Utilities\nTelecom\nEducation\nGeneral Private\nOther"
+   "options": "Government\nSemi-Government\nBanking & Finance\nFintech\nAramco Supply Chain\nHealthcare\nEnergy & Utilities\nTelecom\nEducation\nGeneral Private\nNon-Profit\nOther"
   },
   {
    "fieldname": "is_active",
@@ -334,7 +334,7 @@
   }
  ],
  "links": [],
- "modified": "2026-04-25 00:00:00",
+ "modified": "2026-12-18 06:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Consulting",
  "name": "GRC Client Profile",

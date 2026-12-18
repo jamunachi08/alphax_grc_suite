@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.7.0 - 2026-12-18
+
+### Sector demo data
+- Five demo packs, each a fictional organisation set up as a client with Arabic names: **Non-Profit Organization** (Nakheel Hope Charitable Foundation), **Fintech** (Qimam Pay), **Financial Organization** (Rawasi Finance Company), **Semi-Government** (Sarawat Water and Power Company) and **Government** (Al-Rimal Municipal Services Authority). Every name carries "(Demo)"
+- Each pack (51 to 59 records) holds a sector story: risk appetite, ISO context and interested parties, objectives, assets, risks with threats and controls, KRIs with readings, a partly answered assessment on the sector framework (PDPL, PCI DSS 4.0, SAMA CSF, NCA ECC-2) with requirements assigned, a journey in progress, third parties with fourth parties, contracts with outsourcing gaps, vulnerabilities (real known-exploited CVEs where it fits), incidents, findings with actions, processing activities, DPIA, data subject requests, policies, BIAs, an audit engagement, a RACI matrix and ATT&CK links
+- Government adds a three-directorate assessment campaign
+- Load or remove from the Cockpit menu or GRC Settings → Demo Data. Each pack loads all or nothing. Removal deletes exactly what the pack created and restores shared library controls and threats to their original values, in any order, even when packs overlap
+- New sector options on Client Profile: Semi-Government, Fintech, Non-Profit. Context issues, interested parties and security objectives now carry a client
+- New test suite (47 checks); 441 checks in total
+
 ## 2.6.1 - 2026-12-17
 
 ### 2.6 features surfaced everywhere

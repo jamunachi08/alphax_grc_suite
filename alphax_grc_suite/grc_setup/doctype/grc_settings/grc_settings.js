@@ -2,6 +2,9 @@
 frappe.ui.form.on("GRC Settings", {
 	refresh(frm) {
 		if (!frappe.user.has_role(["GRC Manager", "System Manager"])) return;
+		frm.add_custom_button(__("Load Sector Demo Data"), () => axg.demo_dialog("load"), __("Demo Data"));
+		frm.add_custom_button(__("Remove Sector Demo Data"), () => axg.demo_dialog("remove"), __("Demo Data"));
+		frm.add_custom_button(__("Loaded Packs"), () => frappe.set_route("List", "GRC Demo Dataset"), __("Demo Data"));
 		frm.add_custom_button(__("Sync Now"), () =>
 			frappe.call("alphax_grc_suite.api.threat_intel.sync_now").then((r) => frappe.show_alert({ message: r.message, indicator: "blue" })),
 			__("Threat Intelligence"));

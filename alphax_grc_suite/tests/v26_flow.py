@@ -194,6 +194,8 @@ def run():
 	ok("medium with tiny EPSS is P3", TI.compute_priority(5.0, epss=0.001)[0].startswith("P3"))
 	ok("low is P4", TI.compute_priority(2.0)[0].startswith("P4"))
 	due = add_days(nowdate(), 3)
+	# the test feed is tiny: a sync delists everything else, so remember the real catalogue and restore it afterwards
+	kev_before = frappe.get_all("GRC Security Advisory", filters={"known_exploited": 1}, pluck="name")
 	feed = {"catalogVersion": "test.1", "vulnerabilities": [
 		{"cveID": "CVE-2099-0001", "vendorProject": "Acme", "product": "VPN", "vulnerabilityName": "Acme VPN RCE", "dateAdded": nowdate(),
 			"dueDate": due, "knownRansomwareCampaignUse": "Known", "requiredAction": "Patch", "shortDescription": "test", "cwes": ["CWE-78"]},
@@ -219,6 +221,10 @@ def run():
 	TI.sync(kev_feed=feed, epss_scores={})
 	hits = {(i["rule"], i["name"]) for i in quality.scan(area="Vulnerability")["issues"]}
 	ok("open KEV vulnerability flagged by the scan", ("vulnerability_known_exploited", v.name) in hits)
+	if kev_before:
+		frappe.db.sql("update `tabGRC Security Advisory` set known_exploited = 1 where name in %s", (tuple(kev_before),))
+	TI.refresh_vulnerabilities()
+	frappe.db.commit()
 
 	# ATT&CK
 	ok("ATT&CK catalogue loaded", frappe.db.count("GRC ATTACK Technique") > 600 and frappe.db.count("GRC ATTACK Tactic") == 14 + 1)

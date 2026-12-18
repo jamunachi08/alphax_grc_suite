@@ -706,6 +706,9 @@ msgstr "جميع تعريفات التقارير"
 msgid "All requirements"
 msgstr "جميع المتطلبات"
 
+msgid "All sector demo packs are already loaded."
+msgstr "جميع حزم البيانات التجريبية للقطاعات محمّلة بالفعل."
+
 msgid "All Tactics"
 msgstr "جميع التكتيكات"
 
@@ -2437,6 +2440,9 @@ msgstr "مؤهلات رئيس التدقيق"
 msgid "Chief Audit Executive's overview"
 msgstr "نظرة عامة من الرئيس التنفيذي للتدقيق"
 
+msgid "Child Row"
+msgstr "سطر فرعي"
+
 msgid "Choose a main record type, not a table."
 msgstr "اختر نوع سجل رئيسي، لا جدولًا فرعيًا."
 
@@ -2556,6 +2562,9 @@ msgstr "جانب العميل"
 
 msgid "Client Specific"
 msgstr "خاص بالعميل"
+
+msgid "Client {0} already exists. Remove it before loading the {1} demo."
+msgstr "العميل {0} موجود بالفعل. أزله قبل تحميل البيانات التجريبية لقطاع {1}."
 
 msgid "Client {0} not found."
 msgstr "لم يُعثر على العميل {0}."
@@ -3373,6 +3382,9 @@ msgstr "إنشاء البيانات التجريبية؟ تُوسم بـ [DEMO] 
 msgid "Create Workpaper"
 msgstr "إنشاء ورقة عمل"
 
+msgid "Created"
+msgstr "أُنشئ"
+
 msgid "Created by journey {0}"
 msgstr "أُنشئ بواسطة المسار {0}"
 
@@ -3396,6 +3408,9 @@ msgstr "ينشئ 6 سجلات في سجل مستندات نظام إدارة أ�
 
 msgid "Creates a draft policy for this client from each active library entry. Policies that already exist are kept."
 msgstr "ينشئ مسودة سياسة لهذا العميل من كل قيد نشط في المكتبة. تبقى السياسات الموجودة كما هي."
+
+msgid "Creating demo data…"
+msgstr "جارٍ إنشاء البيانات التجريبية…"
 
 msgid "Credit Bureau"
 msgstr "مكتب ائتمان"
@@ -3925,6 +3940,15 @@ msgstr "المخرج / الدليل"
 msgid "Delivery"
 msgstr "التسليم"
 
+msgid "Demo Data"
+msgstr "البيانات التجريبية"
+
+msgid "Demo data loaded for a sector. Removing it deletes exactly these records and restores shared records it changed."
+msgstr "بيانات تجريبية محمّلة لقطاع. إزالتها تحذف هذه السجلات بالضبط وتعيد السجلات المشتركة التي غيّرتها."
+
+msgid "Demo Data Packs"
+msgstr "حزم البيانات التجريبية"
+
 msgid "Demo request: {0} from {1} ({2})"
 msgstr "طلب عرض توضيحي: {0} من {1} ({2})"
 
@@ -4407,6 +4431,9 @@ msgstr "مثال: UC-AUTH-001 (يصبح رابطًا عند تثبيت alphax_so
 
 msgid "Each processing activity relies on consent or another basis the Law permits, recorded before processing starts."
 msgstr "الأساس النظامي للمعالجة"
+
+msgid "Each sector is a fictional organisation set up as a client, with assets, risks, an assessment, journey, third parties, contracts, vulnerabilities, incidents, findings, privacy records, policies and more. Everything can be removed later."
+msgstr "كل قطاع منظمة افتراضية مُعدّة كعميل، تشمل الأصول والمخاطر وتقييماً ومساراً وأطرافاً ثالثة وعقوداً وثغرات وحوادث وملاحظات وسجلات خصوصية وسياسات وغيرها. يمكن إزالة كل شيء لاحقاً."
 
 msgid "Early Warning"
 msgstr "إنذار مبكر"
@@ -5431,6 +5458,9 @@ msgstr "البنية التحتية للسوق المالية"
 msgid "Financial materiality"
 msgstr "الأهمية المالية"
 
+msgid "Financial Organization"
+msgstr "مؤسسة مالية"
+
 msgid "Financial Resource Management"
 msgstr "إدارة الموارد المالية"
 
@@ -5496,6 +5526,9 @@ msgstr "ملاحظات تتضمن الحالة والمعيار والسبب و�
 
 msgid "Findings, incidents and alerts re-rate the universe"
 msgstr "الملاحظات والحوادث والتنبيهات تعيد تصنيف نطاق التدقيق"
+
+msgid "Fintech"
+msgstr "التقنية المالية"
 
 msgid "Firm Code"
 msgstr "رمز الشركة"
@@ -6108,6 +6141,12 @@ msgstr "طلب صاحب البيانات"
 
 msgid "GRC Decision Ledger"
 msgstr "سجل القرارات"
+
+msgid "GRC Demo Dataset"
+msgstr "مجموعة بيانات تجريبية"
+
+msgid "GRC Demo Record"
+msgstr "سجل بيانات تجريبية"
 
 msgid "GRC Detection Coverage"
 msgstr "تغطية الكشف"
@@ -8425,14 +8464,14 @@ msgstr "حزمة حية، ومقارنة ربعية، وبنود المجال ا
 msgid "Live Summary"
 msgstr "ملخص حي"
 
+msgid "Load"
+msgstr "تحميل"
+
 msgid "Load / Update ATT&CK Catalogue"
 msgstr "تحميل / تحديث كتالوج ATT&CK"
 
 msgid "Load ATT&CK Catalogue"
 msgstr "تحميل كتالوج ATT&CK"
-
-msgid "Load demo data"
-msgstr "تحميل بيانات تجريبية"
 
 msgid "Load frameworks and obligations"
 msgstr "تحميل الأطر والالتزامات"
@@ -8443,11 +8482,32 @@ msgstr "تحميل المتطلبات"
 msgid "Load Risk Factors"
 msgstr "تحميل عوامل المخاطر"
 
+msgid "Load sample company (logistics)"
+msgstr "تحميل شركة نموذجية (لوجستيات)"
+
+msgid "Load Sector Demo Data"
+msgstr "تحميل بيانات تجريبية للقطاعات"
+
+msgid "Load sector demo data"
+msgstr "تحميل بيانات تجريبية للقطاعات"
+
 msgid "Load tasks from a template, then edit freely"
 msgstr "حمّل المهام من قالب ثم عدّلها بحرية"
 
 msgid "Load the bundled MITRE ATT&CK catalogue (and update from MITRE if the site can reach it)?"
 msgstr "تحميل كتالوج MITRE ATT&CK المرفق (والتحديث من MITRE إذا كان الموقع يستطيع الوصول إليه)؟"
+
+msgid "Loaded"
+msgstr "محمّلة"
+
+msgid "Loaded By"
+msgstr "حمّلها"
+
+msgid "Loaded On"
+msgstr "تاريخ التحميل"
+
+msgid "Loaded Packs"
+msgstr "الحزم المحمّلة"
 
 msgid "Loading…"
 msgstr "جارٍ التحميل…"
@@ -8956,6 +9016,9 @@ msgstr "إصدار النموذج"
 msgid "Moderate"
 msgstr "معتدل"
 
+msgid "Modified"
+msgstr "عُدّل"
+
 msgid "Mon-Fri"
 msgstr "الاثنين-الجمعة"
 
@@ -9394,6 +9457,9 @@ msgstr "لا توجد صفوف."
 msgid "No Score"
 msgstr "درجة لا"
 
+msgid "No sector demo pack is loaded."
+msgstr "لا توجد حزمة بيانات تجريبية محمّلة."
+
 msgid "no security clauses"
 msgstr "لا توجد بنود أمنية"
 
@@ -9417,6 +9483,12 @@ msgstr "تستثني الأنواع غير البنكية المجالات ال�
 
 msgid "Non-Compliant"
 msgstr "غير ممتثل"
+
+msgid "Non-Profit"
+msgstr "غير ربحي"
+
+msgid "Non-Profit Organization"
+msgstr "منظمة غير ربحية"
 
 msgid "Non-working days are skipped when dates are calculated"
 msgstr "تُتجاوز أيام العطلة عند حساب التواريخ"
@@ -9928,6 +10000,9 @@ msgstr "المصدر"
 msgid "Original Due Date"
 msgstr "تاريخ الاستحقاق الأصلي"
 
+msgid "Original Values"
+msgstr "القيم الأصلية"
+
 msgid "OT / ICS"
 msgstr "التقنيات التشغيلية / أنظمة التحكم الصناعي"
 
@@ -10167,6 +10242,9 @@ msgstr "الأصل"
 
 msgid "Parent Asset"
 msgstr "الأصل الأب"
+
+msgid "Parent DocType"
+msgstr "نوع المستند الأب"
 
 msgid "Parent Entity"
 msgstr "الجهة الأم"
@@ -11842,11 +11920,26 @@ msgstr "الدعم عن بعد"
 msgid "Removable Media Policy"
 msgstr "سياسة الوسائط القابلة للإزالة"
 
+msgid "Remove"
+msgstr "إزالة"
+
+msgid "Remove Sector Demo Data"
+msgstr "إزالة البيانات التجريبية للقطاعات"
+
+msgid "Remove sector demo data"
+msgstr "إزالة البيانات التجريبية للقطاعات"
+
 msgid "Removed"
 msgstr "محذوف"
 
+msgid "Removes exactly the records each pack created and puts back any shared controls or threats it changed."
+msgstr "يحذف السجلات التي أنشأتها كل حزمة بالضبط، ويعيد أي ضوابط أو تهديدات مشتركة غيّرتها إلى حالتها."
+
 msgid "Removes or replaces a security tool (EDR, SIEM, WAF, backup)"
 msgstr "يزيل أو يستبدل أداة أمنية (EDR أو SIEM أو WAF أو النسخ الاحتياطي)"
+
+msgid "Removing demo data…"
+msgstr "جارٍ إزالة البيانات التجريبية…"
 
 msgid "Renew Every (months, 0 = once)"
 msgstr "التجديد كل (أشهر، 0 = مرة واحدة)"
@@ -13167,6 +13260,9 @@ msgstr "محددة ذاتيًا"
 
 msgid "Semi-Annually"
 msgstr "نصف سنوي"
+
+msgid "Semi-Government"
+msgstr "شبه حكومي"
 
 msgid "Send"
 msgstr "إرسال"
@@ -14788,6 +14884,9 @@ msgstr "تقرير مدمج غير معروف {0}"
 msgid "Unknown decision."
 msgstr "قرار غير معروف."
 
+msgid "Unknown demo pack {0}"
+msgstr "حزمة تجريبية غير معروفة {0}"
+
 msgid "Unknown field(s) on {0}: {1}"
 msgstr "حقول غير معروفة في {0}: {1}"
 
@@ -15576,6 +15675,12 @@ msgstr "سُجلت {0} استثناءات في العينة: لا يمكن أن 
 
 msgid "{0} sample item(s) are not tested yet."
 msgstr "{0} من بنود العينة لم تُختبر بعد."
+
+msgid "{0} sector pack(s) loaded, {1} records"
+msgstr "تم تحميل {0} حزمة قطاع، {1} سجل"
+
+msgid "{0} sector pack(s) removed"
+msgstr "تمت إزالة {0} حزمة قطاع"
 
 msgid "{0} shared control(s); confirm the relationship."
 msgstr "{0} ضابط مشترك؛ أكّد العلاقة."

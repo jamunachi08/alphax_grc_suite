@@ -11,6 +11,7 @@
   "framework",
   "objective_owner",
   "cb1",
+  "client",
   "status",
   "target_date",
   "progress",
@@ -53,6 +54,13 @@
   {
    "fieldname": "cb1",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "GRC Client Profile",
+   "in_standard_filter": 1
   },
   {
    "fieldname": "status",
@@ -123,7 +131,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-17 10:00:00.000000",
+ "modified": "2026-12-18 06:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Governance",
  "name": "GRC Security Objective",
