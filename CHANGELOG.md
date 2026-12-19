@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.1 - 2026-12-19
+
+- Website and Insights pages restyled in the IRSAA brand colours: navy #27496C and #183D62, blue #4A7DC4, light blue #9DB5DF and amber #E3A042 (main buttons use navy text on amber for readable contrast). Risk heat-map colours keep their meaning
+- Menu fixed: six short labels (Modules, Audit, AI agents, Assurance, Frameworks, Insights) that never wrap to two lines, in English and Arabic; the menu compacts below 1180 px and moves off the bar below 1060 px. Deployment stays on the page
+
 ## 2.8.0 - 2026-12-18
 
 ### Insights (blog) for the website

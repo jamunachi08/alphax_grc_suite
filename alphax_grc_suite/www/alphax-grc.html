@@ -13,7 +13,7 @@
 <script>window.AXG_CSRF = {{ csrf_token | tojson }};window.AXG_LIVE = 1;window.AXG_LANG = {{ (axg_lang or "en") | tojson }};document.body.classList.add("axg-site");</script>
 {% raw %}
 <style>
-:root{--navy:#0b2e55;--deep:#071d38;--green:#1f8a70;--mint:#7fe0c4;--coral:#ff6b4a;--bg:light-dark(#ffffff,#08182d);--alt:light-dark(#eef4f8,#0c2341);--ink:light-dark(#12202f,#e8eff6);--mute:light-dark(#4f6073,#9fb3c8);--line:light-dark(#d8e2ea,#1e3a5c);--card:light-dark(#ffffff,#0f2747);color-scheme:light dark}
+:root{--navy:#27496c;--deep:#183d62;--green:#3d6fb8;--mint:#9db5df;--coral:#e3a042;--bg:light-dark(#ffffff,#0f2a47);--alt:light-dark(#eef3f9,#14324f);--ink:light-dark(#14263b,#e9eff7);--mute:light-dark(#506176,#a9bbd2);--line:light-dark(#d6dfea,#2a4a6d);--card:light-dark(#ffffff,#183a5c);color-scheme:light dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 .axg-page{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans","Segoe UI",Arial,sans-serif;overflow-x:clip}
@@ -27,19 +27,19 @@ html[lang=ar] .axg-page h1,html[lang=ar] .axg-page h2{line-height:1.35}
 .axl{font-size:18px;color:var(--mute);max-width:62ch}
 .axb{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:8px;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
 .axb:hover{filter:brightness(1.07)}
-.axb.p{background:var(--coral);color:#fff}.axb.s{border:1.5px solid currentColor;background:transparent;color:inherit}
+.axb.p{background:var(--coral);color:#13304f;font-weight:700}.axb.p:hover{background:#eeb25b}.axb.s{border:1.5px solid currentColor;background:transparent;color:inherit}
 .axg-page :focus-visible{outline:3px solid var(--mint);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.axg-page *{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 nav.axn{position:sticky;top:0;z-index:9;background:var(--deep);color:#fff;padding-inline:max(5vw,16px)}
 nav.axn .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap}
-nav.axn ul{display:flex;gap:22px;list-style:none;margin:0;margin-inline-start:auto;padding:0;font-size:15px}
+nav.axn ul{display:flex;gap:20px;list-style:none;margin:0;margin-inline-start:auto;padding:0;font-size:15px;white-space:nowrap}
 nav.axn ul a{text-decoration:none;opacity:.85}nav.axn ul a:hover{opacity:1}
 nav.axn .axb{min-height:40px;padding:0 16px}
 .lang{background:transparent;color:#fff;border:1.5px solid #ffffff55;border-radius:8px;min-height:40px;padding:0 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .lang:hover{border-color:#fff}
-@media(max-width:960px){nav.axn ul{display:none}.lang{margin-inline-start:auto}}
+@media(max-width:1180px){nav.axn ul{gap:14px;font-size:14px}}@media(max-width:1060px){nav.axn ul{display:none}.lang{margin-inline-start:auto}}
 @media(max-width:520px){nav.axn .axb.s{display:none}.logo span{display:none}}
 
 .hero{background:linear-gradient(160deg,var(--navy),var(--deep) 70%);color:#fff}
@@ -50,7 +50,7 @@ html[dir=rtl] .hero .other{text-align:right}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .facts{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;font-size:14px;color:#c9d8e8}
 .facts b{display:block;font-size:28px;color:#fff}
-.shot{background:#0f2747;border-radius:14px;box-shadow:0 30px 60px -20px #000a;border:1px solid #23466f;overflow:hidden}
+.shot{background:#183a5c;border-radius:14px;box-shadow:0 30px 60px -20px #000a;border:1px solid #2f5781;overflow:hidden}
 .shot svg{display:block;width:100%;height:auto}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
 
@@ -59,7 +59,7 @@ html[dir=rtl] .hero .other{text-align:right}
 .axc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
 .axc p{margin:0;color:var(--mute);font-size:15px}
 .ico{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--navy);margin-bottom:14px}
-.ico svg{width:22px;height:22px;stroke:#7fe0c4;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico svg{width:22px;height:22px;stroke:#e3a042;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:start}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s}
@@ -67,15 +67,15 @@ html[dir=rtl] .hero .other{text-align:right}
 .steps li::before{counter-increment:s;content:counter(s);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-weight:700}
 .steps b{display:block}.steps span{color:var(--mute);font-size:15px}
 .gate{background:var(--navy);color:#fff;border-radius:12px;padding:26px}
-.gate h3{color:var(--mint)}#axins[hidden]{display:none}.axins-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}.axins-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px}.axins-c:hover{border-color:var(--green)}.axins-c b{font-size:18px;line-height:1.35}.axins-c p{margin:0;color:var(--mute);font-size:15px}.axins-m{display:flex;gap:10px;font-size:13px;color:var(--mute)}.axins-m span:first-child{color:var(--green);font-weight:600}#axins .axins-all{display:inline-block;margin-top:18px;color:var(--green);font-weight:600}#axas{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}.axmx{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:14px 0 10px}.axmx b{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:#cfe0ef;line-height:1.2;min-height:28px;overflow-wrap:anywhere}.axmx i{display:block;height:16px;border-radius:3px;background:#22405f}.axmx i.l1{background:#e3b23c}.axmx i.l2{background:#7cc596}.axmx i.l3{background:#2e9d5b}.axmx i.th{box-shadow:inset 3px 0 0 var(--coral)}[dir=rtl] .axmx i.th{box-shadow:inset -3px 0 0 var(--coral)}.axleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#cfe0ef}.axleg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;background:var(--c)}.axkev{margin-top:16px;border-top:1px solid #23466b;padding-top:14px;display:grid;gap:8px}.axkev div{display:flex;justify-content:space-between;gap:10px;font-size:14px}.axkev em{font-style:normal;font-weight:700;border-radius:999px;padding:1px 10px;font-size:12px;white-space:nowrap}.axkev .p1{background:var(--coral);color:#fff}.axkev .p2{background:#e3b23c;color:#1b1b1b}.axkev .p3{background:#7cc596;color:#0b2e55}.gate ul{margin:0;padding:0;padding-inline-start:18px}.gate li{margin-bottom:8px}
+.gate h3{color:var(--mint)}#axins[hidden]{display:none}.axins-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}.axins-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px}.axins-c:hover{border-color:var(--green)}.axins-c b{font-size:18px;line-height:1.35}.axins-c p{margin:0;color:var(--mute);font-size:15px}.axins-m{display:flex;gap:10px;font-size:13px;color:var(--mute)}.axins-m span:first-child{color:var(--green);font-weight:600}#axins .axins-all{display:inline-block;margin-top:18px;color:var(--green);font-weight:600}#axas{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}.axmx{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:14px 0 10px}.axmx b{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:#cfe0ef;line-height:1.2;min-height:28px;overflow-wrap:anywhere}.axmx i{display:block;height:16px;border-radius:3px;background:#22405f}.axmx i.l1{background:#e3b23c}.axmx i.l2{background:#7cc596}.axmx i.l3{background:#2e9d5b}.axmx i.th{box-shadow:inset 3px 0 0 var(--coral)}[dir=rtl] .axmx i.th{box-shadow:inset -3px 0 0 var(--coral)}.axleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#cfe0ef}.axleg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;background:var(--c)}.axkev{margin-top:16px;border-top:1px solid #23466b;padding-top:14px;display:grid;gap:8px}.axkev div{display:flex;justify-content:space-between;gap:10px;font-size:14px}.axkev em{font-style:normal;font-weight:700;border-radius:999px;padding:1px 10px;font-size:12px;white-space:nowrap}.axkev .p1{background:var(--coral);color:#13304f}.axkev .p2{background:#e3b23c;color:#1b1b1b}.axkev .p3{background:#7cc596;color:#0b2e55}.gate ul{margin:0;padding:0;padding-inline-start:18px}.gate li{margin-bottom:8px}
 @media(max-width:860px){.split{grid-template-columns:1fr}}
 
 .ai{background:var(--deep);color:#fff}.ai .axl{color:#c9d8e8}
 .agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:30px}
-.agent{border:1px solid #23466f;border-radius:10px;padding:16px;background:#0f2747}
+.agent{border:1px solid #2f5781;border-radius:10px;padding:16px;background:#183a5c}
 .agent b{display:block;color:var(--mint);margin-bottom:4px}.agent span{font-size:14px;color:#c9d8e8}
 .flow{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;align-items:center;font-size:15px}
-.flow span{background:#163459;border-radius:999px;padding:8px 14px}.flow i{color:var(--coral);font-style:normal;display:inline-block}
+.flow span{background:#21466e;border-radius:999px;padding:8px 14px}.flow i{color:var(--coral);font-style:normal;display:inline-block}
 [dir=rtl] .flow i{transform:scaleX(-1)}
 
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
@@ -88,12 +88,12 @@ html[dir=rtl] .hero .other{text-align:right}
 
 .demo{background:var(--green);color:#fff}
 .demo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
-.demo .axl{color:#e3f6ef}
+.demo .axl{color:#e5edf8}
 .axg-page form{background:var(--card);color:var(--ink);border-radius:12px;padding:24px;display:grid;gap:14px;position:relative}
 .axg-page label{font-size:14px;font-weight:600;display:grid;gap:6px}
 .axg-page input,.axg-page select,.axg-page textarea{font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:46px;width:100%}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
-.ok{background:#e3f6ef;color:#0b4a3b;border-radius:8px;padding:12px;font-size:15px}
+.ok{background:#e5edf8;color:#1e4a80;border-radius:8px;padding:12px;font-size:15px}
 .ok.bad{background:#ffe3dc;color:#7a1f0c}
 @media(max-width:860px){.demo .wrap{grid-template-columns:1fr}}
 
@@ -103,8 +103,8 @@ footer.axf .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-betw
 
 <div class="axg-page">
 <nav class="axn"><div class="wrap">
-<a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 8v8c0 7-5 11-12 13C8 27 3 23 3 16V8z" fill="#1f8a70"/><path d="M9 16l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AlphaX GRC</span></a>
-<ul><li><a href="#modules" data-i="n_mod">Modules</a></li><li><a href="#audit" data-i="n_aud">Internal audit</a></li><li><a href="#ai" data-i="n_ai">AI agents</a></li><li><a href="#assure" data-i="n_as">Threat and assurance</a></li><li><a href="#frameworks" data-i="n_fw">Frameworks</a></li><li><a href="#deploy" data-i="n_dep">Deployment</a></li><li><a href="/grc-insights" id="axinsnav" data-i="n_ins">Insights</a></li></ul>
+<a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 8v8c0 7-5 11-12 13C8 27 3 23 3 16V8z" fill="#4a7dc4"/><path d="M9 16l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AlphaX GRC</span></a>
+<ul><li><a href="#modules" data-i="n_mod">Modules</a></li><li><a href="#audit" data-i="n_aud">Internal audit</a></li><li><a href="#ai" data-i="n_ai">AI agents</a></li><li><a href="#assure" data-i="n_as">Threat and assurance</a></li><li><a href="#frameworks" data-i="n_fw">Frameworks</a></li><li><a href="/grc-insights" id="axinsnav" data-i="n_ins">Insights</a></li></ul>
 <button class="lang" type="button" id="axlang" lang="ar">العربية</button>
 <a class="axb s" href="/app/grc-process-map" data-i="signin">Sign in</a><a class="axb p" href="#demo" data-i="book">Book a demo</a>
 </div></nav>
@@ -208,7 +208,7 @@ footer.axf .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-betw
 const T = {
 en: {
 	title: "AlphaX GRC Suite", toggle: "العربية", toggle_lang: "ar", other: "الحوكمة والمخاطر والامتثال والتدقيق الداخلي في منصة واحدة",
-	n_mod: "Modules", n_aud: "Internal audit", n_ai: "AI agents", n_fw: "Frameworks", n_dep: "Deployment",
+	n_mod: "Modules", n_aud: "Audit", n_ai: "AI agents", n_fw: "Frameworks", n_dep: "Deployment",
 	signin: "Sign in", book: "Book a demo", see_mod: "See the modules",
 	h1: "Audit, risk and compliance on the ERP you already run",
 	hero_p: "AlphaX GRC Suite runs inside your ERP. It tests controls on your live ERP data, carries every audit from plan to committee pack, and keeps KSA regulations, policies and evidence in one place. Bilingual English and Arabic throughout.",
@@ -241,7 +241,7 @@ en: {
 	m_preview: "This preview cannot send requests. Copy your request and email it to info@neotec.ai.",
 	m_copy: "Copy request", m_copied: "Copied", m_copyfail: "Copy failed - select and copy manually",
 	mail_head: "Demo request", mail_keys: ["Name", "Organisation", "Email", "Interest", "Notes"],
-	n_as: "Threat and assurance",
+	n_as: "Assurance",
 	n_ins: "Insights",
 	ins_h: "Latest insights",
 	ins_p: "Regulatory updates and practical guides, published regularly.",
@@ -299,7 +299,7 @@ en: {
 },
 ar: {
 	title: "ألفاإكس للحوكمة والمخاطر والامتثال", toggle: "English", toggle_lang: "en", other: "Governance, risk, compliance and internal audit in one platform",
-	n_mod: "الوحدات", n_aud: "التدقيق الداخلي", n_ai: "وكلاء الذكاء الاصطناعي", n_fw: "الأطر", n_dep: "النشر",
+	n_mod: "الوحدات", n_aud: "التدقيق", n_ai: "الذكاء الاصطناعي", n_fw: "الأطر", n_dep: "النشر",
 	signin: "تسجيل الدخول", book: "احجز عرضًا توضيحيًا", see_mod: "استعرض الوحدات",
 	h1: "التدقيق والمخاطر والامتثال على نظام تخطيط الموارد الذي تستخدمه بالفعل",
 	hero_p: "يعمل ألفاإكس للحوكمة داخل نظام تخطيط الموارد لديك. يختبر الضوابط على بياناتك الحية، ويرافق كل عملية تدقيق من الخطة حتى حزمة اللجنة، ويجمع الأنظمة السعودية والسياسات والأدلة في مكان واحد. واجهة ثنائية اللغة بالعربية والإنجليزية بالكامل.",
@@ -332,7 +332,7 @@ ar: {
 	m_preview: "لا تستطيع هذه المعاينة إرسال الطلبات. انسخ طلبك وأرسله إلى info@neotec.ai.",
 	m_copy: "نسخ الطلب", m_copied: "تم النسخ", m_copyfail: "تعذر النسخ - حدد النص وانسخه يدويًا",
 	mail_head: "طلب عرض توضيحي", mail_keys: ["الاسم", "المنشأة", "البريد", "الاهتمام", "ملاحظات"],
-	n_as: "التهديدات والتأكيد",
+	n_as: "التأكيد",
 	n_ins: "الرؤى",
 	ins_h: "أحدث الرؤى",
 	ins_p: "تحديثات تنظيمية وأدلة عملية تُنشر بانتظام.",
@@ -401,26 +401,26 @@ function shot(t, rtl) {
 	const R = (x, y, w, h, a) => `<rect x="${X(x, w)}" y="${y}" width="${w}" height="${h}" ${a || ""}/>`;
 	const Tx = (x, y, s, a) => `<text x="${X(x)}" y="${y}" text-anchor="start" font-family="${font}" ${a || ""}>${esc(s)}</text>`;
 	const s = t.s; let o = `<svg viewBox="0 0 ${W} 430" xmlns="http://www.w3.org/2000/svg" direction="${rtl ? "rtl" : "ltr"}">`;
-	o += `<rect width="${W}" height="430" fill="#0f2747"/><rect width="${W}" height="34" fill="#0b2140"/>`;
+	o += `<rect width="${W}" height="430" fill="#183a5c"/><rect width="${W}" height="34" fill="#13304f"/>`;
 	[["#ff6b4a", 18], ["#f2c14e", 34], ["#1f8a70", 50]].forEach(([c, x]) => (o += `<circle cx="${X(x)}" cy="17" r="5" fill="${c}"/>`));
 	o += Tx(74, 22, s.app, 'fill="#9fb3c8" font-size="12"');
-	o += R(0, 34, 118, 396, 'fill="#0b2140"') + R(8, 54, 102, 20, 'rx="4" fill="#1f8a70" opacity=".35"');
+	o += R(0, 34, 118, 396, 'fill="#13304f"') + R(8, 54, 102, 20, 'rx="4" fill="#4a7dc4" opacity=".35"');
 	s.nav.forEach((n, i) => (o += Tx(16, 68 + i * 26, n, `font-size="${rtl ? 10.5 : 11}" fill="${i ? "#9fb3c8" : "#fff"}"`)));
-	const kv = [["81%", "#fff"], ["14", "#fff"], ["3", "#ff6b4a"], ["212", "#7fe0c4"]];
+	const kv = [["81%", "#fff"], ["14", "#fff"], ["3", "#ff6b4a"], ["212", "#9db5df"]];
 	[134, 258, 382, 506].forEach((x, i) => {
 		const w = i === 3 ? 120 : 114;
-		o += R(x, 50, w, 66, 'rx="8" fill="#163459"') + Tx(x + 12, 72, s.k[i], 'fill="#9fb3c8" font-size="10"') + Tx(x + 12, 102, kv[i][0], `fill="${kv[i][1]}" font-size="24" font-weight="700"`);
+		o += R(x, 50, w, 66, 'rx="8" fill="#21466e"') + Tx(x + 12, 72, s.k[i], 'fill="#9fb3c8" font-size="10"') + Tx(x + 12, 102, kv[i][0], `fill="${kv[i][1]}" font-size="24" font-weight="700"`);
 	});
-	o += R(134, 128, 238, 190, 'rx="8" fill="#163459"') + Tx(146, 150, s.heat, 'fill="#fff" font-size="12" font-weight="600"');
+	o += R(134, 128, 238, 190, 'rx="8" fill="#21466e"') + Tx(146, 150, s.heat, 'fill="#fff" font-size="12" font-weight="600"');
 	const cols = ["#1f8a70", "#7fbf5a", "#f2c14e", "#f08a3c", "#ff6b4a"];
 	for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) o += R(150 + c * 42, 162 + (4 - r) * 29, 38, 25, `rx="3" fill="${cols[Math.min(4, Math.floor((r + c) / 2))]}" opacity=".85"`);
 	[[317, 190, 3], [233, 248, 5]].forEach(([cx, cy, n]) => (o += `<circle cx="${X(cx)}" cy="${cy}" r="8" fill="#fff"/><text x="${X(cx)}" y="${cy + 4}" text-anchor="middle" font-size="10" fill="#0b2e55" font-family="Arial">${n}</text>`));
-	o += R(382, 128, 244, 190, 'rx="8" fill="#163459"') + Tx(394, 150, s.mon, 'fill="#fff" font-size="12" font-weight="600"') + Tx(396, 176, s.monsub, 'fill="#9fb3c8" font-size="10"');
+	o += R(382, 128, 244, 190, 'rx="8" fill="#21466e"') + Tx(394, 150, s.mon, 'fill="#fff" font-size="12" font-weight="600"') + Tx(396, 176, s.monsub, 'fill="#9fb3c8" font-size="10"');
 	const line = (pts) => pts.map(([x, y]) => `${X(x)},${y}`).join(" ");
-	o += `<polyline points="${line([[396,290],[426,270],[456,276],[486,240],[516,250],[546,214],[576,226],[610,186]])}" fill="none" stroke="#7fe0c4" stroke-width="3"/>`;
+	o += `<polyline points="${line([[396,290],[426,270],[456,276],[486,240],[516,250],[546,214],[576,226],[610,186]])}" fill="none" stroke="#9db5df" stroke-width="3"/>`;
 	o += `<polyline points="${line([[396,300],[426,296],[456,288],[486,292],[516,280],[546,284],[576,270],[610,266]])}" fill="none" stroke="#ff6b4a" stroke-width="2" stroke-dasharray="5 4"/>`;
-	o += R(134, 330, 492, 86, 'rx="8" fill="#163459"') + Tx(146, 352, s.ai, 'fill="#fff" font-size="12" font-weight="600"') + Tx(146, 374, s.obs, 'fill="#c9d8e8" font-size="11"');
-	o += R(146, 386, 64, 20, 'rx="4" fill="#1f8a70"') + `<text x="${X(178)}" y="400" text-anchor="middle" fill="#fff" font-size="10" font-family="${font}">${esc(s.acc)}</text>`;
+	o += R(134, 330, 492, 86, 'rx="8" fill="#21466e"') + Tx(146, 352, s.ai, 'fill="#fff" font-size="12" font-weight="600"') + Tx(146, 374, s.obs, 'fill="#c9d8e8" font-size="11"');
+	o += R(146, 386, 64, 20, 'rx="4" fill="#4a7dc4"') + `<text x="${X(178)}" y="400" text-anchor="middle" fill="#fff" font-size="10" font-family="${font}">${esc(s.acc)}</text>`;
 	o += R(218, 386, 64, 20, 'rx="4" fill="none" stroke="#9fb3c8"') + `<text x="${X(250)}" y="400" text-anchor="middle" fill="#c9d8e8" font-size="10" font-family="${font}">${esc(s.rej)}</text>`;
 	o += Tx(298, 400, s.log, 'fill="#9fb3c8" font-size="10"');
 	return o + "</svg>";
