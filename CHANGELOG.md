@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.8.2 - 2026-12-19
+
+- Fixed: on sites without AlphaX Trust, the AlphaX GRC workspace failed with "Could not find … Link To: Trust Questionnaire" (also Trust Answer, Trust Access Request, Trust Document, Trust Certification, Trust Center Settings). On every migrate, links to AlphaX Trust are now removed from the workspace, its shortcuts and the module sidebars (v15 and v16) when that app is not installed. Card link counts are corrected and a workspace already holding the dead links is repaired. With AlphaX Trust installed, the links stay
+- Build check: every DocType, Report, Page and Workspace link in the workspaces and sidebars must exist (AlphaX Trust targets are allowed as optional)
+- Tests: 3 new workspace checks (487 in total)
+
 ## 2.8.1 - 2026-12-19
 
 - Website and Insights pages restyled in the IRSAA brand colours: navy #27496C and #183D62, blue #4A7DC4, light blue #9DB5DF and amber #E3A042 (main buttons use navy text on amber for readable contrast). Risk heat-map colours keep their meaning

@@ -330,18 +330,71 @@ def _internal_audit():
 	seed()
 
 
+TRUST_NAV = ("Trust Questionnaire", "Trust Answer", "Trust Access Request", "Trust Document", "Trust Certification",
+	"Trust Center Settings", "AlphaX Trust")
+
+
 def _optional_trust_sidebar():
-	"""AlphaX Trust is optional from 2.0: hide its sidebar links on sites without it."""
-	if "alphax_trust" in frappe.get_installed_apps() or not frappe.db.exists("DocType", "Sidebar"):
+	"""AlphaX Trust is optional: on sites without it, remove its links from the AlphaX GRC workspace, its shortcuts and
+	the module sidebars (v15 and v16), so every workspace loads and saves. Runs on each migrate, because a workspace
+	file update brings the links back. Rows are removed directly, without saving the parent, so a workspace that already
+	holds the dead links is repaired too."""
+	if "alphax_trust" in frappe.get_installed_apps():
 		return
-	trust = {"Trust Questionnaire", "Trust Answer", "Trust Access Request", "Trust Center Settings", "AlphaX Trust"}
-	for name in frappe.get_all("Sidebar", filters={"module": ["like", "GRC%"]}, pluck="name"):
-		doc = frappe.get_doc("Sidebar", name)
-		keep = [i for i in doc.get("items") or [] if i.get("link_to") not in trust]
-		if len(keep) != len(doc.get("items") or []):
-			doc.set("items", keep)
-			doc.flags.ignore_permissions = True
-			doc.save()
+	missing = [t for t in TRUST_NAV if not frappe.db.exists("DocType", t) and not frappe.db.exists("Workspace", t)]
+	if not missing:
+		return
+	workspaces = set(frappe.get_all("Workspace", filters={"module": ["like", "GRC%"]}, pluck="name"))
+	if frappe.db.exists("Workspace", "AlphaX GRC"):
+		workspaces.add("AlphaX GRC")
+	for ws in workspaces:
+		changed = False
+		for child in ("Workspace Link", "Workspace Shortcut"):
+			rows = frappe.get_all(child, filters={"parenttype": "Workspace", "parent": ws, "link_to": ["in", missing]}, pluck="name")
+			if rows:
+				frappe.db.delete(child, {"name": ["in", rows]})
+				changed = True
+		if changed:
+			_renumber_cards(ws)
+	for parent in ("Sidebar", "Workspace Sidebar"):
+		if not frappe.db.exists("DocType", parent):
+			continue
+		names = frappe.get_all(parent, filters={"module": ["like", "GRC%"]}, pluck="name") if frappe.get_meta(parent).has_field("module") else []
+		if not names:
+			continue
+		for df in frappe.get_meta(parent).get_table_fields():
+			if frappe.get_meta(df.options).has_field("link_to"):
+				frappe.db.delete(df.options, {"parenttype": parent, "parent": ["in", names], "link_to": ["in", missing]})
+	frappe.clear_cache()
+
+
+def _renumber_cards(ws):
+	"""After links are removed: correct each card's link count, drop cards left empty and their blocks on the page."""
+	import json
+
+	links = frappe.get_all("Workspace Link", filters={"parenttype": "Workspace", "parent": ws},
+		fields=["name", "type", "label", "idx"], order_by="idx asc")
+	cards, current = [], None
+	for l in links:
+		if l.type == "Card Break":
+			current = [l, 0]
+			cards.append(current)
+		elif current:
+			current[1] += 1
+	empty = []
+	for card, count in cards:
+		if count:
+			frappe.db.set_value("Workspace Link", card.name, "link_count", count, update_modified=False)
+		else:
+			frappe.db.delete("Workspace Link", {"name": card.name})
+			empty.append(card.label)
+	if empty:
+		content = frappe.db.get_value("Workspace", ws, "content") or "[]"
+		try:
+			blocks = [b for b in json.loads(content) if not (b.get("type") == "card" and (b.get("data") or {}).get("card_name") in empty)]
+			frappe.db.set_value("Workspace", ws, "content", json.dumps(blocks), update_modified=False)
+		except ValueError:
+			pass
 
 
 def _trust_link():

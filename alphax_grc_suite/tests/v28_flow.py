@@ -129,6 +129,34 @@ def run():
 	frappe.set_user("Administrator")
 	ok("views counted", (frappe.db.get_value("GRC Insight Post", {"route_slug": "pdpl-draft-amendments-2026"}, "views") or 0) >= 1)
 
+	# 2.8.2: workspaces must load and save on sites without AlphaX Trust
+	if "alphax_trust" not in frappe.get_installed_apps():
+		from alphax_grc_suite.setup.install import _optional_trust_sidebar
+
+		ws = frappe.get_doc("Workspace", "AlphaX GRC")
+		ws.append("links", {"type": "Link", "label": "Trust Answer", "link_type": "DocType", "link_to": "Trust Answer"})
+		ws.db_update_all()
+		_optional_trust_sidebar()
+		ws = frappe.get_doc("Workspace", "AlphaX GRC")
+		ok("no AlphaX Trust links without the app", not [l for l in ws.links if (l.link_to or "").startswith("Trust ")])
+		counts = []
+		for i, l in enumerate(ws.links):
+			if l.type == "Card Break":
+				n = 0
+				for m in ws.links[i + 1:]:
+					if m.type == "Card Break":
+						break
+					n += 1
+				counts.append(n == (l.link_count or 0))
+		ok("workspace card counts match their links", all(counts))
+		bad = []
+		for name in set(frappe.get_all("Workspace", filters={"module": ["like", "GRC%"]}, pluck="name") + ["AlphaX GRC"]):
+			try:
+				frappe.get_doc("Workspace", name).save()
+			except Exception as e:
+				bad.append(f"{name}: {str(e)[:60]}")
+		ok("every GRC workspace saves", not bad, bad)
+
 	frappe.db.commit()
 	_cleanup()
 	passed = sum(1 for r in RESULTS if r[0])

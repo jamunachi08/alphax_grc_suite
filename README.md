@@ -2,7 +2,7 @@
 
 Governance, risk, compliance, audit, privacy, third-party and AI governance for **ERP versions 15 and 16**, built for KSA and GCC organisations.
 
-**Publisher:** Neotec Integrated Solutions · **Version:** 2.8.1 · **Licence:** Commercial
+**Publisher:** Neotec Integrated Solutions · **Version:** 2.8.2 · **Licence:** Commercial
 
 2.0 is the master app: it replaces AlphaX GRC, GRC Pathway and AlphaX GRC AI, and adds a full internal audit lifecycle (universe → plan → engagement → fieldwork → report → follow-up → monitoring → QA → audit committee) with an AI assistant that only ever produces drafts for an auditor to accept.
 

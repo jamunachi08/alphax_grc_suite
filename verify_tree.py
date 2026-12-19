@@ -189,3 +189,46 @@ if errors:
 		print("  -", e)
 	sys.exit(1)
 print(f"verify_tree: OK — {len(doctypes)} doctypes, {len(modules)} modules")
+
+
+def check_workspace_links():
+	"""Every DocType, Report, Page and Workspace link inside the app's workspaces and sidebars must point to something
+	the app defines (GRC targets) or to a known Frappe/ERP target."""
+	import glob, json, os
+	base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "alphax_grc_suite")
+	own = {"DocType": set(), "Report": set(), "Page": set(), "Workspace": set()}
+	for kind, pat in (("DocType", "doctype"), ("Report", "report"), ("Page", "page"), ("Workspace", "workspace")):
+		for p in glob.glob(f"{base}/*/{pat}/*/*.json"):
+			own[kind].add(json.load(open(p)).get("name"))
+	# AlphaX Trust is an optional separate app: its links are removed on migrate where it is not installed
+	optional = {"Trust Questionnaire", "Trust Answer", "Trust Access Request", "Trust Document", "Trust Certification",
+		"Trust Center Settings", "AlphaX Trust"}
+	external_ok = {"Workspace": {"Home", "Accounting", "Buying", "Selling", "Stock", "HR", "Projects", "Assets", "CRM", "Website", "Users"}}
+	bad = []
+	def chk(src, kind, to):
+		if kind not in own or not to:
+			return
+		if to in own[kind] or to in external_ok.get(kind, set()) or to in optional:
+			return
+		if kind == "Workspace" or to.startswith("GRC ") or to.startswith("grc-") or to.startswith("Trust "):
+			bad.append(f"{os.path.relpath(src, base)}: {kind} '{to}' does not exist")
+	for p in glob.glob(f"{base}/*/workspace/*/*.json"):
+		w = json.load(open(p))
+		for l in w.get("links", []):
+			if l.get("type") == "Link":
+				chk(p, l.get("link_type"), l.get("link_to"))
+		for sc in w.get("shortcuts", []):
+			chk(p, sc.get("type"), sc.get("link_to"))
+	for p in glob.glob(f"{base}/*/sidebar/*/*.json"):
+		for i in json.load(open(p)).get("items", []):
+			if i.get("type") == "Link":
+				chk(p, i.get("link_type"), i.get("link_to"))
+	return sorted(set(bad))
+
+
+_bad_links = check_workspace_links()
+if _bad_links:
+	print("verify_tree: BROKEN WORKSPACE LINKS")
+	for b in _bad_links:
+		print("  ", b)
+	raise SystemExit(1)
