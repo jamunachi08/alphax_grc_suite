@@ -60,3 +60,12 @@ To present: Cockpit → menu → Load sector demo data, choose the sectors. Run 
 - Posting: Setup sidebar → Website and Insights → Insight Posts → New. Fill title, summary and content (Arabic optional), then Publish Now or Schedule.
 - The public pages are /grc-insights and /grc-insights/<slug>. The product page /alphax-grc shows the three latest posts.
 - Give the built-in Website Manager role to people who should write posts without wider GRC rights.
+
+## Upgrading to 2.9
+
+`bench migrate` (push to the Frappe Cloud branch). Migrate creates the 14 regulatory change DocTypes, the GRC Compliance Head role, 10 KSA regulators, 4 concurrence templates and the circular intake AI skill, and links existing regulatory watch items to their regulator. Existing data is not changed.
+
+After migrate:
+- Give the **GRC Compliance Head** role to the people who approve Not Applicable decisions and certify closure.
+- Set the default approver for each department in the concurrence templates (Regulatory Change → Concurrence Templates). Requirements copy them when the template is chosen.
+- Optional: turn on an AI provider to use "Propose Obligations from Circular". Every proposal must be confirmed by a person.

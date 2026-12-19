@@ -1,0 +1,76 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-19 15:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "system",
+  "reference",
+  "description",
+  "task",
+  "status",
+  "deployed_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "system",
+   "fieldtype": "Select",
+   "label": "System",
+   "options": "Ticket\nChange Request (CAB)\nCore Banking Parameter\nITSM\nProject Task\nOther",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "reference",
+   "fieldtype": "Data",
+   "label": "Reference",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "What changes",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "task",
+   "fieldtype": "Link",
+   "label": "Task",
+   "options": "Task"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nIn Progress\nDone\nCancelled",
+   "default": "Open",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "deployed_on",
+   "fieldtype": "Date",
+   "label": "Deployed on",
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-19 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Compliance",
+ "name": "GRC Compliance Change Ref",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

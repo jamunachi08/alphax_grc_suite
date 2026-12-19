@@ -2,7 +2,7 @@
 
 Governance, risk, compliance, audit, privacy, third-party and AI governance for **ERP versions 15 and 16**, built for KSA and GCC organisations.
 
-**Publisher:** Neotec Integrated Solutions · **Version:** 2.8.2 · **Licence:** Commercial
+**Publisher:** Neotec Integrated Solutions · **Version:** 2.9.0 · **Licence:** Commercial
 
 2.0 is the master app: it replaces AlphaX GRC, GRC Pathway and AlphaX GRC AI, and adds a full internal audit lifecycle (universe → plan → engagement → fieldwork → report → follow-up → monitoring → QA → audit committee) with an AI assistant that only ever produces drafts for an auditor to accept.
 
@@ -39,6 +39,7 @@ The whole app is translated into Arabic. Each user picks a language in **My Sett
 | **Dashboards and studio (2.5)** | Framework Dashboard for every framework, Consultant Cockpit, NCA Templates Library, Aramco CCC dashboard, Annual Audit Calendar with plan roll-forward, Project Gantt, Report Studio with 12 ready-made reports, KPI Dashboard; reports for assets, ITGC progress, AI usage and continuous monitoring; policy categories; Aramco certificate and third-party reminders. |
 | **Assurance and threat intelligence (2.6)** | Quality Scan with 51 consistency rules; framework crosswalks that project an assessment onto another framework; assessment campaigns across companies, entities or clients; requirement assignment with a My Requirements page; graded audit results; known-exploited and EPSS vulnerability prioritisation (P1 to P4); MITRE ATT&CK® catalogue with a coverage matrix; six guided journeys (NCA ECC-2, SAMA CSF, PDPL, ISO 27001, ISO 22301, internal audit); RACI matrices; ISO context, interested parties and objectives; third-party contracts, fourth parties and an outsourcing register. |
 | **Insights and KSA coverage (2.8)** | Bilingual blog with scheduled publishing at /grc-insights and a latest-posts strip on the product page; posts drafted from regulatory changes or by AI; 14 more Saudi requirement sets (NCA NCNICC, CCC, DCC, OTCC, CSCC, risk framework; SAMA BCM, IT governance, counter-fraud, cyber resilience; NDMO; SDAIA AI; CST cloud; DGA risk); ECC-2 → NCNICC crosswalk; 2026 regulatory watch. |
+| **Regulatory change management (2.9)** | One requirement per circular is the master record. It runs from Received to Assessment, Design, Delivery, Validation, Approval, Released, Monitoring and certified Closed, and each step has a gate checked on the server. Applicability is set by legal entity, department, product and channel, and Not Applicable needs a rationale plus a compliance head's approval. The impact assessment covers 10 dimensions. Obligations are captured per clause and mapped to controls, and AI can propose them from the circular PDF in Arabic or English for a person to confirm. Changes are tracked as tickets, change requests (CAB) and core banking parameters. Tests need maker-checker sign-off, and department concurrence comes from templates, with only the named approver able to decide. Evidence counts only when someone other than its collector verified it. Scheduled monitoring runs reopen the requirement if one fails, and the compliance head certifies closure (not the owner). Every step goes to an append-only audit trail. Also included: a regulator submission tracker with receipts, a Clause Traceability report from clause to evidence, an ageing report, cockpit KPIs, and seeded KSA regulators (SAMA, CMA, IA, NCA, SDAIA, SAFIU, ZATCA, CST, MC, Shariah board) with four concurrence templates. |
 
 Bilingual EN/AR: Arabic titles on every master and catalog record, plus `locale/ar.po` and `translations/ar.csv`.
 
@@ -64,6 +65,8 @@ Your public product page is at **/alphax-grc**. Then open **/app/grc-process-map
 bench --site <test-site> execute alphax_grc_suite.tests.smoke.run      # Suite, 177 checks
 bench --site <test-site> execute alphax_grc_suite.tests.ia_flow.run    # Internal audit lifecycle, 54 checks
 bench --site <test-site> execute alphax_grc_suite.tests.v21_flow.run   # 2.1 additions, 30 checks
+bench --site <test-site> execute alphax_grc_suite.tests.v28_flow.run   # 2.8 insights and KSA catalogues, 46 checks
+bench --site <test-site> execute alphax_grc_suite.tests.v29_flow.run   # 2.9 regulatory change management, 72 checks
 python3 -I verify_tree.py                                              # structural guard, run before every release
 ```
 
@@ -78,6 +81,7 @@ python3 -I verify_tree.py                                              # structu
 | Control Owner | IT / process owners | Controls, evidence, test responses |
 | Internal Auditor | Internal audit | Audit plans, engagements, findings, control tests |
 | Data Protection Officer | DPO | RoPA, DSRs, incidents |
+| GRC Compliance Head | Head of compliance | Approves Not Applicable decisions and certifies closure of regulatory requirements; cannot certify their own |
 
 | Trust Center Manager, Trust Responder | Sales / security | AlphaX Trust roles (see that app's README) |
 | Chief Audit Executive | Head of internal audit | Approves ratings, plans, engagement launch, reports, QA statements and committee packs |

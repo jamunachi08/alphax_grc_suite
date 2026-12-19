@@ -1,0 +1,547 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-19 15:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "title_ar",
+  "regulator",
+  "regulatory_change",
+  "circular_ref",
+  "clause_ref",
+  "circular_file",
+  "c1",
+  "stage",
+  "risk_rating",
+  "requirement_owner",
+  "compliance_head",
+  "client",
+  "company",
+  "s_dates",
+  "issue_date",
+  "effective_date",
+  "c2",
+  "due_date",
+  "days_to_due",
+  "is_overdue",
+  "s_gate",
+  "gate_html",
+  "t_assess",
+  "applicability",
+  "applicability_rationale",
+  "c3",
+  "na_approved_by",
+  "na_approved_on",
+  "s_scope",
+  "applicability_scope",
+  "s_impact",
+  "technology_change",
+  "core_banking_change",
+  "c4",
+  "summary",
+  "s_dims",
+  "impacts",
+  "t_obl",
+  "obligations_note",
+  "obligations",
+  "t_delivery",
+  "project",
+  "change_refs",
+  "t_valid",
+  "tests",
+  "t_signoff",
+  "concurrence_template",
+  "signoffs",
+  "t_close",
+  "evidence",
+  "s_cert",
+  "released_on",
+  "certification_statement",
+  "c5",
+  "certified_by",
+  "certified_on",
+  "t_mon",
+  "monitoring_frequency",
+  "next_monitoring_on",
+  "c6",
+  "last_monitoring_result",
+  "reopen_count",
+  "reopen_reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Requirement",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "title_ar",
+   "fieldtype": "Data",
+   "label": "Requirement (Arabic)"
+  },
+  {
+   "fieldname": "regulator",
+   "fieldtype": "Link",
+   "label": "Regulator",
+   "options": "GRC Regulator",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "regulatory_change",
+   "fieldtype": "Link",
+   "label": "Circular / regulatory change",
+   "options": "GRC Regulatory Change"
+  },
+  {
+   "fieldname": "circular_ref",
+   "fieldtype": "Data",
+   "label": "Circular reference",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "clause_ref",
+   "fieldtype": "Data",
+   "label": "Clause / article"
+  },
+  {
+   "fieldname": "circular_file",
+   "fieldtype": "Attach",
+   "label": "Circular document",
+   "description": "PDF in Arabic or English. Used by AI circular intake."
+  },
+  {
+   "fieldname": "c1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "stage",
+   "fieldtype": "Select",
+   "label": "Stage",
+   "options": "Received\nAssessment\nDesign\nDelivery\nValidation\nApproval\nReleased\nMonitoring\nClosed\nReopened\nClosed - Not Applicable",
+   "default": "Received",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Changed with the stage buttons only, so every move is checked and logged."
+  },
+  {
+   "fieldname": "risk_rating",
+   "fieldtype": "Select",
+   "label": "Risk rating",
+   "options": "Critical\nHigh\nMedium\nLow",
+   "default": "Medium",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "requirement_owner",
+   "fieldtype": "Link",
+   "label": "Requirement owner",
+   "options": "User",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "compliance_head",
+   "fieldtype": "Link",
+   "label": "Certifying compliance head",
+   "options": "User",
+   "description": "Approves Not Applicable decisions and certifies closure. Cannot be the requirement owner."
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "GRC Client Profile"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Legal entity",
+   "options": "Company"
+  },
+  {
+   "fieldname": "s_dates",
+   "fieldtype": "Section Break",
+   "label": "Dates"
+  },
+  {
+   "fieldname": "issue_date",
+   "fieldtype": "Date",
+   "label": "Issued on"
+  },
+  {
+   "fieldname": "effective_date",
+   "fieldtype": "Date",
+   "label": "Effective from"
+  },
+  {
+   "fieldname": "c2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Compliance due date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "days_to_due",
+   "fieldtype": "Int",
+   "label": "Days to due date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "is_overdue",
+   "fieldtype": "Check",
+   "label": "Overdue",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "s_gate",
+   "fieldtype": "Section Break",
+   "label": "Next stage checks"
+  },
+  {
+   "fieldname": "gate_html",
+   "fieldtype": "HTML",
+   "label": "Gate"
+  },
+  {
+   "fieldname": "t_assess",
+   "fieldtype": "Tab Break",
+   "label": "Assessment"
+  },
+  {
+   "fieldname": "applicability",
+   "fieldtype": "Select",
+   "label": "Applicability",
+   "options": "To Be Assessed\nApplicable\nPartially Applicable\nNot Applicable",
+   "default": "To Be Assessed",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "applicability_rationale",
+   "fieldtype": "Small Text",
+   "label": "Applicability rationale",
+   "description": "Required for Partially Applicable and Not Applicable."
+  },
+  {
+   "fieldname": "c3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "na_approved_by",
+   "fieldtype": "Link",
+   "label": "Not Applicable approved by",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "na_approved_on",
+   "fieldtype": "Datetime",
+   "label": "Not Applicable approved on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "s_scope",
+   "fieldtype": "Section Break",
+   "label": "Scope"
+  },
+  {
+   "fieldname": "applicability_scope",
+   "fieldtype": "Table",
+   "label": "Impacted entities, departments, products and channels",
+   "options": "GRC Compliance Applicability"
+  },
+  {
+   "fieldname": "s_impact",
+   "fieldtype": "Section Break",
+   "label": "Impact assessment"
+  },
+  {
+   "fieldname": "technology_change",
+   "fieldtype": "Select",
+   "label": "Technology change needed",
+   "options": "To Be Assessed\nYes\nNo",
+   "default": "To Be Assessed"
+  },
+  {
+   "fieldname": "core_banking_change",
+   "fieldtype": "Check",
+   "label": "Core banking change"
+  },
+  {
+   "fieldname": "c4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "summary",
+   "fieldtype": "Small Text",
+   "label": "Impact summary"
+  },
+  {
+   "fieldname": "s_dims",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "impacts",
+   "fieldtype": "Table",
+   "label": "Impact dimensions",
+   "options": "GRC Compliance Impact"
+  },
+  {
+   "fieldname": "t_obl",
+   "fieldtype": "Tab Break",
+   "label": "Obligations"
+  },
+  {
+   "fieldname": "obligations_note",
+   "fieldtype": "HTML",
+   "label": "Note",
+   "options": "<div class=\"text-muted small\">One row per clause that creates an obligation. Rows proposed by AI stay <b>Proposed</b> until a person confirms them (set to Open); they are suggestions, not legal advice.</div>"
+  },
+  {
+   "fieldname": "obligations",
+   "fieldtype": "Table",
+   "label": "Obligations",
+   "options": "GRC Compliance Obligation"
+  },
+  {
+   "fieldname": "t_delivery",
+   "fieldtype": "Tab Break",
+   "label": "Delivery"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Delivery project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "change_refs",
+   "fieldtype": "Table",
+   "label": "Change references (tickets, CAB / change requests, core banking parameters)",
+   "options": "GRC Compliance Change Ref"
+  },
+  {
+   "fieldname": "t_valid",
+   "fieldtype": "Tab Break",
+   "label": "Validation"
+  },
+  {
+   "fieldname": "tests",
+   "fieldtype": "Table",
+   "label": "Test cases",
+   "options": "GRC Compliance Test Case"
+  },
+  {
+   "fieldname": "t_signoff",
+   "fieldtype": "Tab Break",
+   "label": "Sign-offs"
+  },
+  {
+   "fieldname": "concurrence_template",
+   "fieldtype": "Link",
+   "label": "Concurrence template",
+   "options": "GRC Concurrence Template"
+  },
+  {
+   "fieldname": "signoffs",
+   "fieldtype": "Table",
+   "label": "Department sign-offs",
+   "options": "GRC Compliance Signoff"
+  },
+  {
+   "fieldname": "t_close",
+   "fieldtype": "Tab Break",
+   "label": "Evidence & Closure"
+  },
+  {
+   "fieldname": "evidence",
+   "fieldtype": "Table",
+   "label": "Closure evidence",
+   "options": "GRC Compliance Evidence"
+  },
+  {
+   "fieldname": "s_cert",
+   "fieldtype": "Section Break",
+   "label": "Certification"
+  },
+  {
+   "fieldname": "released_on",
+   "fieldtype": "Date",
+   "label": "Released on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "certification_statement",
+   "fieldtype": "Small Text",
+   "label": "Certification statement"
+  },
+  {
+   "fieldname": "c5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "certified_by",
+   "fieldtype": "Link",
+   "label": "Certified by",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "certified_on",
+   "fieldtype": "Datetime",
+   "label": "Certified on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "t_mon",
+   "fieldtype": "Tab Break",
+   "label": "Monitoring"
+  },
+  {
+   "fieldname": "monitoring_frequency",
+   "fieldtype": "Select",
+   "label": "Monitoring frequency",
+   "options": "\nMonthly\nQuarterly\nSemi-annual\nAnnual"
+  },
+  {
+   "fieldname": "next_monitoring_on",
+   "fieldtype": "Date",
+   "label": "Next monitoring due"
+  },
+  {
+   "fieldname": "c6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_monitoring_result",
+   "fieldtype": "Select",
+   "label": "Last monitoring result",
+   "options": "\nPassed\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reopen_count",
+   "fieldtype": "Int",
+   "label": "Times reopened",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reopen_reason",
+   "fieldtype": "Small Text",
+   "label": "Last reopen reason",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-19 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Compliance",
+ "name": "GRC Compliance Requirement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Compliance Head",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Control Owner",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:RCM-{YYYY}-{####}",
+ "title_field": "title",
+ "search_fields": "title,regulator,circular_ref,stage",
+ "track_changes": 1,
+ "show_title_field_in_link": 1
+}

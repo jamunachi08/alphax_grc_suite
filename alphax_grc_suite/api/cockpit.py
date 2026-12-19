@@ -113,6 +113,16 @@ def assurance():
 			out["attack_coverage"] = round(sum(1 for c in parents if c["level"]) * 100.0 / len(parents), 1) if parents else 0
 	except Exception:
 		frappe.log_error(title="Cockpit ATT&CK figure failed")
+	try:
+		closed = ("Closed", "Closed - Not Applicable")
+		out["rcm_open"] = len(frappe.get_list("GRC Compliance Requirement", filters={"stage": ("not in", closed)}, pluck="name", limit_page_length=5000))
+		out["rcm_overdue"] = len(frappe.get_list("GRC Compliance Requirement", filters={"stage": ("not in", closed), "is_overdue": 1}, pluck="name", limit_page_length=5000))
+		out["rcm_my_signoffs"] = frappe.db.sql("""select count(*) from `tabGRC Compliance Signoff` s join `tabGRC Compliance Requirement` r
+			on r.name = s.parent where s.approver = %s and s.decision = 'Pending' and r.stage in ('Validation', 'Approval')""", frappe.session.user)[0][0]
+		out["rcm_submissions"] = len(frappe.get_list("GRC Regulatory Submission", filters={"status": "Planned", "due_date": ("<=", add_days(nowdate(), 30))},
+			pluck="name", limit_page_length=5000))
+	except Exception:
+		frappe.log_error(title="Cockpit regulatory change figures failed")
 	out["my_requirements"] = frappe.db.count("GRC Assessment Item", {"assigned_to": frappe.session.user, "answered_on": ("is", "not set"),
 		"parenttype": "GRC Assessment"})
 	return out

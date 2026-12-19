@@ -38,6 +38,7 @@ gpm.RULES = {
 	"CP-18": "An assignee answers only the requirements assigned to them; anything short of fully implemented needs an explanation. Results copied from another framework never overwrite answers unless asked, and partial mappings prove at most Partially Implemented.",
 	"CP-19": "Known-exploited vulnerabilities are P1 and their fix date is pulled forward to the catalogue due date; the quality scan raises an error while one stays open.",
 	"CP-20": "The quality scan must show no errors before compliance is reported to management.",
+	"CP-21": "A regulatory requirement moves one stage at a time and only when its gate passes. Not Applicable needs a compliance head's approval; department decisions, test sign-offs and evidence checks come from someone other than the maker. Closure is certified by a compliance head after a passed monitoring run, and a failed run reopens the requirement.",
 };
 
 const ICON = {
@@ -159,8 +160,10 @@ gpm.MAPS = {
 				links: [["Frameworks", "GRC Framework"], ["Recurring Obligations", "GRC Recurring Obligation"], ["Framework Crosswalks", "GRC Requirement Mapping Set"],
 					["Context Issues", "GRC Context Issue"], ["Interested Parties", "GRC Interested Party"], ["Journeys", "GRC Journey"]] },
 			{ id: "r2", lane: 5, row: 3, kind: "step", num: 2, title: "Track regulatory change",
-				desc: "Impact on controls and policies (CP-12)",
-				links: [["Regulatory Changes", "GRC Regulatory Change"]], ai: "assesses impact" },
+				desc: "Circular to obligations, delivery, sign-offs and certified closure (CP-12, CP-21)",
+				links: [["Regulatory Changes", "GRC Regulatory Change"], ["Regulatory Requirements", "GRC Compliance Requirement"],
+					["Regulator Submissions", "GRC Regulatory Submission"], ["Clause Traceability", "GRC Clause Traceability", "report"]],
+				ai: "assesses impact and proposes obligations from the circular" },
 			{ id: "r3", lane: 3, row: 4, kind: "step", num: 3, title: "Identify and assess risks",
 				desc: "5x5 inherent and residual, emerging risks, KRIs",
 				links: [["Risks", "GRC Risk"], ["Emerging Risks", "GRC Emerging Risk"], ["KRIs", "GRC KRI"]], ai: "rewrites and rates risk statements" },

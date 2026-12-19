@@ -144,6 +144,31 @@ def ctx_regchange(doc, extra):
 	return {"doc": _clean(doc), "frameworks": fws, "controls": ctrls, "policies": pols}
 
 
+def ctx_circular(doc, extra):
+	"""Circular text (PDF or text attachment) for obligation intake, with the control catalogue to map against."""
+	text = ""
+	url = doc.get("circular_file") or (frappe.db.get_value("GRC Regulatory Change", doc.get("regulatory_change"), "attachment") if doc.get("regulatory_change") else None)
+	if url:
+		try:
+			f = frappe.get_doc("File", {"file_url": url})
+			content = f.get_content()
+			if (url or "").lower().endswith(".pdf"):
+				import io
+
+				from pypdf import PdfReader
+
+				text = "\n".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(content)).pages[:60])
+			else:
+				text = content.decode("utf-8", "ignore") if isinstance(content, bytes) else str(content)
+		except Exception:
+			text = ""
+	if not text and doc.get("regulatory_change"):
+		text = frappe.db.get_value("GRC Regulatory Change", doc.regulatory_change, "summary") or ""
+	ctrls = frappe.get_all("GRC Control", fields=["name", "title", "domain"], limit=300)
+	return {"requirement": {"title": doc.get("title"), "regulator": doc.get("regulator"), "circular_ref": doc.get("circular_ref")},
+		"circular_text": text[:40000], "impact_dimensions": [i.dimension for i in doc.get("impacts") or []], "controls": ctrls}
+
+
 def ctx_generic(doc, extra):
 	return {"doc": _clean(doc), "extra": extra or {}}
 
@@ -154,7 +179,7 @@ BUILDERS = {
 	"test_procedure": ctx_procedure, "workpaper_qa": ctx_workpaper, "finding_draft": ctx_finding_source, "interview_questions": ctx_interview,
 	"report_draft": ctx_report, "editorial_qa": ctx_report, "translate_ar": ctx_report, "theme_analysis": ctx_report,
 	"closure_review": ctx_action, "alert_triage": ctx_alert, "committee_narrative": ctx_meeting, "committee_questions": ctx_meeting,
-	"gias_commentary": ctx_qa, "analytic_filters": ctx_analytic, "regulatory_change_impact": ctx_regchange,
+	"gias_commentary": ctx_qa, "analytic_filters": ctx_analytic, "regulatory_change_impact": ctx_regchange, "circular_obligations": ctx_circular,
 }
 
 

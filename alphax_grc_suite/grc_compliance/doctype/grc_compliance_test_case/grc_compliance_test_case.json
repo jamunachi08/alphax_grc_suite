@@ -1,0 +1,104 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-19 15:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "clause_ref",
+  "test_case",
+  "expected_result",
+  "actual_result",
+  "result",
+  "defect_ref",
+  "tested_by",
+  "signed_off",
+  "signed_by",
+  "signed_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "clause_ref",
+   "fieldtype": "Data",
+   "label": "Clause",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "test_case",
+   "fieldtype": "Small Text",
+   "label": "Test case",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "expected_result",
+   "fieldtype": "Small Text",
+   "label": "Expected result"
+  },
+  {
+   "fieldname": "actual_result",
+   "fieldtype": "Small Text",
+   "label": "Actual result"
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Select",
+   "label": "Result",
+   "options": "Not Run\nPassed\nFailed\nRetest",
+   "default": "Not Run",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "defect_ref",
+   "fieldtype": "Data",
+   "label": "Defect",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "tested_by",
+   "fieldtype": "Link",
+   "label": "Tested by",
+   "options": "User",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "signed_off",
+   "fieldtype": "Check",
+   "label": "Signed off",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "signed_by",
+   "fieldtype": "Link",
+   "label": "Signed off by",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signed_on",
+   "fieldtype": "Datetime",
+   "label": "Signed off on",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-19 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Compliance",
+ "name": "GRC Compliance Test Case",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

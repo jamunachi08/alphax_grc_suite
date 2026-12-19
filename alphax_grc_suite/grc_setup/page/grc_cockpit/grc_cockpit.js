@@ -180,6 +180,12 @@ class AlphaXGRCCockpit {
 					${kpi(__("ATT&CK coverage"), a.attack_coverage == null ? "–" : a.attack_coverage + "%", ["grc-attack-matrix"], "")}
 					${kpi(__("Requirements waiting for me"), a.my_requirements || 0, ["grc-my-requirements"], "")}
 				</div>
+				<div class="axo-kpis">
+					${kpi(__("Open regulatory requirements"), a.rcm_open || 0, ["List", "GRC Compliance Requirement", { stage: ["not in", ["Closed", "Closed - Not Applicable"]] }], "")}
+					${kpi(__("Overdue regulatory requirements"), a.rcm_overdue || 0, ["List", "GRC Compliance Requirement", { is_overdue: 1 }], a.rcm_overdue ? "bad" : "good")}
+					${kpi(__("Sign-offs waiting for me"), a.rcm_my_signoffs || 0, ["List", "GRC Compliance Requirement", { stage: ["in", ["Validation", "Approval"]] }], a.rcm_my_signoffs ? "bad" : "")}
+					${kpi(__("Regulator submissions due in 30 days"), a.rcm_submissions || 0, ["List", "GRC Regulatory Submission", { status: "Planned" }], "")}
+				</div>
 				<div class="axo-row">
 					<div class="axo-card"><div class="axo-h">${__("Residual risk heat map")}</div>${this.mini_heat(d.heatmap.residual)}</div>
 					<div class="axo-card"><div class="axo-h">${__("Continuous monitoring")}</div>

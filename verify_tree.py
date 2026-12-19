@@ -10,7 +10,7 @@ import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 APP = "alphax_grc_suite"
 PKG = os.path.join(ROOT, APP)
-CORE_LINKS = {"Holiday List", "Email Account", "Print Format", "Letter Head", "Designation", "Cost Center", "Project", "User", "Role", "Company", "Department", "DocType", "Country", "Supplier", "Asset", "Employee", "File", "Currency", "Customer"}
+CORE_LINKS = {"Holiday List", "Email Account", "Print Format", "Letter Head", "Designation", "Cost Center", "Project", "Task", "User", "Role", "Company", "Department", "DocType", "Country", "Supplier", "Asset", "Employee", "File", "Currency", "Customer"}
 errors = []
 
 

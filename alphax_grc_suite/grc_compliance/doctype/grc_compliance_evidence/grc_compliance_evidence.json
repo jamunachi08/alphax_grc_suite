@@ -1,0 +1,82 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-19 15:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "evidence_kind",
+  "evidence",
+  "review_status",
+  "collected_by",
+  "reviewer",
+  "sha256"
+ ],
+ "fields": [
+  {
+   "fieldname": "evidence_kind",
+   "fieldtype": "Select",
+   "label": "Evidence for",
+   "options": "Policy or Procedure Update\nSystem Configuration\nTest Results\nUser Acceptance Sign-off\nTraining Record\nCustomer Communication\nRegulator Submission\nRelease Note\nMonitoring Result\nOther",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "evidence",
+   "fieldtype": "Link",
+   "label": "Evidence",
+   "options": "GRC Evidence",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "review_status",
+   "fieldtype": "Data",
+   "label": "Review",
+   "fetch_from": "evidence.review_status",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "collected_by",
+   "fieldtype": "Data",
+   "label": "Collected by",
+   "fetch_from": "evidence.collected_by",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "reviewer",
+   "fieldtype": "Data",
+   "label": "Verified by",
+   "fetch_from": "evidence.reviewer",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "sha256",
+   "fieldtype": "Data",
+   "label": "SHA-256",
+   "fetch_from": "evidence.sha256",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-19 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Compliance",
+ "name": "GRC Compliance Evidence",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

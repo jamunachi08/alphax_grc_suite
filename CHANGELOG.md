@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.9.0 - 2026-12-19
+
+Regulatory change management, with a KSA banking and financial services pack. 14 new DocTypes (203 in total), 2 reports, 1 role, 1 AI skill.
+
+- **Regulatory requirement (master record):** created by hand or from a regulatory watch item ("Create Compliance Requirement"). Stages run Received → Assessment → Design → Delivery → Validation → Approval → Released → Monitoring → Closed, plus Reopened and Closed - Not Applicable
+  - The stage changes only through the stage actions, one step at a time, after a server-side gate passes. The form shows a live checklist of what is still missing
+  - Not Applicable needs a rationale and approval by a compliance head who is not the owner
+  - Release is not compliance: closure needs every obligation validated, evidence verified by someone other than its collector, and a monitoring run that passed after release. A compliance head certifies closure, never the owner
+  - Closed requirements are locked; a failed monitoring run reopens the requirement automatically
+- **Assessment:** applicability scope by legal entity, department, product, channel, system or third party. 10 impact dimensions pre-filled. Technology and core banking change flags
+- **Obligations per clause**, each mapped to a control. AI circular intake reads the attached PDF (Arabic or English) and proposes obligations, controls and departments. Proposals stay "Proposed" and block progress until a person confirms them, and they are labelled as suggestions, not legal advice
+- **Delivery:** change references (tickets, CAB change requests, core banking parameters, ITSM, project tasks). A technology change cannot reach validation without them, or while any is still open
+- **Validation:** test cases with expected and actual results, defects and retest. Sign-off by someone other than the tester; signed-off tests are locked
+- **Concurrence:** department sign-offs from templates. Only the named approver records Approved, Approved with Condition (condition required) or Rejected. A rejection blocks release; decisions cannot be typed into the grid
+- **Monitoring:** frequency, monitoring runs scheduled a week ahead with a ToDo for the owner, missed runs marked Overdue. A pass rolls the schedule on; a failure reopens the requirement and clears the certification
+- **Audit trail:** append-only GRC Compliance Audit Event for every creation, move, send-back, decision, test sign-off, Not Applicable approval, certification, reopen and monitoring result, recording the real previous and new stage. Nobody can edit or delete it
+- **Regulator submissions:** periodic returns, certificates, incident notifications, circular responses and waiver requests, with due dates, overdue flags and receipt evidence (an acknowledgement needs a receipt or reference number)
+- **Reports:** Clause Traceability, one row per obligation from clause to control, changes, signed tests, verified evidence and the latest monitoring result, with a "fully traced" flag. Regulatory Requirement Ageing, with age bands, days overdue and a stage chart. The Compliance Calendar now includes requirement due dates, regulator submissions and monitoring runs
+- **KSA seed:** 10 regulators with Arabic names (SAMA, CMA, IA, NCA, SDAIA, SAFIU, ZATCA, CST, MC, internal Shariah board). 4 concurrence templates: standard, core banking and technology, customer-facing, Shariah-relevant. Regulatory watch items are linked to their regulator record
+- **Navigation:** Regulatory Change section in every module sidebar, a workspace card and a shortcut. Cockpit row: open and overdue requirements, sign-offs waiting for me, submissions due in 30 days. Process map step 2 updated with checkpoint CP-21; product website text updated
+- **Role:** GRC Compliance Head
+- Arabic for every new label and message (5,550 entries)
+- Tests: v29_flow, 72 checks (559 across all suites)
+
 ## 2.8.2 - 2026-12-19
 
 - Fixed: on sites without AlphaX Trust, the AlphaX GRC workspace failed with "Could not find … Link To: Trust Questionnaire" (also Trust Answer, Trust Access Request, Trust Document, Trust Certification, Trust Center Settings). On every migrate, links to AlphaX Trust are now removed from the workspace, its shortcuts and the module sidebars (v15 and v16) when that app is not installed. Card link counts are corrected and a workspace already holding the dead links is repaired. With AlphaX Trust installed, the links stay

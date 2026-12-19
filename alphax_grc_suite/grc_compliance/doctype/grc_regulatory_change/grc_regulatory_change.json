@@ -9,6 +9,7 @@
   "title",
   "title_ar",
   "regulator",
+  "regulator_link",
   "change_type",
   "col1",
   "status",
@@ -48,6 +49,13 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "description": "e.g. NCA, SAMA, SDAIA, CMA, ZATCA, MISA"
+  },
+  {
+   "fieldname": "regulator_link",
+   "fieldtype": "Link",
+   "label": "Regulator record",
+   "options": "GRC Regulator",
+   "in_standard_filter": 1
   },
   {
    "fieldname": "change_type",
@@ -156,7 +164,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-18 20:30:00.000000",
+ "modified": "2026-12-19 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Compliance",
  "name": "GRC Regulatory Change",

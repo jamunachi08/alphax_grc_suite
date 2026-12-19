@@ -108,6 +108,7 @@ scheduler_events = {
 		"alphax_grc_suite.tasks.incident_deadlines",
 	],
 	"daily": [
+		"alphax_grc_suite.grc_compliance.doctype.grc_compliance_requirement.grc_compliance_requirement.daily",
 		"alphax_grc_suite.monitoring.runner.run_daily",
 		"alphax_grc_suite.tasks.daily_housekeeping",
 		"alphax_grc_suite.tasks.daily_reminders",

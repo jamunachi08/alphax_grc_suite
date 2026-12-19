@@ -34,6 +34,9 @@ msgstr "0 - غير موجود"
 msgid "0-100 score for this control"
 msgstr "درجة من 0 إلى 100 لهذا الضابط"
 
+msgid "0-30 days"
+msgstr "0-30 يوماً"
+
 msgid "0-6 months"
 msgstr "0-6 أشهر"
 
@@ -106,6 +109,9 @@ msgstr "3. القضايا المفتوحة والإجراءات المتأخرة
 msgid "30-Day Alert Sent"
 msgstr "أُرسل تنبيه 30 يومًا"
 
+msgid "31-60 days"
+msgstr "31-60 يوماً"
+
 msgid "4 - Managed"
 msgstr "4 - مُدار"
 
@@ -145,6 +151,9 @@ msgstr "6-18 شهرًا"
 msgid "6. Board oversight items due (GIAS Domain III)"
 msgstr "6. بنود إشراف مجلس الإدارة المستحقة (المجال الثالث من المعايير العالمية)"
 
+msgid "61-90 days"
+msgstr "61-90 يوماً"
+
 msgid "90-Day Alert Sent"
 msgstr "أُرسل تنبيه 90 يومًا"
 
@@ -169,8 +178,14 @@ msgstr "أصبحت <a href='{0}'>{1}</a> بالحالة {2}."
 msgid "<a href='{0}'>{1}</a> — {2} — was due {3}."
 msgstr "<a href='{0}'>{1}</a> — {2} — كان مستحقًا في {3}."
 
+msgid "A closed requirement cannot be edited. Reopen it first."
+msgstr "لا يمكن تعديل متطلب مغلق. أعد فتحه أولاً."
+
 msgid "A committee meeting cannot be held on a pack the CAE has not approved; decisions become tracked actions."
 msgstr "لا يُعقد اجتماع اللجنة على حزمة لم يعتمدها الرئيس التنفيذي للتدقيق؛ وتتحول القرارات إلى إجراءات متابَعة."
+
+msgid "A completed monitoring run cannot change result. Start a new run."
+msgstr "لا يمكن تغيير نتيجة دورة مراقبة مكتملة. ابدأ دورة جديدة."
 
 msgid "A guided programme: ordered steps with links into the app, optionally creating the assessment to work on."
 msgstr "برنامج موجّه: خطوات مرتبة مع روابط داخل التطبيق، وإنشاء التقييم المطلوب العمل عليه اختيارياً."
@@ -189,6 +204,9 @@ msgstr "لا يمكن أن يكون نظام ذكاء اصطناعي من فئة
 
 msgid "A regulatory change cannot be marked implemented while its actions are still open."
 msgstr "لا يمكن وسم التغيير التنظيمي بأنه مطبق ما دامت إجراءاته مفتوحة."
+
+msgid "A regulatory requirement moves one stage at a time and only when its gate passes. Not Applicable needs a compliance head's approval; department decisions, test sign-offs and evidence checks come from someone other than the maker. Closure is certified by a compliance head after a passed monitoring run, and a failed run reopens the requirement."
+msgstr "ينتقل المتطلب التنظيمي مرحلة واحدة في كل مرة وفقط عند استيفاء بوابتها. يحتاج عدم الانطباق إلى اعتماد رئيس الامتثال؛ وتصدر قرارات الإدارات واعتماد الاختبارات والتحقق من الأدلة من شخص غير المُنشئ. يصادق رئيس الامتثال على الإغلاق بعد نجاح دورة مراقبة، وتعيد الدورة الفاشلة فتح المتطلب."
 
 msgid "A report cannot be issued until every finding has an agreed management action or a recorded risk acceptance."
 msgstr "لا يمكن إصدار التقرير حتى يكون لكل ملاحظة إجراء إداري متفق عليه أو قبول خطر مسجل."
@@ -436,6 +454,9 @@ msgstr "التكلفة الفعلية (ريال)"
 msgid "Actual Hours"
 msgstr "الساعات الفعلية"
 
+msgid "Actual result"
+msgstr "النتيجة الفعلية"
+
 msgid "Ad hoc"
 msgstr "طارئ"
 
@@ -568,6 +589,9 @@ msgstr "استشاري"
 msgid "Affected Assets"
 msgstr "الأصول المتأثرة"
 
+msgid "Age band"
+msgstr "فئة العمر"
+
 msgid "Agent"
 msgstr "الوكيل"
 
@@ -691,8 +715,14 @@ msgstr "التنبيه عند"
 msgid "All"
 msgstr "الكل"
 
+msgid "All changes done"
+msgstr "جميع التغييرات منجزة"
+
 msgid "All days"
 msgstr "جميع الأيام"
+
+msgid "All evidence verified by someone other than its collector ({0} of {1})"
+msgstr "جميع الأدلة تحقق منها شخص غير جامعها ({0} من {1})"
 
 msgid "All issues"
 msgstr "جميع المشكلات"
@@ -702,6 +732,9 @@ msgstr "جميع المنشآت"
 
 msgid "All report definitions"
 msgstr "جميع تعريفات التقارير"
+
+msgid "All required departments concurred"
+msgstr "وافقت جميع الإدارات المطلوبة"
 
 msgid "All requirements"
 msgstr "جميع المتطلبات"
@@ -922,6 +955,12 @@ msgstr "حد الرغبة المطبق"
 msgid "Applicability"
 msgstr "قابلية التطبيق"
 
+msgid "Applicability decided (Not Applicable is closed through approval)"
+msgstr "تم تحديد الانطباق (عدم الانطباق يُغلق عبر الاعتماد)"
+
+msgid "Applicability rationale"
+msgstr "مبرر الانطباق"
+
 msgid "Applicability Tier"
 msgstr "فئة قابلية التطبيق"
 
@@ -955,6 +994,9 @@ msgstr "يُطبق عندما"
 msgid "Apply"
 msgstr "تطبيق"
 
+msgid "Apply Concurrence Template"
+msgstr "تطبيق قالب الموافقات"
+
 msgid "Apply Decisions ({0})"
 msgstr "تطبيق القرارات ({0})"
 
@@ -982,6 +1024,9 @@ msgstr "تاريخ الاعتماد"
 msgid "Approval Gate"
 msgstr "بوابة اعتماد"
 
+msgid "Approval note"
+msgstr "ملاحظة الاعتماد"
+
 msgid "Approvals"
 msgstr "الاعتمادات"
 
@@ -1005,6 +1050,9 @@ msgstr "اعتماد تصنيفات الجهات"
 
 msgid "approve entity risk ratings"
 msgstr "اعتماد تصنيفات مخاطر الجهات"
+
+msgid "Approve Not Applicable"
+msgstr "اعتماد عدم الانطباق"
 
 msgid "approve QA conformance statements"
 msgstr "اعتماد بيانات التوافق لضمان الجودة"
@@ -1054,11 +1102,17 @@ msgstr "المصروفات المعتمدة (ريال)"
 msgid "Approved On"
 msgstr "تاريخ الاعتماد"
 
+msgid "Approved with Condition"
+msgstr "موافقة مشروطة"
+
 msgid "Approved. A private download link has been emailed to you."
 msgstr "تم الاعتماد. أُرسل إليك رابط تنزيل خاص بالبريد الإلكتروني."
 
 msgid "Approver"
 msgstr "المعتمِد"
+
+msgid "Approves Not Applicable decisions and certifies closure. Cannot be the requirement owner."
+msgstr "يعتمد قرارات عدم الانطباق ويصادق على الإغلاق. لا يمكن أن يكون مالك المتطلب."
 
 msgid "Arabic"
 msgstr "العربية"
@@ -1336,8 +1390,8 @@ msgstr "مستوى التقييم"
 msgid "Assessed By"
 msgstr "قيّمه"
 
-msgid "assesses impact"
-msgstr "يقيّم الأثر"
+msgid "assesses impact and proposes obligations from the circular"
+msgstr "يقيّم الأثر ويقترح الالتزامات من التعميم"
 
 msgid "Assessing"
 msgstr "قيد التقييم"
@@ -1486,6 +1540,15 @@ msgstr "مقدم التأكيد"
 msgid "Assurance Tools"
 msgstr "أدوات التأكيد"
 
+msgid "At"
+msgstr "في"
+
+msgid "At least one impact dimension marked"
+msgstr "تم تحديد بُعد أثر واحد على الأقل"
+
+msgid "At least one monitoring run passed after release"
+msgstr "نجحت دورة مراقبة واحدة على الأقل بعد الإطلاق"
+
 msgid "At risk"
 msgstr "معرضة للخطر"
 
@@ -1539,6 +1602,9 @@ msgstr "أرفق ملف المجتمع أولًا."
 
 msgid "Attach the questionnaire file first."
 msgstr "أرفق ملف الاستبيان أولًا."
+
+msgid "Attach the regulator's receipt or enter its reference number."
+msgstr "أرفق إيصال الجهة التنظيمية أو أدخل رقمه المرجعي."
 
 msgid "Attachment"
 msgstr "المرفق"
@@ -1597,6 +1663,12 @@ msgstr "تفاصيل التدقيق"
 msgid "Audit Engagement"
 msgstr "مهمة التدقيق"
 
+msgid "Audit events cannot be changed."
+msgstr "لا يمكن تعديل أحداث التدقيق."
+
+msgid "Audit events cannot be deleted."
+msgstr "لا يمكن حذف أحداث التدقيق."
+
 msgid "Audit Fieldwork"
 msgstr "العمل الميداني للتدقيق"
 
@@ -1647,6 +1719,9 @@ msgstr "التدقيق مجدول"
 
 msgid "Audit Scheduled Date"
 msgstr "تاريخ التدقيق المجدول"
+
+msgid "Audit Trail"
+msgstr "سجل التدقيق"
 
 msgid "Audit Type"
 msgstr "نوع التدقيق"
@@ -2239,6 +2314,12 @@ msgstr "لا يمكن الانتقال"
 msgid "Cannot advance — these blockers must be resolved first:"
 msgstr "لا يمكن الانتقال — يجب حل هذه العوائق أولًا:"
 
+msgid "Cannot close:"
+msgstr "لا يمكن الإغلاق:"
+
+msgid "Cannot move to {0}:"
+msgstr "لا يمكن الانتقال إلى {0}:"
+
 msgid "Cannot {0} a policy in status {1}."
 msgstr "لا يمكن {0} سياسة بالحالة {1}."
 
@@ -2311,6 +2392,9 @@ msgstr "شهادة / إقرار"
 msgid "Certification Body"
 msgstr "جهة إصدار الشهادات"
 
+msgid "Certification statement"
+msgstr "بيان المصادقة"
+
 msgid "Certifications"
 msgstr "الشهادات"
 
@@ -2320,8 +2404,23 @@ msgstr "الشهادات (ISO 27001، SOC 2، تسجيل هيئة الاتصال
 msgid "Certified"
 msgstr "معتمد"
 
+msgid "Certified by"
+msgstr "صادق عليه"
+
+msgid "Certified on"
+msgstr "تاريخ المصادقة"
+
 msgid "Certified Scope"
 msgstr "النطاق المعتمد"
+
+msgid "Certify Closure"
+msgstr "المصادقة على الإغلاق"
+
+msgid "Certifying compliance head"
+msgstr "رئيس الامتثال المعتمِد"
+
+msgid "Certifying compliance head named"
+msgstr "تم تحديد رئيس الامتثال المعتمِد"
 
 msgid "Chair"
 msgstr "الرئيس"
@@ -2356,8 +2455,17 @@ msgstr "سياسة إدارة التغيير"
 msgid "Change Owner"
 msgstr "مالك التغيير"
 
+msgid "Change references (tickets, CAB / change requests, core banking parameters)"
+msgstr "مراجع التغيير (التذاكر، طلبات التغيير، معايير النظام المصرفي الأساسي)"
+
+msgid "Change references recorded for the technology change"
+msgstr "تم تسجيل مراجع التغيير للتغيير التقني"
+
 msgid "Change register"
 msgstr "سجل التغييرات"
+
+msgid "Change Request (CAB)"
+msgstr "طلب تغيير (لجنة التغيير)"
 
 msgid "Change Since Last Meeting"
 msgstr "التغير منذ الاجتماع الأخير"
@@ -2380,6 +2488,9 @@ msgstr "تذكرة / مرجع التغيير"
 msgid "Change Type"
 msgstr "نوع التغيير"
 
+msgid "Changed with the stage buttons only, so every move is checked and logged."
+msgstr "يتغير بأزرار المراحل فقط، حتى يُتحقق من كل انتقال ويُسجَّل."
+
 msgid "Changes"
 msgstr "التغييرات"
 
@@ -2391,6 +2502,9 @@ msgstr "يغير التشفير أو إدارة المفاتيح"
 
 msgid "Changes hosting location or cloud provider"
 msgstr "يغير موقع الاستضافة أو مزود الحوسبة السحابية"
+
+msgid "Channel"
+msgstr "القناة"
 
 msgid "Chart"
 msgstr "الرسم البياني"
@@ -2428,6 +2542,9 @@ msgstr "نوع الفحص"
 msgid "Checking blockers and advancing…"
 msgstr "جارٍ فحص العوائق والانتقال…"
 
+msgid "Checking..."
+msgstr "جارٍ التحقق..."
+
 msgid "Checklist"
 msgstr "قائمة تحقق"
 
@@ -2461,6 +2578,12 @@ msgstr "نظرة عامة من الرئيس التنفيذي للتدقيق"
 msgid "Child Row"
 msgstr "سطر فرعي"
 
+msgid "Choose a concurrence template."
+msgstr "اختر قالب الموافقات."
+
+msgid "Choose a decision."
+msgstr "اختر القرار."
+
 msgid "Choose a main record type, not a table."
 msgstr "اختر نوع سجل رئيسي، لا جدولًا فرعيًا."
 
@@ -2476,8 +2599,23 @@ msgstr "اختر المهمة المراد مراجعتها."
 msgid "Choose the engagement under review."
 msgstr "اختر المهمة قيد المراجعة."
 
+msgid "Circular"
+msgstr "التعميم"
+
 msgid "Circular / Guidance"
 msgstr "تعميم / إرشادات"
+
+msgid "Circular / regulatory change"
+msgstr "التعميم / التغيير التنظيمي"
+
+msgid "Circular document"
+msgstr "وثيقة التعميم"
+
+msgid "Circular reference"
+msgstr "مرجع التعميم"
+
+msgid "Circular to obligations, delivery, sign-offs and certified closure (CP-12, CP-21)"
+msgstr "من التعميم إلى الالتزامات والتنفيذ والموافقات والإغلاق المعتمد (CP-12، CP-21)"
 
 msgid "CISO and Management"
 msgstr "مدير الأمن السيبراني والإدارة"
@@ -2506,6 +2644,9 @@ msgstr "صنّف التنبيه وسجّل قرارًا قبل إغلاقه."
 msgid "Clause"
 msgstr "البند"
 
+msgid "Clause / article"
+msgstr "البند / المادة"
+
 msgid "Clause 10 - Improvement"
 msgstr "البند 10 - التحسين"
 
@@ -2529,6 +2670,12 @@ msgstr "البند 9 - الأداء"
 
 msgid "Clause Name"
 msgstr "اسم البند"
+
+msgid "Clause to Evidence Traceability"
+msgstr "تتبع البند حتى الدليل"
+
+msgid "Clause Traceability"
+msgstr "تتبع البنود"
 
 msgid "Clear Desk and Clear Screen Policy"
 msgstr "سياسة المكتب النظيف والشاشة النظيفة"
@@ -2602,6 +2749,9 @@ msgstr "أغلق أو ألغِ الإجراءات المفتوحة ({0}) قبل 
 msgid "Closed"
 msgstr "مغلق"
 
+msgid "Closed - Not Applicable"
+msgstr "مغلق - غير منطبق"
+
 msgid "Closed On"
 msgstr "تاريخ الإغلاق"
 
@@ -2617,8 +2767,20 @@ msgstr "الإغلاق"
 msgid "Closure %"
 msgstr "نسبة الإغلاق %"
 
+msgid "Closure evidence"
+msgstr "أدلة الإغلاق"
+
+msgid "Closure evidence attached"
+msgstr "أدلة الإغلاق مرفقة"
+
 msgid "Closure Evidence Review"
 msgstr "مراجعة أدلة الإغلاق"
+
+msgid "Closure gate not passed"
+msgstr "لم تُستوفَ متطلبات الإغلاق"
+
+msgid "Closure is certified from Monitoring."
+msgstr "تتم المصادقة على الإغلاق من مرحلة المراقبة."
 
 msgid "Closure Rate"
 msgstr "معدل الإغلاق"
@@ -2681,6 +2843,9 @@ msgid "Collect only what the stated purpose needs and do not reuse it for incomp
 msgstr "تحديد الغرض وتقليل البيانات"
 
 msgid "Collected By"
+msgstr "جمعه"
+
+msgid "Collected by"
 msgstr "جمعه"
 
 msgid "Collected On"
@@ -2860,8 +3025,20 @@ msgstr "تقويم الامتثال"
 msgid "Compliance Calendar"
 msgstr "تقويم الامتثال"
 
+msgid "Compliance Certificate"
+msgstr "شهادة امتثال"
+
 msgid "Compliance Committee"
 msgstr "لجنة الامتثال"
+
+msgid "Compliance due date"
+msgstr "تاريخ استحقاق الامتثال"
+
+msgid "Compliance due date set"
+msgstr "تم تحديد تاريخ استحقاق الامتثال"
+
+msgid "Compliance Monitoring Runs"
+msgstr "دورات مراقبة الامتثال"
 
 msgid "Compliance obligation due {0}: {1}"
 msgstr "التزام امتثال مستحق {0}: {1}"
@@ -2893,11 +3070,23 @@ msgstr "الاستنتاج"
 msgid "Conclusion Note"
 msgstr "ملاحظة الاستنتاج"
 
+msgid "Concurrence template"
+msgstr "قالب الموافقات"
+
+msgid "Concurrence Templates"
+msgstr "قوالب الموافقات"
+
 msgid "Condition"
 msgstr "الحالة"
 
 msgid "Condition (what we found)"
 msgstr "الواقع (ما وجدناه)"
+
+msgid "Condition / comment"
+msgstr "الشرط / التعليق"
+
+msgid "Condition or reason"
+msgstr "الشرط أو السبب"
 
 msgid "Condition, criteria, cause, effect, root cause and theme"
 msgstr "الحالة والمعيار والسبب والأثر والسبب الجذري والمحور"
@@ -3241,6 +3430,9 @@ msgstr "عنوان الضابط"
 msgid "Control Title (Arabic)"
 msgstr "عنوان الضابط (بالعربية)"
 
+msgid "Control type"
+msgstr "نوع الضابط"
+
 msgid "Controller"
 msgstr "جهة التحكم"
 
@@ -3267,6 +3459,12 @@ msgstr "التنسيق والاعتماد"
 
 msgid "Copy"
 msgstr "نسخة"
+
+msgid "Core banking change"
+msgstr "تغيير في النظام المصرفي الأساسي"
+
+msgid "Core Banking Parameter"
+msgstr "معيار في النظام المصرفي الأساسي"
 
 msgid "Correction"
 msgstr "تصحيح"
@@ -3366,6 +3564,9 @@ msgstr "إنشاء إجراءات من الآثار"
 
 msgid "Create an assessment for each target without one?"
 msgstr "إنشاء تقييم لكل هدف ليس له تقييم؟"
+
+msgid "Create Compliance Requirement"
+msgstr "إنشاء متطلب امتثال"
 
 msgid "Create Control Test (sample draw)"
 msgstr "إنشاء اختبار ضابط (سحب عينة)"
@@ -3582,6 +3783,9 @@ msgstr "اختيار مخصص"
 
 msgid "Customer"
 msgstr "العميل"
+
+msgid "Customer Communication"
+msgstr "مراسلة العملاء"
 
 msgid "Customer Country"
 msgstr "دولة العميل"
@@ -3856,11 +4060,20 @@ msgstr "الأيام في المرحلة"
 msgid "Days Left"
 msgstr "الأيام المتبقية"
 
+msgid "Days open"
+msgstr "أيام مفتوحة"
+
 msgid "Days Overdue"
+msgstr "أيام التأخير"
+
+msgid "Days overdue"
 msgstr "أيام التأخير"
 
 msgid "Days to Complete"
 msgstr "أيام الإكمال"
+
+msgid "Days to due date"
+msgstr "الأيام المتبقية حتى الاستحقاق"
 
 msgid "Days To Effective"
 msgstr "الأيام حتى السريان"
@@ -3881,6 +4094,9 @@ msgid "Decided By"
 msgstr "تقرر بواسطة"
 
 msgid "Decided On"
+msgstr "تاريخ القرار"
+
+msgid "Decided on"
 msgstr "تاريخ القرار"
 
 msgid "Decides on employment, credit, education, essential services or benefits"
@@ -3919,6 +4135,9 @@ msgstr "القرارات والإجراءات"
 msgid "Decisions and improvement opportunities"
 msgstr "القرارات وفرص التحسين"
 
+msgid "Default approver"
+msgstr "المعتمد الافتراضي"
+
 msgid "Default Checklist Items"
 msgstr "بنود قائمة التحقق الافتراضية"
 
@@ -3946,6 +4165,9 @@ msgstr "أسبوع العمل الافتراضي"
 msgid "Defaults to the summary"
 msgstr "يستخدم الملخص إذا تُرك فارغاً"
 
+msgid "Defect"
+msgstr "الخلل"
+
 msgid "Defense"
 msgstr "الدفاع"
 
@@ -3970,6 +4192,9 @@ msgstr "المخرج / الدليل"
 msgid "Delivery"
 msgstr "التسليم"
 
+msgid "Delivery project"
+msgstr "مشروع التنفيذ"
+
 msgid "Demo Data"
 msgstr "البيانات التجريبية"
 
@@ -3985,6 +4210,12 @@ msgstr "طلب عرض توضيحي: {0} من {1} ({2})"
 msgid "Department"
 msgstr "الإدارة"
 
+msgid "Department sign-offs"
+msgstr "موافقات الإدارات"
+
+msgid "Departments that must concur"
+msgstr "الإدارات التي يجب أن توافق"
+
 msgid "Dependencies"
 msgstr "الاعتماديات"
 
@@ -3993,6 +4224,9 @@ msgstr "فجوات الاعتماديات"
 
 msgid "Depends On (WBS)"
 msgstr "يعتمد على (WBS)"
+
+msgid "Deployed on"
+msgstr "تاريخ النشر"
 
 msgid "Derived Control Effectiveness"
 msgstr "فعالية الضوابط المشتقة"
@@ -4071,6 +4305,9 @@ msgstr "كشفي"
 
 msgid "Detective/Corrective Effectiveness"
 msgstr "فعالية الضوابط الكاشفة/التصحيحية"
+
+msgid "Dimension"
+msgstr "البُعد"
 
 msgid "Direct"
 msgstr "مباشر"
@@ -4360,11 +4597,17 @@ msgstr "مستحق"
 msgid "Due Date"
 msgstr "تاريخ الاستحقاق"
 
+msgid "Due date"
+msgstr "تاريخ الاستحقاق"
+
 msgid "Due date cannot be before the start date."
 msgstr "لا يمكن أن يسبق تاريخ الاستحقاق تاريخ البدء."
 
 msgid "Due in 30 days"
 msgstr "مستحق خلال 30 يومًا"
+
+msgid "Due on"
+msgstr "مستحق في"
 
 msgid "Due Professional Care"
 msgstr "العناية المهنية الواجبة"
@@ -4450,6 +4693,9 @@ msgstr "مثال: POL-001، PROC-014، AIMS-POL-001"
 msgid "e.g. Q4 2026"
 msgstr "مثال: الربع الرابع 2026"
 
+msgid "e.g. regulator portal, email, letter"
+msgstr "مثل بوابة الجهة التنظيمية أو البريد الإلكتروني أو خطاب"
+
 msgid "e.g. SACS-002 v3.0 or 'Public summary'"
 msgstr "مثال: SACS-002 v3.0 أو \"ملخص عام\""
 
@@ -4518,6 +4764,9 @@ msgstr "التواصل الفعال"
 
 msgid "Effective Date"
 msgstr "تاريخ السريان"
+
+msgid "Effective from"
+msgstr "ساري من"
 
 msgid "Effective On"
 msgstr "تاريخ السريان"
@@ -4725,6 +4974,9 @@ msgstr "أدخل عوامل تصفية الاستثناءات."
 
 msgid "Enter the duplicate key fields."
 msgstr "أدخل حقول مفتاح التكرار."
+
+msgid "Enter the submission date."
+msgstr "أدخل تاريخ التقديم."
 
 msgid "Enterprise (>2000)"
 msgstr "كبرى (>2000)"
@@ -4954,17 +5206,35 @@ msgstr "كل سنتين"
 msgid "Every 5 Years"
 msgstr "كل 5 سنوات"
 
+msgid "Every obligation implemented"
+msgstr "كل التزام منفذ"
+
+msgid "Every obligation mapped to a control"
+msgstr "كل التزام مرتبط بضابط"
+
+msgid "Every obligation validated"
+msgstr "جميع الالتزامات تم التحقق منها"
+
 msgid "Every risk factor rating needs cited evidence; overriding an AI-suggested rating needs a reason; the CAE or an audit manager approves the entity rating."
 msgstr "يحتاج كل تصنيف لعامل خطر إلى دليل موثق؛ ويحتاج تجاوز التصنيف المقترح من الذكاء الاصطناعي إلى سبب؛ ويعتمد الرئيس التنفيذي للتدقيق أو مدير التدقيق تصنيف الجهة."
 
 msgid "Every team member confirmed independence"
 msgstr "أكّد جميع أعضاء الفريق استقلاليتهم"
 
+msgid "Every test passed (failed tests retested)"
+msgstr "جميع الاختبارات ناجحة (أعيد اختبار الفاشلة)"
+
+msgid "Every test signed off by someone other than the tester"
+msgstr "كل اختبار اعتمده شخص غير منفذه"
+
 msgid "evidence"
 msgstr "\\b(log\\w*|record\\w*|report\\w*|screenshot\\w*|minutes|evidence|sign[- ]off|attest\\w*|export\\w*|retained|archived)\\b|سجل|تقرير|محضر|دليل"
 
 msgid "Evidence"
 msgstr "الأدلة"
+
+msgid "Evidence & Closure"
+msgstr "الأدلة والإغلاق"
 
 msgid "Evidence & Validation"
 msgstr "الأدلة والتحقق"
@@ -4998,6 +5268,9 @@ msgstr "أدلة توشك على الانتهاء/منتهية"
 
 msgid "Evidence Filed"
 msgstr "تم حفظ الأدلة"
+
+msgid "Evidence for"
+msgstr "الدليل على"
 
 msgid "Evidence for {0}"
 msgstr "أدلة {0}"
@@ -5058,6 +5331,9 @@ msgstr "الأدلة التي يمكن للتطبيق اختبارها آليً�
 
 msgid "Evidence validity date has passed but it is still marked Valid"
 msgstr "انقضت صلاحية الدليل لكنه ما يزال مُعلَّماً صالحاً"
+
+msgid "Evidence verified"
+msgstr "الأدلة المتحقق منها"
 
 msgid "Evidence was collected more than a year ago and has no expiry date"
 msgstr "جُمع الدليل قبل أكثر من سنة وليس له تاريخ انتهاء"
@@ -5205,6 +5481,9 @@ msgstr "الأدلة المتوقعة"
 
 msgid "Expected JSON Keys"
 msgstr "مفاتيح JSON المتوقعة"
+
+msgid "Expected result"
+msgstr "النتيجة المتوقعة"
 
 msgid "Expected Value"
 msgstr "القيمة المتوقعة"
@@ -5800,6 +6079,12 @@ msgstr "مخففة بالكامل"
 msgid "Fully tested"
 msgstr "مختبرة بالكامل"
 
+msgid "Fully traced"
+msgstr "متتبع بالكامل"
+
+msgid "Fully traced to evidence and monitoring"
+msgstr "متتبع بالكامل حتى الأدلة والمراقبة"
+
 msgid "Function"
 msgstr "الوظيفة"
 
@@ -5832,6 +6117,12 @@ msgstr "وُجدت فجوات"
 
 msgid "Gaps to close"
 msgstr "الفجوات المطلوب سدها"
+
+msgid "Gate"
+msgstr "البوابة"
+
+msgid "Gate not passed"
+msgstr "لم تُستوفَ متطلبات البوابة"
 
 msgid "Gathering Information for Analyses and Evaluation"
 msgstr "جمع المعلومات"
@@ -5881,11 +6172,23 @@ msgstr "المعيار"
 msgid "Give a reason for extending the due date."
 msgstr "اذكر سبب تمديد تاريخ الاستحقاق."
 
+msgid "Give a reason."
+msgstr "اذكر السبب."
+
 msgid "Give a result for every standard before completing: {0}"
 msgstr "أعطِ نتيجة لكل معيار قبل الإكمال: {0}"
 
 msgid "Give Notice By"
 msgstr "تقديم الإشعار قبل"
+
+msgid "Give the applicability rationale for {0}."
+msgstr "اذكر مبرر الانطباق لحالة {0}."
+
+msgid "Give the applicability rationale."
+msgstr "اذكر مبرر الانطباق."
+
+msgid "Give the condition or reason."
+msgstr "اذكر الشرط أو السبب."
 
 msgid "Global"
 msgstr "عالمي"
@@ -5907,6 +6210,9 @@ msgstr "استبيان اكتشاف الحوكمة"
 
 msgid "Government"
 msgstr "حكومي"
+
+msgid "Government Authority"
+msgstr "جهة حكومية"
 
 msgid "GRC / Policy Management"
 msgstr "الحوكمة / إدارة السياسات"
@@ -6109,6 +6415,9 @@ msgstr "فحص آلي"
 msgid "GRC Check Run"
 msgstr "تشغيل فحص"
 
+msgid "GRC Clause Traceability"
+msgstr "تتبع البنود GRC"
+
 msgid "GRC Client Profile"
 msgstr "ملف العميل"
 
@@ -6127,8 +6436,44 @@ msgstr "سؤال اللجنة"
 msgid "GRC Compliance"
 msgstr "الامتثال"
 
+msgid "GRC Compliance Applicability"
+msgstr "نطاق انطباق امتثال GRC"
+
+msgid "GRC Compliance Audit Event"
+msgstr "حدث تدقيق امتثال GRC"
+
 msgid "GRC Compliance Calendar"
 msgstr "تقويم الامتثال"
+
+msgid "GRC Compliance Change Ref"
+msgstr "مرجع تغيير امتثال GRC"
+
+msgid "GRC Compliance Evidence"
+msgstr "دليل امتثال GRC"
+
+msgid "GRC Compliance Impact"
+msgstr "أثر امتثال GRC"
+
+msgid "GRC Compliance Monitoring Run"
+msgstr "دورة مراقبة امتثال GRC"
+
+msgid "GRC Compliance Obligation"
+msgstr "التزام امتثال GRC"
+
+msgid "GRC Compliance Requirement"
+msgstr "متطلب امتثال GRC"
+
+msgid "GRC Compliance Signoff"
+msgstr "موافقة امتثال GRC"
+
+msgid "GRC Compliance Test Case"
+msgstr "حالة اختبار امتثال GRC"
+
+msgid "GRC Concurrence Template"
+msgstr "قالب موافقات GRC"
+
+msgid "GRC Concurrence Template Row"
+msgstr "صف قالب موافقات GRC"
 
 msgid "GRC Consultant"
 msgstr "مستشار الحوكمة"
@@ -6481,11 +6826,20 @@ msgstr "نشاط RACI"
 msgid "GRC Recurring Obligation"
 msgstr "التزام دوري"
 
+msgid "GRC Regulator"
+msgstr "جهة تنظيمية GRC"
+
 msgid "GRC Regulatory Change"
 msgstr "تغيير تنظيمي"
 
 msgid "GRC Regulatory Change Impact"
 msgstr "أثر التغيير التنظيمي"
+
+msgid "GRC Regulatory Requirement Ageing"
+msgstr "تقادم المتطلبات التنظيمية GRC"
+
+msgid "GRC Regulatory Submission"
+msgstr "تقديم تنظيمي GRC"
 
 msgid "GRC Report Definition"
 msgstr "تعريف التقرير"
@@ -6934,6 +7288,9 @@ msgstr "أ"
 msgid "I - Purpose of Internal Auditing"
 msgstr "الأول - غرض التدقيق الداخلي"
 
+msgid "I certify that the obligations of this requirement are implemented, tested, evidenced and operating."
+msgstr "أصادق على أن التزامات هذا المتطلب منفذة ومختبرة وموثقة بالأدلة وتعمل فعلياً."
+
 msgid "I confirm these answers are accurate"
 msgstr "أؤكد أن هذه الإجابات دقيقة"
 
@@ -7018,6 +7375,9 @@ msgstr "تحليلات أثر الأعمال"
 msgid "Impact Assessment"
 msgstr "تقييم الأثر"
 
+msgid "Impact assessment"
+msgstr "تقييم الأثر"
+
 msgid "Impact Assessment Report"
 msgstr "تقرير تقييم الأثر"
 
@@ -7033,14 +7393,14 @@ msgstr "تقييمات أثر حماية البيانات"
 msgid "Impact Criteria"
 msgstr "معايير الأثر"
 
+msgid "Impact dimensions"
+msgstr "أبعاد الأثر"
+
 msgid "Impact Level"
 msgstr "مستوى الأثر"
 
 msgid "Impact Levels"
 msgstr "مستويات الأثر"
-
-msgid "Impact on controls and policies (CP-12)"
-msgstr "الأثر على الضوابط والسياسات (CP-12)"
 
 msgid "Impact on Individuals"
 msgstr "الأثر على الأفراد"
@@ -7048,11 +7408,23 @@ msgstr "الأثر على الأفراد"
 msgid "Impact Over Time"
 msgstr "الأثر عبر الزمن"
 
+msgid "Impact summary"
+msgstr "ملخص الأثر"
+
 msgid "Impact Type"
 msgstr "نوع الأثر"
 
 msgid "Impact x velocity x proximity, adjusted for trend and preparedness (1-100)."
 msgstr "الأثر × السرعة × القرب، معدلًا حسب الاتجاه والجاهزية (1-100)."
+
+msgid "Impacted"
+msgstr "متأثر"
+
+msgid "Impacted entities, departments, products and channels"
+msgstr "الكيانات والإدارات والمنتجات والقنوات المتأثرة"
+
+msgid "Impacted entities, departments, products or channels listed"
+msgstr "تم إدراج الكيانات أو الإدارات أو المنتجات أو القنوات المتأثرة"
 
 msgid "Impacts"
 msgstr "الآثار"
@@ -7185,6 +7557,9 @@ msgstr "إدارة الحوادث"
 
 msgid "Incident Management Policy"
 msgstr "سياسة إدارة الحوادث"
+
+msgid "Incident Notification"
+msgstr "إشعار حادثة"
 
 msgid "Incident notifications to Aramco"
 msgstr "إشعارات الحوادث لأرامكو"
@@ -7525,6 +7900,9 @@ msgstr "استراتيجية التدقيق الداخلي"
 msgid "Internal Audit Team"
 msgstr "فريق التدقيق الداخلي"
 
+msgid "Internal Body"
+msgstr "جهة داخلية"
+
 msgid "Internal Notes"
 msgstr "ملاحظات داخلية"
 
@@ -7849,6 +8227,9 @@ msgstr "الشهادة الصادرة"
 msgid "Issued On"
 msgstr "تاريخ الإصدار"
 
+msgid "Issued on"
+msgstr "تاريخ الإصدار"
+
 msgid "Issued on {0}."
 msgstr "صدر في {0}."
 
@@ -8167,6 +8548,12 @@ msgstr "آخر قياس"
 msgid "Last Meeting"
 msgstr "الاجتماع الأخير"
 
+msgid "Last monitoring"
+msgstr "آخر مراقبة"
+
+msgid "Last monitoring result"
+msgstr "نتيجة آخر مراقبة"
+
 msgid "Last NCA Update"
 msgstr "آخر تحديث من الهيئة"
 
@@ -8181,6 +8568,9 @@ msgstr "تاريخ آخر إسقاط"
 
 msgid "Last Projection"
 msgstr "آخر إسقاط"
+
+msgid "Last reopen reason"
+msgstr "سبب آخر إعادة فتح"
 
 msgid "Last Result"
 msgstr "آخر نتيجة"
@@ -8328,6 +8718,9 @@ msgstr "الأساس النظامي"
 
 msgid "Legal Entity"
 msgstr "كيان قانوني"
+
+msgid "Legal entity"
+msgstr "الكيان القانوني"
 
 msgid "Legal Obligation"
 msgstr "التزام نظامي"
@@ -9097,6 +9490,21 @@ msgstr "تنبيه رقابي {0}: {1}"
 msgid "Monitoring Alerts"
 msgstr "تنبيهات المراقبة"
 
+msgid "Monitoring due for {0}"
+msgstr "موعد مراقبة {0}"
+
+msgid "Monitoring frequency"
+msgstr "تكرار المراقبة"
+
+msgid "Monitoring frequency set (release alone is not compliance)"
+msgstr "تم تحديد تكرار المراقبة (الإطلاق وحده ليس امتثالاً)"
+
+msgid "Monitoring Result"
+msgstr "نتيجة المراقبة"
+
+msgid "Monitoring starts after release."
+msgstr "تبدأ المراقبة بعد الإطلاق."
+
 msgid "Monitors"
 msgstr "أدوات الرقابة"
 
@@ -9111,6 +9519,9 @@ msgstr "معظم الجهات الخاضعة للتنظيم يجب أن تكون
 
 msgid "Mostly mitigated"
 msgstr "مخففة في الغالب"
+
+msgid "Move to Next Stage"
+msgstr "الانتقال إلى المرحلة التالية"
 
 msgid "Multi-Year Rolling"
 msgstr "متجددة متعددة السنوات"
@@ -9292,6 +9703,9 @@ msgstr "موظف جديد"
 msgid "New KPI"
 msgstr "مؤشر أداء جديد"
 
+msgid "New Monitoring Run"
+msgstr "دورة مراقبة جديدة"
+
 msgid "New plan year"
 msgstr "سنة الخطة الجديدة"
 
@@ -9334,6 +9748,9 @@ msgstr "الاستحقاق القادم"
 msgid "Next Due On"
 msgstr "الاستحقاق القادم"
 
+msgid "Next monitoring due"
+msgstr "موعد المراقبة التالية"
+
 msgid "Next N Days"
 msgstr "الأيام القادمة"
 
@@ -9348,6 +9765,9 @@ msgstr "تاريخ المراجعة القادمة"
 
 msgid "Next Scheduled"
 msgstr "الموعد المجدول القادم"
+
+msgid "Next stage checks"
+msgstr "متطلبات المرحلة التالية"
 
 msgid "Next step"
 msgstr "الخطوة التالية"
@@ -9388,6 +9808,9 @@ msgstr "لا توجد أطر نشطة"
 msgid "No AI provider is configured. Add one in GRC AI Provider."
 msgstr "لم يتم إعداد أي مزود للذكاء الاصطناعي. أضف مزودًا في مزود الذكاء الاصطناعي."
 
+msgid "No AI-proposed obligation left unconfirmed"
+msgstr "لا يوجد التزام مقترح بالذكاء الاصطناعي دون تأكيد"
+
 msgid "No assessment yet. Start one with New Assessment."
 msgstr "لا يوجد تقييم بعد. ابدأ واحدًا عبر \"تقييم جديد\"."
 
@@ -9421,6 +9844,9 @@ msgstr "لا توجد بيانات"
 msgid "No Data Hosted"
 msgstr "لا توجد بيانات مستضافة"
 
+msgid "No department rejected"
+msgstr "لم ترفض أي إدارة"
+
 msgid "No engagement letter recorded"
 msgstr "لا يوجد خطاب تكليف مسجل"
 
@@ -9436,6 +9862,9 @@ msgstr "لا توجد معايير تقييم"
 msgid "no exit plan"
 msgstr "لا توجد خطة خروج"
 
+msgid "No failed or overdue monitoring run since release"
+msgstr "لا توجد دورة مراقبة فاشلة أو متأخرة منذ الإطلاق"
+
 msgid "No file has been provided for this request yet."
 msgstr "لم يُقدَّم ملف لهذا الطلب بعد."
 
@@ -9444,6 +9873,12 @@ msgstr "لا توجد ملاحظات."
 
 msgid "No frameworks selected for scope"
 msgstr "لم تُختر أطر ضمن النطاق"
+
+msgid "No further stage from {0}. Monitoring ends with certification."
+msgstr "لا توجد مرحلة بعد {0}. تنتهي المراقبة بالمصادقة."
+
+msgid "No further stage."
+msgstr "لا توجد مرحلة تالية."
 
 msgid "No Gaps"
 msgstr "لا توجد فجوات"
@@ -9462,6 +9897,9 @@ msgstr "لا توجد مؤشرات أداء بعد."
 
 msgid "No loss scenarios yet. Quantify your top risks in SAR with GRC Loss Scenario."
 msgstr "لا توجد سيناريوهات خسارة بعد. حدد أهم مخاطرك كميًا بالريال عبر سيناريو الخسارة."
+
+msgid "No obligations captured"
+msgstr "لم تُسجل التزامات"
 
 msgid "No open findings."
 msgstr "لا توجد ملاحظات مفتوحة."
@@ -9555,6 +9993,18 @@ msgstr "غير متحقق"
 
 msgid "Not Applicable"
 msgstr "غير قابل للتطبيق"
+
+msgid "Not Applicable Approved"
+msgstr "اعتماد عدم الانطباق"
+
+msgid "Not Applicable approved by"
+msgstr "اعتمد عدم الانطباق"
+
+msgid "Not Applicable approved on"
+msgstr "تاريخ اعتماد عدم الانطباق"
+
+msgid "Not Applicable is decided during assessment."
+msgstr "يُقرَّر عدم الانطباق أثناء التقييم."
 
 msgid "Not Assessed"
 msgstr "لم يُقيّم"
@@ -9730,8 +10180,14 @@ msgstr "الالتزام"
 msgid "Obligation (Arabic)"
 msgstr "الالتزام (بالعربية)"
 
+msgid "Obligation status"
+msgstr "حالة الالتزام"
+
 msgid "Obligations"
 msgstr "الالتزامات"
+
+msgid "Obligations captured"
+msgstr "تم تسجيل الالتزامات"
 
 msgid "Obligations due in 30 days"
 msgstr "التزامات مستحقة خلال 30 يوماً"
@@ -9814,6 +10270,15 @@ msgstr "خدمة مُدارة مستمرة"
 msgid "Only a CAE-approved report can be issued."
 msgstr "لا يمكن إصدار إلا تقرير معتمد من الرئيس التنفيذي للتدقيق."
 
+msgid "Only a compliance head can approve Not Applicable."
+msgstr "يعتمد عدم الانطباق رئيس الامتثال فقط."
+
+msgid "Only a compliance head can certify closure."
+msgstr "يصادق على الإغلاق رئيس الامتثال فقط."
+
+msgid "Only a compliance head or GRC manager can reopen."
+msgstr "يعيد الفتح رئيس الامتثال أو مدير الحوكمة فقط."
+
 msgid "Only a draft can be sent for review."
 msgstr "لا يمكن إرسال سوى المسودة للمراجعة."
 
@@ -9822,6 +10287,9 @@ msgstr "لا يعتمد قبول المخاطر إلا مدير الحوكمة."
 
 msgid "Only a GRC Manager can approve an exception."
 msgstr "لا يعتمد الاستثناء إلا مدير الحوكمة."
+
+msgid "Only a passed test can be signed off."
+msgstr "يُعتمد الاختبار الناجح فقط."
 
 msgid "Only an audit manager or the CAE can approve audit expenses."
 msgstr "لا يعتمد مصروفات التدقيق إلا مدير التدقيق أو الرئيس التنفيذي للتدقيق."
@@ -9859,6 +10327,9 @@ msgstr "الخاصة بي فقط"
 msgid "Only outsourcing"
 msgstr "الإسناد فقط"
 
+msgid "Only released, monitored or closed requirements are reopened."
+msgstr "يُعاد فتح المتطلبات التي أُطلقت أو تخضع للمراقبة أو أُغلقت فقط."
+
 msgid "Only Staff with Open Items"
 msgstr "الموظفون ذوو البنود المفتوحة فقط"
 
@@ -9880,6 +10351,9 @@ msgstr "لا يسجل اعتماد الخطة إلا الرئيس التنفيذ
 msgid "Only the designated approver or a GRC Manager can approve."
 msgstr "لا يعتمد إلا المعتمِد المحدد أو مدير الحوكمة."
 
+msgid "Only the named certifying compliance head ({0}) can certify."
+msgstr "يصادق رئيس الامتثال المعتمِد المحدد ({0}) فقط."
+
 msgid "Only the requester or an audit manager can review this output."
 msgstr "لا يمكن مراجعة هذا المخرج إلا لمقدم الطلب أو مدير التدقيق."
 
@@ -9891,6 +10365,9 @@ msgstr "المستخدمون ذوو الدور فقط (فارغ = جميع ال�
 
 msgid "Only {0} can acknowledge this policy."
 msgstr "لا يمكن الإقرار بهذه السياسة إلا لـ {0}."
+
+msgid "Only {0} can record the {1} decision."
+msgstr "يسجل {0} فقط قرار {1}."
 
 msgid "Open"
 msgstr "مفتوح"
@@ -9961,6 +10438,12 @@ msgstr "فتح السياسة"
 msgid "open records"
 msgstr "سجلات مفتوحة"
 
+msgid "Open regulatory requirements"
+msgstr "المتطلبات التنظيمية المفتوحة"
+
+msgid "Open requirements"
+msgstr "المتطلبات المفتوحة"
+
 msgid "Open Review Notes"
 msgstr "ملاحظات المراجعة المفتوحة"
 
@@ -10025,6 +10508,9 @@ msgid "Opportunity for Improvement"
 msgstr "فرصة للتحسين"
 
 msgid "Optional"
+msgstr "اختياري"
+
+msgid "optional"
 msgstr "اختياري"
 
 msgid "Optional button at the end, e.g. Book a demo"
@@ -10138,6 +10624,9 @@ msgstr "إسناد خدمة عالية الأهمية أو حرجة بلا خط�
 msgid "Outsourcing Register"
 msgstr "سجل الإسناد"
 
+msgid "Over 90 days"
+msgstr "أكثر من 90 يوماً"
+
 msgid "Over Budget"
 msgstr "تجاوز الميزانية"
 
@@ -10194,6 +10683,9 @@ msgstr "متأخرة أو لم تُدقق قط"
 
 msgid "Overdue policy acknowledgement: {0}"
 msgstr "إقرار سياسة متأخر: {0}"
+
+msgid "Overdue regulatory requirements"
+msgstr "المتطلبات التنظيمية المتأخرة"
 
 msgid "Overdue since {0}"
 msgstr "متأخر منذ {0}"
@@ -10333,6 +10825,9 @@ msgstr "جزئيًا"
 msgid "Partially Adequate"
 msgstr "كافٍ جزئيًا"
 
+msgid "Partially Applicable"
+msgstr "منطبق جزئياً"
+
 msgid "Partially Compliant"
 msgstr "ممتثل جزئيًا"
 
@@ -10417,6 +10912,9 @@ msgstr "PCI DSS"
 msgid "PCI DSS v4.0"
 msgstr "معيار أمان بيانات صناعة بطاقات الدفع 4.0"
 
+msgid "PDF in Arabic or English. Used by AI circular intake."
+msgstr "ملف PDF بالعربية أو الإنجليزية. يُستخدم في استخلاص الالتزامات بالذكاء الاصطناعي."
+
 msgid "PDF Template URL (NCA)"
 msgstr "رابط قالب PDF (الهيئة)"
 
@@ -10474,6 +10972,12 @@ msgstr "الأداء"
 msgid "Performance Measurement"
 msgstr "قياس الأداء"
 
+msgid "Performed by"
+msgstr "نفذه"
+
+msgid "Performed on"
+msgstr "تاريخ التنفيذ"
+
 msgid "Period"
 msgstr "الفترة"
 
@@ -10488,6 +10992,9 @@ msgstr "الفترة إلى"
 
 msgid "Periodic"
 msgstr "دوري"
+
+msgid "Periodic Return"
+msgstr "تقرير دوري"
 
 msgid "Periodic Self-Assessment"
 msgstr "تقييم ذاتي دوري"
@@ -10770,6 +11277,9 @@ msgstr "السياسة بلا مالك"
 
 msgid "Policy Health"
 msgstr "سلامة السياسات"
+
+msgid "Policy or Procedure Update"
+msgstr "تحديث سياسة أو إجراء"
 
 msgid "Policy Publication %"
 msgstr "نسبة نشر السياسات %"
@@ -11146,6 +11656,9 @@ msgstr "خطط المشاريع — نسبة الإنجاز"
 msgid "Project results onto {0}"
 msgstr "إسقاط النتائج على {0}"
 
+msgid "Project Task"
+msgstr "مهمة مشروع"
+
 msgid "Projected"
 msgstr "المتوقع"
 
@@ -11181,6 +11694,9 @@ msgstr "الاقتراح منتهي أو غير معروف. استعرض الت�
 
 msgid "Proposed"
 msgstr "مقترح"
+
+msgid "Proposed obligations were added with status Proposed. Review each one and set it to Open to confirm. AI output is a suggestion, not legal advice."
+msgstr "أُضيفت الالتزامات المقترحة بحالة «مقترح». راجع كلاً منها وغيّر حالته إلى «مفتوح» لتأكيده. مخرجات الذكاء الاصطناعي اقتراح وليست رأياً قانونياً."
 
 msgid "Proposed Owner"
 msgstr "المالك المقترح"
@@ -11629,6 +12145,9 @@ msgstr "أعيد احتسابه"
 msgid "Receipt"
 msgstr "الإيصال"
 
+msgid "Receipt or acknowledgement"
+msgstr "الإيصال أو الإقرار بالاستلام"
+
 msgid "Receive QAIP results and performance measures"
 msgstr "استلام نتائج برنامج ضمان الجودة"
 
@@ -11683,6 +12202,12 @@ msgstr "تسجيل اختبار التعافي من الكوارث"
 msgid "Record lessons learned before standing down."
 msgstr "سجّل الدروس المستفادة قبل إنهاء التفعيل."
 
+msgid "Record My Sign-off"
+msgstr "تسجيل موافقتي"
+
+msgid "Record Sign-off"
+msgstr "تسجيل الموافقة"
+
 msgid "Record Test"
 msgstr "تسجيل اختبار"
 
@@ -11701,6 +12226,9 @@ msgstr "سجّل التحقق بعد التنفيذ."
 msgid "Record the response given to the data subject."
 msgstr "سجّل الرد المقدم لصاحب البيانات."
 
+msgid "Record the result before marking the run {0}."
+msgstr "سجّل النتيجة قبل تحديد حالة الدورة {0}."
+
 msgid "Record the SDAIA notification time before closing this breach."
 msgstr "سجّل وقت إبلاغ سدايا قبل إغلاق هذا الاختراق."
 
@@ -11709,6 +12237,9 @@ msgstr "سجّل نتيجة الاختبار قبل الاعتماد."
 
 msgid "Record Type"
 msgstr "نوع السجل"
+
+msgid "Record who ran the test first."
+msgstr "سجّل من نفّذ الاختبار أولاً."
 
 msgid "Recorded so an auditor can reproduce the exact same selection."
 msgstr "يُسجل ليتمكن المدقق من إعادة الاختيار ذاته تمامًا."
@@ -11866,11 +12397,26 @@ msgstr "تم إخطار الجهة التنظيمية"
 msgid "Regulator Notified On"
 msgstr "تاريخ إخطار الجهة التنظيمية"
 
+msgid "Regulator record"
+msgstr "سجل الجهة التنظيمية"
+
+msgid "Regulator reference / receipt number"
+msgstr "مرجع الجهة التنظيمية / رقم الإيصال"
+
 msgid "Regulator Report"
 msgstr "تقرير الجهة التنظيمية"
 
 msgid "Regulator Review"
 msgstr "مراجعة الجهة التنظيمية"
+
+msgid "Regulator Submission"
+msgstr "تقديم إلى الجهة التنظيمية"
+
+msgid "Regulator Submissions"
+msgstr "التقديمات إلى الجهات التنظيمية"
+
+msgid "Regulator submissions due in 30 days"
+msgstr "تقديمات للجهات التنظيمية خلال 30 يوماً"
 
 msgid "Regulators"
 msgstr "الجهات التنظيمية"
@@ -11890,6 +12436,9 @@ msgstr "تنظيمي / قانوني"
 msgid "Regulatory Change"
 msgstr "تغيير تنظيمي"
 
+msgid "Regulatory Change Management"
+msgstr "إدارة التغيير التنظيمي"
+
 msgid "Regulatory change missed"
 msgstr "عدم مواكبة التغييرات التنظيمية"
 
@@ -11898,6 +12447,12 @@ msgstr "التغييرات التنظيمية"
 
 msgid "Regulatory exposure"
 msgstr "التعرض التنظيمي"
+
+msgid "Regulatory Requirements"
+msgstr "المتطلبات التنظيمية"
+
+msgid "Regulatory Submission"
+msgstr "تقديم تنظيمي"
 
 msgid "Regulatory Update"
 msgstr "تحديث تنظيمي"
@@ -11934,6 +12489,15 @@ msgstr "مالك العلاقة"
 
 msgid "Relative weight; entity scores are weighted averages."
 msgstr "وزن نسبي؛ درجات الجهات متوسطات مرجحة."
+
+msgid "Release Note"
+msgstr "مذكرة الإطلاق"
+
+msgid "Released"
+msgstr "تم الإطلاق"
+
+msgid "Released on"
+msgstr "تاريخ الإطلاق"
 
 msgid "Relevance"
 msgstr "الأهمية"
@@ -12055,8 +12619,14 @@ msgstr "متابعة التجديد"
 msgid "Reopen"
 msgstr "إعادة فتح"
 
+msgid "Reopen a closed requirement instead."
+msgstr "أعد فتح المتطلب المغلق بدلاً من ذلك."
+
 msgid "reopen a signed-off workpaper"
 msgstr "إعادة فتح ورقة عمل معتمدة"
+
+msgid "Reopened"
+msgstr "أعيد فتحه"
 
 msgid "Reopened after sign-off: {0}"
 msgstr "أعيد فتحها بعد الاعتماد: {0}"
@@ -12199,14 +12769,23 @@ msgstr "مقدم الطلب"
 msgid "Requests above this classification are refused for this provider."
 msgstr "تُرفض الطلبات فوق هذا التصنيف لهذا المزود."
 
+msgid "Required"
+msgstr "مطلوب"
+
 msgid "Required Action"
 msgstr "الإجراء المطلوب"
+
+msgid "Required department sign-offs listed"
+msgstr "تم إدراج موافقات الإدارات المطلوبة"
 
 msgid "Required for a framework update request"
 msgstr "مطلوب لطلب تحديث الإطار"
 
 msgid "Required for a waiver request"
 msgstr "مطلوب لطلب الاستثناء"
+
+msgid "Required for Partially Applicable and Not Applicable."
+msgstr "مطلوب في حالتي الانطباق الجزئي وعدم الانطباق."
 
 msgid "Required Technology Type"
 msgstr "نوع التقنية المطلوبة"
@@ -12220,11 +12799,20 @@ msgstr "مطلوب ما لم يكن مطبقاً بالكامل"
 msgid "Requirement"
 msgstr "المتطلب"
 
+msgid "Requirement (Arabic)"
+msgstr "المتطلب (بالعربية)"
+
 msgid "Requirement / Summary"
 msgstr "المتطلب / الملخص"
 
+msgid "Requirement Ageing"
+msgstr "تقادم المتطلبات"
+
 msgid "Requirement assessed as {0}."
 msgstr "قُيّم المتطلب بأنه {0}."
+
+msgid "Requirement Audit Trail"
+msgstr "سجل تدقيق المتطلبات"
 
 msgid "Requirement marked Implemented or Partially Implemented with no mapped control"
 msgstr "متطلب مُعلَّم \"مطبق\" أو \"مطبق جزئياً\" بلا ضابط مربوط"
@@ -12232,8 +12820,17 @@ msgstr "متطلب مُعلَّم \"مطبق\" أو \"مطبق جزئياً\" ب
 msgid "Requirement marked Implemented with no evidence"
 msgstr "متطلب مُعلَّم \"مطبق\" بلا دليل"
 
+msgid "Requirement owner"
+msgstr "مالك المتطلب"
+
+msgid "Requirement owner assigned"
+msgstr "تم تعيين مالك المتطلب"
+
 msgid "Requirement Text"
 msgstr "نص المتطلب"
+
+msgid "Requirement title"
+msgstr "عنوان المتطلب"
 
 msgid "Requirements"
 msgstr "المتطلبات"
@@ -12388,6 +12985,9 @@ msgstr "معدل الاستجابة"
 msgid "Response Summary"
 msgstr "ملخص الرد"
 
+msgid "Response to Circular"
+msgstr "رد على تعميم"
+
 msgid "Response Type"
 msgstr "نوع الرد"
 
@@ -12447,6 +13047,9 @@ msgstr "اتفاقية استشارية مستمرة"
 
 msgid "Retention Period"
 msgstr "مدة الاحتفاظ"
+
+msgid "Retest"
+msgstr "إعادة الاختبار"
 
 msgid "Retire"
 msgstr "إلغاء"
@@ -12709,6 +13312,9 @@ msgstr "سياسة إدارة المخاطر"
 msgid "Risk Owner"
 msgstr "مالك الخطر"
 
+msgid "Risk rating"
+msgstr "تصنيف المخاطر"
+
 msgid "Risk Rating Bands (score = Likelihood x Impact, 1-25)"
 msgstr "نطاقات تصنيف المخاطر (الدرجة = الاحتمالية × الأثر، 1-25)"
 
@@ -12924,6 +13530,9 @@ msgstr "الصف {0}: المتطلب {1} مربوط مرتين."
 
 msgid "Row {0}: this pair is mapped twice."
 msgstr "السطر {0}: هذا الزوج مربوط مرتين."
+
+msgid "Row {0}: use Record Sign-off; only the approver can record a decision."
+msgstr "الصف {0}: استخدم «تسجيل الموافقة»؛ يسجل القرار المعتمد المحدد فقط."
 
 msgid "Row {0}: weight must be positive."
 msgstr "الصف {0}: يجب أن يكون الوزن موجبًا."
@@ -13255,6 +13864,9 @@ msgstr "القسم"
 msgid "Sector"
 msgstr "القطاع"
 
+msgid "Sectors covered"
+msgstr "القطاعات المشمولة"
+
 msgid "Secure Coding"
 msgstr "البرمجة الآمنة"
 
@@ -13354,6 +13966,9 @@ msgstr "التقييمات الذاتية"
 msgid "Self-Identified"
 msgstr "محددة ذاتيًا"
 
+msgid "Semi-annual"
+msgstr "نصف سنوي"
+
 msgid "Semi-Annually"
 msgstr "نصف سنوي"
 
@@ -13365,6 +13980,15 @@ msgstr "إرسال"
 
 msgid "Send at most 500 documents per call."
 msgstr "أرسل 500 مستند كحد أقصى في كل طلب."
+
+msgid "Send Back"
+msgstr "إعادة إلى مرحلة سابقة"
+
+msgid "Send back to"
+msgstr "إعادة إلى"
+
+msgid "Send back to an earlier stage."
+msgstr "أعده إلى مرحلة سابقة."
 
 msgid "Send back to Draft"
 msgstr "إعادة إلى مسودة"
@@ -13389,6 +14013,9 @@ msgstr "البيانات الشخصية الحساسة"
 
 msgid "Sent"
 msgstr "مُرسل"
+
+msgid "Sent Back"
+msgstr "إعادة إلى مرحلة سابقة"
 
 msgid "Sequence"
 msgstr "التسلسل"
@@ -13422,6 +14049,9 @@ msgstr "الخدمات المقدمة"
 
 msgid "Set a typical likelihood and impact on the library entry first."
 msgstr "حدد الاحتمالية والأثر النموذجيين في قيد المكتبة أولًا."
+
+msgid "Set applicability to Not Applicable and save first."
+msgstr "اجعل الانطباق «غير منطبق» واحفظ أولاً."
 
 msgid "Set automatically by the renewal scheduler to prevent duplicate emails"
 msgstr "يحددها مجدول التجديد تلقائيًا لمنع تكرار الرسائل"
@@ -13501,6 +14131,9 @@ msgstr "إجابة مختصرة"
 msgid "Short code, e.g. ACCFIRM-01"
 msgstr "رمز مختصر، مثل ACCFIRM-01"
 
+msgid "Short code, e.g. SAMA"
+msgstr "رمز مختصر، مثل SAMA"
+
 msgid "Short code: ACME, ARAMCO, SAMA-BANK1 etc."
 msgstr "رمز مختصر: ACME، ARAMCO، SAMA-BANK1 إلخ."
 
@@ -13555,8 +14188,26 @@ msgstr "قاعدة SIEM"
 msgid "Sign Off"
 msgstr "اعتماد"
 
+msgid "Sign Off Tests"
+msgstr "اعتماد الاختبارات"
+
+msgid "Sign off {0} passed test(s)?"
+msgstr "اعتماد {0} اختبار ناجح؟"
+
 msgid "Sign-off"
 msgstr "الاعتماد"
+
+msgid "Sign-off row not found."
+msgstr "لم يُعثر على صف الموافقة."
+
+msgid "Sign-offs"
+msgstr "الموافقات"
+
+msgid "Sign-offs are recorded during validation and approval."
+msgstr "تُسجَّل الموافقات أثناء التحقق والاعتماد."
+
+msgid "Sign-offs waiting for me"
+msgstr "موافقات بانتظاري"
 
 msgid "Signal"
 msgstr "إشارة"
@@ -13576,10 +14227,16 @@ msgstr "معتمد"
 msgid "Signed Off By"
 msgstr "اعتمده"
 
+msgid "Signed off by"
+msgstr "اعتمده"
+
 msgid "Signed off by {0} on {1}. Locked."
 msgstr "اعتمده {0} في {1}. مقفل."
 
 msgid "Signed Off On"
+msgstr "تاريخ الاعتماد"
+
+msgid "Signed off on"
 msgstr "تاريخ الاعتماد"
 
 msgid "Signed-off workpapers"
@@ -13764,6 +14421,9 @@ msgstr "الموظفون"
 
 msgid "Stage"
 msgstr "المرحلة"
+
+msgid "Stage Changed"
+msgstr "تغيير المرحلة"
 
 msgid "Stakeholder"
 msgstr "صاحب المصلحة"
@@ -13951,6 +14611,12 @@ msgstr "الموضوع"
 msgid "Subliminal or manipulative techniques"
 msgstr "أساليب لا شعورية أو تلاعبية"
 
+msgid "Submission"
+msgstr "التقديم"
+
+msgid "Submission and receipt"
+msgstr "التقديم والإيصال"
+
 msgid "Submit"
 msgstr "إرسال"
 
@@ -13966,8 +14632,14 @@ msgstr "إرسال البلاغ"
 msgid "Submitted"
 msgstr "مُرسل"
 
+msgid "Submitted by"
+msgstr "قدّمه"
+
 msgid "Submitted On"
 msgstr "تاريخ الإرسال"
+
+msgid "Submitted on"
+msgstr "تاريخ التقديم"
 
 msgid "Submitted to Committee"
 msgstr "مقدمة إلى اللجنة"
@@ -14065,6 +14737,9 @@ msgstr "مستبدل"
 msgid "Superset"
 msgstr "أشمل من"
 
+msgid "Supervisor"
+msgstr "جهة إشرافية"
+
 msgid "Supplier"
 msgstr "مورد"
 
@@ -14121,6 +14796,9 @@ msgstr "اقتناء الأنظمة وتطويرها"
 
 msgid "System and AI"
 msgstr "النظام والذكاء الاصطناعي"
+
+msgid "System Configuration"
+msgstr "إعداد النظام"
 
 msgid "System Prompt"
 msgstr "موجه النظام"
@@ -14266,6 +14944,12 @@ msgstr "التقنية"
 msgid "Technology Category"
 msgstr "فئة التقنية"
 
+msgid "Technology change assessed"
+msgstr "تم تقييم التغيير التقني"
+
+msgid "Technology change needed"
+msgstr "يتطلب تغييراً تقنياً"
+
 msgid "Technology Controls"
 msgstr "الضوابط التقنية"
 
@@ -14293,7 +14977,13 @@ msgstr "رمز القالب"
 msgid "Template Name"
 msgstr "اسم القالب"
 
+msgid "Template name"
+msgstr "اسم القالب"
+
 msgid "Template Name (Arabic)"
+msgstr "اسم القالب (بالعربية)"
+
+msgid "Template name (Arabic)"
 msgstr "اسم القالب (بالعربية)"
 
 msgid "Template {0} not found in {1}"
@@ -14310,6 +15000,15 @@ msgstr "منتهٍ بالإنهاء"
 
 msgid "Test Attributes"
 msgstr "سمات الاختبار"
+
+msgid "Test case"
+msgstr "حالة الاختبار"
+
+msgid "Test cases"
+msgstr "حالات الاختبار"
+
+msgid "Test cases recorded"
+msgstr "تم تسجيل حالات الاختبار"
 
 msgid "Test Connection"
 msgstr "اختبار الاتصال"
@@ -14329,6 +15028,21 @@ msgstr "اختبار فعالية التشغيل"
 msgid "Test Procedure"
 msgstr "إجراء الاختبار"
 
+msgid "Test Results"
+msgstr "نتائج الاختبار"
+
+msgid "Test row not found."
+msgstr "لم يُعثر على صف الاختبار."
+
+msgid "Test row {0} is signed off and cannot be changed."
+msgstr "صف الاختبار {0} معتمد ولا يمكن تعديله."
+
+msgid "Test row {0}: use Sign Off Test."
+msgstr "صف الاختبار {0}: استخدم «اعتماد الاختبار»."
+
+msgid "Test Signed Off"
+msgstr "اعتماد الاختبار"
+
 msgid "Test Steps"
 msgstr "خطوات الاختبار"
 
@@ -14340,6 +15054,9 @@ msgstr "نوع الاختبار"
 
 msgid "Tested"
 msgstr "المختبرة"
+
+msgid "Tested by"
+msgstr "نفّذ الاختبار"
 
 msgid "Tested plans"
 msgstr "خطط مختبرة"
@@ -14355,6 +15072,9 @@ msgstr "الاختبار"
 
 msgid "Tests engagements against the Global Internal Audit Standards and rolls results into the QAIP."
 msgstr "يختبر المهام مقابل المعايير العالمية للتدقيق الداخلي ويضيف النتائج إلى برنامج تأكيد وتحسين الجودة."
+
+msgid "Tests signed off"
+msgstr "الاختبارات المعتمدة"
 
 msgid "Text"
 msgstr "النص"
@@ -14386,6 +15106,9 @@ msgstr "نطاق التدقيق الشامل: كل وحدة قابلة للتد�
 msgid "The auditor signs in at {0}/audit-portal and sees only this engagement until access expires."
 msgstr "يسجل المدقق الدخول عبر {0}/audit-portal ولا يرى إلا هذه المهمة حتى انتهاء صلاحية الوصول."
 
+msgid "The certifying compliance head cannot be the requirement owner."
+msgstr "لا يمكن أن يكون رئيس الامتثال المعتمِد هو مالك المتطلب."
+
 msgid "The client engagement this record belongs to."
 msgstr "مهمة العميل التي يتبع لها هذا السجل."
 
@@ -14415,6 +15138,9 @@ msgstr "يبقى الإطار منطبقًا حتى منح الاستثناء، 
 
 msgid "The GRC Integration role is required to post findings."
 msgstr "دور تكامل الحوكمة مطلوب لنشر الملاحظات."
+
+msgid "the named approver"
+msgstr "المعتمد المحدد"
 
 msgid "The next update to Aramco for <a href='{0}'>{1}</a> was due {2}."
 msgstr "كان التحديث التالي لأرامكو بشأن <a href='{0}'>{1}</a> مستحقًا في {2}."
@@ -14467,11 +15193,20 @@ msgstr "لا يجوز لمقدم الطلب اعتماد طلب القبول ا�
 msgid "The requester cannot approve their own exception."
 msgstr "لا يجوز لمقدم الطلب اعتماد استثنائه."
 
+msgid "The requirement owner cannot approve their own Not Applicable decision."
+msgstr "لا يمكن لمالك المتطلب اعتماد قرار عدم الانطباق الخاص به."
+
+msgid "The requirement owner cannot certify their own requirement (maker-checker)."
+msgstr "لا يمكن لمالك المتطلب المصادقة على متطلبه (مبدأ المُنشئ والمراجع)."
+
 msgid "The sample can only be drawn on a draft test."
 msgstr "لا يمكن سحب العينة إلا على اختبار في حالة مسودة."
 
 msgid "The target assessment must be for {0}."
 msgstr "يجب أن يكون التقييم الهدف لإطار {0}."
+
+msgid "The tester cannot sign off their own test."
+msgstr "لا يمكن لمنفذ الاختبار اعتماد اختباره."
 
 msgid "The Trust Center is not available."
 msgstr "مركز الثقة غير متاح."
@@ -14650,6 +15385,9 @@ msgstr "دفاع مبني على التهديدات"
 msgid "Threats"
 msgstr "التهديدات"
 
+msgid "Ticket"
+msgstr "تذكرة"
+
 msgid "Tickmark"
 msgstr "علامة التدقيق"
 
@@ -14686,6 +15424,9 @@ msgstr "الجدول الزمني محفوظ في سجل الحادثة"
 msgid "Timeout Seconds"
 msgstr "المهلة (ثوانٍ)"
 
+msgid "Times reopened"
+msgstr "عدد مرات إعادة الفتح"
+
 msgid "Times Used"
 msgstr "مرات الاستخدام"
 
@@ -14710,8 +15451,17 @@ msgstr "العنوان مطلوب."
 msgid "To"
 msgstr "إلى"
 
+msgid "To Be Assessed"
+msgstr "قيد التقييم"
+
+msgid "To certify closure"
+msgstr "للمصادقة على الإغلاق"
+
 msgid "To Do"
 msgstr "للتنفيذ"
+
+msgid "To move to {0}"
+msgstr "للانتقال إلى {0}"
 
 msgid "To Reach the Next Level"
 msgstr "للوصول إلى المستوى التالي"
@@ -14989,6 +15739,9 @@ msgstr "تغطية عالم التدقيق"
 msgid "Unknown"
 msgstr "غير معروف"
 
+msgid "Unknown action."
+msgstr "إجراء غير معروف."
+
 msgid "Unknown auditable entity"
 msgstr "جهة خاضعة للتدقيق غير معروفة"
 
@@ -15118,6 +15871,9 @@ msgstr "استُخدم {0} مرة"
 msgid "User"
 msgstr "المستخدم"
 
+msgid "User Acceptance Sign-off"
+msgstr "اعتماد اختبار القبول"
+
 msgid "User Prompt (Jinja)"
 msgstr "موجه المستخدم (Jinja)"
 
@@ -15163,6 +15919,9 @@ msgstr "تم التحقق"
 msgid "Validated resolution"
 msgstr "حل متحقق منه"
 
+msgid "Validation"
+msgstr "التحقق"
+
 msgid "Validation note"
 msgstr "ملاحظة التحقق"
 
@@ -15207,6 +15966,9 @@ msgstr "تم التحقق"
 
 msgid "Verified By"
 msgstr "تم التحقق بواسطة"
+
+msgid "Verified by"
+msgstr "تحقق منه"
 
 msgid "Verify Hash Chain"
 msgstr "التحقق من سلسلة التجزئة"
@@ -15298,6 +16060,9 @@ msgstr "الاستثناء = الملحق د/هـ. تحديث الإطار = ا�
 msgid "Waiver Expires On"
 msgstr "تاريخ انتهاء الاستثناء"
 
+msgid "Waiver Request"
+msgstr "طلب استثناء"
+
 msgid "Walkthrough"
 msgstr "استعراض نظري"
 
@@ -15373,6 +16138,9 @@ msgstr "عوامل خطر موزونة بأدلة موثقة، وخريطة ال
 msgid "What"
 msgstr "ماذا"
 
+msgid "What changes"
+msgstr "ما الذي يتغير"
+
 msgid "What changes?"
 msgstr "ما الذي تغير؟"
 
@@ -15406,6 +16174,9 @@ msgstr "ما تغطيه الشهادة"
 msgid "What this phase achieves"
 msgstr "ما تحققه هذه المرحلة"
 
+msgid "What was checked"
+msgstr "ما الذي تم فحصه"
+
 msgid "What We Are Seeing"
 msgstr "ما الذي نلاحظه"
 
@@ -15426,6 +16197,9 @@ msgstr "عند تحديده، يُنشئ تطبيق المسار تقييماً 
 
 msgid "When to Evaluate"
 msgstr "متى يتم التقييم"
+
+msgid "When to use"
+msgstr "متى يُستخدم"
 
 msgid "When/where this template applies"
 msgstr "متى/أين ينطبق هذا القالب"
@@ -15580,6 +16354,9 @@ msgstr "أُنشئت مخاطر ورشة العمل"
 msgid "Workstation"
 msgstr "محطات العمل"
 
+msgid "Write the certification statement."
+msgstr "اكتب بيان المصادقة."
+
 msgid "Write the resolution report"
 msgstr "كتابة تقرير الحل"
 
@@ -15729,6 +16506,9 @@ msgstr "بقي {0} ساعة لإبلاغ سدايا (الموعد النهائي
 
 msgid "{0} is an assessment of {1}, not {2}."
 msgstr "{0} تقييم لإطار {1} وليس {2}."
+
+msgid "{0} is changed with the stage actions only."
+msgstr "يتغير {0} بإجراءات المراحل فقط."
 
 msgid "{0} is classified {1}, which requires in-Kingdom hosting, but is hosted {2}."
 msgstr "{0} مصنف {1}، ما يتطلب الاستضافة داخل المملكة، لكنه مستضاف {2}."

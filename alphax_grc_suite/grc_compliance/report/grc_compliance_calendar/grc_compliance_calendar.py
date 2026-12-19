@@ -13,6 +13,9 @@ SOURCES = [
 	("GRC Risk Acceptance", "risk_title", "valid_until", "requested_by", {"docstatus": 1, "status": "Approved"}, "Acceptance expiry"),
 	("GRC Exception", "title", "valid_until", "requested_by", {"docstatus": 1, "status": "Active"}, "Exception expiry"),
 	("GRC Audit Engagement", "title", "start_date", "lead_auditor", {"status": ("!=", "Closed")}, "Audit fieldwork"),
+	("GRC Compliance Requirement", "title", "due_date", "requirement_owner", {"stage": ("not in", ("Closed", "Closed - Not Applicable"))}, "Regulatory requirement"),
+	("GRC Regulatory Submission", "title", "due_date", "owner_user", {"status": "Planned"}, "Regulator submission"),
+	("GRC Compliance Monitoring Run", "requirement_title", "due_on", "performed_by", {"status": ("in", ("Scheduled", "Overdue"))}, "Compliance monitoring"),
 	("GRC Data Subject Request", "requester_name", "due_date", "assigned_to", {"status": ("not in", ("Completed", "Rejected"))}, "DSR deadline"),
 ]
 
