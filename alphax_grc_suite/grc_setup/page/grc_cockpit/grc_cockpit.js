@@ -186,6 +186,12 @@ class AlphaXGRCCockpit {
 					${kpi(__("Sign-offs waiting for me"), a.rcm_my_signoffs || 0, ["List", "GRC Compliance Requirement", { stage: ["in", ["Validation", "Approval"]] }], a.rcm_my_signoffs ? "bad" : "")}
 					${kpi(__("Regulator submissions due in 30 days"), a.rcm_submissions || 0, ["List", "GRC Regulatory Submission", { status: "Planned" }], "")}
 				</div>
+				<div class="axo-kpis">
+					${kpi(__("Connector checks failing"), a.con_failing || 0, ["List", "GRC Connector", {}], a.con_failing ? "bad" : "good")}
+					${kpi(__("Agent steps waiting for approval"), a.agent_pending || 0, ["List", "GRC Agent Run", { status: "Approvals Pending" }], a.agent_pending ? "bad" : "")}
+					${kpi(__("Board resolutions open for voting"), a.res_open || 0, ["List", "GRC Board Resolution", { status: "Open for Voting" }], "")}
+					${kpi(__("New regulator publications (30 days)"), a.reg_new || 0, ["List", "GRC Regulatory Change", { status: "New" }], "")}
+				</div>
 				<div class="axo-row">
 					<div class="axo-card"><div class="axo-h">${__("Residual risk heat map")}</div>${this.mini_heat(d.heatmap.residual)}</div>
 					<div class="axo-card"><div class="axo-h">${__("Continuous monitoring")}</div>

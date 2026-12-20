@@ -69,3 +69,18 @@ After migrate:
 - Give the **GRC Compliance Head** role to the people who approve Not Applicable decisions and certify closure.
 - Set the default approver for each department in the concurrence templates (Regulatory Change → Concurrence Templates). Requirements copy them when the template is chosen.
 - Optional: turn on an AI provider to use "Propose Obligations from Circular". Every proposal must be confirmed by a person.
+
+## Upgrading to 2.10
+
+`bench migrate`. Migrate creates the new DocTypes and roles, registers the GRC Trust module again, and seeds the following, all switched off: ESG metrics, consent purposes, regulator sources and agents. Existing data is not changed.
+
+After migrate:
+- **Connectors**: create one per system under Automation and Agents → Evidence Connectors. The form shows the permissions each system needs. Run it once by hand before scheduling it.
+- **Agents**: set an accountable person on each starter agent, choose its autonomy, then enable it. Remediation Planner starts as "Propose only".
+- **Identity Security**: review the role list, then Apply Policy. Users in those roles must set up an authenticator app at their next sign-in. For single sign-on, register the redirect URL shown on the form with your identity provider first.
+- **Regulatory Sources**: point each starter source at the regulator's publications listing page, check the link pattern with Scan Now, then enable it.
+- **Trust Center**: enable it in GRC Trust Center Settings. If the separate AlphaX Trust app is also installed on the site, use only one of the two Trust Centers.
+
+Known limits:
+- Connectors are written against each vendor's published API and tested with recorded responses. Confirm each one against your own tenant on first run.
+- SAML single sign-on is not included; Entra ID, Okta and Google use OpenID Connect instead.

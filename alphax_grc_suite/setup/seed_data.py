@@ -7,7 +7,7 @@ documents with GRC Framework -> Import Requirements.
 """
 
 ROLES = ["GRC Manager", "GRC Analyst", "GRC Viewer", "Risk Owner", "Control Owner",
-	"Internal Auditor", "Data Protection Officer", "GRC Compliance Head"]
+	"Internal Auditor", "Data Protection Officer", "GRC Compliance Head", "GRC Board Secretary", "GRC Board Member"]
 
 LIKELIHOOD = [
 	(1, "Rare", "نادر", "Less than once in 5 years"),

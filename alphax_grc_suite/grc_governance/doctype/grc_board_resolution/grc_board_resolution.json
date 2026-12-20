@@ -1,0 +1,202 @@
+{
+ "actions": [],
+ "creation": "2026-12-20 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "board",
+  "meeting",
+  "resolution_type",
+  "c1",
+  "status",
+  "voting_deadline",
+  "decided_on",
+  "s_t",
+  "resolution_text",
+  "s_v",
+  "votes_for",
+  "votes_against",
+  "c2",
+  "abstentions",
+  "not_voted",
+  "s_vt",
+  "votes"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Resolution",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "board",
+   "fieldtype": "Link",
+   "label": "Board or committee",
+   "options": "GRC Board",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "meeting",
+   "fieldtype": "Link",
+   "label": "Meeting",
+   "options": "GRC Board Meeting"
+  },
+  {
+   "fieldname": "resolution_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "At a meeting\nWritten (circular)",
+   "default": "At a meeting"
+  },
+  {
+   "fieldname": "c1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nOpen for Voting\nPassed\nRejected\nWithdrawn",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "voting_deadline",
+   "fieldtype": "Datetime",
+   "label": "Voting closes"
+  },
+  {
+   "fieldname": "decided_on",
+   "fieldtype": "Datetime",
+   "label": "Decided on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "s_t",
+   "fieldtype": "Section Break",
+   "label": "Text"
+  },
+  {
+   "fieldname": "resolution_text",
+   "fieldtype": "Text Editor",
+   "label": "Resolution text",
+   "reqd": 1
+  },
+  {
+   "fieldname": "s_v",
+   "fieldtype": "Section Break",
+   "label": "Votes"
+  },
+  {
+   "fieldname": "votes_for",
+   "fieldtype": "Int",
+   "label": "For",
+   "read_only": 1
+  },
+  {
+   "fieldname": "votes_against",
+   "fieldtype": "Int",
+   "label": "Against",
+   "read_only": 1
+  },
+  {
+   "fieldname": "c2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "abstentions",
+   "fieldtype": "Int",
+   "label": "Abstained",
+   "read_only": 1
+  },
+  {
+   "fieldname": "not_voted",
+   "fieldtype": "Int",
+   "label": "Not voted",
+   "read_only": 1
+  },
+  {
+   "fieldname": "s_vt",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "votes",
+   "fieldtype": "Table",
+   "label": "Votes",
+   "options": "GRC Board Vote",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-20 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Governance",
+ "name": "GRC Board Resolution",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Board Secretary",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Board Member",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:RES-{YYYY}-{###}",
+ "title_field": "title",
+ "track_changes": 1
+}

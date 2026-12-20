@@ -1,0 +1,198 @@
+{
+ "actions": [],
+ "creation": "2026-12-20 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "agent_name",
+  "agent_type",
+  "enabled",
+  "schedule",
+  "accountable_user",
+  "c1",
+  "autonomy",
+  "max_actions",
+  "escalate_after_days",
+  "use_ai",
+  "s_state",
+  "description",
+  "c2",
+  "last_run_on",
+  "last_status",
+  "last_summary"
+ ],
+ "fields": [
+  {
+   "fieldname": "agent_name",
+   "fieldtype": "Data",
+   "label": "Agent",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "agent_type",
+   "fieldtype": "Select",
+   "label": "Job",
+   "options": "Evidence Collector\nControl Monitor\nOwner Chaser\nRemediation Planner",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "schedule",
+   "fieldtype": "Select",
+   "label": "Run",
+   "options": "Hourly\nDaily\nWeekly\nManual",
+   "default": "Daily"
+  },
+  {
+   "fieldname": "accountable_user",
+   "fieldtype": "Link",
+   "label": "Accountable person",
+   "options": "User",
+   "reqd": 1,
+   "description": "The person who answers for this agent's actions and receives its approvals."
+  },
+  {
+   "fieldname": "c1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "autonomy",
+   "fieldtype": "Select",
+   "label": "Autonomy",
+   "options": "Propose only\nAct on low-risk steps\nAct within limits",
+   "default": "Act on low-risk steps",
+   "description": "Propose only: every step waits for approval. Low-risk: reminders and runs happen, records wait. Within limits: records are created up to the action limit."
+  },
+  {
+   "fieldname": "max_actions",
+   "fieldtype": "Int",
+   "label": "Action limit per run",
+   "default": "20"
+  },
+  {
+   "fieldname": "escalate_after_days",
+   "fieldtype": "Int",
+   "label": "Escalate after (days overdue)",
+   "default": "7"
+  },
+  {
+   "fieldname": "use_ai",
+   "fieldtype": "Check",
+   "label": "Use AI for drafts",
+   "default": "1"
+  },
+  {
+   "fieldname": "s_state",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "What it does"
+  },
+  {
+   "fieldname": "c2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_run_on",
+   "fieldtype": "Datetime",
+   "label": "Last run",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_status",
+   "fieldtype": "Data",
+   "label": "Last status",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "last_summary",
+   "fieldtype": "Small Text",
+   "label": "Last result",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-20 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Automation",
+ "name": "GRC Agent",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:agent_name",
+ "track_changes": 1
+}

@@ -103,7 +103,10 @@
   "ti_epss_p1",
   "ti_kev_sla_override",
   "ti_last_sync",
-  "ti_last_result"
+  "ti_last_result",
+  "tab_auto",
+  "agents_paused",
+  "connectors_paused"
  ],
  "fields": [
   {
@@ -662,11 +665,27 @@
    "fieldtype": "Small Text",
    "label": "Last Result",
    "read_only": 1
+  },
+  {
+   "fieldname": "tab_auto",
+   "fieldtype": "Tab Break",
+   "label": "Automation"
+  },
+  {
+   "fieldname": "agents_paused",
+   "fieldtype": "Check",
+   "label": "Pause all AI agents",
+   "description": "Stops every agent run until cleared. Pending approvals stay pending."
+  },
+  {
+   "fieldname": "connectors_paused",
+   "fieldtype": "Check",
+   "label": "Pause scheduled connectors"
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-17 10:00:00.000000",
+ "modified": "2026-12-20 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Setup",
  "name": "GRC Settings",

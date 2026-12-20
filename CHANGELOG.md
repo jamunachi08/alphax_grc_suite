@@ -1,5 +1,48 @@
 # Changelog
 
+## 2.10.1 - 2026-12-20
+
+- Cockpit: new row with failing connector checks, agent steps waiting for approval, board resolutions open for voting, and regulator publications found in the last 30 days
+- Process map (Risk and Compliance Cycle):
+  - regulatory change step links regulatory sources
+  - evidence step links connectors
+  - automated checks step links AI agents and agent runs (new checkpoint CP-22)
+  - board reporting step links board meetings, resolutions, ESG reports and the Trust Center (new checkpoint CP-23)
+  - incident step links consent records
+- Product website: connectors and AI agents, Trust Center and PDPL consent cards; board portal and ESG cards updated (English and Arabic)
+- Arabic for the new labels (5,934 entries)
+
+## 2.10.0 - 2026-12-20
+
+Enterprise and agentic release: every module that was partial, missing or in a separate app is now in the Suite. 23 new DocTypes (234 in total), 2 new roles.
+
+- **Evidence connectors** (new): 21 systems plus a generic REST connector, with 46 checks
+  - Systems: Microsoft Entra ID, Microsoft 365 and Intune, Defender for Endpoint, Azure, Microsoft Sentinel, AWS, Google Workspace, Google Cloud, Active Directory (LDAP), Okta, Cloudflare, GitHub, GitLab, Jira, ServiceNow, CrowdStrike Falcon, SentinelOne, Tenable, FortiGate, KnowBe4 and Jamf Pro
+  - Authentication: OAuth2 client credentials, API tokens, basic auth, AWS Signature V4 (checked against AWS's published test vector), Google service-account JWT and LDAP. Graph and Link-header paging, per-item requests, XML responses
+  - Checks are declarative (each, count, object rules), so the generic REST connector takes your own checks in JSON
+  - Results go through the existing evidence pipeline: checks, runs, findings, evidence, exceptions, KRIs and the ledger, mapped to AlphaX controls through SCF, with NCA ECC and ISO references on each result
+  - Secrets are stored encrypted; runs are hourly, daily, weekly or manual; global pause in GRC Settings
+- **AI agents with guardrails** (new): evidence collector, control monitor, owner chaser and remediation planner
+  - Three autonomy levels: propose only, act on low-risk steps, act within limits
+  - Action limit per run; record-creating steps wait for approval by a GRC Manager or the agent's accountable person
+  - Every observation, action and decision is a logged step and a ledger entry; no step is proposed twice; global pause in GRC Settings
+  - 4 starter agents seeded, switched off
+- **Identity security** (new): two-factor sign-in enforced for GRC roles, and single sign-on set up in one step with Microsoft Entra ID, Okta or Google, through Frappe's own login providers. Status panel shows coverage
+- **Saudi regulatory circular scanner** (new): regulator pages or RSS/Atom feeds, a link pattern (Arabic or English), a baseline on the first scan, then a regulatory watch item for each new publication. Optional AI triage gives relevance, a bilingual summary and impact. 6 starter sources (SAMA, CMA, NCA, SDAIA, ZATCA, IA) seeded switched off, to confirm before enabling
+- **Board and committee portal** (was partial)
+  - Boards with members, roles, independence and quorum
+  - Meetings: agenda with papers; board pack with live GRC figures; attendance and quorum; minutes approved by the chair or secretary; action items become GRC actions
+  - Resolutions: voting by members only, one vote each, conflicts recorded as abstentions, a result based on quorum and majority, and a ledger entry
+  - Members see only their own boards
+- **ESG** (the 2.1 tracker extended): yearly ESG reports covering every active metric, with prior-year comparison, targets, evidence, verification by someone other than the data owner, and maker-checker approval. Approved values become metric readings. 32 starter metrics with Arabic names and GRI, ISSB, CMA and Nitaqat references
+- **PDPL consent management** (new): consent purposes with lawful basis and versioned Arabic and English wording; consent records that cannot be edited or deleted; explicit consent needs proof; new wording replaces old consent; daily expiry; consent API for websites and apps
+- **AI agent register** (new): every AI agent in use, with autonomy, data reach, oversight and review dates. Autonomous agents are blocked from Secret data. AlphaX agents register themselves
+- **Trust Center inside the Suite** (was an optional app): the GRC Trust module is registered again, so the public bilingual Trust Center, NDA-gated document access, answer library and questionnaires work without the separate app. Workspace and sidebars point to it
+- Navigation: Automation and Agents, Board and ESG, and Privacy Consent sections in every sidebar and the workspace, plus Regulatory Sources
+- Roles: GRC Board Secretary, GRC Board Member
+- Arabic for every new label and message (5,925 entries)
+- Tests: v210_flow, 90 checks (649 across all suites)
+
 ## 2.9.0 - 2026-12-19
 
 Regulatory change management, with a KSA banking and financial services pack. 14 new DocTypes (203 in total), 2 reports, 1 role, 1 AI skill.

@@ -1,0 +1,224 @@
+{
+ "actions": [],
+ "creation": "2026-12-20 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "board",
+  "meeting_on",
+  "status",
+  "c1",
+  "location",
+  "online_link",
+  "quorum_met",
+  "attendance_summary",
+  "t_agenda",
+  "agenda",
+  "t_pack",
+  "include_grc_dashboard",
+  "board_pack",
+  "t_att",
+  "attendance",
+  "t_min",
+  "minutes",
+  "minutes_approved_by",
+  "minutes_approved_on",
+  "actions"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Meeting",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "board",
+   "fieldtype": "Link",
+   "label": "Board or committee",
+   "options": "GRC Board",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "meeting_on",
+   "fieldtype": "Datetime",
+   "label": "Date and time",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Planned\nAgenda Published\nHeld\nMinutes Approved\nCancelled",
+   "default": "Planned",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "c1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Data",
+   "label": "Location"
+  },
+  {
+   "fieldname": "online_link",
+   "fieldtype": "Data",
+   "label": "Online meeting link",
+   "options": "URL"
+  },
+  {
+   "fieldname": "quorum_met",
+   "fieldtype": "Check",
+   "label": "Quorum met",
+   "read_only": 1
+  },
+  {
+   "fieldname": "attendance_summary",
+   "fieldtype": "Data",
+   "label": "Attendance",
+   "read_only": 1
+  },
+  {
+   "fieldname": "t_agenda",
+   "fieldtype": "Tab Break",
+   "label": "Agenda"
+  },
+  {
+   "fieldname": "agenda",
+   "fieldtype": "Table",
+   "label": "Agenda",
+   "options": "GRC Board Agenda Item"
+  },
+  {
+   "fieldname": "t_pack",
+   "fieldtype": "Tab Break",
+   "label": "Board Pack"
+  },
+  {
+   "fieldname": "include_grc_dashboard",
+   "fieldtype": "Check",
+   "label": "Include the GRC dashboard",
+   "default": "1"
+  },
+  {
+   "fieldname": "board_pack",
+   "fieldtype": "Text Editor",
+   "label": "Board pack",
+   "read_only": 1
+  },
+  {
+   "fieldname": "t_att",
+   "fieldtype": "Tab Break",
+   "label": "Attendance"
+  },
+  {
+   "fieldname": "attendance",
+   "fieldtype": "Table",
+   "label": "Attendance",
+   "options": "GRC Board Attendance"
+  },
+  {
+   "fieldname": "t_min",
+   "fieldtype": "Tab Break",
+   "label": "Minutes"
+  },
+  {
+   "fieldname": "minutes",
+   "fieldtype": "Text Editor",
+   "label": "Minutes"
+  },
+  {
+   "fieldname": "minutes_approved_by",
+   "fieldtype": "Link",
+   "label": "Minutes approved by",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "minutes_approved_on",
+   "fieldtype": "Datetime",
+   "label": "Minutes approved on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "actions",
+   "fieldtype": "Table",
+   "label": "Action items",
+   "options": "GRC Board Action Item"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-20 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Governance",
+ "name": "GRC Board Meeting",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Board Secretary",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Board Member",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "meeting_on",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:BM-{YYYY}-{###}",
+ "title_field": "title",
+ "track_changes": 1
+}

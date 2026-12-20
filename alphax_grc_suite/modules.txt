@@ -12,3 +12,4 @@ GRC KSA Regulatory
 GRC Automation
 GRC AI Assist
 GRC Internal Audit
+GRC Trust

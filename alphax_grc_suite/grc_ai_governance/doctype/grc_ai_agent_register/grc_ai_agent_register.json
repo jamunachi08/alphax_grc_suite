@@ -1,0 +1,228 @@
+{
+ "actions": [],
+ "creation": "2026-12-20 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "agent_name",
+  "source",
+  "grc_agent",
+  "platform",
+  "model",
+  "ai_system",
+  "c1",
+  "status",
+  "autonomy",
+  "data_classification",
+  "owner_user",
+  "risk_rating",
+  "s2",
+  "purpose",
+  "tools_and_permissions",
+  "human_oversight",
+  "c2",
+  "last_reviewed",
+  "next_review",
+  "review_overdue"
+ ],
+ "fields": [
+  {
+   "fieldname": "agent_name",
+   "fieldtype": "Data",
+   "label": "AI agent",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "Recorded by hand\nAlphaX GRC agent",
+   "default": "Recorded by hand",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "grc_agent",
+   "fieldtype": "Link",
+   "label": "AlphaX GRC agent",
+   "options": "GRC Agent",
+   "read_only": 1
+  },
+  {
+   "fieldname": "platform",
+   "fieldtype": "Data",
+   "label": "Platform or product"
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "Model"
+  },
+  {
+   "fieldname": "ai_system",
+   "fieldtype": "Link",
+   "label": "AI system",
+   "options": "GRC AI System"
+  },
+  {
+   "fieldname": "c1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Proposed\nApproved\nRestricted\nBlocked\nRetired",
+   "default": "Proposed",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "autonomy",
+   "fieldtype": "Select",
+   "label": "Autonomy",
+   "options": "Advisory only\nActs with approval\nActs within limits\nActs autonomously",
+   "default": "Acts with approval",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "data_classification",
+   "fieldtype": "Select",
+   "label": "Highest data it can reach",
+   "options": "Public\nRestricted\nSecret\nTop Secret",
+   "default": "Restricted",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "owner_user",
+   "fieldtype": "Link",
+   "label": "Accountable person",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "risk_rating",
+   "fieldtype": "Select",
+   "label": "Risk",
+   "options": "Low\nMedium\nHigh\nCritical",
+   "default": "Medium",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "s2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "purpose",
+   "fieldtype": "Small Text",
+   "label": "What it does"
+  },
+  {
+   "fieldname": "tools_and_permissions",
+   "fieldtype": "Small Text",
+   "label": "Tools, systems and permissions it can use"
+  },
+  {
+   "fieldname": "human_oversight",
+   "fieldtype": "Small Text",
+   "label": "Human oversight and kill switch"
+  },
+  {
+   "fieldname": "c2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_reviewed",
+   "fieldtype": "Date",
+   "label": "Last reviewed"
+  },
+  {
+   "fieldname": "next_review",
+   "fieldtype": "Date",
+   "label": "Next review",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "review_overdue",
+   "fieldtype": "Check",
+   "label": "Review overdue",
+   "read_only": 1,
+   "in_standard_filter": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-20 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC AI Governance",
+ "name": "GRC AI Agent Register",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:agent_name",
+ "track_changes": 1
+}

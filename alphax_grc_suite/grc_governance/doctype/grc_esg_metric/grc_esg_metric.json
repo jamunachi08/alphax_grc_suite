@@ -16,6 +16,9 @@
   "target",
   "metric_owner",
   "reference",
+  "target_year",
+  "active",
+  "calculation",
   "sec_r",
   "readings",
   "sec_s",
@@ -66,7 +69,7 @@
    "fieldname": "direction",
    "fieldtype": "Select",
    "label": "Direction",
-   "options": "Lower is Better\nHigher is Better",
+   "options": "Lower is Better\nHigher is Better\nDisclosure Only",
    "default": "Higher is Better"
   },
   {
@@ -85,6 +88,22 @@
    "fieldtype": "Data",
    "label": "Disclosure Reference",
    "description": "e.g. Tadawul ESG Disclosure Guidelines, GRI 305-1"
+  },
+  {
+   "fieldname": "target_year",
+   "fieldtype": "Int",
+   "label": "Target year"
+  },
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "calculation",
+   "fieldtype": "Small Text",
+   "label": "How it is measured"
   },
   {
    "fieldname": "sec_r",
@@ -130,7 +149,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-14 12:00:00.000000",
+ "modified": "2026-12-20 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Governance",
  "name": "GRC ESG Metric",

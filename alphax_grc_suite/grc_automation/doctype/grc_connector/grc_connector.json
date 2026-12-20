@@ -1,0 +1,240 @@
+{
+ "actions": [],
+ "creation": "2026-12-20 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "connector_name",
+  "connector_type",
+  "enabled",
+  "schedule",
+  "owner_user",
+  "c1",
+  "last_run_on",
+  "last_status",
+  "last_summary",
+  "s_conn",
+  "help_html",
+  "base_url",
+  "tenant",
+  "region",
+  "c2",
+  "client_id",
+  "client_secret",
+  "api_token",
+  "username",
+  "s_extra",
+  "extra_settings",
+  "s_tests",
+  "tests"
+ ],
+ "fields": [
+  {
+   "fieldname": "connector_name",
+   "fieldtype": "Data",
+   "label": "Connector name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "connector_type",
+   "fieldtype": "Select",
+   "label": "System",
+   "options": "Microsoft Entra ID\nMicrosoft 365 and Intune\nMicrosoft Defender for Endpoint\nMicrosoft Azure\nMicrosoft Sentinel\nOkta\nGoogle Workspace\nGoogle Cloud\nAmazon Web Services\nActive Directory (LDAP)\nCloudflare\nGitHub\nGitLab\nJira\nServiceNow ITSM\nCrowdStrike Falcon\nSentinelOne\nTenable Vulnerability Management\nFortinet FortiGate\nKnowBe4 security awareness\nJamf Pro\nGeneric REST API",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "schedule",
+   "fieldtype": "Select",
+   "label": "Run",
+   "options": "Hourly\nDaily\nWeekly\nManual",
+   "default": "Daily"
+  },
+  {
+   "fieldname": "owner_user",
+   "fieldtype": "Link",
+   "label": "Owner",
+   "options": "User"
+  },
+  {
+   "fieldname": "c1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_run_on",
+   "fieldtype": "Datetime",
+   "label": "Last run",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_status",
+   "fieldtype": "Select",
+   "label": "Last status",
+   "options": "\nSuccess\nPartial\nFailed",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "last_summary",
+   "fieldtype": "Data",
+   "label": "Last result",
+   "read_only": 1
+  },
+  {
+   "fieldname": "s_conn",
+   "fieldtype": "Section Break",
+   "label": "Connection"
+  },
+  {
+   "fieldname": "help_html",
+   "fieldtype": "HTML",
+   "label": "Setup"
+  },
+  {
+   "fieldname": "base_url",
+   "fieldtype": "Data",
+   "label": "Base URL",
+   "description": "Leave empty to use the system's standard address."
+  },
+  {
+   "fieldname": "tenant",
+   "fieldtype": "Data",
+   "label": "Tenant, domain or host"
+  },
+  {
+   "fieldname": "region",
+   "fieldtype": "Data",
+   "label": "Region"
+  },
+  {
+   "fieldname": "c2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "client_id",
+   "fieldtype": "Data",
+   "label": "Client ID or access key"
+  },
+  {
+   "fieldname": "client_secret",
+   "fieldtype": "Password",
+   "label": "Client secret, secret key or password",
+   "length": 4000
+  },
+  {
+   "fieldname": "api_token",
+   "fieldtype": "Password",
+   "label": "API token",
+   "length": 1000
+  },
+  {
+   "fieldname": "username",
+   "fieldtype": "Data",
+   "label": "Username or account"
+  },
+  {
+   "fieldname": "s_extra",
+   "fieldtype": "Section Break",
+   "label": "Extra settings",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "extra_settings",
+   "fieldtype": "Code",
+   "label": "Extra settings (JSON)",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "s_tests",
+   "fieldtype": "Section Break",
+   "label": "Checks"
+  },
+  {
+   "fieldname": "tests",
+   "fieldtype": "Table",
+   "label": "Checks",
+   "options": "GRC Connector Test"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-20 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Automation",
+ "name": "GRC Connector",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:connector_name",
+ "track_changes": 1
+}

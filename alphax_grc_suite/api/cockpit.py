@@ -123,6 +123,13 @@ def assurance():
 			pluck="name", limit_page_length=5000))
 	except Exception:
 		frappe.log_error(title="Cockpit regulatory change figures failed")
+	try:
+		out["con_failing"] = frappe.db.count("GRC Connector Test", {"last_status": ["in", ["Fail", "Error"]], "enabled": 1})
+		out["agent_pending"] = int(frappe.db.sql("""select coalesce(sum(pending_approvals), 0) from `tabGRC Agent Run` where status = 'Approvals Pending'""")[0][0])
+		out["res_open"] = len(frappe.get_list("GRC Board Resolution", filters={"status": "Open for Voting"}, pluck="name", limit_page_length=500))
+		out["reg_new"] = frappe.db.count("GRC Regulatory Source Item", {"regulatory_change": ["is", "set"], "first_seen": [">=", add_days(nowdate(), -30)]})
+	except Exception:
+		frappe.log_error(title="Cockpit automation figures failed")
 	out["my_requirements"] = frappe.db.count("GRC Assessment Item", {"assigned_to": frappe.session.user, "answered_on": ("is", "not set"),
 		"parenttype": "GRC Assessment"})
 	return out

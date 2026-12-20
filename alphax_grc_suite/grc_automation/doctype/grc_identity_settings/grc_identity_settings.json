@@ -1,0 +1,157 @@
+{
+ "actions": [],
+ "creation": "2026-12-20 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "status_html",
+  "s_mfa",
+  "enforce_mfa",
+  "mfa_roles",
+  "mfa_method",
+  "s_sso",
+  "sso_provider",
+  "sso_tenant",
+  "sso_client_id",
+  "sso_client_secret",
+  "c1",
+  "sso_allow_signup",
+  "sso_social_login_key",
+  "redirect_url_html",
+  "s_res",
+  "last_applied",
+  "last_result"
+ ],
+ "fields": [
+  {
+   "fieldname": "status_html",
+   "fieldtype": "HTML",
+   "label": "Status"
+  },
+  {
+   "fieldname": "s_mfa",
+   "fieldtype": "Section Break",
+   "label": "Multi-factor authentication"
+  },
+  {
+   "fieldname": "enforce_mfa",
+   "fieldtype": "Check",
+   "label": "Require two-factor sign-in for GRC roles",
+   "default": "1"
+  },
+  {
+   "fieldname": "mfa_roles",
+   "fieldtype": "Small Text",
+   "label": "Roles that must use two-factor (one per line)"
+  },
+  {
+   "fieldname": "mfa_method",
+   "fieldtype": "Select",
+   "label": "Two-factor method",
+   "options": "OTP App\nEmail\nSMS",
+   "default": "OTP App"
+  },
+  {
+   "fieldname": "s_sso",
+   "fieldtype": "Section Break",
+   "label": "Single sign-on"
+  },
+  {
+   "fieldname": "sso_provider",
+   "fieldtype": "Select",
+   "label": "Identity provider",
+   "options": "\nMicrosoft Entra ID\nOkta\nGoogle"
+  },
+  {
+   "fieldname": "sso_tenant",
+   "fieldtype": "Data",
+   "label": "Tenant ID or domain",
+   "description": "Entra ID: directory (tenant) ID. Okta: your Okta domain. Google: leave empty."
+  },
+  {
+   "fieldname": "sso_client_id",
+   "fieldtype": "Data",
+   "label": "Client ID"
+  },
+  {
+   "fieldname": "sso_client_secret",
+   "fieldtype": "Password",
+   "label": "Client secret",
+   "length": 1000
+  },
+  {
+   "fieldname": "c1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sso_allow_signup",
+   "fieldtype": "Check",
+   "label": "Create users on first sign-in",
+   "default": "0"
+  },
+  {
+   "fieldname": "sso_social_login_key",
+   "fieldtype": "Link",
+   "label": "Login provider record",
+   "options": "Social Login Key",
+   "read_only": 1
+  },
+  {
+   "fieldname": "redirect_url_html",
+   "fieldtype": "HTML",
+   "label": "Redirect URL"
+  },
+  {
+   "fieldname": "s_res",
+   "fieldtype": "Section Break",
+   "label": "Last applied"
+  },
+  {
+   "fieldname": "last_applied",
+   "fieldtype": "Datetime",
+   "label": "Applied on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_result",
+   "fieldtype": "Small Text",
+   "label": "Result",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-20 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Automation",
+ "name": "GRC Identity Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "issingle": 1
+}

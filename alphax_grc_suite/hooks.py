@@ -40,6 +40,7 @@ before_uninstall = "alphax_grc_suite.setup.install.before_uninstall"
 
 # Document events -----------------------------------------------------------
 doc_events = {
+	"GRC Agent": {"on_update": "alphax_grc_suite.grc_ai_governance.doctype.grc_ai_agent_register.grc_ai_agent_register.sync_grc_agent"},
 	"GRC Control": {
 		"on_update": [
 			"alphax_grc_suite.utils.scoring.propagate_control_effectiveness",
@@ -103,11 +104,18 @@ del _dt, _ev, _cur
 # Scheduler ----------------------------------------------------------------
 scheduler_events = {
 	"hourly": [
+		"alphax_grc_suite.connectors.engine.hourly",
+		"alphax_grc_suite.agents.engine.hourly",
 		"alphax_grc_suite.grc_setup.doctype.grc_insight_post.grc_insight_post.publish_scheduled",
 		"alphax_grc_suite.monitoring.runner.run_hourly",
 		"alphax_grc_suite.tasks.incident_deadlines",
 	],
 	"daily": [
+		"alphax_grc_suite.connectors.engine.daily",
+		"alphax_grc_suite.agents.engine.daily",
+		"alphax_grc_suite.compliance_scanner.daily",
+		"alphax_grc_suite.grc_privacy.doctype.grc_consent_record.grc_consent_record.expire",
+		"alphax_grc_suite.grc_ai_governance.doctype.grc_ai_agent_register.grc_ai_agent_register.flag_reviews",
 		"alphax_grc_suite.grc_compliance.doctype.grc_compliance_requirement.grc_compliance_requirement.daily",
 		"alphax_grc_suite.monitoring.runner.run_daily",
 		"alphax_grc_suite.tasks.daily_housekeeping",
@@ -128,6 +136,8 @@ scheduler_events = {
 		"alphax_grc_suite.grc_third_party.doctype.grc_third_party_contract.grc_third_party_contract.daily_status_refresh",
 	],
 	"weekly": [
+		"alphax_grc_suite.connectors.engine.weekly",
+		"alphax_grc_suite.agents.engine.weekly",
 		"alphax_grc_suite.monitoring.runner.run_weekly",
 		"alphax_grc_suite.tasks.weekly_digest",
 		"alphax_grc_suite.internal_audit.analytics.weekly",
@@ -167,11 +177,17 @@ export_python_type_annotations = False
 
 # Row-level access: staff see only their own policy acknowledgements
 permission_query_conditions = {
+	"GRC Board": "alphax_grc_suite.grc_governance.doctype.grc_board.grc_board.board_query",
+	"GRC Board Meeting": "alphax_grc_suite.grc_governance.doctype.grc_board.grc_board.meeting_query",
+	"GRC Board Resolution": "alphax_grc_suite.grc_governance.doctype.grc_board.grc_board.resolution_query",
 	"GRC Self Assessment Response": "alphax_grc_suite.grc_internal_audit.doctype.grc_self_assessment_response.grc_self_assessment_response.get_permission_query_conditions",
 	"GRC Policy Acknowledgement": "alphax_grc_suite.grc_governance.doctype.grc_policy_acknowledgement.grc_policy_acknowledgement.get_permission_query_conditions",
 	"GRC Training Record": "alphax_grc_suite.grc_governance.doctype.grc_training_record.grc_training_record.get_permission_query_conditions",
 }
 has_permission = {
+	"GRC Board": "alphax_grc_suite.grc_governance.doctype.grc_board.grc_board.has_board_permission",
+	"GRC Board Meeting": "alphax_grc_suite.grc_governance.doctype.grc_board.grc_board.has_board_permission",
+	"GRC Board Resolution": "alphax_grc_suite.grc_governance.doctype.grc_board.grc_board.has_board_permission",
 	"GRC Self Assessment Response": "alphax_grc_suite.grc_internal_audit.doctype.grc_self_assessment_response.grc_self_assessment_response.has_permission",
 	"GRC Policy Acknowledgement": "alphax_grc_suite.grc_governance.doctype.grc_policy_acknowledgement.grc_policy_acknowledgement.has_permission",
 	"GRC Training Record": "alphax_grc_suite.grc_governance.doctype.grc_training_record.grc_training_record.has_permission",

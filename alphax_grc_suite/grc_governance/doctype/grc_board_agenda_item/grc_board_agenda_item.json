@@ -1,0 +1,70 @@
+{
+ "actions": [],
+ "creation": "2026-12-20 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item",
+  "presenter",
+  "minutes_allotted",
+  "decision_required",
+  "paper",
+  "outcome"
+ ],
+ "fields": [
+  {
+   "fieldname": "item",
+   "fieldtype": "Data",
+   "label": "Item",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 4
+  },
+  {
+   "fieldname": "presenter",
+   "fieldtype": "Link",
+   "label": "Presenter",
+   "options": "User",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "minutes_allotted",
+   "fieldtype": "Int",
+   "label": "Minutes",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "decision_required",
+   "fieldtype": "Check",
+   "label": "Decision",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "paper",
+   "fieldtype": "Attach",
+   "label": "Paper",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "outcome",
+   "fieldtype": "Small Text",
+   "label": "Outcome"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-20 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Governance",
+ "name": "GRC Board Agenda Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

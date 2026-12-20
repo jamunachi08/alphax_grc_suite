@@ -1,0 +1,161 @@
+{
+ "actions": [],
+ "creation": "2026-12-20 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "board_name",
+  "board_name_ar",
+  "board_type",
+  "company",
+  "c1",
+  "secretary",
+  "quorum_percent",
+  "meeting_frequency",
+  "charter",
+  "active",
+  "s_m",
+  "members"
+ ],
+ "fields": [
+  {
+   "fieldname": "board_name",
+   "fieldtype": "Data",
+   "label": "Board or committee",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "board_name_ar",
+   "fieldtype": "Data",
+   "label": "Name (Arabic)"
+  },
+  {
+   "fieldname": "board_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Board of Directors\nAudit Committee\nRisk Committee\nNomination and Remuneration Committee\nExecutive Committee\nShariah Board\nOther Committee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "c1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "secretary",
+   "fieldtype": "Link",
+   "label": "Secretary",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "quorum_percent",
+   "fieldtype": "Percent",
+   "label": "Quorum (% of voting members)",
+   "default": "50"
+  },
+  {
+   "fieldname": "meeting_frequency",
+   "fieldtype": "Select",
+   "label": "Meets",
+   "options": "Monthly\nQuarterly\nTwice a year\nAs needed",
+   "default": "Quarterly"
+  },
+  {
+   "fieldname": "charter",
+   "fieldtype": "Attach",
+   "label": "Charter"
+  },
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "s_m",
+   "fieldtype": "Section Break",
+   "label": "Members"
+  },
+  {
+   "fieldname": "members",
+   "fieldtype": "Table",
+   "label": "Members",
+   "options": "GRC Board Member",
+   "reqd": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-20 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC Governance",
+ "name": "GRC Board",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Board Secretary",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "GRC Board Member",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:board_name",
+ "track_changes": 1
+}

@@ -1,3 +1,4 @@
+"""{0}"" was due on {1} and is {2} days overdue.","كان موعد ""{0}"" في {1} وهو متأخر {2} يوماً."
 % At Target,% المحقق للمستهدف
 % published,% المنشورة
 'audience' follows the Applies To rules on this policy,"""الجمهور"" يتبع قواعد ""ينطبق على"" في هذه السياسة"
@@ -7,6 +8,7 @@
 (none),(لا شيء)
 (not set),(غير محدد)
 0 - Non-existent,0 - غير موجود
+0 = does not expire,0 = لا تنتهي
 0-100 score for this control,درجة من 0 إلى 100 لهذا الضابط
 0-30 days,0-30 يوماً
 0-6 months,0-6 أشهر
@@ -56,11 +58,15 @@
 <a href='{0}'>{1}</a> is due on {2}.,<a href='{0}'>{1}</a> مستحق في {2}.
 <a href='{0}'>{1}</a> is now {2}.,أصبحت <a href='{0}'>{1}</a> بالحالة {2}.
 <a href='{0}'>{1}</a> — {2} — was due {3}.,<a href='{0}'>{1}</a> — {2} — كان مستحقًا في {3}.
+"A board resolution passes only with quorum and more votes for than against; each member votes once, a declared conflict is recorded as an abstention, and approved minutes are locked.",لا يُقر قرار المجلس إلا باكتمال النصاب وزيادة الأصوات الموافقة على المعارضة؛ ويصوت كل عضو مرة واحدة، ويُسجل التعارض المعلن امتناعاً، ويُقفل المحضر المعتمد.
 A closed requirement cannot be edited. Reopen it first.,لا يمكن تعديل متطلب مغلق. أعد فتحه أولاً.
 A committee meeting cannot be held on a pack the CAE has not approved; decisions become tracked actions.,لا يُعقد اجتماع اللجنة على حزمة لم يعتمدها الرئيس التنفيذي للتدقيق؛ وتتحول القرارات إلى إجراءات متابَعة.
 A completed monitoring run cannot change result. Start a new run.,لا يمكن تغيير نتيجة دورة مراقبة مكتملة. ابدأ دورة جديدة.
+A consent record cannot be changed. Record a new one.,لا يمكن تعديل سجل الموافقة. سجّل سجلاً جديداً.
+A decided resolution cannot be withdrawn.,لا يمكن سحب قرار تم البت فيه.
 "A guided programme: ordered steps with links into the app, optionally creating the assessment to work on.",برنامج موجّه: خطوات مرتبة مع روابط داخل التطبيق، وإنشاء التقييم المطلوب العمل عليه اختيارياً.
 "A journey applied to your organisation or a client, with each step's status.",مسار مطبّق على منشأتك أو على عميل، مع حالة كل خطوة.
+A member is listed twice.,العضو مدرج مرتين.
 A personal data breach gets a notification deadline from detection (72 hours by default); it cannot close without the SDAIA notification time and a root cause.,يحصل اختراق البيانات الشخصية على موعد إبلاغ من وقت الاكتشاف (72 ساعة افتراضيًا)؛ ولا يُغلق دون وقت إبلاغ سدايا وسبب جذري.
 A plan needs a recovery team and recovery steps before approval.,تحتاج الخطة إلى فريق تعافٍ وخطوات تعافٍ قبل الاعتماد.
 A prohibited-class AI system cannot be in production.,لا يمكن أن يكون نظام ذكاء اصطناعي من فئة محظورة في بيئة الإنتاج.
@@ -70,6 +76,7 @@ A report cannot be issued until every finding has an agreed management action or
 A requirement cannot be its own parent.,لا يمكن أن يكون المتطلب أبًا لنفسه.
 "A System Manager can override using ""Force Advance"" in the Admin menu.","يمكن لمدير النظام التجاوز باستخدام ""فرض الانتقال"" من قائمة المسؤول."
 A test with exceptions cannot be a clean Pass.,لا يمكن أن يكون اختبار به استثناءات ناجحًا دون تحفظ.
+A withdrawn or expired consent cannot be revived. Record new consent.,لا يمكن إحياء موافقة مسحوبة أو منتهية. سجّل موافقة جديدة.
 A.5 Organizational Controls,A.5 الضوابط التنظيمية
 A.6 People Controls,A.6 ضوابط الأفراد
 A.7 Physical Controls,A.7 الضوابط المادية
@@ -78,6 +85,8 @@ Above appetite,فوق نطاق القبول
 Above SAR 25k,أكثر من 25 ألف ريال
 Above Tolerance,تجاوز حد التحمل
 Above tolerance ({0}),أعلى من حد التحمل ({0})
+Abstain,امتناع
+Abstained,ممتنع
 Accept,قبول
 Acceptable Use Policy,سياسة الاستخدام المقبول
 Acceptance %,نسبة القبول %
@@ -96,6 +105,8 @@ Accidental,عرضي
 Accommodation,الإقامة
 Accountable,المساءَل
 Accountable (A),المساءَل (A)
+Accountable person,الشخص المسؤول
+Accountable person {0}; record-creating steps need approval unless autonomy is Act within limits; global pause in GRC Settings.,الشخص المسؤول {0}؛ تحتاج خطوات إنشاء السجلات إلى اعتماد ما لم تكن الاستقلالية «التصرف ضمن الحدود»؛ إيقاف شامل في إعدادات GRC.
 Accreditation Date,تاريخ الاعتماد
 Accreditation Detail,تفاصيل الاعتماد
 Accreditation Expiry,انتهاء الاعتماد
@@ -114,16 +125,23 @@ Acknowledged {0} / {1},أُقر {0} / {1}
 Acknowledgement Rules,قواعد الإقرار
 Acknowledgements,الإقرارات
 Acknowledgements Issued,الإقرارات الصادرة
+Act on low-risk steps,التصرف في الخطوات منخفضة المخاطر
+Act within limits,التصرف ضمن الحدود
 Action,الإجراء
 Action / Evidence,الإجراء / الدليل
 Action <a href='{0}'>{1}</a> is due on {2}.,الإجراء <a href='{0}'>{1}</a> مستحق في {2}.
+Action from {0} ({1}).,إجراء من {0} ({1}).
 Action is past its due date,تجاوز الإجراء تاريخ استحقاقه
+Action items,بنود الإجراءات
+Action limit per run,حد الإجراءات لكل تشغيل
+Action limit reached; remaining work waits for the next run.,تم بلوغ حد الإجراءات؛ ينتظر العمل المتبقي التشغيل التالي.
 Action Owner,مالك الإجراء
 Action Planned,تم تخطيط الإجراء
 Action Tracker,متابعة الإجراءات
 Actions,الإجراءات
 Actions on Failure,الإجراءات عند الفشل
 Actions Planned,تم تخطيط الإجراءات
+Actions taken,الإجراءات المنفذة
 Actions with an owner and due date,إجراءات لها مالك وتاريخ استحقاق
 Activate,التفعيل
 Activation,التفعيل
@@ -143,6 +161,9 @@ Activity,النشاط
 Activity (Arabic),النشاط (بالعربية)
 Activity Type,نوع النشاط
 Actors,الأطراف
+Acts autonomously,يتصرف باستقلالية
+Acts with approval,يتصرف بعد الاعتماد
+Acts within limits,يتصرف ضمن الحدود
 Actual,الفعلي
 Actual Completion Date,تاريخ الإنجاز الفعلي
 Actual Cost (AC),التكلفة الفعلية (AC)
@@ -154,6 +175,7 @@ Ad Hoc / Emerging Risk,طارئ / خطر ناشئ
 Adaptive,تكيفي
 Add,إضافة
 Add Ad Hoc Audit,إضافة تدقيق طارئ
+Add agenda items first.,أضف بنود جدول الأعمال أولاً.
 Add at least one activity.,أضف نشاطاً واحداً على الأقل.
 Add at least one target.,أضف هدفاً واحداً على الأقل.
 Add Candidates from Risk Library,إضافة مرشحين من مكتبة المخاطر
@@ -165,6 +187,7 @@ Add to Audit Plan,إضافة إلى خطة التدقيق
 Add to the risk register,إضافة إلى سجل المخاطر
 Added,مُضاف
 Added to KEV,تاريخ الإضافة إلى KEV
+Address,العنوان
 Addressed Through the Management System,كيف يعالجها نظام الإدارة
 Adds a new third party or sub-processor,يضيف طرفًا خارجيًا جديدًا أو معالجًا فرعيًا
 Adds or changes an external interface / internet exposure,يضيف أو يغير واجهة خارجية / تعرضًا للإنترنت
@@ -192,9 +215,21 @@ Adversary tactics from MITRE ATT&CK® (Enterprise).,تكتيكات الخصوم 
 Adversary techniques from MITRE ATT&CK® (Enterprise).,تقنيات الخصوم من MITRE ATT&CK® (المؤسسات).
 Advisories with KEV and EPSS,نشرات مع KEV وEPSS
 Advisory,استشاري
+Advisory only,استشاري فقط
 Affected Assets,الأصول المتأثرة
+Against,معارض
 Age band,فئة العمر
+Agenda,جدول الأعمال
+Agenda Published,جدول الأعمال منشور
+Agenda published: {0} on {1},نُشر جدول الأعمال: {0} في {1}
 Agent,الوكيل
+Agent Action,إجراء وكيل
+Agent Approval,اعتماد وكيل
+Agent Rejection,رفض وكيل
+Agent Runs,تشغيلات الوكلاء
+Agent steps waiting for approval,خطوات الوكلاء بانتظار الاعتماد
+Agent working...,الوكيل يعمل...
+"agents watch controls, chase owners and plan remediation",يراقب الوكلاء الضوابط ويتابعون المالكين ويخططون للمعالجة
 Aggregate,دالة التجميع
 Aggregate Field,حقل التجميع الرقمي
 Aging Analysis,تحليل الأعمار
@@ -205,6 +240,9 @@ Agreed to source,مطابق للمصدر
 AI & Model,الذكاء الاصطناعي والنماذج
 AI activity,نشاط الذكاء الاصطناعي
 AI Activity Log,سجل نشاط الذكاء الاصطناعي
+AI agent,وكيل الذكاء الاصطناعي
+AI Agent Register,سجل وكلاء الذكاء الاصطناعي
+AI Agents,وكلاء الذكاء الاصطناعي
 AI Assist,المساعد الذكي
 AI assist,مساعدة الذكاء الاصطناعي
 AI Draft,مسودة الذكاء الاصطناعي
@@ -229,12 +267,15 @@ AI Suggested - Accepted,مقترح من الذكاء الاصطناعي - مقب
 AI Suggested - Overridden,مقترح من الذكاء الاصطناعي - تم تجاوزه
 Ai Suggested Rating,التصنيف المقترح من الذكاء الاصطناعي
 AI System,نظام ذكاء اصطناعي
+AI system,نظام الذكاء الاصطناعي
 AI system produces harmful or wrong output,إنتاج نظام ذكاء اصطناعي لمخرجات خاطئة أو ضارة
 AI Systems,أنظمة الذكاء الاصطناعي
 AI Triage (draft),فرز بالذكاء الاصطناعي (مسودة)
+"AI triage (relevance, summary, impact)",فرز بالذكاء الاصطناعي (الصلة، الملخص، الأثر)
 AI Usage,استخدام الذكاء الاصطناعي
 Alert When,التنبيه عند
 All,الكل
+All agents are paused in GRC Settings.,جميع الوكلاء متوقفون في إعدادات GRC.
 All changes done,جميع التغييرات منجزة
 All days,جميع الأيام
 All evidence verified by someone other than its collector ({0} of {1}),جميع الأدلة تحقق منها شخص غير جامعها ({0} من {1})
@@ -251,6 +292,7 @@ Allowed Violations,المخالفات المسموح بها
 Almost Certain,شبه مؤكد
 AlphaX Control,ضابط ألفاإكس
 AlphaX GRC,ألفاإكس للحوكمة والمخاطر والامتثال
+AlphaX GRC agent,وكيل AlphaX GRC
 AlphaX Third-Party Security & Privacy Questionnaire,استبيان أمن وخصوصية الأطراف الخارجية
 AlphaX Trust,ألفاإكس للثقة
 already prepared ({0}),مُعد مسبقًا ({0})
@@ -264,8 +306,11 @@ Amendment,تعديل
 Amount,المبلغ
 Amount (SAR),المبلغ (ريال)
 Amount Field,حقل المبلغ
+"An AI agent creates findings or actions on its own only when its autonomy is set to act within limits; every other record-creating step waits for a GRC Manager or the agent's accountable person, and every step is logged.",لا ينشئ وكيل الذكاء الاصطناعي ملاحظات أو إجراءات بنفسه إلا إذا كانت استقلاليته «التصرف ضمن الحدود»؛ وتنتظر كل خطوة أخرى تنشئ سجلات اعتماد مدير الحوكمة أو الشخص المسؤول عن الوكيل، وتُسجل كل خطوة.
+An approved ESG report is locked.,تقرير الاستدامة المعتمد مقفل.
 An asset cannot be its own parent.,لا يمكن أن يكون الأصل أصلًا أبًا لنفسه.
 "An assignee answers only the requirements assigned to them; anything short of fully implemented needs an explanation. Results copied from another framework never overwrite answers unless asked, and partial mappings prove at most Partially Implemented.","يجيب المكلَّف عن المتطلبات المسندة إليه فقط؛ وأي إجابة دون التطبيق الكامل تحتاج توضيحاً. النتائج المنقولة من إطار آخر لا تستبدل الإجابات إلا عند الطلب، والربط الجزئي لا يثبت أكثر من ""مطبق جزئياً""."
+An autonomous agent cannot be approved for Secret or Top Secret data.,لا يمكن اعتماد وكيل مستقل للبيانات السرية أو السرية للغاية.
 "An incident routed to internal audit closes only after an auditor, independent of the lead and reporter, validates the resolution report.",تُغلق الحادثة المحالة إلى التدقيق الداخلي فقط بعد أن يتحقق مدقق مستقل عن القائد والمبلّغ من تقرير الحل.
 An issued report cannot be edited. Create a new report version instead.,لا يمكن تعديل تقرير صادر. أنشئ إصدارًا جديدًا من التقرير.
 Analyses and Potential Engagement Findings,التحليل والنتائج المحتملة
@@ -309,6 +354,7 @@ Anticipated Questions,الأسئلة المتوقعة
 Anticipated questions,الأسئلة المتوقعة
 Any AlphaX GRC doctype. Rows the viewer cannot read are excluded automatically.,أي نوع مستند في ألفاإكس للحوكمة. تُستبعد تلقائيًا الصفوف التي لا يستطيع المشاهد قراءتها.
 API Key,مفتاح API
+API token,رمز API
 API Version,إصدار الواجهة
 Appetite,الرغبة في المخاطرة
 Appetite is where you aim to be; tolerance is the limit. Risks above tolerance are escalated to the escalation role.,الرغبة هي ما تستهدفه؛ وحد التحمل هو الحد الأقصى. تُصعّد المخاطر فوق حد التحمل إلى دور التصعيد.
@@ -324,6 +370,7 @@ Applicable Sub-domains,المجالات الفرعية المنطبقة
 Application,تطبيق
 Application Logging,سجلات التطبيقات
 Application Security,أمن التطبيقات
+Applied on,تاريخ التطبيق
 Applies To,ينطبق على
 Applies To (empty = all staff),ينطبق على (فارغ = جميع الموظفين)
 Applies When,يُطبق عندما
@@ -331,6 +378,7 @@ Apply,تطبيق
 Apply Concurrence Template,تطبيق قالب الموافقات
 Apply Decisions ({0}),تطبيق القرارات ({0})
 "Apply organisational, administrative and technical measures proportionate to the risk.",أمن المعالجة
+Apply Policy,تطبيق السياسة
 "Apply stricter conditions and safeguards to sensitive data, including health, genetic and credit data.",البيانات الحساسة
 "Appoint a personal data protection officer where processing is large-scale, sensitive or continuous monitoring.",مسؤول حماية البيانات الشخصية
 Approval,اعتماد
@@ -338,8 +386,10 @@ Approval and Resourcing,الاعتماد والموارد
 Approval Authority,صلاحية الاعتماد
 Approval Date,تاريخ الاعتماد
 Approval Gate,بوابة اعتماد
+Approval Needed,يحتاج اعتماداً
 Approval note,ملاحظة الاعتماد
 Approvals,الاعتمادات
+Approvals Pending,بانتظار الاعتمادات
 Approve,اعتماد
 Approve & Send Link,اعتماد وإرسال الرابط
 approve an engagement for launch,اعتماد مهمة للإطلاق
@@ -347,28 +397,36 @@ Approve and publish policies,اعتماد السياسات ونشرها
 approve audit reports,اعتماد تقارير التدقيق
 Approve entity ratings,اعتماد تصنيفات الجهات
 approve entity risk ratings,اعتماد تصنيفات مخاطر الجهات
+Approve Minutes,اعتماد المحضر
 Approve Not Applicable,اعتماد عدم الانطباق
 approve QA conformance statements,اعتماد بيانات التوافق لضمان الجودة
 Approve Rating,اعتماد التصنيف
+Approve steps,اعتماد الخطوات
+Approve Steps,اعتماد الخطوات
 approve the committee pack,اعتماد حزمة اللجنة
 Approve the internal audit charter,اعتماد ميثاق التدقيق الداخلي
+Approve the report first.,اعتمد التقرير أولاً.
 Approve the risk-based audit plan and budget,اعتماد خطة التدقيق والموازنة
 Approved,معتمد
 Approved at Committee Meeting,اعتُمدت في اجتماع اللجنة
 Approved audit plan,خطة تدقيق معتمدة
 Approved By,اعتمده
+Approved by,اعتمده
 Approved by (CAE),اعتمده (الرئيس التنفيذي للتدقيق)
 Approved by CAE,معتمد من الرئيس التنفيذي للتدقيق
 Approved by the Chief Audit Executive,معتمد من الرئيس التنفيذي للتدقيق
 Approved Code of Conduct,مدونة سلوك معتمدة
 Approved Document Evidence,دليل المستند المعتمد
 Approved Expenses (SAR),المصروفات المعتمدة (ريال)
+Approved minutes are locked.,المحضر المعتمد مقفل.
 Approved On,تاريخ الاعتماد
+Approved on,تاريخ الاعتماد
 Approved with Condition,موافقة مشروطة
 Approved. A private download link has been emailed to you.,تم الاعتماد. أُرسل إليك رابط تنزيل خاص بالبريد الإلكتروني.
 Approver,المعتمِد
 Approves Not Applicable decisions and certifies closure. Cannot be the requirement owner.,يعتمد قرارات عدم الانطباق ويصادق على الإغلاق. لا يمكن أن يكون مالك المتطلب.
 Arabic,العربية
+Arabic and English,العربية والإنجليزية
 Arabic Version,النسخة العربية
 Aramco Accreditation Number,رقم اعتماد أرامكو
 Aramco CCC,شهادة أرامكو للامتثال السيبراني
@@ -450,6 +508,7 @@ Area,المجال
 Area Risk,خطر المجال
 Article,المادة
 Artificial Intelligence,الذكاء الاصطناعي
+As needed,عند الحاجة
 "As sent by the collector, e.g. SCF, nist-800-53, cis",كما أرسلها المجمّع، مثل SCF أو nist-800-53 أو cis
 Asking the advisor…,جارٍ سؤال المستشار…
 Asking the AI assistant...,جارٍ سؤال مساعد الذكاء الاصطناعي...
@@ -511,7 +570,9 @@ Assurance Map,خريطة التأكيد
 Assurance Provider,مقدم التأكيد
 Assurance Tools,أدوات التأكيد
 At,في
+At a meeting,في اجتماع
 At least one impact dimension marked,تم تحديد بُعد أثر واحد على الأقل
+At least one member must vote.,يجب أن يصوت عضو واحد على الأقل.
 At least one monitoring run passed after release,نجحت دورة مراقبة واحدة على الأقل بعد الإطلاق
 At risk,معرضة للخطر
 At Risk,معرّض للخطر
@@ -534,6 +595,8 @@ Attach the questionnaire file first.,أرفق ملف الاستبيان أولً
 Attach the regulator's receipt or enter its reference number.,أرفق إيصال الجهة التنظيمية أو أدخل رقمه المرجعي.
 Attachment,المرفق
 Attack Success Rate,معدل نجاح الهجوم
+Attendance,الحضور
+Attended,حضر
 Attendees,الحضور
 Attestation,إقرار
 Audience,الجمهور
@@ -622,7 +685,9 @@ Automated Evidence,الأدلة الآلية
 Automatically create draft Policy / Procedure / Form records pre-populated from the NCA library when this client is created or saved.,إنشاء سجلات سياسات / إجراءات / نماذج مسودة معبأة مسبقًا من مكتبة الهيئة تلقائيًا عند إنشاء هذا العميل أو حفظه.
 Automation,الأتمتة
 Automation & AI,الأتمتة والذكاء الاصطناعي
+Automation and Agents,الأتمتة والوكلاء
 Automation Hooks,خطافات الأتمتة
+Autonomy,الاستقلالية
 Availability,التوافر
 Availability (1-5),التوفر (1-5)
 Available Auditor Days,أيام المدققين المتاحة
@@ -666,6 +731,7 @@ Bar,أعمدة
 "Bars show each task's dates; the solid part is % complete. Orange = past its end date, red line = today. Click a task to edit it in the plan.",تعرض الأشرطة تواريخ كل مهمة؛ والجزء المصمت هو نسبة الإنجاز. البرتقالي = تجاوز تاريخ الانتهاء، والخط الأحمر = اليوم. انقر مهمة لتعديلها في الخطة.
 Base URL,العنوان الأساسي
 Base URL is required for {0} providers.,العنوان الأساسي مطلوب لمزودي {0}.
+Baseline recorded,تم تسجيل خط الأساس
 Basis,الأساس
 BCP / DR,استمرارية الأعمال / التعافي من الكوارث
 BCP and Disaster Recovery Questionnaire,استبيان استمرارية الأعمال والتعافي من الكوارث
@@ -691,17 +757,27 @@ Blockers,العوائق
 Blocking Issues,القضايا المعيقة
 Blog and regulatory updates shown on the public Insights pages in English and Arabic.,مقالات وتحديثات تنظيمية تظهر في صفحات الرؤى العامة بالعربية والإنجليزية.
 Board,مجلس الإدارة
+Board and ESG,المجلس والاستدامة
 Board and Risk Committee,مجلس الإدارة ولجنة المخاطر
 Board and Senior Management Support,دعم المجلس والإدارة العليا
 Board GRC Pack,حزمة الحوكمة والمخاطر لمجلس الإدارة
 Board Interaction,التفاعل مع المجلس
+Board Meetings,اجتماعات المجلس
 Board of Directors,مجلس الإدارة
+Board or committee,المجلس أو اللجنة
 Board Oversight,إشراف المجلس
 Board Oversight Items Due,بنود إشراف مجلس الإدارة المستحقة
+Board Pack,حزمة المجلس
+Board pack,حزمة المجلس
 Board report,تقرير مجلس الإدارة
 Board Reports,تقارير مجلس الإدارة
+Board Resolution Decided,البت في قرار المجلس
+Board Resolutions,قرارات المجلس
+Board resolutions open for voting,قرارات المجلس المفتوحة للتصويت
 Board Review Date,تاريخ مراجعة مجلس الإدارة
 Board-approved appetite per risk category. Used by EGRC dashboards to flag risks above tolerance.,الرغبة المعتمدة من مجلس الإدارة لكل فئة مخاطر. تستخدمها لوحات الحوكمة لتمييز المخاطر فوق حد التحمل.
+Boards and Committees,المجالس واللجان
+Branch,الفرع
 Brand Name,اسم العلامة التجارية
 Branding,العلامة التجارية
 Breach notification deadline {0}: {1},موعد الإبلاغ عن الاختراق {0}: {1}
@@ -741,6 +817,7 @@ Business Process (Arabic),عملية الأعمال (بالعربية)
 Business Requirement,متطلب أعمال
 Business Unit,وحدة الأعمال
 By,بواسطة
+By proxy,بالإنابة
 By Risk Category,حسب فئة الخطر
 By-Weekly,كل أسبوعين
 CAE Approval Required Before Engagement Launch,اعتماد الرئيس التنفيذي للتدقيق مطلوب قبل إطلاق المهمة
@@ -753,6 +830,7 @@ CAE: Approve for Launch,اعتماد الرئيس التنفيذي للتدقي�
 CAE: Approve Pack,اعتماد الحزمة
 CAE: Approve Statement,الرئيس التنفيذي للتدقيق: اعتماد البيان
 Calculate Sample Size,حساب حجم العينة
+Call Centre,مركز الاتصال
 Call-to-Action Label,نص زر الإجراء
 Call-to-Action URL,رابط زر الإجراء
 Calls,الاستدعاءات
@@ -763,6 +841,8 @@ Campaign {0}; target {1}: {2},الحملة {0}؛ الهدف {1}: {2}
 "Campaigns across entities, owners answer their own requirements (CP-18)",حملات عبر الجهات، ويجيب المالكون عن متطلباتهم (CP-18)
 Can Accept / Return Evidence,يمكنه قبول / إعادة الأدلة
 Can Raise Evidence Requests,يمكنه إنشاء طلبات أدلة
+Cancel Meeting,إلغاء الاجتماع
+Cancel this meeting?,إلغاء هذا الاجتماع؟
 Cancelled,ملغى
 Candidate Risk,خطر مرشح
 Candidate Risks,المخاطر المرشحة
@@ -776,6 +856,7 @@ Capacity Hours per Auditor,الساعات المتاحة لكل مدقق
 Carried into any plan created from this template,يُنقل إلى أي خطة تُنشأ من هذا القالب
 Case,الحالة
 Case Study,دراسة حالة
+Cast My Vote,الإدلاء بصوتي
 "Categories that group policies, standards and procedures.",فئات تجمع السياسات والمعايير والإجراءات.
 Category,الفئة
 Category (Arabic),الفئة (بالعربية)
@@ -833,13 +914,16 @@ Changes encryption or key management,يغير التشفير أو إدارة ا�
 Changes hosting location or cloud provider,يغير موقع الاستضافة أو مزود الحوسبة السحابية
 Channel,القناة
 Chart,الرسم البياني
+Charter,الميثاق
 Check,فحص
 Check Code,رمز الفحص
 Check Failed,فشل فحص
 Check failed again on {0}: {1} violation(s),فشل الفحص مجددًا في {0}: {1} مخالفة
 Check failed again on {0}: {1} violation(s). Run {2}.,فشل الفحص مجددًا في {0}: {1} مخالفة. التشغيل {2}.
 Check Passed,نجح فحص
+Check Results,نتائج الفحوص
 Check Run,تشغيل فحص
+Check run {0} on {1} failed with {2} violation(s).,أخفق تشغيل الفحص {0} في {1} بعدد {2} مخالفة.
 Check Runs,عمليات تشغيل الفحوص
 Check the tolerable and expected misstatement percentages.,تحقق من نسب الخطأ الجوهري المقبول والمتوقع.
 Check Type,نوع الفحص
@@ -860,6 +944,8 @@ Choose a concurrence template.,اختر قالب الموافقات.
 Choose a decision.,اختر القرار.
 "Choose a main record type, not a table.",اختر نوع سجل رئيسي، لا جدولًا فرعيًا.
 Choose a reviewer first.,اختر مراجعًا أولًا.
+Choose an identity provider.,اختر مزود الهوية.
+"Choose For, Against or Abstain.",اختر موافق أو معارض أو ممتنع.
 Choose one of: {0},اختر واحداً مما يلي: {0}
 Choose the engagement to review.,اختر المهمة المراد مراجعتها.
 Choose the engagement under review.,اختر المهمة قيد المراجعة.
@@ -899,11 +985,15 @@ Client,العميل
 Client (leave blank for firm-wide),العميل (اتركه فارغًا لكامل الشركة)
 Client actions,إجراءات العميل
 Client Code,رمز العميل
+Client ID,معرّف العميل
+Client ID or access key,معرّف العميل أو مفتاح الوصول
 Client Identity,هوية العميل
 Client Logo,شعار العميل
 Client Meeting,اجتماع مع العميل
 Client Name,اسم العميل
 Client Name (Arabic),اسم العميل (بالعربية)
+Client secret,سر العميل
+"Client secret, secret key or password",سر العميل أو المفتاح السري أو كلمة المرور
 Client Side,جانب العميل
 Client Specific,خاص بالعميل
 Client {0} already exists. Remove it before loading the {1} demo.,العميل {0} موجود بالفعل. أزله قبل تحميل البيانات التجريبية لقطاع {1}.
@@ -912,6 +1002,8 @@ Clients,العملاء
 Close,إغلاق
 Close and capture lessons,الإغلاق واستخلاص الدروس
 Close or cancel the {0} open action(s) before closing this finding.,أغلق أو ألغِ الإجراءات المفتوحة ({0}) قبل إغلاق هذه الملاحظة.
+Close Voting,إغلاق التصويت
+Close voting and record the result?,إغلاق التصويت وتسجيل النتيجة؟
 Closed,مغلق
 Closed - Not Applicable,مغلق - غير منطبق
 Closed On,تاريخ الإغلاق
@@ -961,6 +1053,7 @@ Comma-separated roles or people,أدوار أو أشخاص مفصولون بفو
 "Comma-separated, e.g. NCA, PDPL, SAMA",مفصولة بفواصل، مثل NCA وPDPL وSAMA
 "Comma-separated, e.g. supplier,bill_no","مفصولة بفواصل، مثل supplier,bill_no"
 Comment,تعليق
+Comment or conflict details,تعليق أو تفاصيل التعارض
 Committee,اللجنة
 Committee\napproves plan?,هل تعتمد اللجنة\nالخطة؟
 Committee Approval,اعتماد اللجنة
@@ -1045,14 +1138,28 @@ Confirm organisational independence of internal audit,تأكيد استقلال�
 Confirm the declaration before submitting.,أكّد الإقرار قبل الإرسال.
 Confirmed,تم تأكيده
 Confirming the Implementation of Recommendations or Action Plans,متابعة تنفيذ خطط العمل
+Conflict declared,أُعلن تعارض
+Conflict of interest declared,تعارض المصالح المعلن
 Conformance by Standard,التوافق حسب المعيار
 Conformance Score,درجة التوافق
 Conformance Statement,بيان التوافق
 Conformance with the Global Internal Audit Standards,الالتزام بالمعايير العالمية
 Conformity,مطابقة
 Conforms,متوافق
+Connection,الاتصال
+Connector,الموصل
+Connector checks failing,فحوص الموصلات المخفقة
+Connector name,اسم الموصل
+Connector run {0},تشغيل الموصل {0}
+Connector Runs,تشغيلات الموصلات
+Connector {0} last ran {1} ({2}),آخر تشغيل للموصل {0} كان {1} ({2})
 Consent,الموافقة
 Consent / Declaration,الموافقة / الإقرار
+Consent expires after (days),تنتهي الموافقة بعد (أيام)
+Consent purpose {0} is not active.,غرض الموافقة {0} غير نشط.
+Consent Purposes,أغراض الموافقة
+Consent Records,سجلات الموافقة
+Consent records are kept as proof and cannot be deleted.,تُحفظ سجلات الموافقة كإثبات ولا يمكن حذفها.
 Consequence,النتيجة
 Consequence (which may result in...),النتيجة (مما قد يؤدي إلى...)
 Consult the data protection officer before completing the impact assessment.,استشر مسؤول حماية البيانات قبل إكمال تقييم الأثر.
@@ -1106,6 +1213,7 @@ Control,الضابط
 Control Activity,نشاط الضابط
 Control Assessments,تقييمات الضوابط
 Control assessments,تقييمات الضوابط
+"Control check ""{0}"" started failing: {1} violation(s).","بدأ فحص الضابط ""{0}"" يخفق: {1} مخالفة."
 Control Code,رمز الضابط
 Control Considerations,اعتبارات الضابط
 Control coverage,تغطية الضوابط
@@ -1125,6 +1233,7 @@ Control is not mapped to any framework requirement,الضابط غير مربو�
 Control is rated effective but its last automated check failed,الضابط مقيَّم بأنه فعال لكن آخر فحص آلي له فشل
 Control library,مكتبة الضوابط
 Control Mapping Matrix,مصفوفة ربط الضوابط
+Control Monitor,مراقب الضوابط
 Control Name,اسم الضابط
 Control No.,رقم الضابط
 Control Owner,مالك الضابط
@@ -1199,6 +1308,7 @@ Create Reassessment Actions,إنشاء إجراءات إعادة التقييم
 Create Risk,إنشاء مخاطرة
 Create Risk from This,إنشاء مخاطرة من هذا
 Create the demo dataset? It is tagged [DEMO] and can be deleted later.,إنشاء البيانات التجريبية؟ تُوسم بـ [DEMO] ويمكن حذفها لاحقًا.
+Create users on first sign-in,إنشاء المستخدمين عند أول دخول
 Create Workpaper,إنشاء ورقة عمل
 Created,أُنشئ
 Created by journey {0},أُنشئ بواسطة المسار {0}
@@ -1320,6 +1430,7 @@ data hosted outside the Kingdom,البيانات مستضافة خارج الم�
 Data Hosting,استضافة البيانات
 Data Involved,البيانات المعنية
 Data Location,موقع البيانات
+Data owner,مالك البيانات
 Data Privacy,خصوصية البيانات
 Data Processing Agreement,اتفاقية معالجة البيانات
 Data Protection,حماية البيانات
@@ -1341,6 +1452,7 @@ Data Subject Rights Policy,سياسة حقوق أصحاب البيانات
 Data Subjects Notified On,تاريخ إبلاغ أصحاب البيانات
 Database,قواعد البيانات
 Date,التاريخ
+Date and time,التاريخ والوقت
 Date Field,حقل التاريخ
 Date Field is required for Recent Record checks.,"حقل التاريخ مطلوب لفحوص ""سجل حديث""."
 Dates,التواريخ
@@ -1361,6 +1473,7 @@ DDoS,هجمات حجب الخدمة الموزعة
 Deadline Breached,تم تجاوز الموعد النهائي
 Decide,اتخاذ القرار
 Decided By,تقرر بواسطة
+Decided by,قرره
 Decided On,تاريخ القرار
 Decided on,تاريخ القرار
 "Decides on employment, credit, education, essential services or benefits",يتخذ قرارات في التوظيف أو الائتمان أو التعليم أو الخدمات الأساسية أو المزايا
@@ -1370,6 +1483,7 @@ Decision Date,تاريخ القرار
 Decision ledger,سجل القرارات
 Decision Ledger,سجل القرارات
 Decision Log,سجل القرارات
+decision required,يتطلب قراراً
 Decision Summary,ملخص القرار
 Decision Type,نوع القرار
 Decisions & Improvement Opportunities,القرارات وفرص التحسين
@@ -1408,6 +1522,7 @@ Depends On (WBS),يعتمد على (WBS)
 Deployed on,تاريخ النشر
 Derived Control Effectiveness,فعالية الضوابط المشتقة
 derives test steps and data filters,يستخرج خطوات الاختبار وعوامل تصفية البيانات
+Describe the conflict of interest.,صف تعارض المصالح.
 Describe what you saw,صف ما رأيته
 "Describe who performs the control, what they do, how (tools/mechanism), when (frequency), where (scope) and what evidence proves it.",صف من ينفذ الضابط، وماذا يفعل، وكيف (الأدوات/الآلية)، ومتى (التكرار)، وأين (النطاق)، وما الدليل الذي يثبته.
 Description,الوصف
@@ -1443,6 +1558,8 @@ Discarded,مستبعد
 Disciplinary and Sanctions Policy,سياسة الجزاءات والتأديب
 Disclose personal data only in the cases the Law allows.,قيود الإفصاح
 Disclosing Impairments to Objectivity,الإفصاح عن معوقات الموضوعية
+Disclosure,الإفصاح
+Disclosure Only,إفصاح فقط
 Disclosure Reference,مرجع الإفصاح
 Discovered On,تاريخ الاكتشاف
 Dismissed,مستبعد
@@ -1517,6 +1634,7 @@ Draft Report Date,تاريخ مسودة التقرير
 Draft with AI,صياغة بالذكاء الاصطناعي
 Draft {0} created,أُنشئت المسودة {0}
 Drafted,مُصاغ
+Drafted by an AI agent; review before acting.,صاغه وكيل ذكاء اصطناعي؛ راجعه قبل التنفيذ.
 Drafting…,جارٍ الصياغة…
 drafts narrative and likely questions,يصوغ السرد والأسئلة المتوقعة
 drafts observations,يصوغ الملاحظات
@@ -1654,8 +1772,10 @@ Engagements by type,المهام حسب النوع
 English,الإنجليزية
 Enter a valid business email address.,أدخل عنوان بريد إلكتروني صالح للعمل.
 Enter exception filters.,أدخل عوامل تصفية الاستثناءات.
+Enter the client secret.,أدخل سر العميل.
 Enter the duplicate key fields.,أدخل حقول مفتاح التكرار.
 Enter the submission date.,أدخل تاريخ التقديم.
+Enter the tenant ID or domain for {0}.,أدخل معرّف المستأجر أو النطاق لـ {0}.
 Enterprise (>2000),كبرى (>2000)
 Enterprise Risk Management Policy,سياسة إدارة المخاطر المؤسسية
 Entities,الجهات
@@ -1668,6 +1788,7 @@ Entity Name,اسم الجهة
 Entity Name (Arabic),اسم الجهة (بالعربية)
 Entity Owner,مالك الجهة
 Entity Type,نوع الجهة
+Entra ID: directory (tenant) ID. Okta: your Okta domain. Google: leave empty.,Entra ID: معرّف الدليل (المستأجر). Okta: نطاق Okta الخاص بك. Google: اتركه فارغاً.
 Entry,القيد
 Entry content was altered,تم تغيير محتوى القيد
 Entry Criteria,معايير الدخول
@@ -1687,6 +1808,7 @@ Eradicated,تم الاستئصال
 ERP & Finance,تخطيط الموارد والمالية
 ERP Asset,أصل في نظام تخطيط الموارد
 ERP Customer,عميل في نظام تخطيط الموارد
+ERP data and connected systems tested on schedule (CP-22),اختبار بيانات نظام تخطيط الموارد والأنظمة المتصلة وفق جدول (CP-22)
 ERP data tested on schedule,اختبار بيانات نظام تخطيط الموارد وفق جدول
 "ERP doctype to evaluate, e.g. Employee, Sales Invoice, Asset",نوع مستند نظام تخطيط الموارد المراد تقييمه، مثل الموظف أو فاتورة المبيعات أو الأصل
 ERP Supplier,مورد في نظام تخطيط الموارد
@@ -1694,9 +1816,11 @@ Error,خطأ
 Errors,أخطاء
 Errors and Omissions,الأخطاء والسهو
 Escalate,تصعيد
+Escalate after (days overdue),التصعيد بعد (أيام التأخير)
 Escalate Overdue Items After (days),تصعيد البنود المتأخرة بعد (أيام)
 Escalate to Risk Register,تصعيد إلى سجل المخاطر
 Escalate To Role,التصعيد إلى الدور
+Escalate {0}: {1} days overdue,تصعيد {0}: متأخر {1} يوماً
 Escalated,مُصعّد
 Escalated From Emerging Risk,مُصعّد من خطر ناشئ
 "Escalated from emerging risk {0} ({1}, {2}).",مُصعّد من الخطر الناشئ {0} ({1}، {2}).
@@ -1704,7 +1828,9 @@ Escalated On,تاريخ التصعيد
 Escalation,التصعيد
 Escalation (level {0}): {1} is {2} days overdue,تصعيد (المستوى {0}): {1} متأخر {2} يومًا
 Escalation Level,مستوى التصعيد
+"Escalation: ""{0}"" is {1} days overdue (owner {2}).","تصعيد: ""{0}"" متأخر {1} يوماً (المالك {2})."
 ESG Metrics,مؤشرات الاستدامة (ESG)
+ESG Reports,تقارير الاستدامة
 Estimate at Completion (EAC),التقدير عند الإنجاز (EAC)
 Estimated Hours,الساعات المقدرة
 Estimated Loss per Day (SAR),الخسارة المقدرة يوميًا (ريال)
@@ -1741,13 +1867,16 @@ Every test passed (failed tests retested),جميع الاختبارات ناجح
 Every test signed off by someone other than the tester,كل اختبار اعتمده شخص غير منفذه
 evidence,\b(log\w*|record\w*|report\w*|screenshot\w*|minutes|evidence|sign[- ]off|attest\w*|export\w*|retained|archived)\b|سجل|تقرير|محضر|دليل
 Evidence,الأدلة
+"Evidence ""{0}"" expires on {1}. Please collect a fresh copy.","ينتهي الدليل ""{0}"" في {1}. يرجى جمع نسخة حديثة."
 Evidence & Closure,الأدلة والإغلاق
 Evidence & Validation,الأدلة والتحقق
 Evidence / Citation,الدليل / المرجع
 Evidence and Records Management Policy,سياسة إدارة الأدلة والسجلات
 evidence attached,الأدلة المرفقة
 Evidence Attached,الدليل مرفق
+Evidence Collector,جامع الأدلة
 Evidence Confidence,موثوقية الدليل
+Evidence Connectors,موصلات الأدلة
 Evidence Currency,حداثة الأدلة
 Evidence downloaded by auditor {0},نزّل المدقق {0} الأدلة
 Evidence expiring,أدلة قاربت على الانتهاء
@@ -1776,6 +1905,7 @@ Evidence the app can test automatically for each engagement,الأدلة الت�
 Evidence validity date has passed but it is still marked Valid,انقضت صلاحية الدليل لكنه ما يزال مُعلَّماً صالحاً
 Evidence verified,الأدلة المتحقق منها
 Evidence was collected more than a year ago and has no expiry date,جُمع الدليل قبل أكثر من سنة وليس له تاريخ انتهاء
+Evidence {0} expires on {1}; ask {2} to renew it,ينتهي الدليل {0} في {1}؛ اطلب من {2} تجديده
 "Evidence, tickmarks, conclusions (CP-05)",الأدلة وعلامات التدقيق والاستنتاجات (CP-05)
 "Exact ID, or a prefix ending in * (e.g. IAC-*)",المعرّف الدقيق، أو بادئة تنتهي بـ * (مثل IAC-*)
 Exactly one role or person,دور أو شخص واحد فقط
@@ -1800,6 +1930,7 @@ Exceptions may not exceed 12 months; renew them instead.,لا يجوز أن تت
 Exceptions Noted,الاستثناءات الملاحظة
 Excessive or stale user access,صلاحيات مستخدمين زائدة أو غير محدثة
 Excluded for Non-Banks,مستثنى لغير البنوك
+Executive Committee,اللجنة التنفيذية
 Executive Sponsor,الراعي التنفيذي
 Executive Sponsor (client side),الراعي التنفيذي (لدى العميل)
 Executive sponsor not set,لم يُحدد الراعي التنفيذي
@@ -1832,6 +1963,7 @@ Expired,منتهي
 Expired Alert Sent,أُرسل تنبيه الانتهاء
 Expires in {0} days.,تنتهي خلال {0} يومًا.
 Expires On,تاريخ الانتهاء
+Expires on,تاريخ الانتهاء
 Expiring,يوشك على الانتهاء
 Expiring in 90 days,تنتهي خلال 90 يومًا
 Expiring Soon,تنتهي قريبًا
@@ -1843,6 +1975,9 @@ Explain what is missing.,اشرح ما هو ناقص.
 Explain why the calculated class is overridden.,اشرح سبب تجاوز الفئة المحسوبة.
 Explanation,التوضيح
 explanation of exceptions,شرح الاستثناءات
+Explicit Consent,موافقة صريحة
+Explicit consent needs proof of how it was given.,تحتاج الموافقة الصريحة إلى إثبات طريقة منحها.
+Explicit consent required,تلزم موافقة صريحة
 Exploited internet-facing vulnerability,استغلال ثغرة في نظام مكشوف على الإنترنت
 Exposure,التعرض
 Exposure index,مؤشر التعرض
@@ -1864,6 +1999,9 @@ External Quality Assessment,التقييم الخارجي للجودة
 External quality assessment,التقييم الخارجي للجودة
 External Source,مصدر خارجي
 External Web Applications Requirements,متطلبات تطبيقات الويب الخارجية
+Extra settings,إعدادات إضافية
+Extra settings (JSON),إعدادات إضافية (JSON)
+Extra settings must be valid JSON.,يجب أن تكون الإعدادات الإضافية JSON صحيحاً.
 Facilitator,الميسّر
 Facility,منشأة
 Facility / weather,فيضان أو تسرب مياه
@@ -1879,6 +2017,9 @@ Failed Record IDs,معرّفات السجلات الفاشلة
 Failing,فاشلة
 Failing automated checks,فحوص آلية فاشلة
 Failing checks,فحوص فاشلة
+Failing control check: {0},فحص ضابط مخفق: {0}
+Failing control checks (last 30 days),فحوص الضوابط المخفقة (آخر 30 يوماً)
+Failing items,العناصر المخفقة
 Failure Rate,معدل الفشل
 Falling,متراجع
 False Positive,إيجابي كاذب
@@ -1901,12 +2042,14 @@ Fieldwork,العمل الميداني
 Fieldwork End,انتهاء العمل الميداني
 Fieldwork Start,بدء العمل الميداني
 Fieldwork started,بدأ العمل الميداني
+Figures as of {0},الأرقام حتى {0}
 File,الملف
 File Evidence on Pass,حفظ دليل عند النجاح
 File name contains,اسم الملف يحتوي على
 File not found.,لم يُعثر على الملف.
 Files Downloaded,الملفات المنزلة
 Fill from Risk Library,تعبئة من مكتبة المخاطر
+Fill these before enabling: {0},عبئ هذه قبل التفعيل: {0}
 Filters (JSON),عوامل التصفية (JSON)
 Filters drafted. Check them before running:,تمت صياغة عوامل التصفية. تحقق منها قبل التشغيل:
 Filters must be a JSON list or object.,يجب أن تكون عوامل التصفية قائمة JSON أو كائنًا.
@@ -1945,19 +2088,25 @@ Findings Raised,الملاحظات المنشأة
 Findings with a recommendation and an agreed action or accepted risk,ملاحظات تتضمن توصية وإجراءً متفقًا عليه أو خطرًا مقبولًا
 "Findings with condition, criteria, cause, effect and rating",ملاحظات تتضمن الحالة والمعيار والسبب والأثر والتصنيف
 "Findings, incidents and alerts re-rate the universe",الملاحظات والحوادث والتنبيهات تعيد تصنيف نطاق التدقيق
+Fingerprint,البصمة
+Finished,انتهى
 Fintech,التقنية المالية
 Firm Code,رمز الشركة
 Firm Name,اسم الشركة
 Firm Name (Arabic),اسم الشركة (بالعربية)
 First 500 of {0},أول 500 من {0}
+First scan: {0} links recorded as the baseline. New publications will open watch items from now on.,الفحص الأول: سُجل {0} رابطاً كخط أساس. ستفتح المنشورات الجديدة عناصر رصد من الآن.
+First seen,أول ظهور
 Fix by the catalogue due date (CP-19),المعالجة قبل موعد الكتالوج (CP-19)
 Fix in Progress,الإصلاح جارٍ
 Fix Owner,مالك الإصلاح
+"Fix the condition reported in finding {0}, then attach evidence that the control works.",عالج الحالة المذكورة في الملاحظة {0}، ثم أرفق دليلاً على عمل الضابط.
 Fixes,الإصلاحات
 Follow Ups,المتابعات
 Follow-up,المتابعة
 Follow-up Report,تقرير المتابعة
 Follow-up: {0},متابعة: {0}
+For,موافق
 For 'Field Must Equal Value' — the value to compare against,"لقاعدة ""يجب أن يساوي الحقل قيمة"" — القيمة المراد المقارنة بها"
 "For 'Higher is Worse', Red must be greater than or equal to Amber.","في حالة ""الأعلى أسوأ"" يجب أن يكون الأحمر أكبر من أو يساوي الكهرماني."
 "For 'Lower is Worse', Red must be less than or equal to Amber.","في حالة ""الأدنى أسوأ"" يجب أن يكون الأحمر أقل من أو يساوي الكهرماني."
@@ -1972,6 +2121,7 @@ For Scheduled posts: goes live automatically at this time (checked every hour).,
 Force-advance ignores blocking criteria. This will be logged in the Decision Log. Continue?,فرض الانتقال يتجاهل المعايير المعيقة. سيُسجل ذلك في سجل القرارات. متابعة؟
 Form,نموذج
 Form / Document Name,اسم النموذج / المستند
+Found by the regulatory scanner ({0}).,عثر عليه ماسح الأنظمة ({0}).
 Fourth Parties,الأطراف الرابعة
 Fourth Parties (Subcontractors),الأطراف الرابعة (المتعاقدون من الباطن)
 Framework,الإطار
@@ -2007,6 +2157,7 @@ Frequency,التكرار
 Frequency (FAIR),التكرار (FAIR)
 Frequency Guide,دليل التكرار
 From,من
+From ESG report {0},من تقرير الاستدامة {0}
 From GRC Settings by residual rating,من إعدادات الحوكمة حسب التصنيف المتبقي
 From Library,من المكتبة
 From Risk Library,من مكتبة المخاطر
@@ -2050,6 +2201,7 @@ Generate Sample,توليد عينة
 Generate the risk-based audit plan,إعداد خطة التدقيق المبنية على المخاطر
 Generated from finding {0}: {1},أُنشئ من الملاحظة {0}: {1}
 "Generates synthetic text, image, audio or video",يولّد نصوصًا أو صورًا أو صوتًا أو فيديو اصطناعيًا
+Generic REST API,واجهة REST عامة
 Geopolitical,جيوسياسي
 GIAS Conformance,الالتزام بالمعايير العالمية
 Gias Standard,المعيار
@@ -2060,6 +2212,8 @@ Give Notice By,تقديم الإشعار قبل
 Give the applicability rationale for {0}.,اذكر مبرر الانطباق لحالة {0}.
 Give the applicability rationale.,اذكر مبرر الانطباق.
 Give the condition or reason.,اذكر الشرط أو السبب.
+Given,ممنوحة
+Given on,تاريخ المنح
 Global,عالمي
 Global Internal Audit Standards (2024) reference list. Summaries are AlphaX paraphrases; the IIA text is licensed separately.,قائمة مرجعية بالمعايير العالمية للتدقيق الداخلي (2024). الملخصات صياغة من ألفاإكس؛ نص معهد المدققين الداخليين مرخص بشكل منفصل.
 Global Policy Library,مكتبة السياسات العامة
@@ -2072,6 +2226,10 @@ GRC / Policy Management,الحوكمة / إدارة السياسات
 GRC Action,إجراء تصحيحي
 GRC Action Closure Rate,معدل إغلاق الإجراءات
 GRC action due {0}: {1},إجراء مستحق {0}: {1}
+GRC Agent,وكيل GRC
+GRC Agent Run,تشغيل وكيل GRC
+GRC Agent Step,خطوة وكيل GRC
+GRC AI Agent Register,سجل وكلاء الذكاء الاصطناعي GRC
 GRC AI Assist,مساعد الذكاء الاصطناعي
 GRC AI Eval Category,فئة تقييم الذكاء الاصطناعي
 GRC AI Evaluation,تقييم نظام الذكاء الاصطناعي
@@ -2126,9 +2284,17 @@ GRC Auditable Entity,الجهة الخاضعة للتدقيق
 GRC Auditor Access,صلاحية المدقق الخارجي
 GRC Automation,الأتمتة
 GRC BIA Dependency,اعتمادية تحليل أثر الأعمال
+GRC Board,مجلس GRC
+GRC Board Action Item,بند إجراء مجلس GRC
+GRC Board Agenda Item,بند جدول أعمال مجلس GRC
+GRC Board Attendance,حضور مجلس GRC
+GRC Board Meeting,اجتماع مجلس GRC
+GRC Board Member,عضو مجلس GRC
 GRC Board Oversight Item,بند إشراف المجلس
 GRC Board Pack,حزمة مجلس الإدارة
 GRC Board Report,تقرير مجلس الإدارة
+GRC Board Resolution,قرار مجلس GRC
+GRC Board Vote,صوت مجلس GRC
 GRC Business Impact Analysis,تحليل الأثر على الأعمال
 GRC Campaign Target,هدف الحملة
 GRC Certification,شهادة
@@ -2155,6 +2321,11 @@ GRC Compliance Signoff,موافقة امتثال GRC
 GRC Compliance Test Case,حالة اختبار امتثال GRC
 GRC Concurrence Template,قالب موافقات GRC
 GRC Concurrence Template Row,صف قالب موافقات GRC
+GRC Connector,موصل GRC
+GRC Connector Run,تشغيل موصل GRC
+GRC Connector Test,فحص موصل GRC
+GRC Consent Purpose,غرض موافقة GRC
+GRC Consent Record,سجل موافقة GRC
 GRC Consultant,مستشار الحوكمة
 GRC Consultant Timesheet,سجل وقت المستشار
 GRC Consulting,الاستشارات
@@ -2170,6 +2341,7 @@ GRC Control Mapping Matrix,مصفوفة ربط الضوابط
 GRC Control Test,اختبار ضابط
 GRC Customer Question,سؤال العميل
 GRC Customer Questionnaire,استبيان العميل
+GRC dashboard,لوحة GRC
 GRC Data Classification,تصنيف البيانات
 GRC Data Subject Request,طلب صاحب البيانات
 GRC Decision Ledger,سجل القرارات
@@ -2195,6 +2367,8 @@ GRC Entity Risk Factor,عامل خطر الجهة
 GRC Entity Risk Link,ربط الجهة بالخطر
 GRC ESG Metric,مؤشر استدامة (ESG)
 GRC ESG Reading,قراءة مؤشر الاستدامة
+GRC ESG Report,تقرير استدامة GRC
+GRC ESG Value,قيمة استدامة GRC
 GRC Evidence,دليل
 GRC Evidence Request,طلب دليل
 GRC Evidence Rule,قاعدة دليل
@@ -2212,6 +2386,7 @@ GRC GIAS Standard,معيار التدقيق الداخلي العالمي
 GRC Global Policy,سياسة عامة
 GRC Global Policy Mapping,ربط السياسة العامة
 GRC Governance,الحوكمة
+GRC Identity Settings,إعدادات الهوية GRC
 GRC Impact Level,مستوى الأثر
 GRC Implementation Task,مهمة تنفيذ
 GRC Incident,حادثة
@@ -2276,6 +2451,8 @@ GRC Regulator,جهة تنظيمية GRC
 GRC Regulatory Change,تغيير تنظيمي
 GRC Regulatory Change Impact,أثر التغيير التنظيمي
 GRC Regulatory Requirement Ageing,تقادم المتطلبات التنظيمية GRC
+GRC Regulatory Source,مصدر تنظيمي GRC
+GRC Regulatory Source Item,عنصر مصدر تنظيمي GRC
 GRC Regulatory Submission,تقديم تنظيمي GRC
 GRC Report Definition,تعريف التقرير
 GRC Report Finding,ملاحظة التقرير
@@ -2327,6 +2504,7 @@ GRC Trust Access Request,طلب وصول لمركز الثقة
 GRC Trust Center Settings,إعدادات مركز الثقة
 GRC Trust Document,وثيقة مركز الثقة
 GRC Trust Download,تنزيل من مركز الثقة
+GRC users: {0}. Roles enforced: {1} of {2}. Single sign-on: {3}.,مستخدمو GRC: {0}. الأدوار الملزمة: {1} من {2}. الدخول الموحد: {3}.
 GRC Vendor Assessment,تقييم مورد
 GRC Vendor Response,رد المورد
 GRC Vulnerability,ثغرة
@@ -2389,6 +2567,7 @@ High/Critical risks,المخاطر العالية/الحرجة
 Higher is Better,الأعلى أفضل
 Higher is Worse,الأعلى أسوأ
 Highest Data Classification Allowed,أعلى تصنيف بيانات مسموح
+Highest data it can reach,أعلى تصنيف بيانات يصل إليه
 History,السجل
 Holiday List,قائمة العطلات
 Home,الرئيسية
@@ -2408,6 +2587,7 @@ Hours Actual,الساعات الفعلية
 Hours Planned,الساعات المخططة
 Hover a bar to see its four components.,مرر المؤشر على شريط لرؤية مكوناته الأربعة.
 how,\b(configured|enforced|automat\w*|system|tool|via|using|workflow|script|siem|edr|mfa|erpnext|active directory|entra|firewall|ticket\w*|approval)\b|نظام|أداة|آلي
+How it is measured,طريقة القياس
 How many participants raised or supported it,عدد المشاركين الذين أثاروه أو أيدوه
 "How much of the target the source covers, when the relationship is partial",مقدار ما يغطيه المصدر من الهدف عندما تكون العلاقة جزئية
 How often the threat comes into contact with the asset (e.g. phishing emails reaching staff = hundreds/year),عدد مرات تواصل التهديد مع الأصل (مثل رسائل التصيد التي تصل للموظفين = مئات سنويًا)
@@ -2418,6 +2598,7 @@ How the score was built,كيف بُنيت الدرجة
 How We Address It,كيف نعالجها
 HR,الموارد البشرية
 HR Administration,إدارة الموارد البشرية
+Human oversight and kill switch,الإشراف البشري ومفتاح الإيقاف
 Human Oversight Design,تصميم الإشراف البشري
 Human Resource,الموارد البشرية
 Human Resource Management,إدارة الموارد البشرية
@@ -2428,6 +2609,7 @@ I,أ
 I - Purpose of Internal Auditing,الأول - غرض التدقيق الداخلي
 "I certify that the obligations of this requirement are implemented, tested, evidenced and operating.",أصادق على أن التزامات هذا المتطلب منفذة ومختبرة وموثقة بالأدلة وتعمل فعلياً.
 I confirm these answers are accurate,أؤكد أن هذه الإجابات دقيقة
+I have a conflict of interest (records an abstention),لدي تعارض مصالح (يُسجل امتناعاً)
 I have read and accept this policy,قرأت هذه السياسة وأوافق عليها
 Ia Defaults Applied,تم تطبيق الإعدادات الافتراضية للتدقيق الداخلي
 IAM and Access Review Questionnaire,استبيان إدارة الهوية والوصول ومراجعة الصلاحيات
@@ -2440,6 +2622,8 @@ Identity & Access Management,إدارة الهوية والصلاحيات
 Identity & Access Management Requirements,متطلبات إدارة الهويات والصلاحيات
 Identity and Access Management,إدارة الهويات والصلاحيات
 Identity and Authentication Policy,سياسة الهوية والمصادقة
+Identity provider,مزود الهوية
+Identity Security,أمن الهوية
 Identity Verified,تم التحقق من الهوية
 "If checked, phase cannot complete until this task is done",عند التحديد لا يمكن إكمال المرحلة حتى تُنجز هذه المهمة
 "If checked, the engagement moves to the next phase automatically",عند التحديد تنتقل المهمة إلى المرحلة التالية تلقائيًا
@@ -2540,12 +2724,14 @@ Include Manual Analytics,تضمين التحليلات اليدوية
 Include Overdue,تضمين المتأخر
 Include Retired,تضمين المتقاعدة
 Include sub-techniques,تضمين التقنيات الفرعية
+Include the GRC dashboard,تضمين لوحة GRC
 Includes Sensitive Data,يتضمن بيانات حساسة
 Inconclusive,غير حاسم
 independence,الاستقلالية
 Independence confirmations,تأكيدات الاستقلالية
 Independence Confirmed,تم تأكيد الاستقلالية
 Independence Note,ملاحظة الاستقلالية
+Independent,مستقل
 Indicative Working Days,أيام العمل التقديرية
 Indicator,المؤشر
 Indicator Type,نوع المؤشر
@@ -2606,7 +2792,7 @@ Integrated Compliance and Common Controls Questionnaire,استبيان الام�
 Integrity,السلامة
 Integrity (1-5),السلامة (1-5)
 Integrity failure,فشل في السلامة
-"Integrity-hashed, expiry tracked",محمية بالتجزئة، ومتابعة انتهاء صلاحيتها
+"Integrity-hashed, expiry tracked, collected by connectors",ببصمة سلامة، مع تتبع الانتهاء، وتجمعها الموصلات
 Intelligence,المعلومات
 Intended Purpose,الغرض المقصود
 Interacts directly with people (chat/voice),يتفاعل مباشرة مع الأشخاص (محادثة/صوت)
@@ -2758,9 +2944,12 @@ IT-Dependent Manual,يدوي معتمد على التقنية
 Item,البند
 Item not found.,العنصر غير موجود.
 Items,البنود
+Items Found,العناصر المكتشفة
 ITGC Progress,تقدم ضوابط تقنية المعلومات العامة
 IV - Managing the Internal Audit Function,الرابع - إدارة وظيفة التدقيق الداخلي
+Job,المهمة
 Job Title,المسمى الوظيفي
+Job: {0}. Action limit {1} per run.,المهمة: {0}. حد الإجراءات {1} لكل تشغيل.
 Joiner Mover Leaver Policy,سياسة الالتحاق والنقل والمغادرة
 Joint Controller,جهة تحكم مشتركة
 Jordan,الأردن
@@ -2773,6 +2962,7 @@ Justification / Note,المبرر / ملاحظة
 Justification for inclusion / exclusion,مبرر الإدراج / الاستبعاد
 Keep a register of processing activities and make it available to SDAIA on request.,سجل أنشطة المعالجة
 Keep continuity plans tested,إبقاء خطط الاستمرارية مختبرة
+Keep links matching (regular expression),الاحتفاظ بالروابط المطابقة (تعبير نمطي)
 "Keep personal data accurate, complete and up to date before using or disclosing it.",دقة البيانات
 Keep these dates when the plan is rescheduled,الاحتفاظ بهذه التواريخ عند إعادة جدولة الخطة
 KEV Remediation Due,موعد المعالجة حسب KEV
@@ -2798,6 +2988,7 @@ Kickoff,الانطلاق
 Kickoff Date,تاريخ الانطلاق
 Kickoff failed,فشل الانطلاق
 Kind,النوع
+KnowBe4 security awareness,KnowBe4 للتوعية الأمنية
 Known\nexploited (P1)?,مستغلة\nفعلياً (P1)؟
 Known Error,خطأ معروف
 Known Error (KEDB Entry),خطأ معروف (قيد قاعدة الأخطاء المعروفة)
@@ -2829,12 +3020,14 @@ Large (500-2000),كبيرة (500-2000)
 Large-Scale Processing,معالجة واسعة النطاق
 Largest provider share,حصة أكبر مزوّد
 Last Access,آخر وصول
+Last applied,آخر تطبيق
 Last Assessed,آخر تقييم
 Last Assessed On,تاريخ آخر تقييم
 Last Audited,آخر تدقيق
 Last Audited On,تاريخ آخر تدقيق
 Last auto-adoption result,نتيجة آخر اعتماد تلقائي
 Last Automated Check,آخر فحص آلي
+Last checked,آخر فحص
 Last Completed,آخر إتمام
 Last Done On,آخر تنفيذ
 Last Engagement,آخر مهمة
@@ -2855,13 +3048,17 @@ Last Projected On,تاريخ آخر إسقاط
 Last Projection,آخر إسقاط
 Last reopen reason,سبب آخر إعادة فتح
 Last Result,آخر نتيجة
+Last result,آخر نتيجة
 Last Review,آخر مراجعة
 Last Reviewed,آخر مراجعة
+Last reviewed,آخر مراجعة
 Last Roll-up,آخر تجميع
 Last Run,آخر تشغيل
+Last run,آخر تشغيل
 Last Run On,آخر تشغيل
 Last Simulated,آخر محاكاة
 Last Status,آخر حالة
+Last status,آخر حالة
 Last Sync,آخر مزامنة
 Last test: {0},آخر اختبار: {0}
 Last Tested,آخر اختبار
@@ -2883,6 +3080,7 @@ Launch Engagement,إطلاق المهمة
 Launch New Targets,إطلاق الأهداف الجديدة
 Launched,مُطلق
 Launched On,تاريخ الإطلاق
+Lawful basis,الأساس النظامي
 Lead Assessor,المقيّم الرئيسي
 Lead Assessor (Name),المقيّم الرئيسي (الاسم)
 Lead Auditor,المدقق الرئيسي
@@ -2891,6 +3089,7 @@ Leave blank for the first sheet,اتركه فارغًا للورقة الأول�
 Leave blank to apply to every collector,اتركه فارغًا للتطبيق على كل المجمّعات
 Leave empty to adopt it for your own organisation.,اتركه فارغًا لاعتمادها لمنشأتك.
 Leave empty to create a new assessment,اتركه فارغاً لإنشاء تقييم جديد
+Leave empty to use the system's standard address.,اتركه فارغاً لاستخدام العنوان المعتاد للنظام.
 Ledger broken at {0} after {1} entries: {2},السجل منقطع عند {0} بعد {1} قيد: {2}
 Ledger entries are written by the system only.,يكتب النظام وحده قيود السجل.
 Ledger entries cannot be changed.,لا يمكن تغيير قيود السجل.
@@ -2991,6 +3190,7 @@ Logged At,وقت التسجيل
 Logged By,سجله
 Logging and Monitoring Standard,معيار السجلات والمراقبة
 Logging and Security Monitoring Policy,سياسة التسجيل والمراقبة الأمنية
+Login provider record,سجل مزود الدخول
 Loss Event Frequency (/yr),تكرار حدث الخسارة (سنويًا)
 Loss Events / yr,أحداث الخسارة / سنويًا
 Loss Exceedance,تجاوز الخسارة
@@ -3025,6 +3225,7 @@ Management Review,مراجعة الإدارة
 Management review and board reporting,مراجعة الإدارة وتقارير مجلس الإدارة
 Management Review Policy,سياسة المراجعة الإدارية
 Management Reviews,مراجعات الإدارة
+Management statement,بيان الإدارة
 Management Survey,استطلاع الإدارة
 Management System,نظام الإدارة
 Management-system objective is past its target date and not achieved,هدف نظام الإدارة تجاوز تاريخه المستهدف ولم يتحقق
@@ -3049,6 +3250,7 @@ Mapped Requirements,المتطلبات المرتبطة
 Mappings,الروابط
 Maps to ISO 27001,يرتبط بـ ISO 27001
 Maps to NCA ECC,يرتبط بالضوابط الأساسية للأمن السيبراني
+Mark as Held,تعليم بأنه انعقد
 Mark Done,تم الإنجاز
 Mark Reviewed,تمت المراجعة
 Mark the review Completed first.,"اجعل حالة المراجعة ""مكتملة"" أولًا."
@@ -3101,9 +3303,11 @@ Meeting,الاجتماع
 Meeting Date,تاريخ الاجتماع
 Meeting Minutes,محضر اجتماع
 Meeting Type,نوع الاجتماع
+Meets,يجتمع
 Meets Target,يحقق المستهدف
 Member,العضو
 Member Organization Type,نوع المنشأة العضو
+Members,الأعضاء
 Merge with Existing,دمج مع مخاطرة قائمة
 Merged into Existing,مدمج في خطر قائم
 Message,الرسالة
@@ -3111,11 +3315,14 @@ Met,متحقق
 Method to call on phase complete,الطريقة المستدعاة عند اكتمال المرحلة
 Method to call on phase start,الطريقة المستدعاة عند بدء المرحلة
 Methodologies,المنهجيات
+Metric,المؤشر
 Metric Name,اسم المؤشر
 Metric Name (Arabic),اسم المؤشر (بالعربية)
 Metric Owner,مالك المؤشر
+Metrics,المؤشرات
 Milestone,معلم رئيسي
 Milestones,المعالم الرئيسية
+min,دقيقة
 Minimal,أدنى
 Minimum confidence,الحد الأدنى للثقة
 Minimum Loss,الحد الأدنى للخسارة
@@ -3128,6 +3335,9 @@ Minor Nonconformity,عدم مطابقة ثانوية
 Minutes,المحضر
 Minutes and Actions,المحضر والإجراءات
 Minutes Approved,المحضر معتمد
+Minutes approved by,اعتمد المحضر
+Minutes approved on,تاريخ اعتماد المحضر
+Minutes are approved after the meeting is held.,يُعتمد المحضر بعد انعقاد الاجتماع.
 Mirrors GRC Policy.policy_category so adopted policies map 1:1,يطابق policy_category في السياسة لتُربط السياسات المعتمدة واحدًا لواحد
 Missing,مفقود
 Missing Mitigations,التخفيفات الناقصة
@@ -3143,6 +3353,7 @@ Mitigations mapped,التخفيفات المربوطة
 MITRE online,MITRE عبر الإنترنت
 Mixed,مختلط
 Mobile,الأجهزة المحمولة
+Mobile App,تطبيق الجوال
 Mobile Device and BYOD Policy,سياسة الأجهزة المحمولة والأجهزة الشخصية
 Mobile Devices Security,أمن الأجهزة المحمولة
 Mobile Devices Security & BYOD Requirements,متطلبات أمن الأجهزة المحمولة و BYOD
@@ -3164,13 +3375,16 @@ Monitoring due for {0},موعد مراقبة {0}
 Monitoring frequency,تكرار المراقبة
 Monitoring frequency set (release alone is not compliance),تم تحديد تكرار المراقبة (الإطلاق وحده ليس امتثالاً)
 Monitoring Result,نتيجة المراقبة
+Monitoring run {0} is overdue.,دورة المراقبة {0} متأخرة.
 Monitoring starts after release.,تبدأ المراقبة بعد الإطلاق.
 Monitors,أدوات الرقابة
 Monthly,شهري
+More,المزيد
 Most Likely Loss,الخسارة الأكثر احتمالًا
 Most regulated entities should be 'None',"معظم الجهات الخاضعة للتنظيم يجب أن تكون ""لا شيء"""
 Mostly mitigated,مخففة في الغالب
 Move to Next Stage,الانتقال إلى المرحلة التالية
+Multi-factor authentication,المصادقة متعددة العوامل
 Multi-Year Rolling,متجددة متعددة السنوات
 Must Exist Within (days),يجب أن يوجد خلال (أيام)
 My Requirements,متطلباتي
@@ -3178,6 +3392,7 @@ N/A,لا ينطبق
 Name,الاسم
 Name (Arabic),الاسم (بالعربية)
 Name and company are required.,الاسم والشركة مطلوبان.
+Name the chair.,حدد الرئيس.
 Name the compensating control.,حدد الضابط التعويضي.
 Narrative,السرد
 Narrative Maturity (0-5),نضج الوصف (0-5)
@@ -3203,6 +3418,7 @@ NDA Signed,تم توقيع اتفاقية عدم الإفصاح
 NDA Terms Shown to Requesters,شروط اتفاقية عدم الإفصاح المعروضة لمقدمي الطلبات
 NDA-Gated Access,وصول مشروط باتفاقية عدم الإفصاح
 Necessity & Proportionality,الضرورة والتناسب
+Needs,المطلوب
 Needs and Expectations,الاحتياجات والتوقعات
 Needs Improvement,يحتاج تحسينًا
 Needs Major Improvement,يحتاج تحسينًا جوهريًا
@@ -3218,6 +3434,7 @@ Network Security Policy,سياسة أمن الشبكات
 Network Security Standard,معيار أمن الشبكات
 Networks Security Management,إدارة أمن الشبكات
 Never,أبداً
+never,لم يحدث
 Never Audited,لم يُدقق قط
 New,جديد
 New Assessment,تقييم جديد
@@ -3229,12 +3446,15 @@ New Engagement,مهمة جديدة
 New Issue,مشكلة جديدة
 New Issues from Monitoring,قضايا جديدة من الرقابة المستمرة
 New issues from monitoring,قضايا جديدة من الرقابة المستمرة
+New items last time,العناصر الجديدة في آخر مرة
 New Joiner,موظف جديد
 New KPI,مؤشر أداء جديد
 New Monitoring Run,دورة مراقبة جديدة
 New plan year,سنة الخطة الجديدة
 New Regulation,نظام جديد
+New regulator publications (30 days),منشورات تنظيمية جديدة (30 يوماً)
 New report,تقرير جديد
+New Resolution,قرار جديد
 New Risk,خطر جديد
 New risk from library,خطر جديد من المكتبة
 New Version,إصدار جديد
@@ -3250,6 +3470,7 @@ Next monitoring due,موعد المراقبة التالية
 Next N Days,الأيام القادمة
 Next Reading Due,موعد القراءة التالية
 Next Review,المراجعة القادمة
+Next review,المراجعة التالية
 Next Review Date,تاريخ المراجعة القادمة
 Next Scheduled,الموعد المجدول القادم
 Next stage checks,متطلبات المرحلة التالية
@@ -3309,6 +3530,7 @@ No Records Allowed,لا يُسمح بأي سجلات
 No report yet,لا يوجد تقرير بعد
 No reports yet.,لا توجد تقارير بعد.
 No requirements are assigned to you.,لا توجد متطلبات مسندة إليك.
+no result,بلا نتيجة
 No reviewed engagements in the period,لا توجد مهام مراجَعة خلال الفترة
 no right to audit,لا يوجد حق تدقيق
 No rows.,لا توجد صفوف.
@@ -3320,12 +3542,14 @@ No Solution,لا يوجد حل
 No suggestions yet: link threats and build more risks to learn from.,لا توجد اقتراحات بعد: اربط التهديدات وأنشئ مزيدًا من المخاطر للتعلم منها.
 No templates match.,لا توجد قوالب مطابقة.
 No work programme,لا يوجد برنامج عمل
+Nomination and Remuneration Committee,لجنة الترشيحات والمكافآت
 "Non-bank types exclude sub-domains 3.2.3, 3.3.12 and 3.3.13 (SAMA CSF 1.4)",تستثني الأنواع غير البنكية المجالات الفرعية 3.2.3 و3.3.12 و3.3.13 (إطار ساما 1.4)
 Non-Compliant,غير ممتثل
 Non-Profit,غير ربحي
 Non-Profit Organization,منظمة غير ربحية
 Non-working days are skipped when dates are calculated,تُتجاوز أيام العطلة عند حساب التواريخ
 None,لا شيء
+none,لا أحد
 Not Achieved,غير متحقق
 Not Applicable,غير قابل للتطبيق
 Not Applicable Approved,اعتماد عدم الانطباق
@@ -3343,6 +3567,7 @@ Not Implemented requirement has no finding to track the gap,متطلب غير م
 Not notified,لم يُبلَّغ
 Not notified to regulator,لم تُخطر الجهة التنظيمية
 Not permitted,غير مسموح
+Not permitted.,غير مسموح.
 Not planned: {0},غير مخطط: {0}
 Not Prepared,غير مستعد
 Not ready to launch:,غير جاهزة للإطلاق:
@@ -3353,13 +3578,16 @@ Not Required,غير مطلوب
 Not Reviewed,لم تتم مراجعته
 Not Run,لم يُشغَّل
 Not Sent,لم يُرسل
+not set up,غير مُعد
 Not Started,لم يبدأ
 Not started,لم يبدأ
 Not Tested,لم يُختبر
+Not voted,لم يصوت
 NOT YET APPROVED BY THE CAE,لم يعتمدها الرئيس التنفيذي للتدقيق بعد
 Note,ملاحظة
 Notes,ملاحظات
 Nothing scheduled,لا شيء مجدول
+Nothing to apply.,لا شيء للتطبيق.
 Nothing to show,لا يوجد ما يُعرض
 "Nothing waiting. AI drafts you request from findings, engagements and risks appear here for your decision.",لا شيء بالانتظار. تظهر هنا مسودات الذكاء الاصطناعي التي تطلبها من الملاحظات والمهام والمخاطر لتتخذ قرارك.
 Notifiable incidents whose regulator deadline passed with no notification recorded.,حوادث واجبة الإبلاغ انقضى موعدها النظامي دون تسجيل الإبلاغ.
@@ -3399,6 +3627,7 @@ Obligations Met,الالتزامات المستوفاة
 Observation,ملاحظة
 Observations,المشاهدات
 Observed,تمت ملاحظته
+Observer,مراقب
 Obtain consent for marketing communications and give a simple way to opt out.,التسويق المباشر
 Off Track,خارج المسار
 Offboarded,تم إنهاء التعامل
@@ -3411,6 +3640,7 @@ On Change,عند التغيير
 On Hold,معلّق
 On save,عند الحفظ
 On Track,على المسار
+On track,على المسار
 On-Premises,داخل المنشأة
 Onboarding,التأهيل
 One control satisfies many frameworks,ضابط واحد يحقق أطرًا متعددة
@@ -3419,14 +3649,21 @@ One or two sentences for cards and search results,جملة أو جملتان ل�
 One value per line (e.g. a service account email or a document number). A check violation containing any of these values is suppressed while the exception is active.,قيمة في كل سطر (مثل بريد حساب خدمة أو رقم مستند). تُستثنى أي مخالفة فحص تحتوي إحدى هذه القيم أثناء سريان الاستثناء.
 One-off Assessment,تقييم لمرة واحدة
 Ongoing Managed Service,خدمة مُدارة مستمرة
+Online meeting link,رابط الاجتماع عن بعد
 Only a CAE-approved report can be issued.,لا يمكن إصدار إلا تقرير معتمد من الرئيس التنفيذي للتدقيق.
 Only a compliance head can approve Not Applicable.,يعتمد عدم الانطباق رئيس الامتثال فقط.
 Only a compliance head can certify closure.,يصادق على الإغلاق رئيس الامتثال فقط.
 Only a compliance head or GRC manager can reopen.,يعيد الفتح رئيس الامتثال أو مدير الحوكمة فقط.
+Only a draft can be opened for voting.,تُفتح المسودة فقط للتصويت.
 Only a draft can be sent for review.,لا يمكن إرسال سوى المسودة للمراجعة.
 Only a GRC Manager can approve a risk acceptance.,لا يعتمد قبول المخاطر إلا مدير الحوكمة.
 Only a GRC Manager can approve an exception.,لا يعتمد الاستثناء إلا مدير الحوكمة.
+Only a GRC Manager can run agents.,يشغّل الوكلاء مدير الحوكمة فقط.
+Only a GRC Manager can run connectors.,يشغّل الموصلات مدير الحوكمة فقط.
+Only a GRC Manager or the agent's accountable person can decide.,يقرر مدير الحوكمة أو الشخص المسؤول عن الوكيل فقط.
 Only a passed test can be signed off.,يُعتمد الاختبار الناجح فقط.
+Only a planned meeting can be marked as held.,يُعلَّم الاجتماع المخطط فقط بأنه انعقد.
+Only a report in review can be approved.,يُعتمد التقرير قيد المراجعة فقط.
 Only an audit manager or the CAE can approve audit expenses.,لا يعتمد مصروفات التدقيق إلا مدير التدقيق أو الرئيس التنفيذي للتدقيق.
 Only approved or published policies can be re-versioned.,لا يمكن إنشاء إصدار جديد إلا للسياسات المعتمدة أو المنشورة.
 Only Failing,الفاشلة فقط
@@ -3436,6 +3673,7 @@ Only gaps,الفجوات فقط
 Only internal audit can mark a response reviewed.,لا يمكن وسم الرد بأنه تمت مراجعته إلا من قبل التدقيق الداخلي.
 Only internal audit validates incident resolutions.,لا يتحقق من حلول الحوادث إلا التدقيق الداخلي.
 Only items not assigned yet,العناصر غير المسندة فقط
+"Only links whose address or text matches are kept, e.g. circular|تعميم|Rules",تُحفظ فقط الروابط التي يطابق عنوانها أو نصها، مثل circular|تعميم|Rules
 Only material,الجوهري فقط
 Only mine,الخاصة بي فقط
 Only outsourcing,الإسناد فقط
@@ -3444,6 +3682,11 @@ Only Staff with Open Items,الموظفون ذوو البنود المفتوحة
 Only submitted evidence can be accepted.,لا يمكن قبول إلا الأدلة المقدمة.
 Only techniques in the threat register,التقنيات الموجودة في سجل التهديدات فقط
 Only the assigned reviewer or an audit manager can sign off.,لا يمكن الاعتماد إلا للمراجع المكلف أو مدير التدقيق.
+Only the board secretary or a GRC Manager can close voting.,يغلق التصويت أمين المجلس أو مدير الحوكمة فقط.
+Only the board secretary or a GRC Manager can do this.,يقوم بهذا أمين المجلس أو مدير الحوكمة فقط.
+Only the board secretary or a GRC Manager can open voting.,يفتح التصويت أمين المجلس أو مدير الحوكمة فقط.
+Only the board secretary or a GRC Manager can withdraw a resolution.,يسحب القرار أمين المجلس أو مدير الحوكمة فقط.
+Only the chair or the secretary can approve the minutes.,يعتمد المحضر الرئيس أو أمين السر فقط.
 Only the Chief Audit Executive records the plan as approved.,لا يسجل اعتماد الخطة إلا الرئيس التنفيذي للتدقيق.
 "Only the Chief Audit Executive records the plan as approved. After approval, every audit added or removed needs a change record (trigger and reason) and the plan version goes up.",لا يسجل اعتماد الخطة إلا الرئيس التنفيذي للتدقيق. بعد الاعتماد تحتاج كل عملية تدقيق تُضاف أو تُحذف إلى سجل تغيير (المسبب والسبب) ويرتفع إصدار الخطة.
 Only the designated approver or a GRC Manager can approve.,لا يعتمد إلا المعتمِد المحدد أو مدير الحوكمة.
@@ -3451,6 +3694,7 @@ Only the named certifying compliance head ({0}) can certify.,يصادق رئيس
 Only the requester or an audit manager can review this output.,لا يمكن مراجعة هذا المخرج إلا لمقدم الطلب أو مدير التدقيق.
 Only Unmapped Controls,الضوابط غير المربوطة فقط
 Only users with role (blank = all staff),المستخدمون ذوو الدور فقط (فارغ = جميع الموظفين)
+Only voting members of {0} can vote.,يصوت الأعضاء المصوتون في {0} فقط.
 Only {0} can acknowledge this policy.,لا يمكن الإقرار بهذه السياسة إلا لـ {0}.
 Only {0} can record the {1} decision.,يسجل {0} فقط قرار {1}.
 Open,مفتوح
@@ -3465,6 +3709,8 @@ Open finding has no owner,ملاحظة مفتوحة بلا مالك
 Open findings,الملاحظات المفتوحة
 Open Findings,الملاحظات المفتوحة
 Open Findings by Severity,الملاحظات المفتوحة حسب الخطورة
+"Open findings, critical or high",الملاحظات المفتوحة الحرجة أو العالية
+Open for Voting,مفتوح للتصويت
 Open full draft,فتح المسودة كاملة
 "Open gaps, risks or controls to cover",الفجوات أو المخاطر أو الضوابط المفتوحة المراد تغطيتها
 Open high or critical finding has no action,ملاحظة مفتوحة عالية أو حرجة بلا إجراء
@@ -3518,7 +3764,9 @@ OT ICS Cybersecurity Questionnaire,استبيان الأمن السيبراني 
 OT/ICS,التقنيات التشغيلية / أنظمة التحكم الصناعي
 Other,أخرى
 Other Assurance,تأكيد آخر
+Other Committee,لجنة أخرى
 "Other ways customers ask this question, one per line. Improves matching.",طرق أخرى يطرح بها العملاء هذا السؤال، سطر لكل صيغة. يحسّن المطابقة.
+OTP App,تطبيق رموز التحقق
 Our Role,دورنا
 Out Of Scope,خارج النطاق
 Out of scope,خارج النطاق
@@ -3551,6 +3799,7 @@ OVERDUE,متأخر
 overdue,متأخرة
 Overdue actions,إجراءات متأخرة
 Overdue Actions,الإجراءات المتأخرة
+Overdue corrective actions,الإجراءات التصحيحية المتأخرة
 Overdue findings,ملاحظات متأخرة
 Overdue Findings,الملاحظات المتأخرة
 Overdue implementation tasks,مهام التنفيذ المتأخرة
@@ -3572,6 +3821,7 @@ Oversight Item 'Due Soon' Window (days),"نافذة ""مستحق قريبًا"" 
 Overwrite results already entered,استبدال النتائج المدخلة مسبقاً
 Owner,المالك
 Owner / target date,المالك / التاريخ المستهدف
+Owner Chaser,متابع المالكين
 Owner Role,دور المالك
 "Owner, due date, or formal risk acceptance (CP-06)",المالك وتاريخ الاستحقاق، أو قبول رسمي للخطر (CP-06)
 P(≥1 loss),احتمال (≥1 خسارة)
@@ -3592,6 +3842,10 @@ Pack Content,محتوى الحزمة
 Pack in Preparation,الحزمة قيد الإعداد
 Pack Snapshot,لقطة الحزمة
 Page,صفحة
+Page or feed address,عنوان الصفحة أو الموجز
+Paper,الورقة
+paper,ورقة
+Paper Form,نموذج ورقي
 Parallel Test,اختبار متوازٍ
 Parent,الأصل
 Parent Asset,الأصل الأب
@@ -3631,6 +3885,8 @@ Password and Authentication Standard,معيار كلمات المرور والم
 Patch Compliance,الامتثال للتحديثات الأمنية
 Patch Management,إدارة التحديثات والإصلاحات
 "Patch, re-scan, close with evidence",التحديث وإعادة الفحص والإغلاق بالدليل
+Pause all AI agents,إيقاف جميع وكلاء الذكاء الاصطناعي
+Pause scheduled connectors,إيقاف الموصلات المجدولة
 Payload,البيانات المرسلة
 PCI DSS,PCI DSS
 PCI DSS v4.0,معيار أمان بيانات صناعة بطاقات الدفع 4.0
@@ -3638,6 +3894,7 @@ PDF in Arabic or English. Used by AI circular intake.,ملف PDF بالعربي�
 PDF Template URL (NCA),رابط قالب PDF (الهيئة)
 PDPL Implementation,تطبيق نظام حماية البيانات الشخصية
 Pending,معلق
+Pending Approval,بانتظار الاعتماد
 Pending Renewal,بانتظار التجديد
 Pending Review,بانتظار المراجعة
 Pending Tasks,المهام المعلقة
@@ -3665,6 +3922,7 @@ Periodic Return,تقرير دوري
 Periodic Self-Assessment,تقييم ذاتي دوري
 Periodical Cybersecurity Review and Audit,المراجعة والتدقيق الدوري للأمن السيبراني
 Permanent Fix Description,وصف الإصلاح الدائم
+"Person (email, phone or customer ID)",الشخص (بريد إلكتروني أو هاتف أو رقم عميل)
 Personal Data,البيانات الشخصية
 Personal data\ninvolved?,هل تتضمن\nبيانات شخصية؟
 Personal Data Breach,اختراق بيانات شخصية
@@ -3722,6 +3980,7 @@ Plan completion,إنجاز الخطة
 Plan completion %,نسبة إنجاز الخطة %
 Plan Completion Pct,نسبة إنجاز الخطة
 Plan Item Reference,مرجع بند الخطة
+Plan remediation for {0} finding {1},تخطيط معالجة الملاحظة {0} {1}
 Plan row not found.,لم يُعثر على صف الخطة.
 Plan Template,قالب الخطة
 Plan Title,عنوان الخطة
@@ -3738,6 +3997,7 @@ Planned Utilisation,الاستغلال المخطط
 Planned Utilisation %,نسبة الاستغلال المخططة %
 Planning,التخطيط
 Planning Memo Date,تاريخ مذكرة التخطيط
+Platform or product,المنصة أو المنتج
 Platforms,المنصات
 "Please add your name, organisation and a valid work email.",يرجى إضافة اسمك والمنشأة وبريد عمل صالح.
 Please complete: {0},يرجى استكمال: {0}
@@ -3778,21 +4038,23 @@ Possible,محتمل
 Post-Implementation Verification,التحقق بعد التنفيذ
 Posture Snapshot,لقطة الوضع العام
 Posture Snapshots,لقطات الوضع العام
-"Posture, appetite breaches, decisions",الوضع العام، وتجاوزات الرغبة، والقرارات
+"Posture, appetite breaches, board decisions and ESG (CP-23)",الوضع العام، وتجاوزات الرغبة في المخاطر، وقرارات المجلس، والاستدامة (CP-23)
 Potential Impact,الأثر المحتمل
 Pre-audit Questionnaire,استبيان ما قبل التدقيق
 Pre-Review (advisory — a human still decides),مراجعة مبدئية (استشارية — القرار لإنسان)
 Pre-Review Notes,ملاحظات المراجعة المبدئية
 Pre-review: {0},مراجعة مبدئية: {0}
 Pre-Reviewed On,تاريخ المراجعة المبدئية
-pre-reviews evidence,يراجع الأدلة مبدئيًا
+pre-reviews evidence; the evidence collector agent refreshes it,يراجع الأدلة مسبقاً؛ ويحدّثها وكيل جمع الأدلة
 Preparation,التحضير
 Prepared,مستعد
 Prepared By,أعده
+Prepared by,أعده
 Prepared On,تاريخ الإعداد
 prepared {0},تم إعداد {0}
 Preparedness,الجاهزية
 Presentation,عرض تقديمي
+Presenter,مقدم البند
 Prev. eff. %,فعالية وقائية %
 Preventive,وقائي
 Preventive Effectiveness,فعالية الضوابط الوقائية
@@ -3806,6 +4068,7 @@ Primary Contact (Client side),جهة الاتصال الرئيسية (لدى ا�
 Primary Tactic,التكتيك الرئيسي
 Principle,المبدأ
 Prior consultation,استشارة مسبقة
+Prior year,السنة السابقة
 Prior Year Q4 Actual,فعلي الربع الرابع للسنة السابقة
 Prioritised List,القائمة حسب الأولوية
 Prioritised vulnerabilities,ثغرات مرتبة حسب الأولوية
@@ -3819,6 +4082,7 @@ Privacy,الخصوصية
 Privacy & Incidents,الخصوصية والحوادث
 Privacy (Saudi PDPL),الخصوصية (نظام حماية البيانات الشخصية)
 Privacy and Data Protection Questionnaire,استبيان الخصوصية وحماية البيانات
+Privacy Consent,موافقات الخصوصية
 Privacy Impact Assessment Policy,سياسة تقييم أثر الخصوصية
 Privacy Lead,قائد الخصوصية
 Privacy Notice and Consent Policy,سياسة الإشعار والموافقة
@@ -3858,6 +4122,7 @@ Processed,تمت المعالجة
 Processes personal data,يعالج بيانات شخصية
 Processing Activities,أنشطة المعالجة
 Processing Activity,نشاط معالجة
+Processing activity,نشاط المعالجة
 Processing activity needs a DPIA that has not been started,نشاط معالجة يحتاج تقييم أثر لم يبدأ بعد
 Processor,جهة المعالجة
 Product,المنتج
@@ -3892,8 +4157,12 @@ Projections,الإسقاطات
 Prompt,الطلب
 Prompt and Response,الطلب والرد
 Prompts,الموجهات
+Proof,الإثبات
+"Proof (form, IP address, signed copy reference)",الإثبات (النموذج، عنوان IP، مرجع النسخة الموقعة)
 Proposal,المقترح
 Proposal expired or unknown. Preview the change again.,الاقتراح منتهي أو غير معروف. استعرض التغيير مجددًا.
+Propose only,اقتراح فقط
+"Propose only: every step waits for approval. Low-risk: reminders and runs happen, records wait. Within limits: records are created up to the action limit.",اقتراح فقط: كل خطوة تنتظر الاعتماد. منخفضة المخاطر: تُنفذ التذكيرات والتشغيلات وتنتظر السجلات. ضمن الحدود: تُنشأ السجلات حتى حد الإجراءات.
 Proposed,مقترح
 "Proposed obligations were added with status Proposed. Review each one and set it to Open to confirm. AI output is a suggestion, not legal advice.",أُضيفت الالتزامات المقترحة بحالة «مقترح». راجع كلاً منها وغيّر حالته إلى «مفتوح» لتأكيده. مخرجات الذكاء الاصطناعي اقتراح وليست رأياً قانونياً.
 Proposed Owner,المالك المقترح
@@ -3915,6 +4184,7 @@ Public Interest,مصلحة عامة
 Public Summary,الملخص العام
 Public Summary (Arabic),الملخص العام (بالعربية)
 Publish,نشر
+Publish Agenda and Board Pack,نشر جدول الأعمال وحزمة المجلس
 Publish Now,نشر الآن
 Publish On,موعد النشر
 Publish the policy before requesting acknowledgements.,انشر السياسة قبل طلب الإقرارات.
@@ -3932,6 +4202,7 @@ Pull ISMS inputs on the management review before printing.,اسحب مدخلات
 Purchase Team,فريق المشتريات
 Purpose,الغرض
 Purpose & Basis,الغرض والأساس النظامي
+Purpose (Arabic),الغرض (بالعربية)
 Q1 Actual,فعلي الربع الأول
 Q1 Notes,ملاحظات الربع الأول
 Q1 Target,مستهدف الربع الأول
@@ -3981,7 +4252,12 @@ Questionnaire Template,قالب استبيان
 Questionnaires,الاستبيانات
 "Questionnaires, tiering, reviews",الاستبيانات والتصنيف والمراجعات
 Questions,الأسئلة
+Quorum (% of voting members),النصاب (% من الأعضاء المصوتين)
+Quorum met,النصاب مكتمل
+Quorum met: {0},النصاب مكتمل: {0}
+Quorum not met yet: {0},النصاب غير مكتمل بعد: {0}
 R/A load,عبء التنفيذ والمساءلة
+Raise a finding for the failing check {0},رفع ملاحظة للفحص المخفق {0}
 Raise Alert When Exceptions Exceed,إنشاء تنبيه عندما تتجاوز الاستثناءات
 Raise Draft Observation,تسجيل ملاحظة مبدئية
 Raise Finding,إثارة ملاحظة
@@ -4061,6 +4337,7 @@ Record,التسجيل
 Record a result or design conclusion before marking the procedure reviewed.,سجّل نتيجة أو استنتاج التصميم قبل وسم الإجراء بأنه تمت مراجعته.
 Record an overall opinion before closing the engagement.,سجّل رأيًا عامًا قبل إغلاق المهمة.
 Record at least one recovery result.,سجّل نتيجة تعافٍ واحدة على الأقل.
+Record attendance first.,سجّل الحضور أولاً.
 Record Count,عدد السجلات
 Record DR Test,تسجيل اختبار التعافي من الكوارث
 Record lessons learned before standing down.,سجّل الدروس المستفادة قبل إنهاء التفعيل.
@@ -4076,7 +4353,9 @@ Record the result before marking the run {0}.,سجّل النتيجة قبل ت�
 Record the SDAIA notification time before closing this breach.,سجّل وقت إبلاغ سدايا قبل إغلاق هذا الاختراق.
 Record the test result before submitting.,سجّل نتيجة الاختبار قبل الاعتماد.
 Record Type,نوع السجل
+Record type,نوع السجل
 Record who ran the test first.,سجّل من نفّذ الاختبار أولاً.
+Recorded by hand,مسجل يدوياً
 Recorded so an auditor can reproduce the exact same selection.,يُسجل ليتمكن المدقق من إعادة الاختيار ذاته تمامًا.
 Recorded: {0},تم التسجيل: {0}
 Records,السجلات
@@ -4106,6 +4385,8 @@ Recurring Obligations,الالتزامات الدورية
 Red,أحمر
 Red At,أحمر عند
 Red only,أحمر فقط
+Redirect URL,رابط إعادة التوجيه
+Redirect URL to register with the provider,رابط إعادة التوجيه للتسجيل لدى المزود
 Reduction,الانخفاض
 Ref,المرجع
 Reference,المرجع
@@ -4115,9 +4396,11 @@ Reference Name,اسم المستند المرجعي
 Reference Record,السجل المرجعي
 References,المراجع
 Refresh,تحديث
+Refresh Board Pack,تحديث حزمة المجلس
 Refresh Controls & Evidence,تحديث الضوابط والأدلة
 Refresh Roll-up,تحديث التجميع
 Reg. changes,التغييرات التنظيمية
+Region,المنطقة
 Register / Log,سجل
 Register on SDAIA's National Data Governance Platform where the regulations require it.,تسجيل جهة التحكم
 Regulator,الجهة التنظيمية
@@ -4142,16 +4425,20 @@ Regulatory & Compliance,تنظيمية وامتثال
 Regulatory / Contractual Impact,الأثر التنظيمي / التعاقدي
 Regulatory / Legal,تنظيمي / قانوني
 Regulatory Change,تغيير تنظيمي
+Regulatory change,التغيير التنظيمي
 Regulatory Change Management,إدارة التغيير التنظيمي
 Regulatory change missed,عدم مواكبة التغييرات التنظيمية
 Regulatory Changes,التغييرات التنظيمية
 Regulatory exposure,التعرض التنظيمي
 Regulatory Requirements,المتطلبات التنظيمية
+Regulatory Sources,مصادر الأنظمة
 Regulatory Submission,تقديم تنظيمي
 Regulatory Update,تحديث تنظيمي
 Regulatory Watch,المتابعة التنظيمية
 Reject,رفض
 Reject Free Email Domains,رفض نطاقات البريد المجانية
+Reject steps,رفض الخطوات
+Reject Steps,رفض الخطوات
 Rejected,مرفوض
 Related Doctype,نوع المستند المرتبط
 Related Framework,الإطار ذو الصلة
@@ -4164,12 +4451,14 @@ Release Note,مذكرة الإطلاق
 Released,تم الإطلاق
 Released on,تاريخ الإطلاق
 Relevance,الأهمية
+Relevance (0-100),الصلة (0-100)
 Relevant to your threats,ذات صلة بتهديداتك
 Reliance,الاعتماد على العمل
 Relied Upon,معتمد عليه
 Reload Obligations,إعادة تحميل الالتزامات
 Remarks,ملاحظات
 Remediate and verify,المعالجة والتحقق
+Remediate: {0},معالجة: {0}
 Remediated,تمت المعالجة
 Remediated On,تاريخ المعالجة
 Remediation,المعالجة
@@ -4179,10 +4468,13 @@ Remediation Due,موعد المعالجة
 Remediation Effort,جهد المعالجة
 Remediation Owner,مالك المعالجة
 Remediation Plan,خطة المعالجة
+Remediation Planner,مخطط المعالجة
 Remediation simulator,محاكي المعالجة
 Remediation SLA (days) by severity,مهلة المعالجة (أيام) حسب الخطورة
 Remediation Support,دعم المعالجة
 Remind Days Before,التذكير قبل (أيام)
+Remind {0} about overdue monitoring {1},تذكير {0} بالمراقبة المتأخرة {1}
+Remind {0} about {1},تذكير {0} بشأن {1}
 Remote Access and Teleworking Policy,سياسة الوصول عن بُعد والعمل عن بُعد
 Remote biometric identification,التعرف البيومتري عن بعد
 Remote Support,الدعم عن بعد
@@ -4213,6 +4505,7 @@ Repeat Finding,ملاحظة متكررة
 repeat finding,ملاحظة متكررة
 Repeat Findings,الملاحظات المتكررة
 Replace the existing mappings? Choose No to add to them.,"استبدال الروابط الحالية؟ اختر ""لا"" للإضافة إليها."
+Replaced by consent to wording version {0},استُبدلت بالموافقة على إصدار الصياغة {0}
 Report,التقرير
 Report an Incident,الإبلاغ عن حادثة
 Report Date,تاريخ التقرير
@@ -4237,6 +4530,7 @@ Reported On,تاريخ الإبلاغ
 Reported Via,طريقة الإبلاغ
 Reporting,إعداد التقرير
 Reporting Period,فترة التقرير
+Reporting year,سنة التقرير
 Reports,التقارير
 Reports Issued,التقارير الصادرة
 Reports issued,التقارير الصادرة
@@ -4253,6 +4547,7 @@ Request Type,نوع الطلب
 Requested By,طلبه
 Requester,مقدم الطلب
 Requests above this classification are refused for this provider.,تُرفض الطلبات فوق هذا التصنيف لهذا المزود.
+Require two-factor sign-in for GRC roles,إلزام الدخول بعاملين لأدوار GRC
 Required,مطلوب
 Required Action,الإجراء المطلوب
 Required department sign-offs listed,تم إدراج موافقات الإدارات المطلوبة
@@ -4302,13 +4597,17 @@ Residual {0},المتبقي {0}
 Residual {0} ({1}),المتبقي {0} ({1})
 Resilience,الصمود
 "Resilience, Regulation & ESG",المرونة والتنظيم والاستدامة
+Resolution,القرار
 Resolution Report,تقرير الحل
+Resolution text,نص القرار
 Resolution Validated By,تم التحقق من الحل بواسطة
 Resolution Validated On,تاريخ التحقق من الحل
 Resolution validated: {0},تم التحقق من الحل: {0}
+Resolutions open for voting,قرارات مفتوحة للتصويت
 Resolved,تم الحل
 Resolved On,تاريخ الحل
 Resource,المورد
+resource,مورد
 Resource Constraint,قيود الموارد
 Resource Type,نوع المورد
 Resource Utilisation,استغلال الموارد
@@ -4367,6 +4666,7 @@ Review Notes,ملاحظات المراجعة
 Review notes\ncleared?,هل أُزيلت ملاحظات\nالمراجعة؟
 Review Notes Raised,توجد ملاحظات مراجعة
 Review now,راجع الآن
+Review overdue,المراجعة متأخرة
 Review Status,حالة المراجعة
 Review Subject,موضوع المراجعة
 Review sufficiency of internal audit resources,مراجعة كفاية الموارد
@@ -4462,6 +4762,7 @@ Risks Assigned,المخاطر المسندة
 Risks Created,المخاطر المُنشأة
 Risks Mitigated,المخاطر المخففة
 Risks outside appetite,مخاطر خارج نطاق الرغبة في المخاطرة
+Risks rated critical or high,المخاطر المصنفة حرجة أو عالية
 Risks to Data Subjects,المخاطر على أصحاب البيانات
 Risks to Review,المخاطر المطلوب مراجعتها
 "Risks, Controls and History",المخاطر والضوابط والسجل
@@ -4469,6 +4770,7 @@ Role,الدور
 Role in Plan,الدور في الخطة
 Role in Workshop,الدور في الورشة
 Role-Based,حسب الدور
+Roles that must use two-factor (one per line),الأدوار الملزمة بالعاملين (دور في كل سطر)
 Roll forward to next year,ترحيل إلى السنة التالية
 Roll plan forward,ترحيل الخطة
 Roll-up,التجميع
@@ -4508,11 +4810,13 @@ Row {0}: requirement {1} appears twice.,الصف {0}: المتطلب {1} يظه�
 Row {0}: requirement {1} is mapped twice.,الصف {0}: المتطلب {1} مربوط مرتين.
 Row {0}: this pair is mapped twice.,السطر {0}: هذا الزوج مربوط مرتين.
 Row {0}: use Record Sign-off; only the approver can record a decision.,الصف {0}: استخدم «تسجيل الموافقة»؛ يسجل القرار المعتمد المحدد فقط.
+Row {0}: use Verify Values to mark data as verified.,الصف {0}: استخدم «التحقق من القيم» لتعليم البيانات كمتحقق منها.
 Row {0}: weight must be positive.,الصف {0}: يجب أن يكون الوزن موجبًا.
 Row {0}: {1} is listed twice.,الصف {0}: {1} مدرج مرتين.
 Row {0}: {1} is not a requirement of {2}.,السطر {0}: {1} ليس من متطلبات {2}.
 RPO (hours),نقطة الاستعادة (ساعات)
 RPO cannot be negative.,لا يمكن أن تكون نقطة الاستعادة سالبة.
+RSS or Atom feed,موجز RSS أو Atom
 RTO (hours),زمن الاستعادة (ساعات)
 RTO ({0} h) cannot exceed the maximum tolerable period of disruption ({1} h).,لا يمكن أن يتجاوز زمن الاستعادة ({0} ساعة) الحد الأقصى للتعطل المقبول ({1} ساعة).
 RTO and MTPD must be greater than zero.,يجب أن يكون زمن الاستعادة والحد الأقصى للتعطل المقبول أكبر من صفر.
@@ -4530,6 +4834,7 @@ Run all daily checks,تشغيل جميع الفحوص اليومية
 Run an analytic,تشغيل تحليل
 Run Automated Checks,تشغيل الفحوص الآلية
 Run automated checks and KRI readings,تشغيل الفحوص الآلية وقراءات مؤشرات المخاطر
+Run connector {0} to refresh evidence,تشغيل الموصل {0} لتحديث الأدلة
 Run History,سجل التشغيل
 Run ID,معرّف التشغيل
 Run Now,تشغيل الآن
@@ -4539,7 +4844,10 @@ Run Scan,تشغيل الفحص
 Run Test,تشغيل الاختبار
 Run the quality scan,تشغيل فحص الجودة
 "Run the same framework assessment across several companies, entities or clients and compare them.",تشغيل تقييم الإطار نفسه عبر عدة شركات أو جهات أو عملاء ومقارنتها.
+Run {0}; its last result is older than 7 days,تشغيل {0}؛ آخر نتيجة له أقدم من 7 أيام
 Running checks,جارٍ تشغيل الفحوص
+Running checks...,جارٍ تشغيل الفحوص...
+Runs,التشغيلات
 SaaS - In Kingdom,برمجيات كخدمة - داخل المملكة
 SaaS - Outside Kingdom,برمجيات كخدمة - خارج المملكة
 SACS-002 controls,ضوابط SACS-002
@@ -4575,8 +4883,11 @@ Saudi Personal Data Protection Law (PDPL) — key obligations,نظام حماي�
 Save and run,حفظ وتشغيل
 Save to Answer Library,حفظ في مكتبة الإجابات
 Save to run the simulation.,احفظ لتشغيل المحاكاة.
+Scan failed: {0},تعذر الفحص: {0}
+Scan Now,فحص الآن
 Scanner,الماسح
 Scanning…,جارٍ الفحص…
+"scans regulator sites, assesses impact and proposes obligations from the circular",يفحص مواقع الجهات التنظيمية، ويقيّم الأثر، ويقترح الالتزامات من التعميم
 Scenario,السيناريو
 Scenario & Injects,السيناريو والمدخلات
 Scenario Script,نص السيناريو
@@ -4615,6 +4926,7 @@ Search and Stats,البحث والإحصاءات
 Search Description,وصف محركات البحث
 Second Escalation After (days),التصعيد الثاني بعد (أيام)
 Secret,سري
+Secretary,أمين السر
 Secrets leaked in source code,تسرب الأسرار في الشيفرة المصدرية
 Section,القسم
 Sector,القطاع
@@ -4704,6 +5016,7 @@ Share of policies published; the table lists everything still unpublished.,نس�
 Share of target requirements with at least one mapping,نسبة متطلبات الهدف التي لها ربط واحد على الأقل
 Shared,مشترك
 Shareholder or Board,المساهمون أو المجلس
+Shariah Board,الهيئة الشرعية
 Sheet,الورقة
 Short Answer,إجابة مختصرة
 "Short code, e.g. ACCFIRM-01",رمز مختصر، مثل ACCFIRM-01
@@ -4753,6 +5066,8 @@ Significant changes must be approved by a GRC Manager.,يجب أن يعتمد م
 Simulation,محاكاة
 Simulation Runs,عدد مرات المحاكاة
 Single Choice,اختيار واحد
+Single sign-on,الدخول الموحد
+Single sign-on with {0} is on. Register this redirect URL with the provider: {1},الدخول الموحد عبر {0} مفعل. سجّل رابط إعادة التوجيه هذا لدى المزود: {1}
 Size (KB),الحجم (كيلوبايت)
 Skill,المهارة
 Skill Code,رمز المهارة
@@ -4846,6 +5161,8 @@ Steps,الخطوات
 Steps View,عرض الخطوات
 Stood Down,أُنهي التفعيل
 Stood Down On,تاريخ إنهاء التفعيل
+Stopped at Limit,توقف عند الحد
+Stops every agent run until cleared. Pending approvals stay pending.,يوقف كل تشغيل للوكلاء حتى الإلغاء. تبقى الاعتمادات المعلقة معلقة.
 Strategic,استراتيجي
 Strategic and reputational impact,الأثر الاستراتيجي والسمعة
 Strategic Direction,التوجه الاستراتيجي
@@ -4960,6 +5277,7 @@ Target RPO (h),نقطة الاستعادة المستهدفة (ساعة)
 Target RTO (h),زمن الاستعادة المستهدف (ساعة)
 Target RTO (hours),زمن الاستعادة المستهدف (ساعات)
 Target Type,نوع الهدف
+Target year,سنة المستهدف
 Targets,الأهداف
 Task,المهمة
 Tasks,المهام
@@ -4984,6 +5302,7 @@ Technology Controls,الضوابط التقنية
 Technology-to-control mapping — links GRC controls to recommended technology solutions (based on NCA ECC-2:2024 technology mapping),ربط التقنيات بالضوابط — يربط الضوابط بالحلول التقنية الموصى بها (وفق ربط التقنيات في ECC-2:2024)
 Telecom,الاتصالات
 "Tell data subjects who you are, why you collect, the legal basis, recipients and their rights.",سياسة الخصوصية عند الجمع
+Tell the control owner that {0} started failing,إبلاغ مالك الضابط بأن {0} بدأ يخفق
 Temperature,درجة العشوائية
 Template,قالب
 Template (Arabic),القالب (بالعربية)
@@ -4995,6 +5314,8 @@ Template name (Arabic),اسم القالب (بالعربية)
 Template {0} not found in {1},لم يُعثر على القالب {0} في {1}
 Templates,القوالب
 Temporary Deviation,انحراف مؤقت
+Tenant ID or domain,معرّف المستأجر أو النطاق
+"Tenant, domain or host",المستأجر أو النطاق أو المضيف
 Terminated,منتهٍ بالإنهاء
 Test Attributes,سمات الاختبار
 Test case,حالة الاختبار
@@ -5023,7 +5344,9 @@ Testing,الاختبار
 Tests engagements against the Global Internal Audit Standards and rolls results into the QAIP.,يختبر المهام مقابل المعايير العالمية للتدقيق الداخلي ويضيف النتائج إلى برنامج تأكيد وتحسين الجودة.
 Tests signed off,الاختبارات المعتمدة
 Text,النص
+Text shown to the person,النص المعروض على الشخص
 Thank you. We will review your request and email you a private link.,شكرًا لك. سنراجع طلبك ونرسل لك رابطًا خاصًا بالبريد الإلكتروني.
+The action limit must be between 1 and 500.,يجب أن يكون حد الإجراءات بين 1 و500.
 The AI provider returned an error: {0},أعاد مزود الذكاء الاصطناعي خطأ: {0}
 The AI reply could not be read. Try again.,تعذرت قراءة رد الذكاء الاصطناعي. حاول مرة أخرى.
 The answer library has no approved answers yet.,لا تحتوي مكتبة الإجابات على إجابات معتمدة بعد.
@@ -5032,6 +5355,7 @@ The ATT&CK catalogue is not loaded yet. Use the menu: Load / Update ATT&CK Catal
 The audit manager must review the report first.,يجب أن يراجع مدير التدقيق التقرير أولًا.
 "The audit universe: every auditable unit, its risk rating, assurance coverage and rotation.",نطاق التدقيق الشامل: كل وحدة قابلة للتدقيق وتصنيف مخاطرها وتغطية التأكيد والتدوير.
 The auditor signs in at {0}/audit-portal and sees only this engagement until access expires.,يسجل المدقق الدخول عبر {0}/audit-portal ولا يرى إلا هذه المهمة حتى انتهاء صلاحية الوصول.
+The base URL must use HTTPS.,يجب أن يستخدم العنوان الأساسي HTTPS.
 The certifying compliance head cannot be the requirement owner.,لا يمكن أن يكون رئيس الامتثال المعتمِد هو مالك المتطلب.
 The client engagement this record belongs to.,مهمة العميل التي يتبع لها هذا السجل.
 The download limit for this link has been reached.,تم بلوغ حد التنزيل لهذا الرابط.
@@ -5043,17 +5367,20 @@ The finding owner cannot close their own High/Critical finding.,لا يجوز ل
 The first snapshot is taken tonight; trends appear after two days.,تُلتقط اللقطة الأولى الليلة؛ تظهر الاتجاهات بعد يومين.
 "The framework stays applicable until a waiver is granted, and after it lapses",يبقى الإطار منطبقًا حتى منح الاستثناء، وبعد انتهائه
 The GRC Integration role is required to post findings.,دور تكامل الحوكمة مطلوب لنشر الملاحظات.
+The link pattern is not a valid regular expression.,نمط الروابط ليس تعبيراً نمطياً صحيحاً.
 the named approver,المعتمد المحدد
 The next update to Aramco for <a href='{0}'>{1}</a> was due {2}.,كان التحديث التالي لأرامكو بشأن <a href='{0}'>{1}</a> مستحقًا في {2}.
 The output is a draft until a person accepts it. Nothing is written to records without that step.,المخرجات مسودة حتى يقبلها شخص. لا يُكتب شيء في السجلات دون هذه الخطوة.
 The pack has not been approved by the CAE.,لم يعتمد الرئيس التنفيذي للتدقيق الحزمة بعد.
 The person verifying closure cannot be the action owner.,لا يجوز أن يكون المتحقق من الإغلاق هو مالك الإجراء.
+The person who answers for this agent's actions and receives its approvals.,الشخص المسؤول عن إجراءات هذا الوكيل ومتلقي طلبات الاعتماد.
 "The phase has run {0} days, longer than planned. Check scope drift before advancing.",استمرت المرحلة {0} يومًا، أطول من المخطط. تحقق من انحراف النطاق قبل الانتقال.
 The plan is approved. Record each addition or removal in Plan Changes with its trigger and reason.,"الخطة معتمدة. سجّل كل إضافة أو حذف في ""تغييرات الخطة"" مع المسبب والسبب."
 The plan owner or a GRC Manager approves the plan.,يعتمد مالك الخطة أو مدير الحوكمة الخطة.
 The policy owner cannot approve their own policy.,لا يجوز لمالك السياسة اعتماد سياسته.
 The policy owner cannot approve their own policy; only published policies can be sent for acknowledgement.,لا يجوز لمالك السياسة اعتماد سياسته؛ ولا تُرسل للإقرار إلا السياسات المنشورة.
 The population file has no data rows.,لا يحتوي ملف المجتمع على صفوف بيانات.
+The preparer cannot approve their own report.,لا يمكن لمعد التقرير اعتماده.
 "The preparer cannot sign off their own workpaper, open review notes block sign-off, and a signed-off workpaper is locked until an audit manager reopens it with a reason.",لا يجوز لمُعد ورقة العمل اعتمادها بنفسه، وتمنع ملاحظات المراجعة المفتوحة الاعتماد، وتُقفل ورقة العمل المعتمدة حتى يعيد مدير التدقيق فتحها مع ذكر السبب.
 The preparer cannot sign off their own workpaper.,لا يجوز لمُعدّ ورقة العمل اعتمادها بنفسه.
 The process owner or a GRC Manager approves the BIA.,يعتمد مالك العملية أو مدير الحوكمة تحليل أثر الأعمال.
@@ -5066,6 +5393,7 @@ The requirement owner cannot certify their own requirement (maker-checker).,لا
 The sample can only be drawn on a draft test.,لا يمكن سحب العينة إلا على اختبار في حالة مسودة.
 The target assessment must be for {0}.,يجب أن يكون التقييم الهدف لإطار {0}.
 The tester cannot sign off their own test.,لا يمكن لمنفذ الاختبار اعتماد اختباره.
+The text cannot change once voting has opened.,لا يمكن تغيير النص بعد فتح التصويت.
 The Trust Center is not available.,مركز الثقة غير متاح.
 The validator must be independent of the incident lead and reporter.,يجب أن يكون المتحقق مستقلًا عن قائد الاستجابة ومقدم البلاغ.
 The vendor being certified,المورد المراد اعتماده
@@ -5110,6 +5438,7 @@ This link is invalid or has expired.,هذا الرابط غير صالح أو م
 This plan has no scheduled tasks. Set a start date on the plan to schedule them.,لا تحتوي هذه الخطة على مهام مجدولة. حدد تاريخ بدء للخطة لجدولتها.
 This proposal belongs to another user.,هذا الاقتراح يخص مستخدمًا آخر.
 This requirement is not assigned to you.,هذا المتطلب غير مسند إليك.
+This step is not waiting for approval.,هذه الخطوة لا تنتظر اعتماداً.
 This workpaper is signed off and locked. An audit manager can reopen it.,ورقة العمل هذه معتمدة ومقفلة. يمكن لمدير التدقيق إعادة فتحها.
 Threat,التهديد
 Threat (Arabic),التهديد (بالعربية)
@@ -5162,6 +5491,7 @@ Tolerance Applied,حد التحمل المطبق
 Tool Detail,تفاصيل الأداة
 Tool In Place,الأداة مطبقة
 Tool Owner,مالك الأداة
+"Tools, systems and permissions it can use",الأدوات والأنظمة والصلاحيات المتاحة له
 Top Management,الإدارة العليا
 Top residual risks,أعلى المخاطر المتبقية
 Top Secret,سري للغاية
@@ -5175,6 +5505,7 @@ Total reduction,إجمالي الانخفاض
 Total Weight,إجمالي الوزن
 Total Working Days,إجمالي أيام العمل
 Track regulatory change,متابعة التغيير التنظيمي
+Tracked action,الإجراء المتابَع
 Tracking,المتابعة
 Training,التدريب
 Training and Development,التدريب والتطوير
@@ -5210,6 +5541,7 @@ Triaged,تم الفرز
 triages alerts,يفرز التنبيهات
 Trigger,المسبب
 Triggered By,شغّله
+Triggered by,بدأه
 Triggering Incident,الحادثة المسببة
 Trust & Assurance,الثقة والضمان
 Trust Access Request,طلب وصول للثقة
@@ -5221,6 +5553,11 @@ Trust Certification,شهادة الثقة
 Trust Document,مستند الثقة
 Trust Documents,وثائق الثقة
 Trust Questionnaire,استبيان الثقة
+Twice a year,مرتين في السنة
+Two-factor method,طريقة العامل الثاني
+Two-factor sign-in is enforced for every GRC role.,الدخول بعاملين مُلزم لكل أدوار GRC.
+Two-factor sign-in is not enforced for every GRC role yet.,الدخول بعاملين غير مُلزم لكل أدوار GRC بعد.
+Two-factor sign-in required for {0} roles ({1}).,الدخول بعاملين مطلوب لـ {0} أدوار ({1}).
 Type,النوع
 Typical Evidence,الأدلة النموذجية
 Typical For,مناسب لـ
@@ -5244,12 +5581,16 @@ Unit,الوحدة
 Universe Coverage,تغطية عالم التدقيق
 Unknown,غير معروف
 Unknown action.,إجراء غير معروف.
+Unknown agent action: {0},إجراء وكيل غير معروف: {0}
 Unknown auditable entity,جهة خاضعة للتدقيق غير معروفة
 Unknown built-in check {0}. Available: {1},فحص مدمج غير معروف {0}. المتاح: {1}
 Unknown built-in report {0},تقرير مدمج غير معروف {0}
 Unknown decision.,قرار غير معروف.
 Unknown demo pack {0},حزمة تجريبية غير معروفة {0}
 Unknown field(s) on {0}: {1},حقول غير معروفة في {0}: {1}
+Unknown rule kind: {0},نوع قاعدة غير معروف: {0}
+Unknown rule operator: {0},عامل قاعدة غير معروف: {0}
+Unknown system: {0},نظام غير معروف: {0}
 Unknown template kind {0},نوع قالب غير معروف {0}
 Unknown tool {0},أداة غير معروفة {0}
 Unlikely,غير محتمل
@@ -5260,6 +5601,7 @@ Unsafe completions cannot exceed adversarial prompts.,لا يمكن أن تتج�
 Unsafe Responses,الردود غير الآمنة
 Unsatisfactory,غير مُرضٍ
 Unsupported proposal type.,نوع اقتراح غير مدعوم.
+Until,حتى
 Unverified,غير متحقق منها
 Update risk {0},تحديث الخطر {0}
 Updated On,تاريخ التحديث
@@ -5273,6 +5615,8 @@ URL or doctype reference,رابط أو مرجع نوع مستند
 URL Slug,رابط المقال المختصر
 Usage,الاستخدام
 Use,استخدام
+Use AI for drafts,استخدام الذكاء الاصطناعي للمسودات
+Use an https address.,استخدم عنوان https.
 Use Approve Pack: nothing reaches the committee unsigned.,"استخدم ""اعتماد الحزمة"": لا يصل شيء إلى اللجنة دون توقيع."
 "Use Calculate Sample Size, or enter a judgmental size","استخدم ""حساب حجم العينة"" أو أدخل حجمًا تقديريًا"
 Use Escalate to Risk Register so the register entry is created and linked.,"استخدم ""تصعيد إلى سجل المخاطر"" ليُنشأ القيد في السجل ويُربط."
@@ -5282,6 +5626,9 @@ Use KEV Due Date When Earlier,استخدام موعد KEV إذا كان أقرب
 Use of Information,استخدام المعلومات
 Use processors that give sufficient guarantees and bind them by contract.,جهات المعالجة
 Use the CAE Approve button.,استخدم زر اعتماد الرئيس التنفيذي للتدقيق.
+Use the meeting actions to change the status.,استخدم إجراءات الاجتماع لتغيير الحالة.
+Use the report actions to change the status.,استخدم إجراءات التقرير لتغيير الحالة.
+Use the resolution actions to change the status.,استخدم إجراءات القرار لتغيير الحالة.
 Use the Sign Off button.,استخدم زر الاعتماد.
 Use-case Screening,فحص حالة الاستخدام
 used in ransomware,مستخدمة في هجمات الفدية
@@ -5290,6 +5637,7 @@ User,المستخدم
 User Acceptance Sign-off,اعتماد اختبار القبول
 User Prompt (Jinja),موجه المستخدم (Jinja)
 User {0} is not active.,المستخدم {0} غير نشط.
+Username or account,اسم المستخدم أو الحساب
 Usual Treatment,المعالجة المعتادة
 Utilities,انقطاع الكهرباء
 V - Performing Internal Audit Services,الخامس - أداء خدمات التدقيق الداخلي
@@ -5306,6 +5654,7 @@ Validated resolution,حل متحقق منه
 Validation,التحقق
 Validation note,ملاحظة التحقق
 Value,القيمة
+Values,القيم
 "Variables: doc, context, lang, today",المتغيرات: doc، context، lang، today
 Variance,الانحراف
 Velocity,سرعة التأثير
@@ -5320,13 +5669,16 @@ Vendors,الموردون
 Verified,تم التحقق
 Verified By,تم التحقق بواسطة
 Verified by,تحقق منه
+Verify every value before approval ({0} left).,تحقق من كل قيمة قبل الاعتماد (متبقٍ {0}).
 Verify Hash Chain,التحقق من سلسلة التجزئة
 VERIFY status with Aramco SCM before engaging,تحقق من الحالة مع إدارة سلسلة الإمداد في أرامكو قبل التعاقد
 Verify the requester's identity before processing the request.,تحقق من هوية مقدم الطلب قبل معالجة الطلب.
+Verify Values,التحقق من القيم
 Verifying Identity,التحقق من الهوية
 Version,الإصدار
 Very High,مرتفع جدًا
 Very Low,منخفض جدًا
+Vice Chair,نائب الرئيس
 View,عرض
 View in Arabic,عرض بالعربية
 View on Website,عرض على الموقع
@@ -5336,7 +5688,13 @@ Violations (JSON),المخالفات (JSON)
 Violations Suppressed (last run),المخالفات المستثناة (آخر تشغيل)
 Virtualization,الافتراضية
 Vital Interest,مصلحة حيوية
+Vital Interests,المصالح الحيوية
+Vote,التصويت
+Voted on,تاريخ التصويت
 Votes,الأصوات
+Voting closes,يغلق التصويت في
+Voting has closed.,أُغلق التصويت.
+Voting is not open.,التصويت غير مفتوح.
 VPN appliance compromise,اختراق جهاز VPN
 Vulnerabilities,الثغرات
 Vulnerabilities Management,إدارة الثغرات
@@ -5346,6 +5704,7 @@ Vulnerability Assessment Coverage,تغطية تقييم الثغرات
 Vulnerability is past its remediation date,تجاوزت الثغرة موعد معالجتها
 Vulnerability Management,إدارة الثغرات
 Vulnerability Management Standard,معيار إدارة الثغرات
+Waiting for approval,بانتظار الاعتماد
 Waiting for my answer,بانتظار إجابتي
 Waiver,استثناء
 Waiver = Appendix D/E. Framework Update = Appendix B/C.,الاستثناء = الملحق د/هـ. تحديث الإطار = الملحق ب/ج.
@@ -5366,6 +5725,7 @@ Web & App Security,أمن الويب والتطبيقات
 Web address: /grc-insights/<slug>. Filled from the title when empty.,عنوان الصفحة: /grc-insights/<slug>. يُملأ من العنوان إذا تُرك فارغاً.
 Web Application,تطبيقات الويب
 Web Application Security,حماية تطبيقات الويب
+Web page links,روابط صفحة ويب
 Website,الموقع الإلكتروني
 Website and Insights,الموقع والرؤى
 Weekend or Holiday Posting,ترحيل في عطلة نهاية الأسبوع أو الإجازات
@@ -5383,6 +5743,7 @@ What Conformance Looks Like (summary),كيف يبدو التوافق (ملخص)
 "What each sample item is checked for, one per line",ما يُتحقق منه في كل بند من العينة، سطر لكل سمة
 What happened,ما الذي حدث
 What happened? (short title),ما الذي حدث؟ (عنوان مختصر)
+What it does,ماذا يفعل
 What it tests,ما الذي يختبره
 What should the post say?,ماذا يجب أن يقول المقال؟
 "What the audit committee must see or approve under GIAS Domain III, with due dates.",ما يجب أن تطلع عليه لجنة المراجعة أو تعتمده وفق المجال الثالث من المعايير العالمية، مع تواريخ الاستحقاق.
@@ -5420,12 +5781,19 @@ Why the processing is necessary,سبب ضرورة المعالجة
 Wireless,الشبكات اللاسلكية
 With blockers,بها عوائق
 With overdue items,لديه بنود متأخرة
+Withdraw,سحب
 Withdraw Consent,سحب الموافقة
+Withdraw this resolution?,سحب هذا القرار؟
+Withdrawal reason,سبب السحب
 Withdrawn,مسحوب
+Withdrawn on,تاريخ السحب
 Within\nappetite?,ضمن الرغبة\nفي المخاطرة؟
 Within Appetite,ضمن نطاق القبول
 Within appetite,ضمن الرغبة في المخاطرة
 Word Template URL (NCA),رابط قالب Word (الهيئة)
+Wording (Arabic),الصياغة (بالعربية)
+Wording (English),الصياغة (بالإنجليزية)
+Wording version,إصدار الصياغة
 work performed,العمل المنجز
 Work Performed,العمل المنجز
 Work Program,برنامج العمل
@@ -5449,8 +5817,10 @@ Workshop / Training,ورشة عمل / تدريب
 Workshop Risks Created,أُنشئت مخاطر ورشة العمل
 Workstation,محطات العمل
 Write the certification statement.,اكتب بيان المصادقة.
+Write the minutes first.,اكتب المحضر أولاً.
 Write the resolution report,كتابة تقرير الحل
 Write the resolution report before closing.,اكتب تقرير الحل قبل الإغلاق.
+Written (circular),بالتمرير (كتابياً)
 Year,السنة
 Yearly,سنوي
 Years covered by a multi-year rolling plan,السنوات التي تغطيها الخطة المتجددة متعددة السنوات
@@ -5462,11 +5832,13 @@ You can only acknowledge your own policy requests.,لا يمكنك الإقرا�
 You cannot accept or return evidence on this engagement.,لا يمكنك قبول الأدلة أو إعادتها في هذه المهمة.
 You cannot raise requests on this engagement.,لا يمكنك إنشاء طلبات في هذه المهمة.
 You do not have access to this engagement.,ليس لديك وصول إلى هذه المهمة.
+You have already voted.,لقد صوتّ مسبقاً.
 You have {0} policy acknowledgement(s) pending.,لديك {0} إقرار سياسة معلق.
 You must accept the NDA terms to request access.,يجب قبول شروط اتفاقية عدم الإفصاح لطلب الوصول.
 Your access to our security documents,وصولك إلى مستنداتنا الأمنية
 Your decision is logged in AI activity,يُسجل قرارك في نشاط الذكاء الاصطناعي
 Your threat register in the attacker's terms,سجل تهديداتك بمصطلحات المهاجم
+Your vote is needed: {0},صوتك مطلوب: {0}
 Zero,صفر
 Zero Trust Architecture,بنية انعدام الثقة
 {0} (projected from {1}),{0} (مُسقط من {1})
@@ -5483,6 +5855,8 @@ Zero Trust Architecture,بنية انعدام الثقة
 {0} blocker(s) prevent the phase advance: {1},{0} عائق يمنع الانتقال للمرحلة التالية: {1}
 {0} candidates added,أُضيف {0} مرشح
 {0} cannot be analysed here.,لا يمكن تحليل {0} هنا.
+{0} changed from pass to fail ({1} violations),تحول {0} من النجاح إلى الإخفاق ({1} مخالفات)
+{0} checks; secrets are stored encrypted and only read when the connector runs.,{0} فحوص؛ تُخزن الأسرار مشفرة ولا تُقرأ إلا عند تشغيل الموصل.
 {0} days,{0} يوم
 {0} dependencies cannot recover within this process's RTO/RPO.,{0} من الاعتماديات لا يمكنها التعافي ضمن زمن/نقطة الاستعادة لهذه العملية.
 {0} documents created,أُنشئ {0} مستند
@@ -5493,6 +5867,7 @@ Zero Trust Architecture,بنية انعدام الثقة
 {0} finding(s) without an associated risk register entry,{0} ملاحظة دون قيد مرتبط في سجل المخاطر
 {0} findings created,أُنشئت {0} ملاحظة
 {0} findings raised,أُثيرت {0} ملاحظة
+"{0} found, at least {1} required",عُثر على {0}، والمطلوب {1} على الأقل
 {0} h to notify SDAIA,{0} ساعة لإبلاغ سدايا
 {0} has no field {1},لا يحتوي {0} على الحقل {1}
 {0} has not acknowledged '{1}' (due {2}).,"لم يقر {0} بـ ""{1}"" (مستحق {2})."
@@ -5507,13 +5882,19 @@ Zero Trust Architecture,بنية انعدام الثقة
 {0} key risk indicators need a new reading,{0} من مؤشرات المخاطر الرئيسية تحتاج قراءة جديدة
 {0} mapping(s) suggested,تم اقتراح {0} ربط
 "{0} matched, {1} unanswered",طوبق {0}، وبقي {1} دون إجابة
+{0} metrics are still pending: {1},{0} مؤشرات ما زالت معلقة: {1}
 {0} must be between 1 and 5.,يجب أن يكون {0} بين 1 و5.
 {0} must be valid JSON.,يجب أن يكون {0} JSON صالحًا.
 {0} needs a numeric field.,يحتاج {0} إلى حقل رقمي.
+{0} needs your approval for {1} step(s),{0} يحتاج اعتمادك لـ {1} خطوة
+{0} new publication(s) opened as regulatory watch items.,فُتح {0} منشوراً جديداً كعناصر رصد تنظيمي.
 {0} not assessed,{0} غير مقيّم
+"{0} observations, {1} actions taken, {2} waiting for approval",{0} ملاحظات، {1} إجراءات منفذة، {2} بانتظار الاعتماد
 {0} of {1} approved,اعتُمد {0} من {1}
 {0} of {1} engagement reviews conform,{0} من {1} من مراجعات المهام متوافقة
+{0} of {1} voting members present,{0} من {1} أعضاء مصوتين حاضرون
 "{0} on {1}: {2} failed, {3} passed",{0} في {1}: فشل {2}، ونجح {3}
+"{0} passed, {1} failed, {2} errors",{0} نجح، {1} أخفق، {2} أخطاء
 "{0} policies created, {1} already existed.",أُنشئت {0} سياسة، و{1} موجودة مسبقًا.
 {0} procedure(s) and {1} evidence request(s) created.,أُنشئ {0} إجراء تدقيق و{1} طلب أدلة.
 {0} questionnaire(s) sent.,أُرسل {0} استبيان.
@@ -5531,6 +5912,7 @@ Zero Trust Architecture,بنية انعدام الثقة
 "{0} sector pack(s) loaded, {1} records",تم تحميل {0} حزمة قطاع، {1} سجل
 {0} sector pack(s) removed,تمت إزالة {0} حزمة قطاع
 {0} shared control(s); confirm the relationship.,{0} ضابط مشترك؛ أكّد العلاقة.
+{0} step(s) are waiting for your decision.,{0} خطوة بانتظار قرارك.
 "{0} updated, {1} kept, {2} with no mapping.",تم تحديث {0}، والإبقاء على {1}، و{2} بلا ربط.
 {0} violation(s) detected by {1}. See run {2}.,رُصدت {0} مخالفة بواسطة {1}. راجع التشغيل {2}.
 {0} violation(s); threshold {1},{0} مخالفة؛ الحد {1}
@@ -5538,9 +5920,11 @@ Zero Trust Architecture,بنية انعدام الثقة
 {0} vulnerability priorities changed,تغيّرت أولوية {0} ثغرة
 {0} waiting,{0} بالانتظار
 {0} workpaper(s) are not signed off.,{0} ورقة عمل غير معتمدة.
+{0} {1} is {2} days overdue,{0} {1} متأخر {2} يوماً
 {0} · readiness,{0} · الجاهزية
 {0} — {1} · compliance {2}%,{0} — {1} · الامتثال {2}%
 "{0} → {1}: {2} requirement(s) updated, {3} kept, {4} with no mapping",{0} ← {1}: تم تحديث {2} متطلب، والإبقاء على {3}، و{4} بلا ربط
+{0}% of metrics filled,{0}% من المؤشرات معبأة
 {0}: {1}. The process needs RTO {2} h / RPO {3} h.,{0}: {1}. تحتاج العملية زمن استعادة {2} ساعة / نقطة استعادة {3} ساعة.
 اسم الطرف الثالث,اسم الطرف الثالث
 عنوان التقرير,عنوان التقرير
