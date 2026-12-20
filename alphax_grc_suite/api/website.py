@@ -1,5 +1,5 @@
 # Copyright (c) 2026, Neotec Integrated Solutions
-"""Public product page (/alphax-grc): demo requests become CRM Leads."""
+"""Public product page (/grc): demo requests become CRM Leads."""
 
 import re
 
@@ -23,7 +23,7 @@ def request_demo(name, organisation, email, interest=None, message=None, website
 		frappe.throw(_("Please add your name, organisation and a valid work email."))
 	interest = interest if interest in INTERESTS else "Whole suite"
 	message = cstr(message).strip()[:2000]
-	note = (f"<p><b>Demo request from the AlphaX GRC website</b></p><p>Interest: {escape_html(interest)}</p>"
+	note = (f"<p><b>Demo request from the GRC Suite website</b></p><p>Interest: {escape_html(interest)}</p>"
 		f"<p>Page language: {'Arabic' if lang == 'ar' else 'English'}</p><p>{escape_html(message)}</p>")
 	if frappe.db.exists("DocType", "Lead"):
 		existing = frappe.db.get_value("Lead", {"email_id": email})
@@ -39,7 +39,7 @@ def request_demo(name, organisation, email, interest=None, message=None, website
 		lead.add_comment("Comment", note)
 		ref = ("Lead", lead.name)
 	else:
-		frappe.log_error(title="AlphaX GRC demo request", message=f"{name} | {organisation} | {email} | {interest} | {message}")
+		frappe.log_error(title="GRC Suite demo request", message=f"{name} | {organisation} | {email} | {interest} | {message}")
 		ref = (None, None)
 	for u in frappe.get_all("Has Role", filters={"role": "GRC Manager", "parenttype": "User"}, pluck="parent", distinct=True):
 		if u in ("Administrator", "Guest"):

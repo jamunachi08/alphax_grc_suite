@@ -17,7 +17,7 @@ from frappe.utils import cint, now_datetime
 def _http_get(url):
 	import requests
 
-	r = requests.get(url, timeout=30, headers={"User-Agent": "AlphaX-GRC-Scanner/2.10", "Accept-Language": "ar,en"})
+	r = requests.get(url, timeout=30, headers={"User-Agent": "GRC-Suite-Scanner/2.12", "Accept-Language": "ar,en"})
 	return r.status_code, r.text
 
 

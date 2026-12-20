@@ -7,7 +7,7 @@
   "issuer": "AICPA",
   "jurisdiction": "International (US origin)",
   "applies_to": "Service organisations reporting to customers under SOC 2 Type I/II. Security (CC) is required; A, C, PI and P apply when in scope.",
-  "source_note": "Criteria references with AlphaX summaries; the criteria and points of focus are \u00a9 AICPA and should be read in the official TSC document."
+  "source_note": "Criteria references with Suite summaries; the criteria and points of focus are \u00a9 AICPA and should be read in the official TSC document."
  },
  "requirements": [
   {

@@ -4,10 +4,10 @@
   "title": "SOX / ICFR IT General Controls",
   "title_ar": "ضوابط تقنية المعلومات العامة للتقارير المالية",
   "version": "Practice",
-  "issuer": "AlphaX practice set (aligned to PCAOB AS 2201 and COSO)",
+  "issuer": "Suite practice set (aligned to PCAOB AS 2201 and COSO)",
   "jurisdiction": "International",
   "applies_to": "Internal control over financial reporting for listed companies and groups adopting ICFR (e.g. CMA-listed).",
-  "source_note": "AlphaX practice catalogue of commonly tested ITGCs."
+  "source_note": "Suite practice catalogue of commonly tested ITGCs."
  },
  "requirements": [
   {

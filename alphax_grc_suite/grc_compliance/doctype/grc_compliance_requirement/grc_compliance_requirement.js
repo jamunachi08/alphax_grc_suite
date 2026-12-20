@@ -1,4 +1,4 @@
-// AlphaX GRC: regulatory requirement lifecycle (stage gates, sign-offs, certification)
+// GRC Suite: regulatory requirement lifecycle (stage gates, sign-offs, certification)
 const RCM_FLOW = ["Received", "Assessment", "Design", "Delivery", "Validation", "Approval", "Released", "Monitoring", "Closed"];
 
 frappe.ui.form.on("GRC Compliance Requirement", {

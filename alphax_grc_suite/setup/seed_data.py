@@ -1,6 +1,6 @@
-"""Seed catalogs for AlphaX GRC Suite.
+"""Seed catalogs for GRC Suite.
 
-Framework catalogs carry structure (references and titles) plus AlphaX
+Framework catalogs carry structure (references and titles) plus Suite
 summaries written for this product. Licensed standard text (ISO) and full
 NCA control statements are not redistributed: load them from the official
 documents with GRC Framework -> Import Requirements.
@@ -132,7 +132,7 @@ FRAMEWORKS.append({
 	"framework_code": "ISO-27001-2022", "title": "ISO/IEC 27001:2022 Information Security Management Systems",
 	"title_ar": "الأيزو 27001:2022 أنظمة إدارة أمن المعلومات", "version": "2022", "issuer": "ISO/IEC",
 	"jurisdiction": "International", "applies_to": "Any organisation seeking ISMS certification.",
-	"source_note": "Clause and Annex A references and titles only; requirement wording is © ISO and must be licensed. Clause summaries are AlphaX paraphrases.",
+	"source_note": "Clause and Annex A references and titles only; requirement wording is © ISO and must be licensed. Clause summaries are Suite paraphrases.",
 	"requirements": _iso(),
 })
 
@@ -190,7 +190,7 @@ FRAMEWORKS.append({
 	"title_ar": "الضوابط الأساسية للأمن السيبراني (ECC-2:2024)", "version": "2:2024", "issuer": "National Cybersecurity Authority (NCA)",
 	"jurisdiction": "Saudi Arabia",
 	"applies_to": "Mandatory for government entities, their subsidiaries and private CNI operators; recommended for others.",
-	"source_note": "Seeded at domain/subdomain level with AlphaX summaries. Import the 108 main controls and subcontrols from the official NCA document (Arabic or English) via Import Requirements.",
+	"source_note": "Seeded at domain/subdomain level with Suite summaries. Import the 108 main controls and subcontrols from the official NCA document (Arabic or English) via Import Requirements.",
 	"requirements": _ecc(),
 })
 
@@ -250,7 +250,7 @@ FRAMEWORKS.append({
 	"title_ar": "نظام حماية البيانات الشخصية — الالتزامات الرئيسة", "version": "2023 (enforced 14 Sep 2024)",
 	"issuer": "Saudi Data & AI Authority (SDAIA)", "jurisdiction": "Saudi Arabia",
 	"applies_to": "Any processing of personal data of individuals in the Kingdom, including by entities outside it.",
-	"source_note": "AlphaX obligation summaries for operational tracking; confirm wording and thresholds against the Law and its Implementing Regulations.",
+	"source_note": "Suite obligation summaries for operational tracking; confirm wording and thresholds against the Law and its Implementing Regulations.",
 	"requirements": [(r, t, "Obligation", 0, None, d, ar) for r, t, d, ar in PDPL],
 })
 
@@ -493,7 +493,7 @@ THREATS = [
 ]
 
 VENDOR_QUESTIONNAIRE = {
-	"template_name": "AlphaX Third-Party Security & Privacy Questionnaire",
+	"template_name": "Third-Party Security & Privacy Questionnaire",
 	"template_name_ar": "استبيان أمن وخصوصية الأطراف الخارجية",
 	"questions": [
 		("Governance", "Do you have an approved information security policy reviewed in the last 12 months?", 2, "Policy document and approval record"),
@@ -652,7 +652,7 @@ SCF_MAPPINGS = [
 	("CPL-*", "AXC-GOV-05"), ("PES-*", "AXC-PHY-01"), ("AAT-*", "AXC-AI-02"), ("SEA-*", "AXC-NET-01"),
 ]
 
-# AlphaX controls behind the AlphaX Trust starter answers: written into each answer's "backing" so reviewers can check it.
+# Suite controls behind the AlphaX Trust starter answers: written into each answer's "backing" so reviewers can check it.
 ANSWER_CONTROLS = {
 	'Do you enforce multi-factor authentication for remote, privileged and cloud access?': 'AXC-IAM-03',
 	'How often are user access rights reviewed?': 'AXC-IAM-01',
@@ -682,7 +682,7 @@ TRAINING_COURSES = [
 ]
 
 
-# ── v1.5: SOC 2 and NIST SP 800-53 Rev. 5 mappings for the AlphaX control set ─────────────────
+# ── v1.5: SOC 2 and NIST SP 800-53 Rev. 5 mappings for the Suite control set ─────────────────
 T, R = "SOC2-TSC-2017", "NIST-800-53-R5"
 V15_MAPPINGS = {
 	"AXC-GOV-01": {T: ["CC1.1", "CC5.3"], R: ["PM-1", "PL-1", "AC-1", "AT-1", "AU-1", "CA-1", "CM-1", "CP-1", "IA-1", "IR-1", "MA-1", "MP-1", "PE-1", "PS-1", "PT-1", "RA-1", "SA-1", "SC-1", "SI-1", "SR-1"]},

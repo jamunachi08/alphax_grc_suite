@@ -50,7 +50,7 @@ def run():
 		{"framework": "NCA-NCNICC-1", "ref_id": "NCN-2-2"}, "description") or ""))
 
 	# ── Crosswalk: ECC-2 results carry to NCNICC ───────────────────────────────
-	ms = frappe.get_doc("GRC Requirement Mapping Set", {"title": "ECC-2 to NCNICC (AlphaX)"})
+	ms = frappe.get_doc("GRC Requirement Mapping Set", {"title": "ECC-2 to NCNICC (Suite)"})
 	ok("crosswalk covers every NCNICC requirement", ms.coverage_pct == 100, ms.coverage_pct)
 	src = frappe.get_doc({"doctype": "GRC Assessment", "title": f"{T} ECC source", "framework": "NCA-ECC-2", "status": "In Progress"}).insert()
 	src.load_requirements(prefill=0)
@@ -133,11 +133,11 @@ def run():
 	if "alphax_trust" not in frappe.get_installed_apps():
 		from alphax_grc_suite.setup.install import _optional_trust_sidebar
 
-		ws = frappe.get_doc("Workspace", "AlphaX GRC")
+		ws = frappe.get_doc("Workspace", "GRC")
 		ws.append("links", {"type": "Link", "label": "Trust Answer", "link_type": "DocType", "link_to": "Trust Answer"})
 		ws.db_update_all()
 		_optional_trust_sidebar()
-		ws = frappe.get_doc("Workspace", "AlphaX GRC")
+		ws = frappe.get_doc("Workspace", "GRC")
 		ok("no AlphaX Trust links without the app", not [l for l in ws.links if (l.link_to or "").startswith("Trust ")])
 		counts = []
 		for i, l in enumerate(ws.links):
@@ -150,7 +150,7 @@ def run():
 				counts.append(n == (l.link_count or 0))
 		ok("workspace card counts match their links", all(counts))
 		bad = []
-		for name in set(frappe.get_all("Workspace", filters={"module": ["like", "GRC%"]}, pluck="name") + ["AlphaX GRC"]):
+		for name in set(frappe.get_all("Workspace", filters={"module": ["like", "GRC%"]}, pluck="name") + ["GRC"]):
 			try:
 				frappe.get_doc("Workspace", name).save()
 			except Exception as e:

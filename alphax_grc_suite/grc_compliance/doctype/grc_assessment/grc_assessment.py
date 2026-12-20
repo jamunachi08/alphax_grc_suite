@@ -47,7 +47,7 @@ class GRCAssessment(Document):
 	@frappe.whitelist()
 	def load_requirements(self, prefill=1):
 		"""Add every assessable requirement of the framework that is not yet listed.
-		With prefill, status is suggested from mapped AlphaX controls (an assessor still confirms)."""
+		With prefill, status is suggested from mapped Suite controls (an assessor still confirms)."""
 		existing = {r.requirement for r in self.items}
 		reqs = frappe.get_all(
 			"GRC Requirement",

@@ -33,7 +33,7 @@
   {
    "fieldname": "control",
    "fieldtype": "Link",
-   "label": "AlphaX Control",
+   "label": "Suite Control",
    "options": "GRC Control",
    "reqd": 1,
    "in_list_view": 1,

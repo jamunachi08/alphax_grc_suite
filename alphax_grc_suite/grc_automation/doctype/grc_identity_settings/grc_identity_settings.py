@@ -44,6 +44,19 @@ class GRCIdentitySettings(Document):
 	def validate(self):
 		if not (self.mfa_roles or "").strip():
 			self.mfa_roles = "\n".join(DEFAULT_ROLES)
+		if cint(self.saml_enabled):
+			if not (self.saml_idp_sso_url or "").startswith("https://"):
+				frappe.throw(_("The identity provider sign-in URL must use HTTPS."))
+			if not (self.saml_idp_certificate or "").strip():
+				frappe.throw(_("Paste the identity provider's signing certificate."))
+			from cryptography import x509
+
+			from alphax_grc_suite.sso.saml import _cert
+
+			try:
+				x509.load_pem_x509_certificate(_cert(self).encode())
+			except Exception:
+				frappe.throw(_("The signing certificate could not be read."))
 		if self.sso_provider in ("Microsoft Entra ID", "Okta") and not self.sso_tenant:
 			frappe.throw(_("Enter the tenant ID or domain for {0}.").format(self.sso_provider))
 
@@ -99,4 +112,4 @@ def status():
 	roles_on = [r for r in roles if cint(frappe.db.get_value("Role", r, "two_factor_auth"))]
 	sso = frappe.get_all("Social Login Key", filters={"enable_social_login": 1}, pluck="provider_name")
 	return {"two_factor_enabled": enabled, "roles": roles, "roles_enforced": roles_on, "grc_users": len(users),
-		"sso_providers": sso, "covered": enabled and len(roles_on) == len(roles)}
+		"sso_providers": sso + (["SAML"] if s and cint(s.saml_enabled) else []), "covered": enabled and len(roles_on) == len(roles)}

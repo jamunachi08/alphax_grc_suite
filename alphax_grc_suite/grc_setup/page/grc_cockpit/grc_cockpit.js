@@ -162,7 +162,7 @@ class AlphaXGRCCockpit {
 			[__("Journeys"), ["List", "GRC Journey"]], [__("Process Map"), ["grc-process-map"]],
 		];
 		const a = o.assurance || {};
-		const ver = `<div class="axo-ver">AlphaX GRC ${frappe.utils.escape_html(d.version || "")}</div>`;
+		const ver = `<div class="axo-ver">GRC Suite ${frappe.utils.escape_html(d.version || "")}</div>`;
 		const kpi = (label, value, route, tone) => `<div class="axo-kpi" data-route='${JSON.stringify(route)}'>
 			<div class="axo-kpi-l">${label}</div><div class="axo-kpi-v ${tone || ""}">${value}</div></div>`;
 		return `<div class="axo">

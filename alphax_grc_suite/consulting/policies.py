@@ -2,7 +2,7 @@
 """
 Global policy library shipped with the app.
 
-AlphaX GRC's own `GRC NCA Policy Library` (35 NCA template pointers) is seeded
+GRC Suite's own `GRC NCA Policy Library` (35 NCA template pointers) is seeded
 inside `bootstrap_grc()`, which swallows any seeder that fails — so on a site
 where that step errored, the list is simply empty with no trace in the UI.
 This catalogue is owned by this app, seeded idempotently from `after_migrate`,
@@ -309,7 +309,7 @@ def _upsert_policy(code, title, title_ar, category, source, mandatory, months, o
 
 
 def import_from_nca_library():
-	"""Fold AlphaX GRC's own NCA template pointers into the same list.
+	"""Fold GRC Suite's own NCA template pointers into the same list.
 
 	The base app ships `GRC NCA Policy Library` with 35 NCA template entries.
 	Where they exist, mirror them here as `source = NCA` so consultants work
@@ -359,7 +359,7 @@ def import_from_nca_library():
 			doc.is_active = 1
 			doc.review_cycle_months = 12
 			doc.display_order = 900 + imported
-			doc.purpose = "Imported from the NCA template library shipped with AlphaX GRC."
+			doc.purpose = "Imported from the NCA template library shipped with GRC Suite."
 			if row.ecc_controls:
 				doc.append("framework_mappings",
 						   {"framework": "NCA ECC-2:2024", "reference": row.ecc_controls})

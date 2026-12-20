@@ -24,7 +24,7 @@ POSTS = [
 			"firewalls, encryption, tested backups, patching, event logging and incident reporting to NCA.</li><li>Cloud contracts must cover data "
 			"classification, tenant separation and getting your data back when the service ends.</li></ul>"
 			"<h3>What to do now</h3><p>Work out your category, run a gap assessment and fix the mandatory defence controls first. NCA can assess at any "
-			"time, so compliance has to be continuous. In AlphaX GRC, start an assessment on the NCNICC framework, or carry your ECC-2 results across "
+			"time, so compliance has to be continuous. In GRC Suite, start an assessment on the NCNICC framework, or carry your ECC-2 results across "
 			"with the built-in crosswalk.</p>",
 		"content_ar": "<p>أصدرت الهيئة الوطنية للأمن السيبراني ضوابط للجهات الخاصة غير المصنفة بنية تحتية وطنية حساسة (NCNICC-1:2025). "
 			"كانت أغلب ضوابط الهيئة موجهة للجهات الحكومية ومشغلي البنية الحساسة، وتمتد هذه الضوابط الآن إلى القطاع الخاص الأوسع.</p>"
@@ -70,7 +70,7 @@ POSTS = [
 			"reliability and safety, transparency and explainability, and accountability.</p><p>A draft Responsible AI Policy would go further, turning "
 			"guidance into obligations, phased in from high-risk sectors and large companies.</p><h3>What to do now</h3><ul><li>Keep an inventory of the AI "
 			"systems you build or buy, with an owner and a risk level.</li><li>Assess risk before deployment and keep a human in the loop where outcomes "
-			"affect people.</li><li>Write rules for generative AI use, including what data may be entered.</li></ul><p>AlphaX GRC includes the SDAIA "
+			"affect people.</li><li>Write rules for generative AI use, including what data may be entered.</li></ul><p>GRC Suite includes the SDAIA "
 			"principles as a framework next to ISO 42001, and its AI register tracks systems, owners and reviews.</p>",
 		"content_ar": "<p>يقدم الإطار الوطني لإدارة مخاطر الذكاء الاصطناعي من سدايا للجهات الحكومية والخاصة منهجية واحدة لتحديد مخاطر الذكاء الاصطناعي وتقييمها ومعالجتها ومراقبتها. "
 			"ويقوم على مبادئ أخلاقيات الذكاء الاصطناعي السبعة: النزاهة والإنصاف، والخصوصية والأمن، والإنسانية، والمنافع الاجتماعية والبيئية، والموثوقية والسلامة، "
@@ -87,7 +87,7 @@ POSTS = [
 		"content": "<p>The National Framework for Cybersecurity Risk Management sets out how entities under NCA supervision should manage cyber risk, "
 			"and how that risk rolls up to a national view.</p><h3>How to align</h3><ul><li>Name who owns cybersecurity risk and how it reaches leadership.</li>"
 			"<li>Use one approved method to rate likelihood and impact, and compare results with your appetite.</li><li>Track treatment with owners and dates, "
-			"and monitor indicators.</li><li>Keep records so you can show the process works.</li></ul><p>In AlphaX GRC the framework is available as a "
+			"and monitor indicators.</li><li>Keep records so you can show the process works.</li></ul><p>In GRC Suite the framework is available as a "
 			"checklist, and the risk register, appetite, KRIs and treatment actions already cover each step.</p>",
 		"content_ar": "<p>يحدد الإطار الوطني لإدارة مخاطر الأمن السيبراني كيف تدير الجهات الخاضعة لإشراف الهيئة مخاطرها السيبرانية، وكيف تُجمع هذه المخاطر في رؤية وطنية.</p>"
 			"<h3>كيف تتوافق</h3><ul><li>حدد مالك المخاطر السيبرانية وطريقة وصولها إلى القيادة.</li><li>استخدم منهجية معتمدة واحدة لتقدير الاحتمال والأثر وقارن النتائج بمستوى تقبل المخاطر.</li>"
@@ -100,7 +100,7 @@ POSTS = [
 		"summary": "The new private-sector controls follow the ECC structure. A crosswalk carries your ECC-2 answers across so you only assess what is new.",
 		"summary_ar": "تتبع ضوابط القطاع الخاص الجديدة هيكل الضوابط الأساسية. ينقل الربط بين الإطارين إجاباتك في ECC-2 فلا تقيّم إلا الجديد.",
 		"content": "<p>NCNICC uses the same building blocks as ECC: governance, defence, and third-party and cloud security. If you have an ECC-2 assessment, "
-			"most of the work is done.</p><h3>Three steps in AlphaX GRC</h3><ol><li>Open <b>Framework Crosswalks</b> and pick <i>ECC-2 to NCNICC</i>.</li>"
+			"most of the work is done.</p><h3>Three steps in GRC Suite</h3><ol><li>Open <b>Framework Crosswalks</b> and pick <i>ECC-2 to NCNICC</i>.</li>"
 			"<li>Choose <b>Project an Assessment</b> and select your ECC-2 assessment. Fully matching items carry their result; partial matches come across "
 			"as partially implemented with a note.</li><li>Review the items marked with your entity category and close the gaps.</li></ol>"
 			"<p>Answers already entered are never overwritten unless you choose to.</p>",
@@ -110,7 +110,7 @@ POSTS = [
 			"<p>لا تُستبدل الإجابات المدخلة مسبقاً إلا إذا اخترت ذلك.</p>"},
 	{"slug": "alphax-grc-2-8", "category": "Product Update", "date": "2026-12-18 09:00:00", "featured": 0,
 		"regulator": None, "framework": None, "watch": None, "tags": "release", "source": None,
-		"title": "AlphaX GRC 2.8: 14 more Saudi frameworks and a regulatory watch",
+		"title": "GRC Suite 2.8: 14 more Saudi frameworks and a regulatory watch",
 		"title_ar": "ألفاإكس للحوكمة 2.8: أربعة عشر إطاراً سعودياً إضافياً ومتابعة تنظيمية",
 		"summary": "New NCA, SAMA, SDAIA, NDMO, CST and DGA requirement sets, a crosswalk from ECC-2, and this Insights page for regular updates.",
 		"summary_ar": "مجموعات متطلبات جديدة من الهيئة الوطنية للأمن السيبراني والبنك المركزي وسدايا ومكتب إدارة البيانات وهيئة الاتصالات وهيئة الحكومة الرقمية، وربط من ECC-2، وصفحة الرؤى هذه للتحديثات المنتظمة.",
@@ -145,7 +145,7 @@ def seed_frameworks():
 def seed_crosswalk():
 	from alphax_grc_suite.grc_governance.doctype.grc_requirement.grc_requirement import requirement_name
 
-	title = "ECC-2 to NCNICC (AlphaX)"
+	title = "ECC-2 to NCNICC (Suite)"
 	if frappe.db.exists("GRC Requirement Mapping Set", {"title": title}) or not frappe.db.exists("GRC Framework", "NCA-ECC-2"):
 		return
 	rows = []
@@ -155,7 +155,7 @@ def seed_crosswalk():
 			rows.append({"source_requirement": sn, "target_requirement": tn, "relationship": rel, "origin": "Imported",
 				"rationale": "Same subdomain in both control sets" if rel == "Equal" else "Overlapping scope; confirm the remainder"})
 	frappe.get_doc({"doctype": "GRC Requirement Mapping Set", "title": title, "source_framework": "NCA-ECC-2", "target_framework": "NCA-NCNICC-1",
-		"is_active": 1, "provenance": "AlphaX subdomain-level mapping, 2.8", "mappings": rows}).insert(ignore_permissions=True)
+		"is_active": 1, "provenance": "Suite subdomain-level mapping, 2.8", "mappings": rows}).insert(ignore_permissions=True)
 
 
 def seed_watch():
@@ -176,12 +176,12 @@ def seed_posts(watch):
 			continue
 		frappe.get_doc({"doctype": "GRC Insight Post", "title": p["title"], "title_ar": p["title_ar"], "route_slug": p["slug"],
 			"category": p["category"], "tags": p["tags"], "status": "Published", "publish_on": p["date"], "published_on": p["date"],
-			"featured": p["featured"], "author": "Administrator", "author_name": "AlphaX GRC team", "summary": p["summary"],
+			"featured": p["featured"], "author": "Administrator", "author_name": "GRC Suite team", "summary": p["summary"],
 			"summary_ar": p["summary_ar"], "content": p["content"], "content_ar": p["content_ar"], "regulator": p["regulator"],
 			"source_url": p["source"], "framework": p["framework"] if p["framework"] and frappe.db.exists("GRC Framework", p["framework"]) else None,
 			"regulatory_change": watch[p["watch"]] if p["watch"] is not None and p["watch"] < len(watch) else None,
 			"cta_label": "Book a demo" if p["category"] != "Regulatory Update" else None,
-			"cta_url": "/alphax-grc#demo" if p["category"] != "Regulatory Update" else None}).insert(ignore_permissions=True)
+			"cta_url": "/grc#demo" if p["category"] != "Regulatory Update" else None}).insert(ignore_permissions=True)
 
 
 def seed_v28():

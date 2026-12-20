@@ -27,7 +27,7 @@ def _ins(doc, exists=None):
 		return None
 	except Exception:
 		# one bad row must not stop the rest of the pack
-		frappe.log_error(title=f"AlphaX GRC seed row skipped: {doc.get('doctype')}")
+		frappe.log_error(title=f"GRC Suite seed row skipped: {doc.get('doctype')}")
 		return None
 
 
@@ -40,7 +40,7 @@ def seed_all():
 			frappe.db.commit()
 		except Exception:
 			frappe.db.rollback()
-			frappe.log_error(title=f"AlphaX GRC consulting seed {step.__name__} failed")
+			frappe.log_error(title=f"GRC Suite consulting seed {step.__name__} failed")
 			if frappe.flags.in_test:
 				raise
 

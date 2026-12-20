@@ -1,4 +1,4 @@
-// AlphaX GRC: small UI helpers shared by the dashboard pages (cards, figures, tables, charts, routing). RTL-safe.
+// GRC Suite: small UI helpers shared by the dashboard pages (cards, figures, tables, charts, routing). RTL-safe.
 window.axg = window.axg || {};
 axg.ui = {
 	css_done: false,

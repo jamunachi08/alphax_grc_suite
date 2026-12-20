@@ -1,4 +1,4 @@
-// AlphaX GRC: shared helpers for AI drafts with an auditor checkpoint.
+// GRC Suite: shared helpers for AI drafts with an auditor checkpoint.
 frappe.provide("alphax_grc");
 
 alphax_grc.call = function (method, args, done_msg) {

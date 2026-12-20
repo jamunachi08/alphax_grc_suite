@@ -9,7 +9,7 @@ Accepts the open "connector finding" JSON contract (one document per evaluated r
 POST /api/method/alphax_grc_suite.api.ingest.findings  (token auth; GRC Integration role)
 Body: one document, or {"documents": [...]}.
 
-Each evaluation is resolved to AlphaX controls (explicit mapping → framework reference → family prefix).
+Each evaluation is resolved to Suite controls (explicit mapping → framework reference → family prefix).
 Results are grouped per (collector, control) into an External GRC Check, so they flow through the
 same pipeline as built-in checks: check runs, findings, evidence, exceptions, KRIs and the ledger.
 """
@@ -43,7 +43,7 @@ def _guard():
 
 
 def resolve(source, framework, control_id):
-	"""Return a list of AlphaX control codes for one evaluation."""
+	"""Return a list of Suite control codes for one evaluation."""
 	fw, cid = (framework or "").strip(), (control_id or "").strip()
 	maps = frappe.get_all("GRC Ingest Mapping", filters={"control_framework": ("in", (fw, fw.upper(), fw.lower()))},
 		fields=["control_id", "control", "source"])

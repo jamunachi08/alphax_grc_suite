@@ -1,4 +1,4 @@
-"""Remove the GRC Maturity module (dropped from AlphaX GRC Suite in 2.5).
+"""Remove the GRC Maturity module (dropped from GRC Suite in 2.5).
 
 Every GRC Maturity record is first saved to a private JSON file (File list, attached to nothing, named
 grc-maturity-backup-<date>.json), then the module's tables, DocTypes, roles, report, print format,
@@ -46,7 +46,7 @@ def execute():
 
 
 def _backup(tables, single_rows):
-	data = {"exported_on": str(now_datetime()), "note": "GRC Maturity data removed from AlphaX GRC Suite 2.5",
+	data = {"exported_on": str(now_datetime()), "note": "GRC Maturity data removed from GRC Suite 2.5",
 		"singles": single_rows, "tables": {}}
 	for t in tables:
 		data["tables"][t[3:]] = frappe.db.sql(f"select * from `{t}`", as_dict=True)

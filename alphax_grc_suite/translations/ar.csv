@@ -87,6 +87,7 @@ Above Tolerance,تجاوز حد التحمل
 Above tolerance ({0}),أعلى من حد التحمل ({0})
 Abstain,امتناع
 Abstained,ممتنع
+Accent colour,لون التمييز
 Accept,قبول
 Acceptable Use Policy,سياسة الاستخدام المقبول
 Acceptance %,نسبة القبول %
@@ -103,6 +104,7 @@ Access Log,سجل الوصول
 Access Requests,طلبات الوصول
 Accidental,عرضي
 Accommodation,الإقامة
+Accountability,المساءلة
 Accountable,المساءَل
 Accountable (A),المساءَل (A)
 Accountable person,الشخص المسؤول
@@ -290,11 +292,7 @@ All Team Members Confirmed Independence,أكّد جميع أعضاء الفري�
 All Tiers,جميع الفئات
 Allowed Violations,المخالفات المسموح بها
 Almost Certain,شبه مؤكد
-AlphaX Control,ضابط ألفاإكس
-AlphaX GRC,ألفاإكس للحوكمة والمخاطر والامتثال
-AlphaX GRC agent,وكيل AlphaX GRC
-AlphaX Third-Party Security & Privacy Questionnaire,استبيان أمن وخصوصية الأطراف الخارجية
-AlphaX Trust,ألفاإكس للثقة
+AlphaX Trust,المنصة للثقة
 already prepared ({0}),مُعد مسبقًا ({0})
 Also satisfies in {0},يحقق أيضًا في {0}
 Alternative Phrasings / Keywords,صيغ بديلة / كلمات مفتاحية
@@ -352,7 +350,6 @@ Answers marked No/Partial need remediation commitments.,"الإجابات بـ "
 Anthropic,Anthropic
 Anticipated Questions,الأسئلة المتوقعة
 Anticipated questions,الأسئلة المتوقعة
-Any AlphaX GRC doctype. Rows the viewer cannot read are excluded automatically.,أي نوع مستند في ألفاإكس للحوكمة. تُستبعد تلقائيًا الصفوف التي لا يستطيع المشاهد قراءتها.
 API Key,مفتاح API
 API token,رمز API
 API Version,إصدار الواجهة
@@ -512,6 +509,7 @@ As needed,عند الحاجة
 "As sent by the collector, e.g. SCF, nist-800-53, cis",كما أرسلها المجمّع، مثل SCF أو nist-800-53 أو cis
 Asking the advisor…,جارٍ سؤال المستشار…
 Asking the AI assistant...,جارٍ سؤال مساعد الذكاء الاصطناعي...
+Assertion consumer service,خدمة استهلاك التوكيد
 Assess compliance and close gaps,تقييم الامتثال وسد الفجوات
 Assess the impact of high-risk processing before it starts and record mitigations.,تقييم الأثر
 Assess third parties,تقييم الأطراف الخارجية
@@ -746,6 +744,7 @@ Billable,قابل للفوترة
 Billing,الفوترة
 Billing Currency,عملة الفوترة
 Binding Common Rules,القواعد المشتركة الملزمة
+Biometric,بيانات حيوية
 Blank = all active frameworks,فارغ = جميع الأطر النشطة
 Blank = from potential impact,فارغ = حسب الأثر المحتمل
 Blank = from the time horizon,فارغ = حسب الأفق الزمني
@@ -778,9 +777,11 @@ Board Review Date,تاريخ مراجعة مجلس الإدارة
 Board-approved appetite per risk category. Used by EGRC dashboards to flag risks above tolerance.,الرغبة المعتمدة من مجلس الإدارة لكل فئة مخاطر. تستخدمها لوحات الحوكمة لتمييز المخاطر فوق حد التحمل.
 Boards and Committees,المجالس واللجان
 Branch,الفرع
+Brand,الهوية التجارية
 Brand Name,اسم العلامة التجارية
 Branding,العلامة التجارية
 Breach notification deadline {0}: {1},موعد الإبلاغ عن الاختراق {0}: {1}
+Browser icon,أيقونة المتصفح
 Budget,الميزانية
 Budget (SAR),الميزانية (ريال)
 Budget and Expenses,الميزانية والمصروفات
@@ -799,6 +800,7 @@ Building Relationships and Communicating with Stakeholders,بناء العلاق
 Builds up daily,تتراكم يوميًا
 Built from live data; edit before approval,مبني من بيانات حية؛ عدّله قبل الاعتماد
 Built-in,مدمج
+Built-in agent,وكيل منصة الحوكمة
 Built-in Method,الطريقة المدمجة
 Built-in Report,تقرير مدمج
 bundled catalogue,الكتالوج المرفق
@@ -958,6 +960,8 @@ Circular reference,مرجع التعميم
 CISO and Management,مدير الأمن السيبراني والإدارة
 CISO Approval,اعتماد رئيس أمن المعلومات
 CISO Approved On,تاريخ اعتماد مدير أمن المعلومات
+City,المدينة
+City (Arabic),المدينة (بالعربية)
 Class,الفئة
 Classification,التصنيف
 Classification & CIA,التصنيف والسرية والسلامة والتوافر
@@ -1040,6 +1044,7 @@ Collected By,جمعه
 Collected by,جمعه
 Collected On,تاريخ الجمع
 Collector,المجمّع
+Colours and credit,الألوان والإشارة
 Column letter (e.g. C) or header text. Blank = auto-detect.,حرف العمود (مثل C) أو نص العنوان. فارغ = اكتشاف تلقائي.
 "Column that identifies each item (e.g. user, document number). Defaults to the first column.",العمود الذي يعرّف كل بند (مثل المستخدم أو رقم المستند). الافتراضي هو العمود الأول.
 Comma-separated ATT&CK mitigation IDs,معرّفات تخفيف ATT&CK مفصولة بفواصل
@@ -1068,6 +1073,9 @@ Communicating Results,إبلاغ النتائج
 Communicating the Acceptance of Risks,الإبلاغ عن قبول المخاطر
 Communications Security,أمن الاتصالات
 Company,الشركة
+Company name,اسم الشركة
+Company name (Arabic),اسم الشركة (بالعربية)
+Company website,موقع الشركة
 Compare With,المقارنة مع
 Compensating Control,ضابط تعويضي
 Competency,الكفاءة
@@ -1175,8 +1183,10 @@ Consulting & KSA Packs,الاستشارات وحزم المملكة
 Consulting Engagements,مشاريع الاستشارات
 Contact,جهة الاتصال
 Contact Email,البريد الإلكتروني لجهة الاتصال
+Contact email,البريد الإلكتروني للتواصل
 Contact frequency cannot be negative.,لا يمكن أن يكون تكرار التواصل سالبًا.
 Contact Phone,هاتف جهة الاتصال
+Contact phone,هاتف التواصل
 "Contain, eradicate and recover",الاحتواء والاستئصال والتعافي
 Contained,تم الاحتواء
 Contained On,تاريخ الاحتواء
@@ -1185,6 +1195,7 @@ Contains Sensitive Personal Data,يحتوي بيانات شخصية حساسة
 Content,المحتوى
 Content (Arabic),المحتوى (بالعربية)
 Content (English),المحتوى (بالإنجليزية)
+Content pattern,نمط المحتوى
 Context Issues,قضايا السياق
 "Context, interested parties and objectives",السياق والأطراف المعنية والأهداف
 Continuing Professional Development,التطوير المهني المستمر
@@ -1308,6 +1319,7 @@ Create Reassessment Actions,إنشاء إجراءات إعادة التقييم
 Create Risk,إنشاء مخاطرة
 Create Risk from This,إنشاء مخاطرة من هذا
 Create the demo dataset? It is tagged [DEMO] and can be deleted later.,إنشاء البيانات التجريبية؟ تُوسم بـ [DEMO] ويمكن حذفها لاحقًا.
+Create users on first SAML sign-in,إنشاء المستخدمين عند أول دخول عبر SAML
 Create users on first sign-in,إنشاء المستخدمين عند أول دخول
 Create Workpaper,إنشاء ورقة عمل
 Created,أُنشئ
@@ -1513,6 +1525,7 @@ Demo Data,البيانات التجريبية
 Demo data loaded for a sector. Removing it deletes exactly these records and restores shared records it changed.,بيانات تجريبية محمّلة لقطاع. إزالتها تحذف هذه السجلات بالضبط وتعيد السجلات المشتركة التي غيّرتها.
 Demo Data Packs,حزم البيانات التجريبية
 Demo request: {0} from {1} ({2}),طلب عرض توضيحي: {0} من {1} ({2})
+Demographic,بيانات ديموغرافية
 Department,الإدارة
 Department sign-offs,موافقات الإدارات
 Departments that must concur,الإدارات التي يجب أن توافق
@@ -1541,6 +1554,7 @@ Destroy or anonymise data once the purpose ends unless a law requires retention.
 Detail,التفاصيل
 Detail Columns,أعمدة التفاصيل
 Details,التفاصيل
+Detected by,طريقة الاكتشاف
 Detected On,تاريخ الاكتشاف
 Detection Name,اسم آلية الكشف
 Detection Source,مصدر الكشف
@@ -1713,6 +1727,7 @@ Egypt,مصر
 Email,البريد الإلكتروني
 Email / Phone,البريد الإلكتروني / الهاتف
 Email and Internet Usage Policy,سياسة استخدام البريد الإلكتروني والإنترنت
+Email attribute,سمة البريد الإلكتروني
 Email Protection,حماية البريد الإلكتروني
 Email Security,أمن البريد الإلكتروني
 Email Service Protection Requirements,متطلبات حماية خدمة البريد الإلكتروني
@@ -1728,9 +1743,11 @@ Employees (reporters),الموظفون (المبلّغون)
 Employees / administrators,إساءة استخدام الصلاحيات
 Employees / contractors,تهديد داخلي متعمد
 Employees and Third Parties,الموظفون والأطراف الخارجية
+Employment,التوظيف
 Empty = any classification the provider allows,فارغ = أي تصنيف يسمح به المزود
 Enable AI in GRC Settings → Automation first.,فعّل الذكاء الاصطناعي من إعدادات الحوكمة ← الأتمتة أولًا.
 Enable AI Pre-Review,تفعيل المراجعة المبدئية بالذكاء الاصطناعي
+Enable SAML sign-in,تفعيل الدخول عبر SAML
 Enabled,مفعّل
 End,النهاية
 End Date,تاريخ الانتهاء
@@ -2032,9 +2049,12 @@ Featured,مميز
 Feed Risk Assessment,تغذية تقييم المخاطر
 Feeds,المصادر
 feeds the next cycle,يغذي الدورة التالية
+Field,الحقل
 Field Must Be Set,يجب تعبئة الحقل
 Field Must Be Within Days,يجب أن يكون الحقل خلال أيام
 Field Must Equal Value,يجب أن يساوي الحقل قيمة
+Field name,اسم الحقل
+Field name and content,اسم الحقل والمحتوى
 "Field on the source doctype, e.g. exit_interview_date, approval_status",حقل في نوع المستند المصدر، مثل exit_interview_date أو approval_status
 "Field that must be recent, e.g. creation or posting_date",الحقل الذي يجب أن يكون حديثًا، مثل creation أو posting_date
 Field To Check,الحقل المراد فحصه
@@ -2095,6 +2115,7 @@ Firm Code,رمز الشركة
 Firm Name,اسم الشركة
 Firm Name (Arabic),اسم الشركة (بالعربية)
 First 500 of {0},أول 500 من {0}
+First found,أول اكتشاف
 First scan: {0} links recorded as the baseline. New publications will open watch items from now on.,الفحص الأول: سُجل {0} رابطاً كخط أساس. ستفتح المنشورات الجديدة عناصر رصد من الآن.
 First seen,أول ظهور
 Fix by the catalogue due date (CP-19),المعالجة قبل موعد الكتالوج (CP-19)
@@ -2212,10 +2233,10 @@ Give Notice By,تقديم الإشعار قبل
 Give the applicability rationale for {0}.,اذكر مبرر الانطباق لحالة {0}.
 Give the applicability rationale.,اذكر مبرر الانطباق.
 Give the condition or reason.,اذكر الشرط أو السبب.
+Give these to your identity provider,أعطِ هذه لمزود الهوية
 Given,ممنوحة
 Given on,تاريخ المنح
 Global,عالمي
-Global Internal Audit Standards (2024) reference list. Summaries are AlphaX paraphrases; the IIA text is licensed separately.,قائمة مرجعية بالمعايير العالمية للتدقيق الداخلي (2024). الملخصات صياغة من ألفاإكس؛ نص معهد المدققين الداخليين مرخص بشكل منفصل.
 Global Policy Library,مكتبة السياسات العامة
 Governance,الحوكمة
 Governance and Oversight,الحوكمة والإشراف
@@ -2343,6 +2364,7 @@ GRC Customer Question,سؤال العميل
 GRC Customer Questionnaire,استبيان العميل
 GRC dashboard,لوحة GRC
 GRC Data Classification,تصنيف البيانات
+GRC Data Discovery Run,تشغيل اكتشاف البيانات GRC
 GRC Data Subject Request,طلب صاحب البيانات
 GRC Decision Ledger,سجل القرارات
 GRC Demo Dataset,مجموعة بيانات تجريبية
@@ -2423,6 +2445,7 @@ GRC NCA Procedure Library,مكتبة إجراءات الهيئة الوطنية 
 GRC NCA Standard Library,مكتبة معايير الهيئة الوطنية للأمن السيبراني
 GRC Outsourcing Register,سجل الإسناد
 GRC Overdue Items,البنود المتأخرة
+GRC Personal Data Field,حقل بيانات شخصية GRC
 GRC Plan Step,خطوة الخطة
 GRC Plan Team Member,عضو فريق الخطة
 GRC Plan Template,قالب الخطة
@@ -2485,6 +2508,7 @@ GRC Self Assessment Participant,مشارك التقييم الذاتي
 GRC Self Assessment Response,رد التقييم الذاتي
 GRC Settings,إعدادات الحوكمة والمخاطر والامتثال
 GRC Setup,إعداد الحوكمة
+GRC SSO Assertion,توكيد دخول موحد GRC
 GRC Statement of Applicability,بيان قابلية التطبيق
 GRC Team,فريق الحوكمة
 GRC Team and DPO,فريق الحوكمة ومسؤول حماية البيانات
@@ -2622,7 +2646,11 @@ Identity & Access Management,إدارة الهوية والصلاحيات
 Identity & Access Management Requirements,متطلبات إدارة الهويات والصلاحيات
 Identity and Access Management,إدارة الهويات والصلاحيات
 Identity and Authentication Policy,سياسة الهوية والمصادقة
+Identity number,رقم هوية
 Identity provider,مزود الهوية
+Identity provider entity ID,معرّف كيان مزود الهوية
+Identity provider sign-in URL,رابط الدخول لدى مزود الهوية
+Identity provider signing certificate (PEM or base64),شهادة التوقيع لمزود الهوية (PEM أو base64)
 Identity Security,أمن الهوية
 Identity Verified,تم التحقق من الهوية
 "If checked, phase cannot complete until this task is done",عند التحديد لا يمكن إكمال المرحلة حتى تُنجز هذه المهمة
@@ -3013,6 +3041,7 @@ KRIs,مؤشرات المخاطر الرئيسية
 KSA (in-Kingdom),المملكة (داخل المملكة)
 Kuwait,الكويت
 L,ح
+Label,التسمية
 Labour Cost (SAR),تكلفة العمالة (ريال)
 Language,اللغة
 Lapsed,منتهٍ
@@ -3056,6 +3085,7 @@ Last Roll-up,آخر تجميع
 Last Run,آخر تشغيل
 Last run,آخر تشغيل
 Last Run On,آخر تشغيل
+Last seen,آخر ظهور
 Last Simulated,آخر محاكاة
 Last Status,آخر حالة
 Last status,آخر حالة
@@ -3089,6 +3119,8 @@ Leave blank for the first sheet,اتركه فارغًا للورقة الأول�
 Leave blank to apply to every collector,اتركه فارغًا للتطبيق على كل المجمّعات
 Leave empty to adopt it for your own organisation.,اتركه فارغًا لاعتمادها لمنشأتك.
 Leave empty to create a new assessment,اتركه فارغاً لإنشاء تقييم جديد
+Leave empty to use the metadata URL.,اتركه فارغاً لاستخدام رابط البيانات الوصفية.
+Leave empty to use the NameID.,اتركه فارغاً لاستخدام NameID.
 Leave empty to use the system's standard address.,اتركه فارغاً لاستخدام العنوان المعتاد للنظام.
 Ledger broken at {0} after {1} entries: {2},السجل منقطع عند {0} بعد {1} قيد: {2}
 Ledger entries are written by the system only.,يكتب النظام وحده قيود السجل.
@@ -3191,6 +3223,7 @@ Logged By,سجله
 Logging and Monitoring Standard,معيار السجلات والمراقبة
 Logging and Security Monitoring Policy,سياسة التسجيل والمراقبة الأمنية
 Login provider record,سجل مزود الدخول
+Logo,الشعار
 Loss Event Frequency (/yr),تكرار حدث الخسارة (سنويًا)
 Loss Events / yr,أحداث الخسارة / سنويًا
 Loss Exceedance,تجاوز الخسارة
@@ -3312,6 +3345,7 @@ Merge with Existing,دمج مع مخاطرة قائمة
 Merged into Existing,مدمج في خطر قائم
 Message,الرسالة
 Met,متحقق
+Metadata,البيانات الوصفية
 Method to call on phase complete,الطريقة المستدعاة عند اكتمال المرحلة
 Method to call on phase start,الطريقة المستدعاة عند بدء المرحلة
 Methodologies,المنهجيات
@@ -3362,6 +3396,7 @@ Model or Azure deployment name,النموذج أو اسم نشر Azure
 Model Version,إصدار النموذج
 Moderate,معتدل
 Modified,عُدّل
+Module,الوحدة
 Mon-Fri,الاثنين-الجمعة
 Monetary unit sampling only,لأخذ العينات بالوحدة النقدية فقط
 Monitor,متابعة
@@ -3457,6 +3492,7 @@ New report,تقرير جديد
 New Resolution,قرار جديد
 New Risk,خطر جديد
 New risk from library,خطر جديد من المكتبة
+New since last scan,جديد منذ آخر فحص
 New Version,إصدار جديد
 New {0} finding {1},ملاحظة {0} جديدة {1}
 News,أخبار
@@ -3538,9 +3574,11 @@ No Score,درجة لا
 No sector demo pack is loaded.,لا توجد حزمة بيانات تجريبية محمّلة.
 no security clauses,لا توجد بنود أمنية
 no service levels,لا توجد مستويات خدمة
+No signed assertion in the response.,لا يوجد توكيد موقع في الاستجابة.
 No Solution,لا يوجد حل
 No suggestions yet: link threats and build more risks to learn from.,لا توجد اقتراحات بعد: اربط التهديدات وأنشئ مزيدًا من المخاطر للتعلم منها.
 No templates match.,لا توجد قوالب مطابقة.
+"No user exists for {0}, and sign-up through single sign-on is off.",لا يوجد مستخدم لـ {0}، والتسجيل عبر الدخول الموحد متوقف.
 No work programme,لا يوجد برنامج عمل
 Nomination and Remuneration Committee,لجنة الترشيحات والمكافآت
 "Non-bank types exclude sub-domains 3.2.3, 3.3.12 and 3.3.13 (SAMA CSF 1.4)",تستثني الأنواع غير البنكية المجالات الفرعية 3.2.3 و3.3.12 و3.3.13 (إطار ساما 1.4)
@@ -3564,10 +3602,12 @@ Not Due,غير مستحق
 Not found.,غير موجود.
 Not Implemented,غير مطبق
 Not Implemented requirement has no finding to track the gap,متطلب غير مطبق بلا ملاحظة لمتابعة الفجوة
+Not linked to a processing activity,غير مرتبط بنشاط معالجة
 Not notified,لم يُبلَّغ
 Not notified to regulator,لم تُخطر الجهة التنظيمية
 Not permitted,غير مسموح
 Not permitted.,غير مسموح.
+Not Personal Data,ليست بيانات شخصية
 Not planned: {0},غير مخطط: {0}
 Not Prepared,غير مستعد
 Not ready to launch:,غير جاهزة للإطلاق:
@@ -3649,6 +3689,7 @@ One or two sentences for cards and search results,جملة أو جملتان ل�
 One value per line (e.g. a service account email or a document number). A check violation containing any of these values is suppressed while the exception is active.,قيمة في كل سطر (مثل بريد حساب خدمة أو رقم مستند). تُستثنى أي مخالفة فحص تحتوي إحدى هذه القيم أثناء سريان الاستثناء.
 One-off Assessment,تقييم لمرة واحدة
 Ongoing Managed Service,خدمة مُدارة مستمرة
+Online identifier,معرّف إلكتروني
 Online meeting link,رابط الاجتماع عن بعد
 Only a CAE-approved report can be issued.,لا يمكن إصدار إلا تقرير معتمد من الرئيس التنفيذي للتدقيق.
 Only a compliance head can approve Not Applicable.,يعتمد عدم الانطباق رئيس الامتثال فقط.
@@ -3882,9 +3923,11 @@ Passed,ناجح
 Passing,ناجحة
 Passing Score,درجة النجاح
 Password and Authentication Standard,معيار كلمات المرور والمصادقة
+Paste the identity provider's signing certificate.,الصق شهادة التوقيع لمزود الهوية.
 Patch Compliance,الامتثال للتحديثات الأمنية
 Patch Management,إدارة التحديثات والإصلاحات
 "Patch, re-scan, close with evidence",التحديث وإعادة الفحص والإغلاق بالدليل
+Pattern matched,النمط المطابق
 Pause all AI agents,إيقاف جميع وكلاء الذكاء الاصطناعي
 Pause scheduled connectors,إيقاف الموصلات المجدولة
 Payload,البيانات المرسلة
@@ -3930,6 +3973,9 @@ Personal data breach (PDPL),اختراق بيانات شخصية (نظام حم�
 Personal data breach not notified in time,عدم الإبلاغ عن تسرب البيانات الشخصية في الوقت المحدد
 Personal Data Breach Notification Policy,سياسة الإبلاغ عن خرق البيانات الشخصية
 Personal Data Categories,فئات البيانات الشخصية
+Personal Data Discovery,اكتشاف البيانات الشخصية
+Personal data fields,حقول البيانات الشخصية
+Personal Data Fields,حقول البيانات الشخصية
 Personal Data Involved,تتضمن بيانات شخصية
 Personal data kept longer than needed,الاحتفاظ بالبيانات الشخصية لمدة أطول من اللازم
 Personal data may be involved,قد تكون بيانات شخصية متأثرة
@@ -4040,6 +4086,7 @@ Posture Snapshot,لقطة الوضع العام
 Posture Snapshots,لقطات الوضع العام
 "Posture, appetite breaches, board decisions and ESG (CP-23)",الوضع العام، وتجاوزات الرغبة في المخاطر، وقرارات المجلس، والاستدامة (CP-23)
 Potential Impact,الأثر المحتمل
+Powered by text,نص «مدعوم من»
 Pre-audit Questionnaire,استبيان ما قبل التدقيق
 Pre-Review (advisory — a human still decides),مراجعة مبدئية (استشارية — القرار لإنسان)
 Pre-Review Notes,ملاحظات المراجعة المبدئية
@@ -4063,6 +4110,7 @@ Previous,السابق
 Previous Hash,التجزئة السابقة
 Previous Version,الإصدار السابق
 Previous-hash link does not match,رابط التجزئة السابقة غير مطابق
+Primary colour,اللون الأساسي
 Primary Contact,جهة الاتصال الرئيسية
 Primary Contact (Client side),جهة الاتصال الرئيسية (لدى العميل)
 Primary Tactic,التكتيك الرئيسي
@@ -4126,6 +4174,8 @@ Processing activity,نشاط المعالجة
 Processing activity needs a DPIA that has not been started,نشاط معالجة يحتاج تقييم أثر لم يبدأ بعد
 Processor,جهة المعالجة
 Product,المنتج
+Product name,اسم المنتج
+Product name (Arabic),اسم المنتج (بالعربية)
 Product Update,تحديث المنتج
 Product Website,موقع المنتج
 Professional Skepticism,الشك المهني
@@ -4354,12 +4404,14 @@ Record the SDAIA notification time before closing this breach.,سجّل وقت �
 Record the test result before submitting.,سجّل نتيجة الاختبار قبل الاعتماد.
 Record Type,نوع السجل
 Record type,نوع السجل
+Record types scanned,أنواع السجلات المفحوصة
 Record who ran the test first.,سجّل من نفّذ الاختبار أولاً.
 Recorded by hand,مسجل يدوياً
 Recorded so an auditor can reproduce the exact same selection.,يُسجل ليتمكن المدقق من إعادة الاختيار ذاته تمامًا.
 Recorded: {0},تم التسجيل: {0}
 Records,السجلات
 Records Affected,السجلات المتأثرة
+Records in the table,السجلات في الجدول
 "Records matching these filters are violations. Example: [[""enabled"",""="",1],[""last_login"",""<"",""-90d""]] (-Nd = N days ago)","السجلات المطابقة لعوامل التصفية هذه تعد مخالفات. مثال: [[""enabled"",""="",1],[""last_login"",""<"",""-90d""]] (-Nd = قبل N يوم)"
 Records of processing review,مراجعة سجل أنشطة المعالجة
 Records Tested,السجلات المختبرة
@@ -4516,7 +4568,7 @@ Report issued {0},صدر التقرير في {0}
 Report Needs an Action Plan or Accepted Risk per Finding,يحتاج التقرير خطة عمل أو خطرًا مقبولًا لكل ملاحظة
 Report status: {0},حالة التقرير: {0}
 Report Studio,استوديو التقارير
-Report Studio reports only on AlphaX GRC records.,لا يعرض استوديو التقارير إلا سجلات ألفاإكس للحوكمة.
+Report Studio reports only on GRC Suite records.,لا يعرض استوديو التقارير إلا سجلات منصة الحوكمة.
 Report Template,قالب تقرير
 Report the incident,الإبلاغ عن الحادثة
 Report threat posture,رفع تقرير وضع التهديدات
@@ -4668,6 +4720,7 @@ Review Notes Raised,توجد ملاحظات مراجعة
 Review now,راجع الآن
 Review overdue,المراجعة متأخرة
 Review Status,حالة المراجعة
+Review status,حالة المراجعة
 Review Subject,موضوع المراجعة
 Review sufficiency of internal audit resources,مراجعة كفاية الموارد
 Review Type,نوع المراجعة
@@ -4770,6 +4823,7 @@ Role,الدور
 Role in Plan,الدور في الخطة
 Role in Workshop,الدور في الورشة
 Role-Based,حسب الدور
+Roles for new users (one per line),أدوار المستخدمين الجدد (دور في كل سطر)
 Roles that must use two-factor (one per line),الأدوار الملزمة بالعاملين (دور في كل سطر)
 Roll forward to next year,ترحيل إلى السنة التالية
 Roll plan forward,ترحيل الخطة
@@ -4865,6 +4919,9 @@ SAMA Response On,تاريخ رد ساما
 SAMA Submission,التقديم إلى ساما
 SAMA Waivers,استثناءات ساما
 Same File Already Used In,الملف نفسه مستخدم في
+SAML addresses,عناوين SAML
+SAML sign-in is not enabled.,الدخول عبر SAML غير مفعل.
+SAML single sign-on,الدخول الموحد عبر SAML
 Sample Basis,أساس العينة
 Sample Generated On,تاريخ إنشاء العينة
 Sample Items,عناصر العينة
@@ -4874,6 +4931,7 @@ Sample size cannot exceed the population.,لا يمكن أن يتجاوز حجم
 Sample size: {0},حجم العينة: {0}
 "Sample sizes come from attribute or monetary-unit formulas. Data analytics run with the user's own permissions, accept only field-checked filters and block sensitive DocTypes.",تُحسب أحجام العينات من معادلات السمات أو الوحدة النقدية. تُشغّل تحليلات البيانات بصلاحيات المستخدم نفسه، وتقبل فقط عوامل تصفية متحقق من حقولها، وتحظر أنواع المستندات الحساسة.
 Sample {0} · exceptions {1} · untested {2},العينة {0} · الاستثناءات {1} · غير المختبرة {2}
+Sampled values matching a pattern,القيم المطابقة لنمط
 Sampling,أخذ العينات
 Sampling Method,طريقة أخذ العينات
 Sat-Thu (6 day),السبت-الخميس (6 أيام)
@@ -4886,6 +4944,7 @@ Save to run the simulation.,احفظ لتشغيل المحاكاة.
 Scan failed: {0},تعذر الفحص: {0}
 Scan Now,فحص الآن
 Scanner,الماسح
+Scanning record types for personal data...,جارٍ فحص أنواع السجلات بحثاً عن بيانات شخصية...
 Scanning…,جارٍ الفحص…
 "scans regulator sites, assesses impact and proposes obligations from the circular",يفحص مواقع الجهات التنظيمية، ويقيّم الأثر، ويقترح الالتزامات من التعميم
 Scenario,السيناريو
@@ -4978,7 +5037,9 @@ Send for Manager Review,إرسال لمراجعة المدير
 Send Images (vision models),إرسال الصور (نماذج الرؤية)
 Send to New Participants,الإرسال للمشاركين الجدد
 Sensitive Categories,الفئات الحساسة
+Sensitive fields,الحقول الحساسة
 Sensitive Personal Data,البيانات الشخصية الحساسة
+Sensitive personal data,بيانات شخصية حساسة
 Sent,مُرسل
 Sent Back,إعادة إلى مرحلة سابقة
 Sequence,التسلسل
@@ -5026,6 +5087,7 @@ Short Answer,إجابة مختصرة
 Short Name,الاسم المختصر
 "Short slug, e.g. NCA-POL-IAM",معرّف مختصر، مثل NCA-POL-IAM
 "Short theme used for thematic analysis, e.g. 'access management', 'vendor onboarding'","محور مختصر للتحليل الموضوعي، مثل ""إدارة الصلاحيات""، ""تأهيل الموردين"""
+"Show a ""powered by"" line",إظهار سطر «مدعوم من»
 Show all,عرض الكل
 Show as Sub-processor on Trust Center,العرض كمعالج فرعي في مركز الثقة
 Show Control Areas,عرض مجالات الضوابط
@@ -5036,11 +5098,14 @@ Show Sub-processors,عرض المعالجين الفرعيين
 "Show which requirements of a second framework the same controls satisfy (map once, comply many).",أظهر متطلبات إطار ثانٍ التي تحققها الضوابط نفسها (اربط مرة، وامتثل لأطر متعددة).
 Showing {0} of {1},عرض {0} من {1}
 Shown first on the product page,يظهر أولاً في صفحة المنتج
+"Shown on every screen, report, the website, the Trust Center and the Insights blog. Default: Rasekh GRC.",يظهر في كل شاشة وتقرير وفي الموقع ومركز الثقة ومدونة الرؤى. الافتراضي: Rasekh GRC.
 Shown to respondents before they submit,يُعرض على المستجيبين قبل الإرسال
 SIEM Rule,قاعدة SIEM
 Sign Off,اعتماد
 Sign Off Tests,اعتماد الاختبارات
 Sign off {0} passed test(s)?,اعتماد {0} اختبار ناجح؟
+Sign-in failed,تعذر الدخول
+Sign-in link,رابط الدخول
 Sign-off,الاعتماد
 Sign-off row not found.,لم يُعثر على صف الموافقة.
 Sign-offs,الموافقات
@@ -5067,6 +5132,7 @@ Simulation,محاكاة
 Simulation Runs,عدد مرات المحاكاة
 Single Choice,اختيار واحد
 Single sign-on,الدخول الموحد
+Single sign-on was rejected: {0},رُفض الدخول الموحد: {0}
 Single sign-on with {0} is on. Register this redirect URL with the provider: {1},الدخول الموحد عبر {0} مفعل. سجّل رابط إعادة التوجيه هذا لدى المزود: {1}
 Size (KB),الحجم (كيلوبايت)
 Skill,المهارة
@@ -5257,6 +5323,8 @@ Tabletop Exercises,تمارين المحاكاة
 Tactic,التكتيك
 Tactic ID,معرّف التكتيك
 Tactics,التكتيكات
+Tagline,الشعار النصي
+Tagline (Arabic),الشعار النصي (بالعربية)
 Tags,الوسوم
 Target,المستهدف
 Target (min),المستهدف (دقيقة)
@@ -5350,6 +5418,12 @@ The action limit must be between 1 and 500.,يجب أن يكون حد الإجر
 The AI provider returned an error: {0},أعاد مزود الذكاء الاصطناعي خطأ: {0}
 The AI reply could not be read. Try again.,تعذرت قراءة رد الذكاء الاصطناعي. حاول مرة أخرى.
 The answer library has no approved answers yet.,لا تحتوي مكتبة الإجابات على إجابات معتمدة بعد.
+The assertion carries no email address.,لا يحمل التوكيد بريداً إلكترونياً.
+The assertion has expired.,انتهت صلاحية التوكيد.
+The assertion has no ID.,لا يحمل التوكيد معرّفاً.
+The assertion is for a different service.,التوكيد مخصص لخدمة أخرى.
+The assertion is not valid yet.,التوكيد غير ساري بعد.
+The assertion names a different recipient.,يحدد التوكيد مستلماً مختلفاً.
 The assessment is completed.,التقييم مكتمل.
 The ATT&CK catalogue is not loaded yet. Use the menu: Load / Update ATT&CK Catalogue.,لم يُحمَّل كتالوج ATT&CK بعد. استخدم القائمة: تحميل / تحديث كتالوج ATT&CK.
 The audit manager must review the report first.,يجب أن يراجع مدير التدقيق التقرير أولًا.
@@ -5367,6 +5441,8 @@ The finding owner cannot close their own High/Critical finding.,لا يجوز ل
 The first snapshot is taken tonight; trends appear after two days.,تُلتقط اللقطة الأولى الليلة؛ تظهر الاتجاهات بعد يومين.
 "The framework stays applicable until a waiver is granted, and after it lapses",يبقى الإطار منطبقًا حتى منح الاستثناء، وبعد انتهائه
 The GRC Integration role is required to post findings.,دور تكامل الحوكمة مطلوب لنشر الملاحظات.
+The identity provider did not report success.,لم يُبلغ مزود الهوية عن نجاح.
+The identity provider sign-in URL must use HTTPS.,يجب أن يستخدم رابط الدخول لدى مزود الهوية HTTPS.
 The link pattern is not a valid regular expression.,نمط الروابط ليس تعبيراً نمطياً صحيحاً.
 the named approver,المعتمد المحدد
 The next update to Aramco for <a href='{0}'>{1}</a> was due {2}.,كان التحديث التالي لأرامكو بشأن <a href='{0}'>{1}</a> مستحقًا في {2}.
@@ -5390,11 +5466,16 @@ The requester cannot approve their own acceptance.,لا يجوز لمقدم ال
 The requester cannot approve their own exception.,لا يجوز لمقدم الطلب اعتماد استثنائه.
 The requirement owner cannot approve their own Not Applicable decision.,لا يمكن لمالك المتطلب اعتماد قرار عدم الانطباق الخاص به.
 The requirement owner cannot certify their own requirement (maker-checker).,لا يمكن لمالك المتطلب المصادقة على متطلبه (مبدأ المُنشئ والمراجع).
+The response does not answer a sign-in started here.,الاستجابة لا تخص عملية دخول بدأت هنا.
+The response was sent to a different address.,أُرسلت الاستجابة إلى عنوان مختلف.
 The sample can only be drawn on a draft test.,لا يمكن سحب العينة إلا على اختبار في حالة مسودة.
+The sign-in request has expired. Start again.,انتهت صلاحية طلب الدخول. ابدأ من جديد.
+The signing certificate could not be read.,تعذرت قراءة شهادة التوقيع.
 The target assessment must be for {0}.,يجب أن يكون التقييم الهدف لإطار {0}.
 The tester cannot sign off their own test.,لا يمكن لمنفذ الاختبار اعتماد اختباره.
 The text cannot change once voting has opened.,لا يمكن تغيير النص بعد فتح التصويت.
 The Trust Center is not available.,مركز الثقة غير متاح.
+The user account is disabled.,حساب المستخدم معطل.
 The validator must be independent of the incident lead and reporter.,يجب أن يكون المتحقق مستقلًا عن قائد الاستجابة ومقدم البلاغ.
 The vendor being certified,المورد المراد اعتماده
 The weekly quality scan found these issues:,وجد فحص الجودة الأسبوعي المشكلات التالية:
@@ -5438,6 +5519,8 @@ This link is invalid or has expired.,هذا الرابط غير صالح أو م
 This plan has no scheduled tasks. Set a start date on the plan to schedule them.,لا تحتوي هذه الخطة على مهام مجدولة. حدد تاريخ بدء للخطة لجدولتها.
 This proposal belongs to another user.,هذا الاقتراح يخص مستخدمًا آخر.
 This requirement is not assigned to you.,هذا المتطلب غير مسند إليك.
+This sign-in assertion was already used.,استُخدم توكيد الدخول هذا من قبل.
+This site's entity ID,معرّف كيان هذا الموقع
 This step is not waiting for approval.,هذه الخطوة لا تنتظر اعتماداً.
 This workpaper is signed off and locked. An audit manager can reopen it.,ورقة العمل هذه معتمدة ومقفلة. يمكن لمدير التدقيق إعادة فتحها.
 Threat,التهديد
@@ -5577,6 +5660,7 @@ Under SAR 5k,أقل من 5 آلاف ريال
 Underlying Records,السجلات الأساسية
 "Understanding Governance, Risk Management, and Control Processes",فهم عمليات الحوكمة والمخاطر والرقابة
 Undetected intrusion,اختراق غير مكتشف
+Unexpected identity provider: {0},مزود هوية غير متوقع: {0}
 Unit,الوحدة
 Universe Coverage,تغطية عالم التدقيق
 Unknown,غير معروف
@@ -5632,6 +5716,7 @@ Use the resolution actions to change the status.,استخدم إجراءات ا�
 Use the Sign Off button.,استخدم زر الاعتماد.
 Use-case Screening,فحص حالة الاستخدام
 used in ransomware,مستخدمة في هجمات الفدية
+Used on,تاريخ الاستخدام
 used {0}x,استُخدم {0} مرة
 User,المستخدم
 User Acceptance Sign-off,اعتماد اختبار القبول
@@ -5655,6 +5740,7 @@ Validation,التحقق
 Validation note,ملاحظة التحقق
 Value,القيمة
 Values,القيم
+Values sampled,القيم المفحوصة
 "Variables: doc, context, lang, today",المتغيرات: doc، context، lang، today
 Variance,الانحراف
 Velocity,سرعة التأثير
@@ -5689,6 +5775,7 @@ Violations Suppressed (last run),المخالفات المستثناة (آخر �
 Virtualization,الافتراضية
 Vital Interest,مصلحة حيوية
 Vital Interests,المصالح الحيوية
+Volume,الحجم
 Vote,التصويت
 Voted on,تاريخ التصويت
 Votes,الأصوات
@@ -5762,7 +5849,6 @@ When/where this template applies,متى/أين ينطبق هذا القالب
 where,\b(all (users|systems|servers|staff|employees|endpoints|applications)|production|environment|in[- ]scope|servers|endpoints|network|cloud|tenant|branch\w*|site\w*)\b|جميع|بيئة|الخوادم
 Where answers are written on export. Blank = first empty column after the questions.,موضع كتابة الإجابات عند التصدير. فارغ = أول عمود فارغ بعد الأسئلة.
 "Where consent is the lawful basis, is it freely given, specific, informed, and withdrawable?",عندما تكون الموافقة هي الأساس القانوني، هل تُمنح بحرية وبشكل محدد ومستنير وقابلة للسحب؟
-Where the authoritative text lives. Seeded catalogs carry structure and AlphaX summaries; load official text via Import Requirements.,"مكان النص الرسمي. الكتالوجات المحملة مسبقًا تتضمن الهيكل وملخصات ألفاإكس؛ حمّل النص الرسمي عبر ""استيراد المتطلبات""."
 Where the evidence for this factor normally comes from,المصدر المعتاد لأدلة هذا العامل
 "Where the schedule says the plan should be today, based on elapsed working days.",موضع الخطة اليوم وفق الجدول، بناءً على أيام العمل المنقضية.
 Which CCC service classes this firm is accredited to audit,فئات خدمة شهادة CCC المعتمدة للشركة لتدقيقها
@@ -5900,6 +5986,7 @@ Zero Trust Architecture,بنية انعدام الثقة
 {0} questionnaire(s) sent.,أُرسل {0} استبيان.
 {0} questions are not approved yet.,{0} من الأسئلة لم تُعتمد بعد.
 {0} questions imported,استُورد {0} سؤال
+"{0} record types scanned; {1} personal data fields ({2} new, {3} sensitive); {4} not yet linked to a processing activity.",فُحص {0} نوع سجل؛ {1} حقل بيانات شخصية ({2} جديد، {3} حساس)؛ {4} غير مرتبط بعد بنشاط معالجة.
 {0} records,{0} سجل
 {0} request <a href='{1}'>{2}</a> must be answered by {3}.,يجب الرد على طلب {0} <a href='{1}'>{2}</a> قبل {3}.
 {0} requirement(s) assigned,تم إسناد {0} متطلب

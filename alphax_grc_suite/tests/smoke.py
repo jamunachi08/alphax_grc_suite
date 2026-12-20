@@ -471,7 +471,7 @@ def _run_v12(analyst, manager):
 	for fw in expected:
 		res = run_report("GRC Framework Coverage", filters={"framework": fw, "only_gaps": 0})
 		gaps = [r for r in res["result"] if isinstance(r, dict) and r.get("state") == "Not covered"]
-		ok(f"{fw} fully covered by AlphaX controls", not gaps, [g["ref_id"] for g in gaps][:5])
+		ok(f"{fw} fully covered by Suite controls", not gaps, [g["ref_id"] for g in gaps][:5])
 	ok("new AI and BIA controls seeded", all(frappe.db.exists("GRC Control", c) for c in ("AXC-AI-01", "AXC-AI-02", "AXC-BCM-02")))
 
 	# Quantification
@@ -590,8 +590,8 @@ def _run_v13(analyst, manager):
 	else:
 		ok("AlphaX Trust installed alongside the Suite", "alphax_trust" in frappe.get_installed_apps())
 		ok("Trust answer library present", frappe.db.count("Trust Answer") >= 19)
-		ok("starter answers show their AlphaX controls", frappe.db.get_value("Trust Answer",
-			{"question": "Do you enforce multi-factor authentication for remote, privileged and cloud access?"}, "backing") == "AlphaX control AXC-IAM-03")
+		ok("starter answers show their Suite controls", frappe.db.get_value("Trust Answer",
+			{"question": "Do you enforce multi-factor authentication for remote, privileged and cloud access?"}, "backing") == "Suite control AXC-IAM-03")
 		frappe.set_user(manager)
 		for n in frappe.get_all("Trust Answer", filters={"status": "Draft"}, pluck="name"):
 			a = frappe.get_doc("Trust Answer", n)

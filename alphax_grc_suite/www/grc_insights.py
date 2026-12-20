@@ -9,10 +9,10 @@ PAGE = 12
 T = {
 	"en": {"title": "GRC Insights", "lead": "Regulatory updates, guides and product news for governance, risk and compliance in Saudi Arabia and the GCC.",
 		"all": "All", "search": "Search insights", "go": "Search", "empty": "No posts yet. Check back soon.", "newer": "Newer", "older": "Older",
-		"product": "Product", "demo": "Book a demo", "lang": "العربية", "min": "min read", "min1": "min read", "rights": "AlphaX GRC Suite · Neotec Integrated Solutions"},
+		"product": "Product", "demo": "Book a demo", "lang": "العربية", "min": "min read", "min1": "min read", "rights": ""},
 	"ar": {"title": "رؤى الحوكمة", "lead": "تحديثات تنظيمية وأدلة وأخبار المنتج في الحوكمة والمخاطر والامتثال في المملكة ودول الخليج.",
 		"all": "الكل", "search": "ابحث في المقالات", "go": "بحث", "empty": "لا توجد مقالات بعد. عد قريباً.", "newer": "الأحدث", "older": "الأقدم",
-		"product": "المنتج", "demo": "احجز عرضاً", "lang": "English", "min": "دقائق قراءة", "min1": "دقيقة قراءة", "rights": "ألفاإكس للحوكمة · نيوتك للحلول المتكاملة"},
+		"product": "المنتج", "demo": "احجز عرضاً", "lang": "English", "min": "دقائق قراءة", "min1": "دقيقة قراءة", "rights": ""},
 }
 
 

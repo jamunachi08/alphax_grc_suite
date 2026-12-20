@@ -42,7 +42,7 @@
    "fieldname": "connector_type",
    "fieldtype": "Select",
    "label": "System",
-   "options": "Microsoft Entra ID\nMicrosoft 365 and Intune\nMicrosoft Defender for Endpoint\nMicrosoft Azure\nMicrosoft Sentinel\nOkta\nGoogle Workspace\nGoogle Cloud\nAmazon Web Services\nActive Directory (LDAP)\nCloudflare\nGitHub\nGitLab\nJira\nServiceNow ITSM\nCrowdStrike Falcon\nSentinelOne\nTenable Vulnerability Management\nFortinet FortiGate\nKnowBe4 security awareness\nJamf Pro\nGeneric REST API",
+   "options": "Microsoft Entra ID\nMicrosoft 365 and Intune\nMicrosoft Defender for Endpoint\nMicrosoft Azure\nMicrosoft Sentinel\nOkta\nGoogle Workspace\nGoogle Cloud\nAmazon Web Services\nActive Directory (LDAP)\nCloudflare\nGitHub\nGitLab\nJira\nServiceNow ITSM\nCrowdStrike Falcon\nSentinelOne\nTenable Vulnerability Management\nFortinet FortiGate\nKnowBe4 security awareness\nJamf Pro\nPagerDuty\nSnyk\nKubernetes\nCisco Duo\nDatadog\nGeneric REST API",
    "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1
@@ -167,7 +167,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-20 09:00:00.000000",
+ "modified": "2026-12-20 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Automation",
  "name": "GRC Connector",

@@ -1,4 +1,4 @@
-"""AlphaX starter policy pack (v1.5).
+"""Suite starter policy pack (v1.5).
 
 Plain, adaptable text for 20 policies and standards. It is installed only into empty drafts, so
 customer-edited policies are never touched. Replace [Organisation] and the role names with your own,
@@ -271,7 +271,7 @@ def _html(kind, purpose, scope, statements, roles):
 		f"<h3>3. {kind} statements</h3><ol>{items}</ol><h3>4. Roles and responsibilities</h3><ul>{rl}</ul>"
 		f"<h3>5. Compliance and exceptions</h3><p>{escape(COMPLIANCE.format(kind=k))}</p>"
 		f"<h3>6. Review</h3><p>{escape(REVIEW.format(kind=k))}</p>"
-		"<p><em>AlphaX starter text. Replace [Organisation], adjust the requirements to your environment and approve before publishing.</em></p>")
+		"<p><em>Suite starter text. Replace [Organisation], adjust the requirements to your environment and approve before publishing.</em></p>")
 
 
 POLICIES = [(code, title, ar, kind, controls, ack, _html(kind, purpose, scope, st, roles))

@@ -1,4 +1,4 @@
-"""Shared scoring rules for AlphaX GRC Suite.
+"""Shared scoring rules for GRC Suite.
 
 Every number shown in the cockpit is computed here so the rules live in one
 place and can be explained to an auditor line by line.
@@ -38,9 +38,9 @@ def settings():
 			if val not in (None, ""):
 				out[key] = val
 		out.company = doc.get("company")
-		out.brand_name = doc.get("brand_name") or "AlphaX GRC"
+		out.brand_name = doc.get("brand_name") or "Rasekh GRC"
 	except Exception:
-		out.brand_name = "AlphaX GRC"
+		out.brand_name = "Rasekh GRC"
 	frappe.local._grc_settings = out
 	return out
 

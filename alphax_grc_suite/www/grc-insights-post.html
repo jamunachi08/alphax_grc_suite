@@ -1,5 +1,5 @@
 {% extends "templates/base.html" %}
-{% block title %}{{ title }} · AlphaX GRC{% endblock %}
+{% block title %}{{ title }} · {{ brand().display_name }}{% endblock %}
 {% block head_include %}
 <meta name="description" content="{{ meta }}">
 <meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ meta }}"><meta property="og:type" content="article">
@@ -13,11 +13,11 @@
 <script>document.body.classList.add("axi-site");document.documentElement.setAttribute("dir","{{ dir }}");document.documentElement.setAttribute("lang","{{ lang }}");</script>
 <div class="axi" dir="{{ dir }}" lang="{{ lang }}">
 <nav class="axi-nav"><div class="wrap">
-	<a class="logo" href="/alphax-grc?lang={{ lang }}"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 8v8c0 7-5 11-12 13C8 27 3 23 3 16V8z" fill="#4a7dc4"/><path d="M9 16l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AlphaX GRC</span></a>
+	<a class="logo" href="/grc?lang={{ lang }}"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 8v8c0 7-5 11-12 13C8 27 3 23 3 16V8z" fill="#4a7dc4"/><path d="M9 16l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{ brand().display_name }}</span></a>
 	<span class="sp"></span>
 	<a class="lk" href="/grc-insights?lang={{ lang }}">{{ t.back }}</a>
 	<a class="lang" href="?lang={{ other_lang }}" lang="{{ other_lang }}">{{ t.lang }}</a>
-	<a class="axi-btn" href="/alphax-grc?lang={{ lang }}#demo">{{ t.demo }}</a>
+	<a class="axi-btn" href="/grc?lang={{ lang }}#demo">{{ t.demo }}</a>
 </div></nav>
 <article class="axi-art">
 	<div class="axi-meta"><span class="axi-tag">{{ cat }}</span><span>{{ date }}</span><span>{{ p.reading_minutes or 1 }} {% if (p.reading_minutes or 1) <= 1 or (p.reading_minutes or 1) > 10 %}{{ t.min1 }}{% else %}{{ t.min }}{% endif %}</span>{% if p.author_name %}<span>{{ p.author_name }}</span>{% endif %}</div>
@@ -37,7 +37,7 @@
 	<div class="axi-related"><h3>{{ t.related }}</h3>{% for r in related %}<a href="{{ r.url }}">{{ r.t }}</a>{% endfor %}</div>
 	{% endif %}
 </article>
-<footer class="axi-foot"><div class="wrap">{{ t.rights }}</div></footer>
+<footer class="axi-foot"><div class="wrap">{% set b = brand() %}{{ b.name_ar if lang == "ar" else b.name }} · {{ b.vendor_ar if lang == "ar" else b.vendor }}{% if b.powered_by %} · {{ b.powered_by }}{% endif %}</div></footer>
 </div>
 {% endblock %}
 {% block footer %}{% endblock %}

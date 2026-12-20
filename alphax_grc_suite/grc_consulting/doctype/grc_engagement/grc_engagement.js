@@ -1,4 +1,4 @@
-// AlphaX GRC v1.8.0 — Engagement Cockpit
+// GRC Suite v1.8.0 — Engagement Cockpit
 // Form script for the GRC Engagement doctype. Augments the standard
 // Frappe form with a visual phase timeline at the top, a "next action"
 // hint, and one-click phase advance / kickoff buttons.
@@ -60,18 +60,18 @@ function addEngagementButtons(frm) {
     frm.add_custom_button(__('Decision Log'), () => {
         frappe.set_route('List', 'GRC Engagement Decision Log',
             { engagement: frm.doc.name });
-    }, __('AlphaX GRC'));
+    }, __('GRC Suite'));
 
     // VIEW LINKED TASKS
     frm.add_custom_button(__('Implementation Tasks'), () => {
         frappe.set_route('List', 'GRC Implementation Task',
             { engagement: frm.doc.name });
-    }, __('AlphaX GRC'));
+    }, __('GRC Suite'));
 
     // Open the consultant inbox
     frm.add_custom_button(__('Consultant Inbox'), () => {
         frappe.set_route('grc-consultant-inbox');
-    }, __('AlphaX GRC'));
+    }, __('GRC Suite'));
 }
 
 function advancePhase(frm, force) {

@@ -7,7 +7,7 @@
   "issuer": "PCI Security Standards Council",
   "jurisdiction": "International",
   "applies_to": "Entities that store, process or transmit cardholder data.",
-  "source_note": "References and titles with AlphaX summaries; the official text is copyright of the issuer and should be read in the source document."
+  "source_note": "References and titles with Suite summaries; the official text is copyright of the issuer and should be read in the source document."
  },
  "requirements": [
   {

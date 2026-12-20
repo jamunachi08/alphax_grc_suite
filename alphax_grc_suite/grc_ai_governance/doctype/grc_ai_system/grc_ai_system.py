@@ -5,7 +5,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
-# Obligations are AlphaX summaries aligned to the EU AI Act risk tiers and the
+# Obligations are Suite summaries aligned to the EU AI Act risk tiers and the
 # SDAIA AI Ethics Principles; they are a working checklist, not legal text.
 OBLIGATIONS = {
 	"Prohibited": [

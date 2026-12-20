@@ -1,4 +1,4 @@
-// AlphaX GRC: evidence connector
+// GRC Suite: evidence connector
 frappe.ui.form.on("GRC Connector", {
 	refresh(frm) {
 		frm.trigger("render_help");

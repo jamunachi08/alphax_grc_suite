@@ -21,9 +21,9 @@ class GRCAIAgentRegister(Document):
 
 
 def sync_grc_agent(doc, method=None):
-	"""Every AlphaX GRC agent appears in the AI agent register."""
+	"""Every Built-in agent appears in the AI agent register."""
 	name = frappe.db.get_value("GRC AI Agent Register", {"grc_agent": doc.name}) or None
-	vals = {"source": "AlphaX GRC agent", "grc_agent": doc.name, "platform": "AlphaX GRC Suite", "owner_user": doc.accountable_user,
+	vals = {"source": "Built-in agent", "grc_agent": doc.name, "platform": "GRC Suite", "owner_user": doc.accountable_user,
 		"autonomy": AUTONOMY.get(doc.autonomy, "Acts with approval"), "data_classification": "Secret",
 		"status": "Approved" if doc.enabled else "Restricted", "risk_rating": "High" if doc.autonomy == "Act within limits" else "Medium",
 		"purpose": doc.description or doc.agent_type,
@@ -33,7 +33,7 @@ def sync_grc_agent(doc, method=None):
 		reg = frappe.get_doc("GRC AI Agent Register", name)
 		reg.update(vals)
 	else:
-		reg = frappe.get_doc(dict(vals, doctype="GRC AI Agent Register", agent_name=f"AlphaX: {doc.name}"[:140]))
+		reg = frappe.get_doc(dict(vals, doctype="GRC AI Agent Register", agent_name=f"Built-in: {doc.name}"[:140]))
 	reg.flags.ignore_permissions = True
 	reg.save()
 

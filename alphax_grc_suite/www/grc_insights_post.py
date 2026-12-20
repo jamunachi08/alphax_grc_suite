@@ -6,10 +6,10 @@ no_cache = 1
 
 T = {
 	"en": {"back": "All insights", "source": "Source", "regulator": "Regulator", "min": "min read", "min1": "min read", "related": "More insights",
-		"product": "Product", "demo": "Book a demo", "lang": "العربية", "rights": "AlphaX GRC Suite · Neotec Integrated Solutions",
+		"product": "Product", "demo": "Book a demo", "lang": "العربية", "rights": "",
 		"notice": "This summary is for information only and is not legal advice. Check the official text."},
 	"ar": {"back": "كل المقالات", "source": "المصدر", "regulator": "الجهة التنظيمية", "min": "دقائق قراءة", "min1": "دقيقة قراءة", "related": "مقالات أخرى",
-		"product": "المنتج", "demo": "احجز عرضاً", "lang": "English", "rights": "ألفاإكس للحوكمة · نيوتك للحلول المتكاملة",
+		"product": "المنتج", "demo": "احجز عرضاً", "lang": "English", "rights": "",
 		"notice": "هذا الملخص للاطلاع فقط وليس استشارة قانونية. راجع النص الرسمي."},
 }
 

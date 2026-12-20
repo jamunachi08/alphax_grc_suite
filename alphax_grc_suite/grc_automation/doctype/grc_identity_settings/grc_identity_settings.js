@@ -8,6 +8,10 @@ frappe.ui.form.on("GRC Identity Settings", {
 				(s.sso_providers || []).join(", ") || __("not set up")])}</div></div>`);
 		const url = (frm.doc.__onload || {}).redirect_url;
 		frm.get_field("redirect_url_html").$wrapper.html(url ? `<div class="small text-muted">${__("Redirect URL to register with the provider")}:<br><code>${frappe.utils.escape_html(url)}</code></div>` : "");
+		const base = window.location.origin + "/api/method/alphax_grc_suite.sso.saml.";
+		frm.get_field("saml_urls_html").$wrapper.html(`<div class="small text-muted">${__("Give these to your identity provider")}:<br>
+			${__("Sign-in link")}: <code>${base}login</code><br>${__("Assertion consumer service")}: <code>${base}acs</code><br>
+			${__("Metadata")}: <a href="${base}metadata" target="_blank"><code>${base}metadata</code></a></div>`);
 		frm.add_custom_button(__("Apply Policy"), () => frm.call({ method: "apply", doc: frm.doc, freeze: true }).then(() => frm.reload_doc())).addClass("btn-primary");
 	},
 });

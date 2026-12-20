@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Neotec Integrated Solutions
 """Evidence connector catalogue. Each connector names its authentication and a list of checks; each check names one
 API request, a rule over the response and its control references. Results are posted through the evidence ingest
-pipeline with SCF references, which resolve to AlphaX controls; NCA ECC and ISO references are shown on findings.
+pipeline with SCF references, which resolve to Suite controls; NCA ECC and ISO references are shown on findings.
 
 Rule kinds:
   each       every item (after `where`) must satisfy `test`; failing items are violations
@@ -83,6 +83,9 @@ CATALOG = {
 			T("AZ-KV", "Key vaults have purge protection", "CRY-09", "NCA ECC 2-8-3; ISO 27001 A.8.24", "Medium",
 				{"path": "/subscriptions/{subscription}/providers/Microsoft.KeyVault/vaults", "params": {"api-version": "2023-07-01"}, "items": "value"},
 				{"kind": "each", "test": P("properties.enablePurgeProtection", "true")}, "name"),
+			T("AZ-ALERTS", "No active high-severity Defender alert", "IRO-02", "NCA ECC 2-13-3; ISO 27001 A.5.26", "High",
+				{"path": "/subscriptions/{subscription}/providers/Microsoft.Security/alerts", "params": {"api-version": "2022-01-01"}, "items": "value"},
+				{"kind": "count_max", "max": 0, "where": {"all": [P("properties.severity", "eq", "High"), P("properties.status", "eq", "Active")]}}, "properties.alertDisplayName"),
 		]},
 	"sentinel": {"title": "Microsoft Sentinel", "auth": "oauth2", "base_url": "https://management.azure.com",
 		"token_url": MS_TOKEN, "scope": "https://management.azure.com/.default",
@@ -104,6 +107,8 @@ CATALOG = {
 			T("OKTA-STALE", "No active user unused for 90 days", "IAC-15", "NCA ECC 2-2-3; ISO 27001 A.5.18", "Medium",
 				{"path": "/api/v1/users", "params": {"filter": "status eq \"ACTIVE\"", "limit": "200"}},
 				{"kind": "each", "test": P("lastLogin", "newer_days", 90)}, "profile.login"),
+			T("OKTA-MFA-POLICY", "An MFA enrolment policy is active", "IAC-06", "NCA ECC 2-2-3; ISO 27001 A.8.5", "High",
+				{"path": "/api/v1/policies", "params": {"type": "MFA_ENROLL"}}, {"kind": "count_min", "min": 1, "where": P("status", "eq", "ACTIVE")}, "name"),
 		]},
 	"google_workspace": {"title": "Google Workspace", "auth": "google", "base_url": "https://admin.googleapis.com",
 		"scope": "https://www.googleapis.com/auth/admin.directory.user.readonly", "needs": ["client_secret", "username"],
@@ -150,6 +155,14 @@ CATALOG = {
 					"json": {"Filters": {"SeverityLabel": [{"Value": "CRITICAL", "Comparison": "EQUALS"}], "RecordState": [{"Value": "ACTIVE", "Comparison": "EQUALS"}],
 						"WorkflowStatus": [{"Value": "NEW", "Comparison": "EQUALS"}]}, "MaxResults": 100}}, "items": "Findings"},
 				{"kind": "count_max", "max": 0}, "Title"),
+			T("AWS-EBS", "EBS encryption is on by default", "CRY-05", "NCA ECC 2-8-3; ISO 27001 A.8.24", "Medium",
+				{"aws": {"service": "ec2", "host": "ec2.{region}.amazonaws.com", "method": "GET",
+					"query": {"Action": "GetEbsEncryptionByDefault", "Version": "2016-11-15"}, "format": "xml"}},
+				{"kind": "object", "test": P("ebsEncryptionByDefault", "true")}),
+			T("AWS-S3-PAB", "S3 public access is blocked for the account", "NET-03", "NCA ECC 2-8-3; ISO 27001 A.8.3", "High",
+				{"aws": {"service": "s3", "host": "{account_id}.s3-control.{region}.amazonaws.com", "method": "GET",
+					"path": "/v20180820/configuration/publicAccessBlock", "headers": {"x-amz-account-id": "{account_id}"}, "format": "xml"}},
+				{"kind": "object", "test": {"all": [P("BlockPublicAcls", "true"), P("IgnorePublicAcls", "true"), P("BlockPublicPolicy", "true"), P("RestrictPublicBuckets", "true")]}}),
 		]},
 	"active_directory": {"title": "Active Directory (LDAP)", "auth": "ldap", "needs": ["tenant", "username", "client_secret", "base_dn"],
 		"help": "Tenant: ldaps://server:636. Username: bind DN of a read-only account; Client Secret: its password. Extra settings: {\"base_dn\": \"DC=company,DC=local\"}.",
@@ -259,6 +272,45 @@ CATALOG = {
 			T("JAMF-FV", "Mac startup disks are encrypted", "CRY-05", "NCA ECC 2-8-3; ISO 27001 A.8.24", "High",
 				{"path": "/api/v1/computers-inventory", "params": {"section": "DISK_ENCRYPTION", "page-size": "200"}, "items": "results"},
 				{"kind": "each", "test": P("diskEncryption.bootPartitionEncryptionDetails.partitionFileVault2State", "eq", "ENCRYPTED")}, "id"),
+		]},
+	"pagerduty": {"title": "PagerDuty", "auth": "header", "header": "Authorization", "header_format": "Token token={token}",
+		"base_url": "https://api.pagerduty.com", "needs": ["api_token"], "headers": {"Accept": "application/json"},
+		"help": "Read-only REST API key.",
+		"tests": [
+			T("PD-HIGH", "No high-urgency incident left triggered", "IRO-02", "NCA ECC 2-13-3; ISO 27001 A.5.26", "High",
+				{"path": "/incidents", "params": {"statuses[]": "triggered", "urgencies[]": "high", "limit": "100"}, "items": "incidents"},
+				{"kind": "count_max", "max": 0}, "title"),
+		]},
+	"snyk": {"title": "Snyk", "auth": "header", "header": "Authorization", "header_format": "token {token}", "base_url": "https://api.snyk.io",
+		"needs": ["api_token", "org_id"], "help": "Service account token. Extra settings: {\"org_id\": \"<organisation ID>\"}. Change Base URL for EU or AU regions.",
+		"tests": [
+			T("SNYK-CRIT", "No open critical issue", "VPM-01", "NCA ECC 2-15-3; ISO 27001 A.8.28", "High",
+				{"path": "/rest/orgs/{org_id}/issues", "params": {"version": "2024-10-15", "effective_severity_level": "critical", "status": "open", "limit": "100"}, "items": "data"},
+				{"kind": "count_max", "max": 0}, "attributes.title"),
+		]},
+	"kubernetes": {"title": "Kubernetes", "auth": "bearer", "base_url": "https://{tenant}", "needs": ["tenant", "api_token"],
+		"help": "Tenant: API server host and port. API Token: a service account token bound to the view cluster role.",
+		"tests": [
+			T("K8S-ADMIN", "At most 2 bindings grant cluster-admin", "IAC-16", "NCA ECC 2-2-3; ISO 27001 A.8.2", "High",
+				{"path": "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings", "items": "items"},
+				{"kind": "count_max", "max": 2, "where": P("roleRef.name", "eq", "cluster-admin")}, "metadata.name"),
+		]},
+	"duo": {"title": "Cisco Duo", "auth": "duo", "base_url": "https://{tenant}", "needs": ["tenant", "client_id", "client_secret"],
+		"help": "Admin API application. Tenant: the API hostname (api-xxxx.duosecurity.com). Client ID: integration key; Client Secret: secret key.",
+		"tests": [
+			T("DUO-ENROLLED", "Active users are enrolled", "IAC-06", "NCA ECC 2-2-3; ISO 27001 A.8.5", "High",
+				{"path": "/admin/v1/users", "params": {"limit": "300"}, "items": "response"},
+				{"kind": "each", "where": P("status", "eq", "active"), "test": P("is_enrolled", "true")}, "username"),
+			T("DUO-BYPASS", "No user is left in bypass", "IAC-06", "NCA ECC 2-2-3; ISO 27001 A.8.5", "High",
+				{"path": "/admin/v1/users", "params": {"limit": "300"}, "items": "response"},
+				{"kind": "count_max", "max": 0, "where": P("status", "eq", "bypass")}, "username"),
+		]},
+	"datadog": {"title": "Datadog", "auth": "headers", "base_url": "https://api.datadoghq.com", "needs": ["api_token", "client_secret"],
+		"headers_tpl": {"DD-API-KEY": "{token}", "DD-APPLICATION-KEY": "{secret}"},
+		"help": "API Token: API key; Client Secret: application key with monitors_read. Change Base URL for EU or other Datadog sites.",
+		"tests": [
+			T("DD-ALERT", "No monitor in alert", "MON-01", "NCA ECC 2-12-3; ISO 27001 A.8.16", "Medium",
+				{"path": "/api/v1/monitor", "params": {"group_states": "alert"}}, {"kind": "each", "test": P("overall_state", "ne", "Alert")}, "name"),
 		]},
 	"generic_rest": {"title": "Generic REST API", "auth": "configurable", "needs": [],
 		"help": "Define your own checks in Extra settings: {\"auth\": \"bearer\", \"tests\": [{\"code\", \"title\", \"scf\", \"severity\", \"request\", \"rule\", \"resource\"}]} using the same rule language.",

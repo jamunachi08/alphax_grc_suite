@@ -30,7 +30,7 @@ def seed_all():
 			frappe.db.commit()
 		except Exception:
 			frappe.db.rollback()
-			frappe.log_error(title=f"AlphaX GRC seed step {step.__name__} failed")
+			frappe.log_error(title=f"GRC Suite seed step {step.__name__} failed")
 			if frappe.flags.in_test or frappe.conf.developer_mode:
 				raise
 
@@ -51,9 +51,8 @@ def _roles():
 
 def _settings():
 	s = frappe.get_single("GRC Settings")
-	if s.get("brand_name"):
+	if s.get("company"):
 		return
-	s.brand_name = "AlphaX GRC"
 	s.company = frappe.defaults.get_global_default("company")
 	s.flags.ignore_permissions = True
 	s.save()
@@ -159,7 +158,7 @@ def _policies():
 		_insert({
 			"doctype": "GRC Policy", "policy_code": code, "title": title, "title_ar": ar, "policy_owner": owner,
 			"document_type": "Standard" if "Standard" in title else "Policy", "status": "Draft", "version": "1.0",
-			"change_summary": "Starter record created by AlphaX GRC Suite installer — replace with your approved text.",
+			"change_summary": "Starter record created by GRC Suite installer — replace with your approved text.",
 			"requires_acknowledgement": 1 if code in ("POL-ISP", "POL-AUP", "POL-PRV") else 0,
 			"controls": [{"control": c} for c in controls],
 		})
@@ -282,7 +281,7 @@ def _policy_pack():
 		if not name:
 			_insert({"doctype": "GRC Policy", "policy_code": code, "title": title, "title_ar": ar, "policy_owner": "Administrator",
 				"document_type": doc_type, "status": "Draft", "version": "1.0", "requires_acknowledgement": ack,
-				"change_summary": "AlphaX starter text: adapt to your organisation and approve before publishing.",
+				"change_summary": "Suite starter text: adapt to your organisation and approve before publishing.",
 				"content": html, "controls": [{"control": c} for c in controls if frappe.db.exists("GRC Control", c)]})
 			continue
 		cur = frappe.db.get_value("GRC Policy", name, ["status", "content"], as_dict=True)
@@ -301,7 +300,7 @@ def _ingest_mappings():
 		if frappe.db.exists("GRC Control", control) and not frappe.db.exists("GRC Ingest Mapping",
 				{"control_framework": "SCF", "control_id": cid}):
 			_insert({"doctype": "GRC Ingest Mapping", "control_framework": "SCF", "control_id": cid, "control": control,
-				"notes": "AlphaX starter mapping (family level); refine per collector."})
+				"notes": "Suite starter mapping (family level); refine per collector."})
 
 
 def _courses():
@@ -317,7 +316,7 @@ TRUST_DOCTYPES = ("Trust Answer", "Trust Questionnaire", "Trust Certification", 
 
 
 def _consulting_packs():
-	"""Consulting delivery, KSA regulatory packs and automation content carried over from AlphaX GRC 2.11 (2.0)."""
+	"""Consulting delivery, KSA regulatory packs and automation content carried over from GRC Suite 2.11 (2.0)."""
 	from alphax_grc_suite.consulting.seed import seed_all as seed
 
 	seed()
@@ -335,7 +334,7 @@ TRUST_NAV = ("Trust Questionnaire", "Trust Answer", "Trust Access Request", "Tru
 
 
 def _optional_trust_sidebar():
-	"""AlphaX Trust is optional: on sites without it, remove its links from the AlphaX GRC workspace, its shortcuts and
+	"""AlphaX Trust is optional: on sites without it, remove its links from the GRC Suite workspace, its shortcuts and
 	the module sidebars (v15 and v16), so every workspace loads and saves. Runs on each migrate, because a workspace
 	file update brings the links back. Rows are removed directly, without saving the parent, so a workspace that already
 	holds the dead links is repaired too."""
@@ -345,8 +344,8 @@ def _optional_trust_sidebar():
 	if not missing:
 		return
 	workspaces = set(frappe.get_all("Workspace", filters={"module": ["like", "GRC%"]}, pluck="name"))
-	if frappe.db.exists("Workspace", "AlphaX GRC"):
-		workspaces.add("AlphaX GRC")
+	if frappe.db.exists("Workspace", "GRC"):
+		workspaces.add("GRC")
 	for ws in workspaces:
 		changed = False
 		for child in ("Workspace Link", "Workspace Shortcut"):
@@ -398,7 +397,7 @@ def _renumber_cards(ws):
 
 
 def _trust_link():
-	"""Connect AlphaX Trust: GRC roles get access, starter answers show their AlphaX controls,
+	"""Connect AlphaX Trust: GRC roles get access, starter answers show their Suite controls,
 	and the generic starter practices give way to live control areas (once)."""
 	from frappe.permissions import add_permission, update_permission_property
 
@@ -418,7 +417,7 @@ def _trust_link():
 						update_permission_property(dt, role, 0, ptype, 1, validate=False)
 	for q, control in S.ANSWER_CONTROLS.items():
 		for n in frappe.get_all("Trust Answer", filters={"question": q, "backing": ("is", "not set")}, pluck="name"):
-			frappe.db.set_value("Trust Answer", n, "backing", f"AlphaX control {control}", update_modified=False)
+			frappe.db.set_value("Trust Answer", n, "backing", f"Suite control {control}", update_modified=False)
 	if not frappe.db.get_default("alphax_grc_trust_linked"):
 		from alphax_trust.setup.seed import PRACTICES
 

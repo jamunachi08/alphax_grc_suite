@@ -27,7 +27,7 @@ def _assert_doctype(doctype):
 	if not doctype or not frappe.db.exists("DocType", doctype):
 		frappe.throw(_("DocType {0} does not exist.").format(doctype))
 	if frappe.db.get_value("DocType", doctype, "module") not in _app_modules():
-		frappe.throw(_("Report Studio reports only on AlphaX GRC records."))
+		frappe.throw(_("Report Studio reports only on GRC Suite records."))
 	if frappe.db.get_value("DocType", doctype, "istable"):
 		frappe.throw(_("Choose a main record type, not a table."))
 	frappe.has_permission(doctype, "read", throw=True)

@@ -1,4 +1,4 @@
-// AlphaX GRC v1.3.0 — Client Profile form controller
+// GRC Suite v1.3.0 — Client Profile form controller
 // When country or sector changes, suggest the matching framework list.
 
 frappe.ui.form.on('GRC Client Profile', {

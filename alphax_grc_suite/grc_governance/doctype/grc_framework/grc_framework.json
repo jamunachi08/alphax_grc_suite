@@ -96,7 +96,7 @@
    "fieldname": "source_note",
    "fieldtype": "Small Text",
    "label": "Source / Licensing Note",
-   "description": "Where the authoritative text lives. Seeded catalogs carry structure and AlphaX summaries; load official text via Import Requirements."
+   "description": "Where the authoritative text lives. Seeded catalogs carry structure and Suite summaries; load official text via Import Requirements."
   }
  ],
  "index_web_pages_for_search": 0,

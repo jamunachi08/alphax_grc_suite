@@ -13,7 +13,7 @@ def seed_all():
 			frappe.db.commit()
 		except Exception:
 			frappe.db.rollback()
-			frappe.log_error(title=f"AlphaX GRC internal audit seed {step.__name__} failed")
+			frappe.log_error(title=f"GRC Suite internal audit seed {step.__name__} failed")
 			if frappe.flags.in_test:
 				raise
 

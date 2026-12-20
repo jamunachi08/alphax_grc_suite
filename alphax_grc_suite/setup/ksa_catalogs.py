@@ -1,11 +1,11 @@
 # Copyright (c) 2026, Neotec Integrated Solutions
 """KSA regulatory catalogues added in 2.8.
 
-Each set is an AlphaX summary at domain or subdomain level, written for assessment and tracking. Reference codes are
-AlphaX codes unless the official numbering is shown; import the official controls with Import Requirements where the
+Each set is an Suite summary at domain or subdomain level, written for assessment and tracking. Reference codes are
+Suite codes unless the official numbering is shown; import the official controls with Import Requirements where the
 regulator publishes them. Always confirm wording, thresholds and deadlines against the official document."""
 
-NOTE = ("AlphaX summary for assessment and tracking, written in our own words. Confirm wording, scope and deadlines "
+NOTE = ("Suite summary for assessment and tracking, written in our own words. Confirm wording, scope and deadlines "
 	"against the official document; import the official control text with Import Requirements where available.")
 
 

@@ -64,7 +64,7 @@ def create_demo():
 		"data_access": "Personal Data", "system_access": "Hosted Service", "hosting_location": "Outside Kingdom",
 		"status": "Active", "relationship_owner": user})
 	va = _ins({"doctype": "GRC Vendor Assessment", "third_party": tp.name,
-		"template": "AlphaX Third-Party Security & Privacy Questionnaire"})
+		"template": "Third-Party Security & Privacy Questionnaire"})
 	for idx, r in enumerate(va.responses):
 		r.answer = ("Yes", "Yes", "Partial", "No")[idx % 4]
 	va.status = "Completed"

@@ -29,7 +29,7 @@ class GRCInsightPost(Document):
 		if not self.author:
 			self.author = frappe.session.user
 		if not self.author_name:
-			self.author_name = frappe.db.get_value("User", self.author, "full_name") or "AlphaX GRC"
+			self.author_name = frappe.db.get_value("User", self.author, "full_name") or __import__("alphax_grc_suite.utils.brand", fromlist=["brand"]).brand().name
 		words = len(re.sub(r"<[^>]+>", " ", self.content or "").split())
 		self.reading_minutes = max(1, math.ceil(words / 200))
 		if self.status == "Scheduled":

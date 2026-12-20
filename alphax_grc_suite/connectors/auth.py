@@ -85,3 +85,15 @@ def sigv4_headers(method, host, path, query, body, region, service, access_key, 
 	headers["Authorization"] = f"AWS4-HMAC-SHA256 Credential={access_key}/{scope}, SignedHeaders={';'.join(signed)}, Signature={signature}"
 	headers.pop("host")
 	return headers, canonical_query
+
+
+def duo_headers(method, host, path, params, ikey, skey, now=None):
+	"""Duo Admin API request signature (HMAC-SHA1 over date, method, host, path and sorted parameters)."""
+	import email.utils
+	from urllib.parse import quote as q
+
+	date = now or email.utils.formatdate()
+	canon_params = "&".join(f"{q(str(k), safe='~')}={q(str(v), safe='~')}" for k, v in sorted((params or {}).items()))
+	canon = "\n".join([date, method.upper(), host.lower(), path, canon_params])
+	sig = hmac.new(skey.encode(), canon.encode(), hashlib.sha1).hexdigest()
+	return {"Date": date, "Authorization": basic(ikey, sig)}

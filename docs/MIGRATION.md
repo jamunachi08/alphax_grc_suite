@@ -1,8 +1,12 @@
-# Moving to AlphaX GRC Suite 2.0 (master app)
+# Moving to GRC Suite 2.0 (master app)
+
+## Upgrading to 2.12
+
+Run `bench migrate`. The patch renames the workspace to **GRC**, cleans old product names out of stored seed text and sets the website to `/grc`. Then fill in **GRC Settings → Brand**.
 
 | You run today | What to do |
 |---|---|
-| AlphaX GRC Suite 1.x | `bench migrate`. The 2.0 patch back-fills the new audit links; new packs seed automatically. AlphaX Trust stays installed if you have it. |
+| GRC Suite 1.x | `bench migrate`. The 2.0 patch back-fills the new audit links; new packs seed automatically. AlphaX Trust stays installed if you have it. |
 | AlphaX GRC Maturity 1.1.x | Not part of the Suite. Keep running the separate `alphax_grc_maturity` app on its own site if you still need it. |
 | AlphaX GRC 2.x (`alphax_grc`) | Install the Suite on a new site and import. Field mapping below. |
 | GRC Pathway | Already part of AlphaX GRC 2.3+; nothing separate to move. |
@@ -58,7 +62,7 @@ To present: Cockpit → menu → Load sector demo data, choose the sectors. Run 
 `bench migrate` adds the Insight Post DocType and seeds the new frameworks, the ECC-2 → NCNICC crosswalk, the regulatory watch and six starter posts (only what is missing).
 
 - Posting: Setup sidebar → Website and Insights → Insight Posts → New. Fill title, summary and content (Arabic optional), then Publish Now or Schedule.
-- The public pages are /grc-insights and /grc-insights/<slug>. The product page /alphax-grc shows the three latest posts.
+- The public pages are /grc-insights and /grc-insights/<slug>. The product page /grc shows the three latest posts.
 - Give the built-in Website Manager role to people who should write posts without wider GRC rights.
 
 ## Upgrading to 2.9
@@ -84,3 +88,7 @@ After migrate:
 Known limits:
 - Connectors are written against each vendor's published API and tested with recorded responses. Confirm each one against your own tenant on first run.
 - SAML single sign-on is not included; Entra ID, Okta and Google use OpenID Connect instead.
+
+## Upgrading to 2.11
+
+`bench migrate` (Frappe Cloud installs the new signxml dependency from pyproject.toml during the build). For SAML: in Identity Security, paste the identity provider's sign-in URL, entity ID and signing certificate, and give the provider the assertion consumer service URL and metadata link shown there. Then send users to /api/method/alphax_grc_suite.sso.saml.login. Run Personal Data Discovery once from its list (Scan Now), then review the fields it finds and link them to processing activities.

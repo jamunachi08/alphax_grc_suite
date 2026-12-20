@@ -1,6 +1,6 @@
 # Copyright (c) 2026, Neotec Integrated Solutions
 # ruff: noqa: E501
-"""Seed data for internal audit. GIAS summaries are AlphaX paraphrases, not IIA text."""
+"""Seed data for internal audit. GIAS summaries are Suite paraphrases, not IIA text."""
 
 ROLES = ["Chief Audit Executive", "Audit Manager", "Audit QA Reviewer", "Audit Committee Member"]
 

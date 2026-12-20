@@ -1,4 +1,4 @@
-"""Seed data carried over from AlphaX GRC 2.11 (consulting, KSA regulatory and automation packs).
+"""Seed data carried over from GRC Suite 2.11 (consulting, KSA regulatory and automation packs).
 Plain data only: the seeding logic lives in consulting/seed.py."""
 # ruff: noqa: E501
 

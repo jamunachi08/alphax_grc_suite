@@ -108,7 +108,7 @@ def daily():
 		try:
 			fn()
 		except Exception:
-			frappe.log_error(title=f"AlphaX GRC daily alert failed: {fn.__name__}")
+			frappe.log_error(title=f"GRC Suite daily alert failed: {fn.__name__}")
 
 
 # ── Evidence rules evaluated when an ERP record is saved ────────────────────

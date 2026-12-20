@@ -9,3 +9,4 @@ alphax_grc_suite.patches.v2_0.master_consolidation
 alphax_grc_suite.patches.v2_5.remove_grc_maturity
 alphax_grc_suite.patches.v2_6.threat_intel_defaults
 alphax_grc_suite.patches.v2_6.remove_product_name
+alphax_grc_suite.patches.v2_12.white_label

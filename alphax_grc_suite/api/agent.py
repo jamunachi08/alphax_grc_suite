@@ -1,4 +1,4 @@
-"""Agent / MCP tool surface for AlphaX GRC Suite.
+"""Agent / MCP tool surface for GRC Suite.
 
 Designed to be registered by an MCP bridge (for example the Neotec ERP MCP
 server) or called by any assistant through REST:

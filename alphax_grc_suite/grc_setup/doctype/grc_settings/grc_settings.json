@@ -7,7 +7,6 @@
  "field_order": [
   "tab_1_general",
   "company",
-  "brand_name",
   "column_1",
   "enable_notifications",
   "digest_recipients_role",
@@ -106,7 +105,29 @@
   "ti_last_result",
   "tab_auto",
   "agents_paused",
-  "connectors_paused"
+  "connectors_paused",
+  "tab_brand",
+  "brand_help",
+  "brand_name",
+  "brand_name_ar",
+  "brand_tagline",
+  "brand_tagline_ar",
+  "brand_logo",
+  "brand_favicon",
+  "brand_col1",
+  "vendor_name",
+  "vendor_name_ar",
+  "vendor_city",
+  "vendor_city_ar",
+  "vendor_email",
+  "vendor_phone",
+  "vendor_website",
+  "brand_sec2",
+  "brand_primary_color",
+  "brand_accent_color",
+  "brand_col2",
+  "show_powered_by",
+  "powered_by_text"
  ],
  "fields": [
   {
@@ -119,12 +140,6 @@
    "fieldtype": "Link",
    "label": "Default Company",
    "options": "Company"
-  },
-  {
-   "fieldname": "brand_name",
-   "fieldtype": "Data",
-   "label": "Brand Name",
-   "default": "AlphaX GRC"
   },
   {
    "fieldname": "column_1",
@@ -681,11 +696,123 @@
    "fieldname": "connectors_paused",
    "fieldtype": "Check",
    "label": "Pause scheduled connectors"
+  },
+  {
+   "fieldname": "tab_brand",
+   "fieldtype": "Tab Break",
+   "label": "Brand"
+  },
+  {
+   "fieldname": "brand_help",
+   "fieldtype": "HTML",
+   "options": "<div class='text-muted small'>White-label this site: the product name, company and colours below replace the defaults everywhere users and the public see them.</div>"
+  },
+  {
+   "fieldname": "brand_name",
+   "fieldtype": "Data",
+   "label": "Product name",
+   "description": "Shown on every screen, report, the website, the Trust Center and the Insights blog. Default: Rasekh GRC."
+  },
+  {
+   "fieldname": "brand_name_ar",
+   "fieldtype": "Data",
+   "label": "Product name (Arabic)"
+  },
+  {
+   "fieldname": "brand_tagline",
+   "fieldtype": "Data",
+   "label": "Tagline"
+  },
+  {
+   "fieldname": "brand_tagline_ar",
+   "fieldtype": "Data",
+   "label": "Tagline (Arabic)"
+  },
+  {
+   "fieldname": "brand_logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "brand_favicon",
+   "fieldtype": "Attach Image",
+   "label": "Browser icon"
+  },
+  {
+   "fieldname": "brand_col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vendor_name",
+   "fieldtype": "Data",
+   "label": "Company name"
+  },
+  {
+   "fieldname": "vendor_name_ar",
+   "fieldtype": "Data",
+   "label": "Company name (Arabic)"
+  },
+  {
+   "fieldname": "vendor_city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "fieldname": "vendor_city_ar",
+   "fieldtype": "Data",
+   "label": "City (Arabic)"
+  },
+  {
+   "fieldname": "vendor_email",
+   "fieldtype": "Data",
+   "label": "Contact email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "vendor_phone",
+   "fieldtype": "Data",
+   "label": "Contact phone"
+  },
+  {
+   "fieldname": "vendor_website",
+   "fieldtype": "Data",
+   "label": "Company website",
+   "options": "URL"
+  },
+  {
+   "fieldname": "brand_sec2",
+   "fieldtype": "Section Break",
+   "label": "Colours and credit"
+  },
+  {
+   "fieldname": "brand_primary_color",
+   "fieldtype": "Color",
+   "label": "Primary colour"
+  },
+  {
+   "fieldname": "brand_accent_color",
+   "fieldtype": "Color",
+   "label": "Accent colour"
+  },
+  {
+   "fieldname": "brand_col2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "show_powered_by",
+   "fieldtype": "Check",
+   "label": "Show a \"powered by\" line"
+  },
+  {
+   "fieldname": "powered_by_text",
+   "fieldtype": "Data",
+   "label": "Powered by text",
+   "depends_on": "show_powered_by"
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-20 09:00:00.000000",
+ "modified": "2026-12-20 11:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Setup",
  "name": "GRC Settings",

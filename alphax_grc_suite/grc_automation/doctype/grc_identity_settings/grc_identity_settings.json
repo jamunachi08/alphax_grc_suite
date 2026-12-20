@@ -19,6 +19,17 @@
   "sso_allow_signup",
   "sso_social_login_key",
   "redirect_url_html",
+  "s_saml",
+  "saml_enabled",
+  "saml_idp_entity_id",
+  "saml_idp_sso_url",
+  "saml_idp_certificate",
+  "saml_c1",
+  "saml_sp_entity_id",
+  "saml_email_attribute",
+  "saml_allow_signup",
+  "saml_default_roles",
+  "saml_urls_html",
   "s_res",
   "last_applied",
   "last_result"
@@ -103,6 +114,66 @@
    "label": "Redirect URL"
   },
   {
+   "fieldname": "s_saml",
+   "fieldtype": "Section Break",
+   "label": "SAML single sign-on"
+  },
+  {
+   "fieldname": "saml_enabled",
+   "fieldtype": "Check",
+   "label": "Enable SAML sign-in"
+  },
+  {
+   "fieldname": "saml_idp_entity_id",
+   "fieldtype": "Data",
+   "label": "Identity provider entity ID",
+   "length": 500
+  },
+  {
+   "fieldname": "saml_idp_sso_url",
+   "fieldtype": "Data",
+   "label": "Identity provider sign-in URL",
+   "options": "URL",
+   "length": 500
+  },
+  {
+   "fieldname": "saml_idp_certificate",
+   "fieldtype": "Small Text",
+   "label": "Identity provider signing certificate (PEM or base64)"
+  },
+  {
+   "fieldname": "saml_c1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "saml_sp_entity_id",
+   "fieldtype": "Data",
+   "label": "This site's entity ID",
+   "description": "Leave empty to use the metadata URL.",
+   "length": 500
+  },
+  {
+   "fieldname": "saml_email_attribute",
+   "fieldtype": "Data",
+   "label": "Email attribute",
+   "description": "Leave empty to use the NameID."
+  },
+  {
+   "fieldname": "saml_allow_signup",
+   "fieldtype": "Check",
+   "label": "Create users on first SAML sign-in"
+  },
+  {
+   "fieldname": "saml_default_roles",
+   "fieldtype": "Small Text",
+   "label": "Roles for new users (one per line)"
+  },
+  {
+   "fieldname": "saml_urls_html",
+   "fieldtype": "HTML",
+   "label": "SAML addresses"
+  },
+  {
    "fieldname": "s_res",
    "fieldtype": "Section Break",
    "label": "Last applied"
@@ -121,7 +192,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-20 09:00:00.000000",
+ "modified": "2026-12-20 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Automation",
  "name": "GRC Identity Settings",

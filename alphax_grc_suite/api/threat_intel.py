@@ -37,7 +37,7 @@ def _settings():
 def _get_json(url, timeout=60, params=None):
 	import requests
 
-	r = requests.get(url, params=params, timeout=timeout, headers={"User-Agent": "AlphaX-GRC/2.6"})
+	r = requests.get(url, params=params, timeout=timeout, headers={"User-Agent": "GRC-Suite/2.12"})
 	r.raise_for_status()
 	return r.json()
 

@@ -91,7 +91,7 @@ def _extra(old, r):
 			codes = frappe.db.sql_list("select control from `tabGRC Policy Control` where parenttype='GRC Answer' and parent=%s order by idx",
 				r.name)
 			if codes:
-				refs.append("AlphaX control " + ", ".join(c for c in codes if c))
+				refs.append("Suite control " + ", ".join(c for c in codes if c))
 		for field, label in (("framework", "Framework"), ("policy", "Policy"), ("evidence", "Evidence")):
 			if r.get(field):
 				refs.append(f"{label} {r[field]}")

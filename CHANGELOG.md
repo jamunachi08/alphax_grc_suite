@@ -1,5 +1,36 @@
 # Changelog
 
+## 2.12.0 - 2026-12-20
+
+- **White-label.** The product can now carry each customer's own brand.
+  - New **Brand** tab in GRC Settings: product name (EN/AR), tagline, logo, browser icon, company name, city, e-mail, phone, website, primary and accent colours, optional "powered by" line
+  - The brand applies to the desk workspace, cockpit, product website, Insights blog, Trust Center and reports, with no restart
+  - Default product name: **Rasekh GRC / راسخ للحوكمة**
+- Neutral names in the app: workspace **GRC** (`/app/grc`), website **/grc** (`/alphax-grc` redirects), built-in agents and content labelled "Built-in" / "Suite"
+- Migration patch `v2_12.white_label` rewrites stored seed text and record names on existing sites
+- Arabic translations updated; new test suite `v212_flow` (11 checks). 695 checks pass across 11 suites
+
+## 2.11.0 - 2026-12-20
+
+- **SAML 2.0 single sign-on** (service provider; works with Entra ID, Okta, ADFS, Google, Ping and any SAML identity provider)
+  - Checks on every response:
+    - XML signature against the identity provider's certificate (only the signed element is trusted)
+    - issuer, audience, recipient and destination
+    - validity window with two minutes of clock skew
+    - InResponseTo matching a request issued here in the last ten minutes
+    - one-time use of each assertion, enforced in the database
+  - Optional sign-up with default roles; disabled users refused; service provider metadata endpoint; addresses shown in Identity Security
+  - New dependency: signxml (pure Python, with lxml and cryptography already in Frappe)
+- **Connectors, second batch**: PagerDuty, Snyk, Kubernetes, Cisco Duo (with Duo request signing) and Datadog (with two-key headers)
+  - New checks for existing connectors: AWS EBS default encryption, AWS S3 account public access block, Azure active high-severity Defender alerts, Okta MFA enrolment policy
+  - Now 26 systems plus generic REST, 56 checks
+- **PDPL personal data discovery**
+  - Scans every record type on the site for personal data by field name and by sampling values: Saudi ID and Iqama numbers, Saudi IBANs, Saudi mobile numbers, email addresses, payment cards with Luhn check
+  - Each field is recorded with category, sensitivity, volume and review status; linking it to a processing activity marks it mapped
+  - Only counts are stored, never values. Weekly schedule, plus Scan Now
+- Arabic for the new labels (6,007 entries)
+- Tests: v211_flow, 35 checks (684 across all suites)
+
 ## 2.10.1 - 2026-12-20
 
 - Cockpit: new row with failing connector checks, agent steps waiting for approval, board resolutions open for voting, and regulator publications found in the last 30 days

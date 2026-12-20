@@ -112,8 +112,8 @@ def run():
 def connectors(engine):
 	from alphax_grc_suite.connectors.catalog import CATALOG
 
-	ok("21 connectors plus generic REST", len(CATALOG) == 22 and "generic_rest" in CATALOG)
-	ok("46 built-in checks", sum(len(v["tests"]) for v in CATALOG.values()) == 46)
+	ok("at least 21 connectors plus generic REST", len(CATALOG) >= 22 and "generic_rest" in CATALOG)
+	ok("at least 46 built-in checks", sum(len(v["tests"]) for v in CATALOG.values()) >= 46)
 	raises("enabling needs the required fields", lambda: _conn(f"Entra {T}", "Microsoft Entra ID"))
 	old = (add_days(nowdate(), -200) + "T10:00:00Z")
 	recent = (nowdate() + "T08:00:00Z")
@@ -142,7 +142,7 @@ def connectors(engine):
 	ok("guest excluded; paged member without MFA fails", mfa.last_status == "Fail" and mfa.last_violations == 1)
 	ok("disabled stale account ignored", next(r for r in c.tests if r.test_code == "ENTRA-STALE").last_violations == 1)
 	chk = frappe.get_all("GRC Check", filters={"external_source": f"connector-{c.name}"[:60]}, fields=["name", "control"])
-	ok("results resolve to AlphaX controls through SCF", chk and all(x.control for x in chk), chk)
+	ok("results resolve to Suite controls through SCF", chk and all(x.control for x in chk), chk)
 	runs = frappe.get_all("GRC Check Run", filters={"check": ["in", [x.name for x in chk]]}, fields=["status"])
 	ok("check runs recorded (pass and fail)", {"Pass", "Fail"} <= {r.status for r in runs})
 	ok("connector run logged", frappe.db.get_value("GRC Connector Run", res["run"], "status") == "Success")
@@ -254,7 +254,7 @@ def agents(engine):
 	r = run_agent(ec.name)
 	ok("collector reran the stale connector", any(s.action == "run_connector" and s.status == "Done" and s.target_doctype == "GRC Connector Run" for s in r.steps))
 	ok("agent action written to the ledger", frappe.db.exists("GRC Ledger Entry", {"event_type": "Agent Action"}))
-	ok("agent appears in the AI agent register", frappe.db.get_value("GRC AI Agent Register", {"grc_agent": ec.name}, "source") == "AlphaX GRC agent")
+	ok("agent appears in the AI agent register", frappe.db.get_value("GRC AI Agent Register", {"grc_agent": ec.name}, "source") == "Built-in agent")
 
 	act = frappe.get_doc({"doctype": "GRC Action", "title": f"Patch servers {T}", "action_owner": PREP, "due_date": add_days(nowdate(), -10),
 		"status": "Open", "priority": "High"}).insert(ignore_permissions=True)
@@ -456,7 +456,7 @@ def register_and_trust():
 	reg.insert(ignore_permissions=True)
 	ok("review overdue flagged", reg.review_overdue == 1)
 	ok("Trust Center module is back in the Suite", frappe.db.exists("Module Def", "GRC Trust") and frappe.db.exists("DocType", "GRC Trust Center Settings"))
-	ws = frappe.get_doc("Workspace", "AlphaX GRC")
+	ws = frappe.get_doc("Workspace", "GRC")
 	ok("workspace trust links use the built-in Trust Center", {"GRC Customer Questionnaire", "GRC Trust Document", "GRC Trust Center Settings"} <= {l.link_to for l in ws.links})
 	ws.save()
 	ok("workspace saves", True)

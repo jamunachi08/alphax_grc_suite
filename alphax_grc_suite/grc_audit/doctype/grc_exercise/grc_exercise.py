@@ -7,7 +7,7 @@ from frappe.model.document import Document
 
 from alphax_grc_suite.utils.scoring import sla_due
 
-# AlphaX tabletop scripts: objective, then timed injects, then questions for the room.
+# Suite tabletop scripts: objective, then timed injects, then questions for the room.
 SCRIPTS = {
 	"Ransomware on core ERP": """Objective: test detection, containment, backup restore and regulator notification.
 Inject 1 (T+0): Finance reports encrypted files on the ERP file server; a ransom note names the company.

@@ -69,7 +69,7 @@
    "label": "Source"
   },
   {
-   "description": "Any AlphaX GRC doctype. Rows the viewer cannot read are excluded automatically.",
+   "description": "Any GRC Suite doctype. Rows the viewer cannot read are excluded automatically.",
    "fieldname": "source_doctype",
    "fieldtype": "Link",
    "label": "Source DocType",

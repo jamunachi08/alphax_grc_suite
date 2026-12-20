@@ -39,14 +39,14 @@
    "fieldname": "source",
    "fieldtype": "Select",
    "label": "Source",
-   "options": "Recorded by hand\nAlphaX GRC agent",
+   "options": "Recorded by hand\nBuilt-in agent",
    "default": "Recorded by hand",
    "in_standard_filter": 1
   },
   {
    "fieldname": "grc_agent",
    "fieldtype": "Link",
-   "label": "AlphaX GRC agent",
+   "label": "Built-in agent",
    "options": "GRC Agent",
    "read_only": 1
   },

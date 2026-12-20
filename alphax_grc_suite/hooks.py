@@ -1,5 +1,5 @@
 app_name = "alphax_grc_suite"
-app_title = "AlphaX GRC Suite"
+app_title = "GRC Suite"
 app_publisher = "Neotec Integrated Solutions"
 app_description = "Governance, Risk, Compliance, Audit, Privacy, Third-Party and AI governance for your ERP"
 app_email = "info@neotec.ai"
@@ -9,8 +9,8 @@ required_apps = ["frappe", "erpnext"]  # AlphaX Trust is optional: when installe
 add_to_apps_screen = [
 	{
 		"name": app_name,
-		"logo": "/assets/alphax_grc_suite/images/alphax-grc.svg",
-		"title": "AlphaX GRC",
+		"logo": "/assets/alphax_grc_suite/images/grc.svg",
+		"title": "GRC Suite",
 		"route": "/app/grc-cockpit",
 		"has_permission": "alphax_grc_suite.utils.permissions.has_app_permission",
 	}
@@ -40,6 +40,7 @@ before_uninstall = "alphax_grc_suite.setup.install.before_uninstall"
 
 # Document events -----------------------------------------------------------
 doc_events = {
+	"GRC Settings": {"on_change": "alphax_grc_suite.utils.brand.clear_cache"},
 	"GRC Agent": {"on_update": "alphax_grc_suite.grc_ai_governance.doctype.grc_ai_agent_register.grc_ai_agent_register.sync_grc_agent"},
 	"GRC Control": {
 		"on_update": [
@@ -111,6 +112,7 @@ scheduler_events = {
 		"alphax_grc_suite.tasks.incident_deadlines",
 	],
 	"daily": [
+		"alphax_grc_suite.sso.saml.purge_assertions",
 		"alphax_grc_suite.connectors.engine.daily",
 		"alphax_grc_suite.agents.engine.daily",
 		"alphax_grc_suite.compliance_scanner.daily",
@@ -136,6 +138,7 @@ scheduler_events = {
 		"alphax_grc_suite.grc_third_party.doctype.grc_third_party_contract.grc_third_party_contract.daily_status_refresh",
 	],
 	"weekly": [
+		"alphax_grc_suite.privacy_discovery.weekly",
 		"alphax_grc_suite.connectors.engine.weekly",
 		"alphax_grc_suite.agents.engine.weekly",
 		"alphax_grc_suite.monitoring.runner.run_weekly",
@@ -192,5 +195,11 @@ has_permission = {
 	"GRC Policy Acknowledgement": "alphax_grc_suite.grc_governance.doctype.grc_policy_acknowledgement.grc_policy_acknowledgement.has_permission",
 	"GRC Training Record": "alphax_grc_suite.grc_governance.doctype.grc_training_record.grc_training_record.has_permission",
 }
+
+website_redirects = [{"source": "/alphax-grc", "target": "/grc"}]
+
+jinja = {"methods": ["alphax_grc_suite.utils.brand.brand"]}
+
+boot_session = "alphax_grc_suite.utils.brand.boot_session"
 
 website_route_rules = [{"from_route": "/grc-insights/<slug>", "to_route": "grc-insights-post"}]

@@ -208,6 +208,10 @@ class Client:
 			h[self.defn.get("header") or self.conn.extra().get("header") or "Authorization"] = value
 		elif kind == "basic":
 			h["Authorization"] = auth.basic(c.username, c.get_password("client_secret"))
+		elif kind == "headers":
+			for k, v in (self.defn.get("headers_tpl") or {}).items():
+				h[k] = v.replace("{token}", c.get_password("api_token", raise_exception=False) or "").replace(
+					"{secret}", c.get_password("client_secret", raise_exception=False) or "")
 		elif kind == "basic_token":
 			h["Authorization"] = auth.basic(c.username, c.get_password("api_token"))
 		return h
@@ -226,9 +230,13 @@ class Client:
 			c, l = self.conn, req["ldap"]
 			return [{k: (v[0] if isinstance(v, list) and len(v) == 1 and k != "member" else v) for k, v in e.items()}
 				for e in _ldap_search(c.tenant, c.username, c.get_password("client_secret"), self.ctx.get("base_dn"), l["filter"], l["attributes"])]
-		headers = self.headers()
-		url = self.ctx["base_url"] + req["path"]
 		method = req.get("method", "GET")
+		url = self.ctx["base_url"] + req["path"]
+		if self.auth_kind == "duo":
+			host = self.ctx["base_url"].split("://", 1)[-1].split("/")[0]
+			headers = auth.duo_headers(method, host, req["path"], req.get("params"), self.conn.client_id, self.conn.get_password("client_secret"))
+		else:
+			headers = self.headers()
 		body, rh = self._get_json(method, url, headers, req.get("params"), req.get("json"))
 		items = get(body, req.get("items")) if req.get("items") else body
 		pages = 1
@@ -260,6 +268,7 @@ class Client:
 			extra = {"x-amz-target": a["target"], "content-type": "application/x-amz-json-1.1"}
 		elif "json" in a:
 			extra = {"content-type": "application/json"}
+		extra.update(a.get("headers") or {})
 		region = a.get("region") or self.ctx["region"]
 		headers, qs = auth.sigv4_headers(a["method"], a["host"], a.get("path", "/"), a.get("query"), body, region, a["service"],
 			c.client_id, c.get_password("client_secret"), self.conn.extra().get("session_token"), extra)

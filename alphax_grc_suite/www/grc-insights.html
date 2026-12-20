@@ -1,5 +1,5 @@
 {% extends "templates/base.html" %}
-{% block title %}{{ t.title }} · AlphaX GRC{% endblock %}
+{% block title %}{{ t.title }} · {{ brand().display_name }}{% endblock %}
 {% block head_include %}
 <meta name="description" content="{{ t.lead }}">
 <link rel="alternate" hreflang="en" href="/grc-insights?lang=en"><link rel="alternate" hreflang="ar" href="/grc-insights?lang=ar">
@@ -14,11 +14,11 @@
 <script>document.body.classList.add("axi-site");document.documentElement.setAttribute("dir","{{ dir }}");document.documentElement.setAttribute("lang","{{ lang }}");</script>
 <div class="axi" dir="{{ dir }}" lang="{{ lang }}">
 <nav class="axi-nav"><div class="wrap">
-	<a class="logo" href="/alphax-grc?lang={{ lang }}"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 8v8c0 7-5 11-12 13C8 27 3 23 3 16V8z" fill="#4a7dc4"/><path d="M9 16l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AlphaX GRC</span></a>
+	<a class="logo" href="/grc?lang={{ lang }}"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 8v8c0 7-5 11-12 13C8 27 3 23 3 16V8z" fill="#4a7dc4"/><path d="M9 16l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{ brand().display_name }}</span></a>
 	<span class="sp"></span>
-	<a class="lk" href="/alphax-grc?lang={{ lang }}">{{ t.product }}</a>
+	<a class="lk" href="/grc?lang={{ lang }}">{{ t.product }}</a>
 	<a class="lang" href="?lang={{ other_lang }}{% if cat %}&category={{ cat | urlencode }}{% endif %}" lang="{{ other_lang }}">{{ t.lang }}</a>
-	<a class="axi-btn" href="/alphax-grc?lang={{ lang }}#demo">{{ t.demo }}</a>
+	<a class="axi-btn" href="/grc?lang={{ lang }}#demo">{{ t.demo }}</a>
 </div></nav>
 <header class="axi-hero"><div class="wrap"><h1>{{ t.title }}</h1><p>{{ t.lead }}</p></div></header>
 <main class="wrap">
@@ -57,7 +57,7 @@
 	<p class="axi-empty">{{ t.empty }}</p>
 	{% endif %}
 </main>
-<footer class="axi-foot"><div class="wrap">{{ t.rights }}</div></footer>
+<footer class="axi-foot"><div class="wrap">{% set b = brand() %}{{ b.name_ar if lang == "ar" else b.name }} · {{ b.vendor_ar if lang == "ar" else b.vendor }}{% if b.powered_by %} · {{ b.powered_by }}{% endif %}</div></footer>
 </div>
 {% endblock %}
 {% block footer %}{% endblock %}

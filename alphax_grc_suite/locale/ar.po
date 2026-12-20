@@ -271,6 +271,9 @@ msgstr "امتناع"
 msgid "Abstained"
 msgstr "ممتنع"
 
+msgid "Accent colour"
+msgstr "لون التمييز"
+
 msgid "Accept"
 msgstr "قبول"
 
@@ -318,6 +321,9 @@ msgstr "عرضي"
 
 msgid "Accommodation"
 msgstr "الإقامة"
+
+msgid "Accountability"
+msgstr "المساءلة"
 
 msgid "Accountable"
 msgstr "المساءَل"
@@ -880,20 +886,8 @@ msgstr "المخالفات المسموح بها"
 msgid "Almost Certain"
 msgstr "شبه مؤكد"
 
-msgid "AlphaX Control"
-msgstr "ضابط ألفاإكس"
-
-msgid "AlphaX GRC"
-msgstr "ألفاإكس للحوكمة والمخاطر والامتثال"
-
-msgid "AlphaX GRC agent"
-msgstr "وكيل AlphaX GRC"
-
-msgid "AlphaX Third-Party Security & Privacy Questionnaire"
-msgstr "استبيان أمن وخصوصية الأطراف الخارجية"
-
 msgid "AlphaX Trust"
-msgstr "ألفاإكس للثقة"
+msgstr "المنصة للثقة"
 
 msgid "already prepared ({0})"
 msgstr "مُعد مسبقًا ({0})"
@@ -1065,9 +1059,6 @@ msgstr "الأسئلة المتوقعة"
 
 msgid "Anticipated questions"
 msgstr "الأسئلة المتوقعة"
-
-msgid "Any AlphaX GRC doctype. Rows the viewer cannot read are excluded automatically."
-msgstr "أي نوع مستند في ألفاإكس للحوكمة. تُستبعد تلقائيًا الصفوف التي لا يستطيع المشاهد قراءتها."
 
 msgid "API Key"
 msgstr "مفتاح API"
@@ -1545,6 +1536,9 @@ msgstr "جارٍ سؤال المستشار…"
 
 msgid "Asking the AI assistant..."
 msgstr "جارٍ سؤال مساعد الذكاء الاصطناعي..."
+
+msgid "Assertion consumer service"
+msgstr "خدمة استهلاك التوكيد"
 
 msgid "Assess compliance and close gaps"
 msgstr "تقييم الامتثال وسد الفجوات"
@@ -2248,6 +2242,9 @@ msgstr "عملة الفوترة"
 msgid "Binding Common Rules"
 msgstr "القواعد المشتركة الملزمة"
 
+msgid "Biometric"
+msgstr "بيانات حيوية"
+
 msgid "Blank = all active frameworks"
 msgstr "فارغ = جميع الأطر النشطة"
 
@@ -2344,6 +2341,9 @@ msgstr "المجالس واللجان"
 msgid "Branch"
 msgstr "الفرع"
 
+msgid "Brand"
+msgstr "الهوية التجارية"
+
 msgid "Brand Name"
 msgstr "اسم العلامة التجارية"
 
@@ -2352,6 +2352,9 @@ msgstr "العلامة التجارية"
 
 msgid "Breach notification deadline {0}: {1}"
 msgstr "موعد الإبلاغ عن الاختراق {0}: {1}"
+
+msgid "Browser icon"
+msgstr "أيقونة المتصفح"
 
 msgid "Budget"
 msgstr "الميزانية"
@@ -2406,6 +2409,9 @@ msgstr "مبني من بيانات حية؛ عدّله قبل الاعتماد"
 
 msgid "Built-in"
 msgstr "مدمج"
+
+msgid "Built-in agent"
+msgstr "وكيل منصة الحوكمة"
 
 msgid "Built-in Method"
 msgstr "الطريقة المدمجة"
@@ -2884,6 +2890,12 @@ msgstr "اعتماد رئيس أمن المعلومات"
 msgid "CISO Approved On"
 msgstr "تاريخ اعتماد مدير أمن المعلومات"
 
+msgid "City"
+msgstr "المدينة"
+
+msgid "City (Arabic)"
+msgstr "المدينة (بالعربية)"
+
 msgid "Class"
 msgstr "الفئة"
 
@@ -3130,6 +3142,9 @@ msgstr "تاريخ الجمع"
 msgid "Collector"
 msgstr "المجمّع"
 
+msgid "Colours and credit"
+msgstr "الألوان والإشارة"
+
 msgid "Column letter (e.g. C) or header text. Blank = auto-detect."
 msgstr "حرف العمود (مثل C) أو نص العنوان. فارغ = اكتشاف تلقائي."
 
@@ -3213,6 +3228,15 @@ msgstr "أمن الاتصالات"
 
 msgid "Company"
 msgstr "الشركة"
+
+msgid "Company name"
+msgstr "اسم الشركة"
+
+msgid "Company name (Arabic)"
+msgstr "اسم الشركة (بالعربية)"
+
+msgid "Company website"
+msgstr "موقع الشركة"
 
 msgid "Compare With"
 msgstr "المقارنة مع"
@@ -3535,11 +3559,17 @@ msgstr "جهة الاتصال"
 msgid "Contact Email"
 msgstr "البريد الإلكتروني لجهة الاتصال"
 
+msgid "Contact email"
+msgstr "البريد الإلكتروني للتواصل"
+
 msgid "Contact frequency cannot be negative."
 msgstr "لا يمكن أن يكون تكرار التواصل سالبًا."
 
 msgid "Contact Phone"
 msgstr "هاتف جهة الاتصال"
+
+msgid "Contact phone"
+msgstr "هاتف التواصل"
 
 msgid "Contain, eradicate and recover"
 msgstr "الاحتواء والاستئصال والتعافي"
@@ -3564,6 +3594,9 @@ msgstr "المحتوى (بالعربية)"
 
 msgid "Content (English)"
 msgstr "المحتوى (بالإنجليزية)"
+
+msgid "Content pattern"
+msgstr "نمط المحتوى"
 
 msgid "Context Issues"
 msgstr "قضايا السياق"
@@ -3933,6 +3966,9 @@ msgstr "إنشاء مخاطرة من هذا"
 
 msgid "Create the demo dataset? It is tagged [DEMO] and can be deleted later."
 msgstr "إنشاء البيانات التجريبية؟ تُوسم بـ [DEMO] ويمكن حذفها لاحقًا."
+
+msgid "Create users on first SAML sign-in"
+msgstr "إنشاء المستخدمين عند أول دخول عبر SAML"
 
 msgid "Create users on first sign-in"
 msgstr "إنشاء المستخدمين عند أول دخول"
@@ -4549,6 +4585,9 @@ msgstr "حزم البيانات التجريبية"
 msgid "Demo request: {0} from {1} ({2})"
 msgstr "طلب عرض توضيحي: {0} من {1} ({2})"
 
+msgid "Demographic"
+msgstr "بيانات ديموغرافية"
+
 msgid "Department"
 msgstr "الإدارة"
 
@@ -4632,6 +4671,9 @@ msgstr "أعمدة التفاصيل"
 
 msgid "Details"
 msgstr "التفاصيل"
+
+msgid "Detected by"
+msgstr "طريقة الاكتشاف"
 
 msgid "Detected On"
 msgstr "تاريخ الاكتشاف"
@@ -5149,6 +5191,9 @@ msgstr "البريد الإلكتروني / الهاتف"
 msgid "Email and Internet Usage Policy"
 msgstr "سياسة استخدام البريد الإلكتروني والإنترنت"
 
+msgid "Email attribute"
+msgstr "سمة البريد الإلكتروني"
+
 msgid "Email Protection"
 msgstr "حماية البريد الإلكتروني"
 
@@ -5194,6 +5239,9 @@ msgstr "تهديد داخلي متعمد"
 msgid "Employees and Third Parties"
 msgstr "الموظفون والأطراف الخارجية"
 
+msgid "Employment"
+msgstr "التوظيف"
+
 msgid "Empty = any classification the provider allows"
 msgstr "فارغ = أي تصنيف يسمح به المزود"
 
@@ -5202,6 +5250,9 @@ msgstr "فعّل الذكاء الاصطناعي من إعدادات الحوك�
 
 msgid "Enable AI Pre-Review"
 msgstr "تفعيل المراجعة المبدئية بالذكاء الاصطناعي"
+
+msgid "Enable SAML sign-in"
+msgstr "تفعيل الدخول عبر SAML"
 
 msgid "Enabled"
 msgstr "مفعّل"
@@ -6106,6 +6157,9 @@ msgstr "المصادر"
 msgid "feeds the next cycle"
 msgstr "يغذي الدورة التالية"
 
+msgid "Field"
+msgstr "الحقل"
+
 msgid "Field Must Be Set"
 msgstr "يجب تعبئة الحقل"
 
@@ -6114,6 +6168,12 @@ msgstr "يجب أن يكون الحقل خلال أيام"
 
 msgid "Field Must Equal Value"
 msgstr "يجب أن يساوي الحقل قيمة"
+
+msgid "Field name"
+msgstr "اسم الحقل"
+
+msgid "Field name and content"
+msgstr "اسم الحقل والمحتوى"
 
 msgid "Field on the source doctype, e.g. exit_interview_date, approval_status"
 msgstr "حقل في نوع المستند المصدر، مثل exit_interview_date أو approval_status"
@@ -6294,6 +6354,9 @@ msgstr "اسم الشركة (بالعربية)"
 
 msgid "First 500 of {0}"
 msgstr "أول 500 من {0}"
+
+msgid "First found"
+msgstr "أول اكتشاف"
 
 msgid "First scan: {0} links recorded as the baseline. New publications will open watch items from now on."
 msgstr "الفحص الأول: سُجل {0} رابطاً كخط أساس. ستفتح المنشورات الجديدة عناصر رصد من الآن."
@@ -6646,6 +6709,9 @@ msgstr "اذكر مبرر الانطباق."
 msgid "Give the condition or reason."
 msgstr "اذكر الشرط أو السبب."
 
+msgid "Give these to your identity provider"
+msgstr "أعطِ هذه لمزود الهوية"
+
 msgid "Given"
 msgstr "ممنوحة"
 
@@ -6654,9 +6720,6 @@ msgstr "تاريخ المنح"
 
 msgid "Global"
 msgstr "عالمي"
-
-msgid "Global Internal Audit Standards (2024) reference list. Summaries are AlphaX paraphrases; the IIA text is licensed separately."
-msgstr "قائمة مرجعية بالمعايير العالمية للتدقيق الداخلي (2024). الملخصات صياغة من ألفاإكس؛ نص معهد المدققين الداخليين مرخص بشكل منفصل."
 
 msgid "Global Policy Library"
 msgstr "مكتبة السياسات العامة"
@@ -7039,6 +7102,9 @@ msgstr "لوحة GRC"
 msgid "GRC Data Classification"
 msgstr "تصنيف البيانات"
 
+msgid "GRC Data Discovery Run"
+msgstr "تشغيل اكتشاف البيانات GRC"
+
 msgid "GRC Data Subject Request"
 msgstr "طلب صاحب البيانات"
 
@@ -7279,6 +7345,9 @@ msgstr "سجل الإسناد"
 msgid "GRC Overdue Items"
 msgstr "البنود المتأخرة"
 
+msgid "GRC Personal Data Field"
+msgstr "حقل بيانات شخصية GRC"
+
 msgid "GRC Plan Step"
 msgstr "خطوة الخطة"
 
@@ -7464,6 +7533,9 @@ msgstr "إعدادات الحوكمة والمخاطر والامتثال"
 
 msgid "GRC Setup"
 msgstr "إعداد الحوكمة"
+
+msgid "GRC SSO Assertion"
+msgstr "توكيد دخول موحد GRC"
 
 msgid "GRC Statement of Applicability"
 msgstr "بيان قابلية التطبيق"
@@ -7876,8 +7948,20 @@ msgstr "إدارة الهويات والصلاحيات"
 msgid "Identity and Authentication Policy"
 msgstr "سياسة الهوية والمصادقة"
 
+msgid "Identity number"
+msgstr "رقم هوية"
+
 msgid "Identity provider"
 msgstr "مزود الهوية"
+
+msgid "Identity provider entity ID"
+msgstr "معرّف كيان مزود الهوية"
+
+msgid "Identity provider sign-in URL"
+msgstr "رابط الدخول لدى مزود الهوية"
+
+msgid "Identity provider signing certificate (PEM or base64)"
+msgstr "شهادة التوقيع لمزود الهوية (PEM أو base64)"
 
 msgid "Identity Security"
 msgstr "أمن الهوية"
@@ -9049,6 +9133,9 @@ msgstr "الكويت"
 msgid "L"
 msgstr "ح"
 
+msgid "Label"
+msgstr "التسمية"
+
 msgid "Labour Cost (SAR)"
 msgstr "تكلفة العمالة (ريال)"
 
@@ -9178,6 +9265,9 @@ msgstr "آخر تشغيل"
 msgid "Last Run On"
 msgstr "آخر تشغيل"
 
+msgid "Last seen"
+msgstr "آخر ظهور"
+
 msgid "Last Simulated"
 msgstr "آخر محاكاة"
 
@@ -9276,6 +9366,12 @@ msgstr "اتركه فارغًا لاعتمادها لمنشأتك."
 
 msgid "Leave empty to create a new assessment"
 msgstr "اتركه فارغاً لإنشاء تقييم جديد"
+
+msgid "Leave empty to use the metadata URL."
+msgstr "اتركه فارغاً لاستخدام رابط البيانات الوصفية."
+
+msgid "Leave empty to use the NameID."
+msgstr "اتركه فارغاً لاستخدام NameID."
 
 msgid "Leave empty to use the system's standard address."
 msgstr "اتركه فارغاً لاستخدام العنوان المعتاد للنظام."
@@ -9582,6 +9678,9 @@ msgstr "سياسة التسجيل والمراقبة الأمنية"
 
 msgid "Login provider record"
 msgstr "سجل مزود الدخول"
+
+msgid "Logo"
+msgstr "الشعار"
 
 msgid "Loss Event Frequency (/yr)"
 msgstr "تكرار حدث الخسارة (سنويًا)"
@@ -9946,6 +10045,9 @@ msgstr "الرسالة"
 msgid "Met"
 msgstr "متحقق"
 
+msgid "Metadata"
+msgstr "البيانات الوصفية"
+
 msgid "Method to call on phase complete"
 msgstr "الطريقة المستدعاة عند اكتمال المرحلة"
 
@@ -10095,6 +10197,9 @@ msgstr "معتدل"
 
 msgid "Modified"
 msgstr "عُدّل"
+
+msgid "Module"
+msgstr "الوحدة"
 
 msgid "Mon-Fri"
 msgstr "الاثنين-الجمعة"
@@ -10381,6 +10486,9 @@ msgstr "خطر جديد"
 msgid "New risk from library"
 msgstr "خطر جديد من المكتبة"
 
+msgid "New since last scan"
+msgstr "جديد منذ آخر فحص"
+
 msgid "New Version"
 msgstr "إصدار جديد"
 
@@ -10624,6 +10732,9 @@ msgstr "لا توجد بنود أمنية"
 msgid "no service levels"
 msgstr "لا توجد مستويات خدمة"
 
+msgid "No signed assertion in the response."
+msgstr "لا يوجد توكيد موقع في الاستجابة."
+
 msgid "No Solution"
 msgstr "لا يوجد حل"
 
@@ -10632,6 +10743,9 @@ msgstr "لا توجد اقتراحات بعد: اربط التهديدات وأ�
 
 msgid "No templates match."
 msgstr "لا توجد قوالب مطابقة."
+
+msgid "No user exists for {0}, and sign-up through single sign-on is off."
+msgstr "لا يوجد مستخدم لـ {0}، والتسجيل عبر الدخول الموحد متوقف."
 
 msgid "No work programme"
 msgstr "لا يوجد برنامج عمل"
@@ -10702,6 +10816,9 @@ msgstr "غير مطبق"
 msgid "Not Implemented requirement has no finding to track the gap"
 msgstr "متطلب غير مطبق بلا ملاحظة لمتابعة الفجوة"
 
+msgid "Not linked to a processing activity"
+msgstr "غير مرتبط بنشاط معالجة"
+
 msgid "Not notified"
 msgstr "لم يُبلَّغ"
 
@@ -10713,6 +10830,9 @@ msgstr "غير مسموح"
 
 msgid "Not permitted."
 msgstr "غير مسموح."
+
+msgid "Not Personal Data"
+msgstr "ليست بيانات شخصية"
 
 msgid "Not planned: {0}"
 msgstr "غير مخطط: {0}"
@@ -10956,6 +11076,9 @@ msgstr "تقييم لمرة واحدة"
 
 msgid "Ongoing Managed Service"
 msgstr "خدمة مُدارة مستمرة"
+
+msgid "Online identifier"
+msgstr "معرّف إلكتروني"
 
 msgid "Online meeting link"
 msgstr "رابط الاجتماع عن بعد"
@@ -11656,6 +11779,9 @@ msgstr "درجة النجاح"
 msgid "Password and Authentication Standard"
 msgstr "معيار كلمات المرور والمصادقة"
 
+msgid "Paste the identity provider's signing certificate."
+msgstr "الصق شهادة التوقيع لمزود الهوية."
+
 msgid "Patch Compliance"
 msgstr "الامتثال للتحديثات الأمنية"
 
@@ -11664,6 +11790,9 @@ msgstr "إدارة التحديثات والإصلاحات"
 
 msgid "Patch, re-scan, close with evidence"
 msgstr "التحديث وإعادة الفحص والإغلاق بالدليل"
+
+msgid "Pattern matched"
+msgstr "النمط المطابق"
 
 msgid "Pause all AI agents"
 msgstr "إيقاف جميع وكلاء الذكاء الاصطناعي"
@@ -11799,6 +11928,15 @@ msgstr "سياسة الإبلاغ عن خرق البيانات الشخصية"
 
 msgid "Personal Data Categories"
 msgstr "فئات البيانات الشخصية"
+
+msgid "Personal Data Discovery"
+msgstr "اكتشاف البيانات الشخصية"
+
+msgid "Personal data fields"
+msgstr "حقول البيانات الشخصية"
+
+msgid "Personal Data Fields"
+msgstr "حقول البيانات الشخصية"
 
 msgid "Personal Data Involved"
 msgstr "تتضمن بيانات شخصية"
@@ -12130,6 +12268,9 @@ msgstr "الوضع العام، وتجاوزات الرغبة في المخاط�
 msgid "Potential Impact"
 msgstr "الأثر المحتمل"
 
+msgid "Powered by text"
+msgstr "نص «مدعوم من»"
+
 msgid "Pre-audit Questionnaire"
 msgstr "استبيان ما قبل التدقيق"
 
@@ -12198,6 +12339,9 @@ msgstr "الإصدار السابق"
 
 msgid "Previous-hash link does not match"
 msgstr "رابط التجزئة السابقة غير مطابق"
+
+msgid "Primary colour"
+msgstr "اللون الأساسي"
 
 msgid "Primary Contact"
 msgstr "جهة الاتصال الرئيسية"
@@ -12387,6 +12531,12 @@ msgstr "جهة المعالجة"
 
 msgid "Product"
 msgstr "المنتج"
+
+msgid "Product name"
+msgstr "اسم المنتج"
+
+msgid "Product name (Arabic)"
+msgstr "اسم المنتج (بالعربية)"
 
 msgid "Product Update"
 msgstr "تحديث المنتج"
@@ -13072,6 +13222,9 @@ msgstr "نوع السجل"
 msgid "Record type"
 msgstr "نوع السجل"
 
+msgid "Record types scanned"
+msgstr "أنواع السجلات المفحوصة"
+
 msgid "Record who ran the test first."
 msgstr "سجّل من نفّذ الاختبار أولاً."
 
@@ -13089,6 +13242,9 @@ msgstr "السجلات"
 
 msgid "Records Affected"
 msgstr "السجلات المتأثرة"
+
+msgid "Records in the table"
+msgstr "السجلات في الجدول"
 
 msgid "Records matching these filters are violations. Example: [[\"enabled\",\"=\",1],[\"last_login\",\"<\",\"-90d\"]] (-Nd = N days ago)"
 msgstr "السجلات المطابقة لعوامل التصفية هذه تعد مخالفات. مثال: [[\"enabled\",\"=\",1],[\"last_login\",\"<\",\"-90d\"]] (-Nd = قبل N يوم)"
@@ -13558,8 +13714,8 @@ msgstr "حالة التقرير: {0}"
 msgid "Report Studio"
 msgstr "استوديو التقارير"
 
-msgid "Report Studio reports only on AlphaX GRC records."
-msgstr "لا يعرض استوديو التقارير إلا سجلات ألفاإكس للحوكمة."
+msgid "Report Studio reports only on GRC Suite records."
+msgstr "لا يعرض استوديو التقارير إلا سجلات منصة الحوكمة."
 
 msgid "Report Template"
 msgstr "قالب تقرير"
@@ -14014,6 +14170,9 @@ msgstr "المراجعة متأخرة"
 msgid "Review Status"
 msgstr "حالة المراجعة"
 
+msgid "Review status"
+msgstr "حالة المراجعة"
+
 msgid "Review Subject"
 msgstr "موضوع المراجعة"
 
@@ -14320,6 +14479,9 @@ msgstr "الدور في الورشة"
 msgid "Role-Based"
 msgstr "حسب الدور"
 
+msgid "Roles for new users (one per line)"
+msgstr "أدوار المستخدمين الجدد (دور في كل سطر)"
+
 msgid "Roles that must use two-factor (one per line)"
 msgstr "الأدوار الملزمة بالعاملين (دور في كل سطر)"
 
@@ -14605,6 +14767,15 @@ msgstr "استثناءات ساما"
 msgid "Same File Already Used In"
 msgstr "الملف نفسه مستخدم في"
 
+msgid "SAML addresses"
+msgstr "عناوين SAML"
+
+msgid "SAML sign-in is not enabled."
+msgstr "الدخول عبر SAML غير مفعل."
+
+msgid "SAML single sign-on"
+msgstr "الدخول الموحد عبر SAML"
+
 msgid "Sample Basis"
 msgstr "أساس العينة"
 
@@ -14631,6 +14802,9 @@ msgstr "تُحسب أحجام العينات من معادلات السمات أ
 
 msgid "Sample {0} · exceptions {1} · untested {2}"
 msgstr "العينة {0} · الاستثناءات {1} · غير المختبرة {2}"
+
+msgid "Sampled values matching a pattern"
+msgstr "القيم المطابقة لنمط"
 
 msgid "Sampling"
 msgstr "أخذ العينات"
@@ -14667,6 +14841,9 @@ msgstr "فحص الآن"
 
 msgid "Scanner"
 msgstr "الماسح"
+
+msgid "Scanning record types for personal data..."
+msgstr "جارٍ فحص أنواع السجلات بحثاً عن بيانات شخصية..."
 
 msgid "Scanning…"
 msgstr "جارٍ الفحص…"
@@ -14944,8 +15121,14 @@ msgstr "الإرسال للمشاركين الجدد"
 msgid "Sensitive Categories"
 msgstr "الفئات الحساسة"
 
+msgid "Sensitive fields"
+msgstr "الحقول الحساسة"
+
 msgid "Sensitive Personal Data"
 msgstr "البيانات الشخصية الحساسة"
+
+msgid "Sensitive personal data"
+msgstr "بيانات شخصية حساسة"
 
 msgid "Sent"
 msgstr "مُرسل"
@@ -15088,6 +15271,9 @@ msgstr "معرّف مختصر، مثل NCA-POL-IAM"
 msgid "Short theme used for thematic analysis, e.g. 'access management', 'vendor onboarding'"
 msgstr "محور مختصر للتحليل الموضوعي، مثل \"إدارة الصلاحيات\"، \"تأهيل الموردين\""
 
+msgid "Show a \"powered by\" line"
+msgstr "إظهار سطر «مدعوم من»"
+
 msgid "Show all"
 msgstr "عرض الكل"
 
@@ -15118,6 +15304,9 @@ msgstr "عرض {0} من {1}"
 msgid "Shown first on the product page"
 msgstr "يظهر أولاً في صفحة المنتج"
 
+msgid "Shown on every screen, report, the website, the Trust Center and the Insights blog. Default: Rasekh GRC."
+msgstr "يظهر في كل شاشة وتقرير وفي الموقع ومركز الثقة ومدونة الرؤى. الافتراضي: Rasekh GRC."
+
 msgid "Shown to respondents before they submit"
 msgstr "يُعرض على المستجيبين قبل الإرسال"
 
@@ -15132,6 +15321,12 @@ msgstr "اعتماد الاختبارات"
 
 msgid "Sign off {0} passed test(s)?"
 msgstr "اعتماد {0} اختبار ناجح؟"
+
+msgid "Sign-in failed"
+msgstr "تعذر الدخول"
+
+msgid "Sign-in link"
+msgstr "رابط الدخول"
 
 msgid "Sign-off"
 msgstr "الاعتماد"
@@ -15210,6 +15405,9 @@ msgstr "اختيار واحد"
 
 msgid "Single sign-on"
 msgstr "الدخول الموحد"
+
+msgid "Single sign-on was rejected: {0}"
+msgstr "رُفض الدخول الموحد: {0}"
 
 msgid "Single sign-on with {0} is on. Register this redirect URL with the provider: {1}"
 msgstr "الدخول الموحد عبر {0} مفعل. سجّل رابط إعادة التوجيه هذا لدى المزود: {1}"
@@ -15781,6 +15979,12 @@ msgstr "معرّف التكتيك"
 msgid "Tactics"
 msgstr "التكتيكات"
 
+msgid "Tagline"
+msgstr "الشعار النصي"
+
+msgid "Tagline (Arabic)"
+msgstr "الشعار النصي (بالعربية)"
+
 msgid "Tags"
 msgstr "الوسوم"
 
@@ -16060,6 +16264,24 @@ msgstr "تعذرت قراءة رد الذكاء الاصطناعي. حاول م�
 msgid "The answer library has no approved answers yet."
 msgstr "لا تحتوي مكتبة الإجابات على إجابات معتمدة بعد."
 
+msgid "The assertion carries no email address."
+msgstr "لا يحمل التوكيد بريداً إلكترونياً."
+
+msgid "The assertion has expired."
+msgstr "انتهت صلاحية التوكيد."
+
+msgid "The assertion has no ID."
+msgstr "لا يحمل التوكيد معرّفاً."
+
+msgid "The assertion is for a different service."
+msgstr "التوكيد مخصص لخدمة أخرى."
+
+msgid "The assertion is not valid yet."
+msgstr "التوكيد غير ساري بعد."
+
+msgid "The assertion names a different recipient."
+msgstr "يحدد التوكيد مستلماً مختلفاً."
+
 msgid "The assessment is completed."
 msgstr "التقييم مكتمل."
 
@@ -16110,6 +16332,12 @@ msgstr "يبقى الإطار منطبقًا حتى منح الاستثناء، 
 
 msgid "The GRC Integration role is required to post findings."
 msgstr "دور تكامل الحوكمة مطلوب لنشر الملاحظات."
+
+msgid "The identity provider did not report success."
+msgstr "لم يُبلغ مزود الهوية عن نجاح."
+
+msgid "The identity provider sign-in URL must use HTTPS."
+msgstr "يجب أن يستخدم رابط الدخول لدى مزود الهوية HTTPS."
 
 msgid "The link pattern is not a valid regular expression."
 msgstr "نمط الروابط ليس تعبيراً نمطياً صحيحاً."
@@ -16180,8 +16408,20 @@ msgstr "لا يمكن لمالك المتطلب اعتماد قرار عدم ا�
 msgid "The requirement owner cannot certify their own requirement (maker-checker)."
 msgstr "لا يمكن لمالك المتطلب المصادقة على متطلبه (مبدأ المُنشئ والمراجع)."
 
+msgid "The response does not answer a sign-in started here."
+msgstr "الاستجابة لا تخص عملية دخول بدأت هنا."
+
+msgid "The response was sent to a different address."
+msgstr "أُرسلت الاستجابة إلى عنوان مختلف."
+
 msgid "The sample can only be drawn on a draft test."
 msgstr "لا يمكن سحب العينة إلا على اختبار في حالة مسودة."
+
+msgid "The sign-in request has expired. Start again."
+msgstr "انتهت صلاحية طلب الدخول. ابدأ من جديد."
+
+msgid "The signing certificate could not be read."
+msgstr "تعذرت قراءة شهادة التوقيع."
 
 msgid "The target assessment must be for {0}."
 msgstr "يجب أن يكون التقييم الهدف لإطار {0}."
@@ -16194,6 +16434,9 @@ msgstr "لا يمكن تغيير النص بعد فتح التصويت."
 
 msgid "The Trust Center is not available."
 msgstr "مركز الثقة غير متاح."
+
+msgid "The user account is disabled."
+msgstr "حساب المستخدم معطل."
 
 msgid "The validator must be independent of the incident lead and reporter."
 msgstr "يجب أن يكون المتحقق مستقلًا عن قائد الاستجابة ومقدم البلاغ."
@@ -16323,6 +16566,12 @@ msgstr "هذا الاقتراح يخص مستخدمًا آخر."
 
 msgid "This requirement is not assigned to you."
 msgstr "هذا المتطلب غير مسند إليك."
+
+msgid "This sign-in assertion was already used."
+msgstr "استُخدم توكيد الدخول هذا من قبل."
+
+msgid "This site's entity ID"
+msgstr "معرّف كيان هذا الموقع"
 
 msgid "This step is not waiting for approval."
 msgstr "هذه الخطوة لا تنتظر اعتماداً."
@@ -16741,6 +16990,9 @@ msgstr "فهم عمليات الحوكمة والمخاطر والرقابة"
 msgid "Undetected intrusion"
 msgstr "اختراق غير مكتشف"
 
+msgid "Unexpected identity provider: {0}"
+msgstr "مزود هوية غير متوقع: {0}"
+
 msgid "Unit"
 msgstr "الوحدة"
 
@@ -16906,6 +17158,9 @@ msgstr "فحص حالة الاستخدام"
 msgid "used in ransomware"
 msgstr "مستخدمة في هجمات الفدية"
 
+msgid "Used on"
+msgstr "تاريخ الاستخدام"
+
 msgid "used {0}x"
 msgstr "استُخدم {0} مرة"
 
@@ -16974,6 +17229,9 @@ msgstr "القيمة"
 
 msgid "Values"
 msgstr "القيم"
+
+msgid "Values sampled"
+msgstr "القيم المفحوصة"
 
 msgid "Variables: doc, context, lang, today"
 msgstr "المتغيرات: doc، context، lang، today"
@@ -17076,6 +17334,9 @@ msgstr "مصلحة حيوية"
 
 msgid "Vital Interests"
 msgstr "المصالح الحيوية"
+
+msgid "Volume"
+msgstr "الحجم"
 
 msgid "Vote"
 msgstr "التصويت"
@@ -17295,9 +17556,6 @@ msgstr "موضع كتابة الإجابات عند التصدير. فارغ = �
 
 msgid "Where consent is the lawful basis, is it freely given, specific, informed, and withdrawable?"
 msgstr "عندما تكون الموافقة هي الأساس القانوني، هل تُمنح بحرية وبشكل محدد ومستنير وقابلة للسحب؟"
-
-msgid "Where the authoritative text lives. Seeded catalogs carry structure and AlphaX summaries; load official text via Import Requirements."
-msgstr "مكان النص الرسمي. الكتالوجات المحملة مسبقًا تتضمن الهيكل وملخصات ألفاإكس؛ حمّل النص الرسمي عبر \"استيراد المتطلبات\"."
 
 msgid "Where the evidence for this factor normally comes from"
 msgstr "المصدر المعتاد لأدلة هذا العامل"
@@ -17709,6 +17967,9 @@ msgstr "{0} من الأسئلة لم تُعتمد بعد."
 
 msgid "{0} questions imported"
 msgstr "استُورد {0} سؤال"
+
+msgid "{0} record types scanned; {1} personal data fields ({2} new, {3} sensitive); {4} not yet linked to a processing activity."
+msgstr "فُحص {0} نوع سجل؛ {1} حقل بيانات شخصية ({2} جديد، {3} حساس)؛ {4} غير مرتبط بعد بنشاط معالجة."
 
 msgid "{0} records"
 msgstr "{0} سجل"

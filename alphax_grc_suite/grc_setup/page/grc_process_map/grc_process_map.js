@@ -1,5 +1,5 @@
-// AlphaX GRC Suite - GRC Process Map
-// Interactive swimlane flow charts of the AlphaX GRC processes. Every step opens or creates its records,
+// GRC Suite - GRC Process Map
+// Interactive swimlane flow charts of the GRC Suite processes. Every step opens or creates its records,
 // shows live open/overdue counts, and every CP-xx code explains the rule the system enforces at that point.
 
 frappe.pages["grc-process-map"].on_page_load = function (wrapper) {
@@ -7,7 +7,7 @@ frappe.pages["grc-process-map"].on_page_load = function (wrapper) {
 	const state = { map: (location.hash || "").replace("#", "") || "audit" };
 	page.set_secondary_action(__("Refresh"), () => gpm.render(page, state));
 	page.add_inner_button(__("Open Cockpit"), () => frappe.set_route("grc-cockpit"));
-	page.add_inner_button(__("Product Website"), () => window.open("/alphax-grc", "_blank"));
+	page.add_inner_button(__("Product Website"), () => window.open("/grc", "_blank"));
 	gpm.render(page, state);
 	$(window).off("hashchange.gpm").on("hashchange.gpm", () => {
 		const m = (location.hash || "").replace("#", "");
