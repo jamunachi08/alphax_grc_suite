@@ -1,0 +1,68 @@
+{
+ "actions": [],
+ "creation": "2026-12-20 15:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "fieldname",
+  "label",
+  "current_value",
+  "suggested_value",
+  "applied",
+  "previous_value"
+ ],
+ "fields": [
+  {
+   "fieldname": "fieldname",
+   "fieldtype": "Data",
+   "label": "Field",
+   "read_only": 1
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Label",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "current_value",
+   "fieldtype": "Small Text",
+   "label": "Current value",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "suggested_value",
+   "fieldtype": "Small Text",
+   "label": "Suggested value",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "applied",
+   "fieldtype": "Check",
+   "label": "Applied",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "previous_value",
+   "fieldtype": "Small Text",
+   "label": "Value before applying",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-20 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC AI Assist",
+ "name": "GRC AI Suggestion Field",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

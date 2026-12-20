@@ -70,6 +70,11 @@
   "ai_api_key",
   "ai_max_chars",
   "ai_send_images",
+  "sec_ai_auto",
+  "ai_automation_enabled",
+  "col_ai_auto",
+  "ai_automation_monthly_budget",
+  "ai_automation_daily_cap",
   "tab_ia",
   "sec_ia_cycle",
   "ia_cycle_critical",
@@ -92,6 +97,11 @@
   "ia_charter_approved_on",
   "ia_last_eqa",
   "ia_defaults_applied",
+  "sec_ia_auto",
+  "ia_auto_draft",
+  "ia_auto_draft_ai",
+  "col_ia_auto",
+  "ia_auto_draft_min",
   "tab_ti",
   "sec_ti",
   "ti_enabled",
@@ -497,6 +507,34 @@
    "default": "1"
   },
   {
+   "fieldname": "sec_ai_auto",
+   "fieldtype": "Section Break",
+   "label": "AI automations"
+  },
+  {
+   "fieldname": "ai_automation_enabled",
+   "fieldtype": "Check",
+   "default": "1",
+   "label": "Run AI automations",
+   "description": "AI that works by itself when records change or on a schedule. Each automation has its own switch and limits. The agents' global pause stops these too."
+  },
+  {
+   "fieldname": "col_ai_auto",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ai_automation_monthly_budget",
+   "fieldtype": "Float",
+   "label": "Monthly AI budget for automations (USD)",
+   "description": "0 = no cap. Based on the cost estimates of AI calls."
+  },
+  {
+   "fieldname": "ai_automation_daily_cap",
+   "fieldtype": "Int",
+   "default": "500",
+   "label": "Maximum automation runs a day (all automations)"
+  },
+  {
    "fieldname": "tab_ia",
    "fieldtype": "Tab Break",
    "label": "Internal Audit"
@@ -616,6 +654,37 @@
    "label": "Ia Defaults Applied",
    "hidden": 1,
    "read_only": 1
+  },
+  {
+   "fieldname": "sec_ia_auto",
+   "fieldtype": "Section Break",
+   "label": "Draft observations"
+  },
+  {
+   "fieldname": "ia_auto_draft",
+   "fieldtype": "Check",
+   "default": "1",
+   "label": "Draft an observation automatically when testing finds exceptions",
+   "description": "Applies to procedures tested Effective with Exceptions or Ineffective, design reviews concluded Inadequate, and engagement analytics with exceptions. Drafts stay out of reports until an auditor confirms them."
+  },
+  {
+   "fieldname": "ia_auto_draft_ai",
+   "fieldtype": "Check",
+   "default": "1",
+   "label": "Let AI write the draft",
+   "depends_on": "ia_auto_draft",
+   "description": "When AI is configured, it writes condition, criteria, cause, effect and recommendation. Without AI, the draft is filled from the test data."
+  },
+  {
+   "fieldname": "col_ia_auto",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ia_auto_draft_min",
+   "fieldtype": "Int",
+   "default": "1",
+   "label": "Minimum exceptions for an analytic",
+   "depends_on": "ia_auto_draft"
   },
   {
    "fieldname": "tab_ti",
@@ -812,7 +881,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-20 11:00:00.000000",
+ "modified": "2026-12-20 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Setup",
  "name": "GRC Settings",

@@ -17,7 +17,7 @@ add_to_apps_screen = [
 ]
 
 app_include_css = "/assets/alphax_grc_suite/css/alphax_grc.css"
-app_include_js = ["/assets/alphax_grc_suite/js/alphax_grc_ai.js", "/assets/alphax_grc_suite/js/axg_ui.js",
+app_include_js = ["/assets/alphax_grc_suite/js/alphax_grc_ai.js", "/assets/alphax_grc_suite/js/ai_suggestions.js", "/assets/alphax_grc_suite/js/axg_ui.js",
 	"/assets/alphax_grc_suite/js/axg_demo.js"]
 
 # Form scripts that extend Suite DocTypes with internal-audit actions
@@ -40,6 +40,8 @@ before_uninstall = "alphax_grc_suite.setup.install.before_uninstall"
 
 # Document events -----------------------------------------------------------
 doc_events = {
+	"*": {"after_insert": "alphax_grc_suite.ai.automation.on_doc_event", "on_update": "alphax_grc_suite.ai.automation.on_doc_event"},
+	"GRC Audit Procedure": {"on_update": "alphax_grc_suite.internal_audit.auto_observe.on_procedure_update"},
 	"GRC Settings": {"on_change": "alphax_grc_suite.utils.brand.clear_cache"},
 	"GRC Agent": {"on_update": "alphax_grc_suite.grc_ai_governance.doctype.grc_ai_agent_register.grc_ai_agent_register.sync_grc_agent"},
 	"GRC Control": {
@@ -135,6 +137,7 @@ scheduler_events = {
 		"alphax_grc_suite.internal_audit.analytics.daily",
 		"alphax_grc_suite.grc_automation.doctype.grc_evidence_rule.grc_evidence_rule.evaluate_all_active_rules",
 		"alphax_grc_suite.consulting.alerts.daily",
+		"alphax_grc_suite.ai.automation.daily",
 		"alphax_grc_suite.grc_third_party.doctype.grc_third_party_contract.grc_third_party_contract.daily_status_refresh",
 	],
 	"weekly": [
@@ -146,6 +149,7 @@ scheduler_events = {
 		"alphax_grc_suite.internal_audit.analytics.weekly",
 		"alphax_grc_suite.api.quality.weekly_digest",
 		"alphax_grc_suite.api.threat_intel.weekly_sync",
+		"alphax_grc_suite.ai.automation.weekly",
 	],
 	"monthly": [
 		"alphax_grc_suite.monitoring.runner.run_monthly",
@@ -200,6 +204,6 @@ website_redirects = [{"source": "/alphax-grc", "target": "/grc"}]
 
 jinja = {"methods": ["alphax_grc_suite.utils.brand.brand"]}
 
-boot_session = "alphax_grc_suite.utils.brand.boot_session"
+boot_session = ["alphax_grc_suite.utils.brand.boot_session", "alphax_grc_suite.ai.automation.boot_session"]
 
 website_route_rules = [{"from_route": "/grc-insights/<slug>", "to_route": "grc-insights-post"}]

@@ -166,7 +166,10 @@ def run_analytic(name):
 	doc.check_permission("write")
 	run(doc)
 	doc.save()
-	return {"population": doc.population_count, "exceptions": doc.exception_count, "rate": doc.exception_rate, "conformity": doc.conformity}
+	from alphax_grc_suite.internal_audit import auto_observe
+
+	draft = auto_observe.after_analytic_run(doc)
+	return {"draft_observation": draft, "population": doc.population_count, "exceptions": doc.exception_count, "rate": doc.exception_rate, "conformity": doc.conformity}
 
 
 @frappe.whitelist()
@@ -185,6 +188,9 @@ def run_scheduled(frequency):
 			run(doc)
 			doc.save(ignore_permissions=True)
 			frappe.set_user("Administrator")
+			from alphax_grc_suite.internal_audit import auto_observe
+
+			auto_observe.after_analytic_run(doc)
 			if doc.exception_count > (doc.alert_threshold or 0):
 				existing = frappe.db.get_value("GRC Monitoring Alert", {"analytic": doc.name, "status": ["in", ["New", "Investigating"]]})
 				if existing:

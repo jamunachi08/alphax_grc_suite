@@ -1,5 +1,46 @@
 # Changelog
 
+## 2.13.0 - 2026-12-20
+
+- **AI automations**: AI that works by itself when records are created or change, or on a daily or weekly schedule
+  - Each automation names a record type, a trigger (on create, on change of chosen fields, a condition, or a schedule with filters), an AI skill and the fields it may fill
+  - Results arrive as **AI suggestions** on the record itself: suggested values next to current ones, confidence, reasons, advice and proposed items. People accept the fields they want, or reject with a reason
+  - Three modes: *Suggest only*, *Apply to empty fields when confident* (never overwrites what a person wrote; one-click undo), and *Advice only*
+  - **Learning**: each prompt carries the reviewers' recent accepted values and rejection reasons. An automation whose acceptance falls below its floor pauses itself and tells the GRC managers why
+  - **Guardrails**: global switch (and the agents' global pause), monthly AI budget, daily cap overall and per automation, per-record cooldown, shared cooldown for repeats (for example the same failing check), no runs during install, migrate or import, no re-triggering from its own changes. Status, approvals, ownership, read-only and table fields can never be mapped; every value is checked against the field's options, links and type
+  - Urgent results (for example a likely PDPL breach) notify the right people at once
+- **12 built-in automations** with 12 new AI skills:
+  - Incidents: triage, PDPL 72-hour and NCA notification flags, first containment steps
+  - Risk: cause, event, consequence, category, likelihood, impact, treatment and Arabic title, duplicate warning (fills empty fields when confident)
+  - Actions: evidence check when an owner marks an action done (close, reject or extend)
+  - Monitoring: alert triage (false positive, repeat, new issue) and failed-check explanation with remediation steps
+  - Third parties: profiling of new third parties and review of vendor assessment answers with follow-up questions
+  - Privacy: data subject request triage with the processing activity, draft response and PDPL deadline
+  - Compliance: advice to the approver on exception requests
+  - Governance: policy review preparation 30 days before the review date, against the year's regulatory changes
+  - Internal audit: remediation plans for confirmed findings, learning from what closed similar findings; accepted items become actions
+  - Weekly GRC briefing for GRC managers
+- **AI Automation Centre** (`/app/grc-ai-automation-centre`): active automations, suggestions, acceptance rate, hours saved, AI cost, weekly trend, review queue, switch on or off, resume
+- Settings: GRC Settings → AI → AI automations (switch, monthly budget, daily cap)
+- Tests: new suite `v213_flow` (61 checks). 791 checks pass across 13 suites
+
+## 2.12.1 - 2026-12-20
+
+- **Draft observations raised automatically**
+  - A draft is raised when a procedure is tested *Effective with Exceptions* or *Ineffective*, when a design review concludes *Inadequate*, or when an analytic inside an engagement finds exceptions (minimum count is a setting)
+  - The draft is filled from the test data at once: result, exception count and sample size, the auditor's note, example records, the control as criteria, and links to the engagement, procedure, workpaper, control and risk
+  - When AI is set up, the *Draft observation* skill rewrites condition, criteria, cause, effect, recommendation, severity, root cause and theme in the background. It never overwrites a draft someone has already edited
+  - One draft per source; re-runs add a comment instead of a duplicate
+  - New buttons on the finding: **Confirm as Finding** (checks condition, criteria, effect and recommendation are filled) and **Redraft with AI**
+  - Drafts stay out of audit reports until confirmed. Settings: GRC Settings → Internal Audit → Draft observations
+- **Internal Audit Dashboard** (`/app/grc-ia-dashboard`) for the Chief Audit Executive
+  - Plan delivery, late engagements, high-risk areas not covered, open findings by severity, overdue actions by age, drafts to review
+  - 12-month trend of findings raised and closed, engagements in progress with procedure progress and budget, oldest overdue actions, recurring themes, monitoring alerts, scheduled analytics and QA score
+  - **AI Briefing**: a short written briefing with what needs attention and actions for this week (new skill *Internal audit dashboard briefing*)
+  - Linked from the GRC workspace and the internal audit sidebar, in English and Arabic
+- Fix: workspace updates are now force-loaded by a patch, so sites whose clock runs ahead of the release still get new links
+- Tests: new suite `v2121_flow` (35 checks). 730 checks pass across 12 suites
+
 ## 2.12.0 - 2026-12-20
 
 - **White-label.** The product can now carry each customer's own brand.

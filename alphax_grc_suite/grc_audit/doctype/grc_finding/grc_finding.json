@@ -42,6 +42,7 @@
   "col_ia_rca",
   "recurrence_of",
   "is_draft_observation",
+  "draft_origin",
   "accepted_risk_escalated",
   "closed_on",
   "open_actions",
@@ -279,6 +280,14 @@
    "fieldname": "is_draft_observation",
    "fieldtype": "Check",
    "label": "Draft Observation (awaiting auditor confirmation)"
+  },
+  {
+   "fieldname": "draft_origin",
+   "fieldtype": "Select",
+   "label": "Draft origin",
+   "options": "\nManual\nAutomatic\nAutomatic with AI",
+   "read_only": 1,
+   "depends_on": "draft_origin"
   },
   {
    "fieldname": "accepted_risk_escalated",

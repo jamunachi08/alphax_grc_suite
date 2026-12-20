@@ -1,0 +1,424 @@
+{
+ "actions": [],
+ "creation": "2026-12-20 15:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "automation_code",
+  "title",
+  "title_ar",
+  "category",
+  "c1",
+  "enabled",
+  "paused",
+  "paused_reason",
+  "description",
+  "s_trigger",
+  "trigger",
+  "reference_doctype",
+  "watch_fields",
+  "c2",
+  "condition",
+  "schedule_filters",
+  "s_ai",
+  "skill",
+  "context_builder",
+  "handler",
+  "c3",
+  "apply_mode",
+  "min_confidence",
+  "notify_field",
+  "notify_role",
+  "s_map",
+  "mappings",
+  "s_guard",
+  "max_runs_per_day",
+  "cooldown_hours",
+  "dedupe_field",
+  "c4",
+  "learn_from_feedback",
+  "examples",
+  "auto_pause_below",
+  "auto_pause_after",
+  "minutes_saved",
+  "s_stats",
+  "runs",
+  "suggestions",
+  "accepted",
+  "partly_accepted",
+  "c5",
+  "rejected",
+  "auto_applied",
+  "acceptance_rate",
+  "cost_total",
+  "last_run_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "automation_code",
+   "fieldtype": "Data",
+   "label": "Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "title_ar",
+   "fieldtype": "Data",
+   "label": "Title (Arabic)"
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "label": "Area",
+   "options": "Incidents\nRisk\nThird Parties\nPrivacy\nCompliance\nMonitoring\nInternal Audit\nGovernance\nDigest",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "c1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "paused",
+   "fieldtype": "Check",
+   "label": "Paused",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "paused_reason",
+   "fieldtype": "Small Text",
+   "label": "Why it paused",
+   "read_only": 1,
+   "depends_on": "paused"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "What it does"
+  },
+  {
+   "fieldname": "s_trigger",
+   "fieldtype": "Section Break",
+   "label": "When it runs"
+  },
+  {
+   "fieldname": "trigger",
+   "fieldtype": "Select",
+   "label": "Trigger",
+   "options": "On Create\nOn Change\nOn Create or Change\nDaily\nWeekly",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Record type",
+   "options": "DocType",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "watch_fields",
+   "fieldtype": "Data",
+   "label": "Run when these fields change",
+   "description": "Comma-separated field names. Empty = any change.",
+   "depends_on": "eval:doc.trigger=='On Change'||doc.trigger=='On Create or Change'"
+  },
+  {
+   "fieldname": "c2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "condition",
+   "fieldtype": "Code",
+   "label": "Condition",
+   "options": "Python",
+   "description": "Python expression on doc, for example: doc.status == \"Pending Verification\""
+  },
+  {
+   "fieldname": "schedule_filters",
+   "fieldtype": "Code",
+   "label": "Records to review (filters)",
+   "options": "JSON",
+   "depends_on": "eval:doc.trigger=='Daily'||doc.trigger=='Weekly'",
+   "description": "Frappe filters as JSON. Use \"$today+30\" for a date 30 days from today."
+  },
+  {
+   "fieldname": "s_ai",
+   "fieldtype": "Section Break",
+   "label": "What the AI does"
+  },
+  {
+   "fieldname": "skill",
+   "fieldtype": "Link",
+   "label": "AI skill",
+   "options": "GRC AI Skill",
+   "reqd": 1
+  },
+  {
+   "fieldname": "context_builder",
+   "fieldtype": "Select",
+   "label": "Context",
+   "options": "Generic\nIncident\nRisk\nAction Closure\nMonitoring Alert\nVendor Assessment\nData Subject Request\nThird Party\nException\nPolicy Review\nCheck Failure\nFinding Action Plan\nDigest",
+   "default": "Generic"
+  },
+  {
+   "fieldname": "handler",
+   "fieldtype": "Select",
+   "label": "On accept, also",
+   "options": "\nCreate Actions\nSend Digest"
+  },
+  {
+   "fieldname": "c3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "apply_mode",
+   "fieldtype": "Select",
+   "label": "How results are used",
+   "options": "Suggest only\nApply to empty fields when confident\nAdvice only",
+   "default": "Suggest only",
+   "reqd": 1
+  },
+  {
+   "fieldname": "min_confidence",
+   "fieldtype": "Percent",
+   "label": "Minimum confidence to apply",
+   "default": "80",
+   "depends_on": "eval:doc.apply_mode=='Apply to empty fields when confident'"
+  },
+  {
+   "fieldname": "notify_field",
+   "fieldtype": "Data",
+   "label": "Notify the user in field",
+   "description": "A User field on the record, for example risk_owner."
+  },
+  {
+   "fieldname": "notify_role",
+   "fieldtype": "Link",
+   "label": "Also notify role",
+   "options": "Role"
+  },
+  {
+   "fieldname": "s_map",
+   "fieldtype": "Section Break",
+   "label": "Fields the AI may fill"
+  },
+  {
+   "fieldname": "mappings",
+   "fieldtype": "Table",
+   "label": "Field mapping",
+   "options": "GRC AI Automation Field"
+  },
+  {
+   "fieldname": "s_guard",
+   "fieldtype": "Section Break",
+   "label": "Guardrails and learning"
+  },
+  {
+   "fieldname": "max_runs_per_day",
+   "fieldtype": "Int",
+   "label": "Maximum runs a day",
+   "default": "50"
+  },
+  {
+   "fieldname": "cooldown_hours",
+   "fieldtype": "Int",
+   "label": "Do not re-run on the same record within (hours)",
+   "default": "24"
+  },
+  {
+   "fieldname": "dedupe_field",
+   "fieldtype": "Data",
+   "label": "Treat records as the same when this field matches",
+   "description": "For example check, so repeated failures of one check share a cooldown."
+  },
+  {
+   "fieldname": "c4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "learn_from_feedback",
+   "fieldtype": "Check",
+   "label": "Learn from reviewers' decisions",
+   "default": "1"
+  },
+  {
+   "fieldname": "examples",
+   "fieldtype": "Int",
+   "label": "Past decisions to learn from",
+   "default": "3"
+  },
+  {
+   "fieldname": "auto_pause_below",
+   "fieldtype": "Percent",
+   "label": "Pause if acceptance falls below",
+   "default": "40"
+  },
+  {
+   "fieldname": "auto_pause_after",
+   "fieldtype": "Int",
+   "label": "Only after this many decisions",
+   "default": "10"
+  },
+  {
+   "fieldname": "minutes_saved",
+   "fieldtype": "Int",
+   "label": "Minutes saved per accepted suggestion",
+   "default": "10"
+  },
+  {
+   "fieldname": "s_stats",
+   "fieldtype": "Section Break",
+   "label": "Performance",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "runs",
+   "fieldtype": "Int",
+   "label": "Runs",
+   "read_only": 1
+  },
+  {
+   "fieldname": "suggestions",
+   "fieldtype": "Int",
+   "label": "Suggestions",
+   "read_only": 1
+  },
+  {
+   "fieldname": "accepted",
+   "fieldtype": "Int",
+   "label": "Accepted",
+   "read_only": 1
+  },
+  {
+   "fieldname": "partly_accepted",
+   "fieldtype": "Int",
+   "label": "Partly accepted",
+   "read_only": 1
+  },
+  {
+   "fieldname": "c5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rejected",
+   "fieldtype": "Int",
+   "label": "Rejected or undone",
+   "read_only": 1
+  },
+  {
+   "fieldname": "auto_applied",
+   "fieldtype": "Int",
+   "label": "Applied automatically",
+   "read_only": 1
+  },
+  {
+   "fieldname": "acceptance_rate",
+   "fieldtype": "Percent",
+   "label": "Acceptance rate",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cost_total",
+   "fieldtype": "Float",
+   "label": "AI cost (USD)",
+   "read_only": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "last_run_on",
+   "fieldtype": "Datetime",
+   "label": "Last run",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-20 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC AI Assist",
+ "name": "GRC AI Automation",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:automation_code",
+ "title_field": "title",
+ "track_changes": 1
+}

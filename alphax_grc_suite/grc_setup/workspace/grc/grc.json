@@ -17,7 +17,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Dashboards and Studio",
-   "link_count": 12,
+   "link_count": 13,
    "onboard": 0,
    "type": "Card Break",
    "idx": 1
@@ -45,6 +45,18 @@
    "type": "Link",
    "dependencies": "",
    "idx": 3
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Internal Audit Dashboard",
+   "link_count": 0,
+   "link_to": "grc-ia-dashboard",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": "",
+   "idx": 4
   },
   {
    "hidden": 0,
@@ -1958,7 +1970,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "AI Assist",
-   "link_count": 4,
+   "link_count": 7,
    "onboard": 0,
    "type": "Card Break",
    "idx": 166
@@ -1986,6 +1998,42 @@
    "type": "Link",
    "dependencies": "",
    "idx": 168
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "AI Automation Centre",
+   "link_count": 0,
+   "link_to": "grc-ai-automation-centre",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": "",
+   "idx": 169
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "AI Automations",
+   "link_count": 0,
+   "link_to": "GRC AI Automation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": "",
+   "idx": 169
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "AI Suggestions",
+   "link_count": 0,
+   "link_to": "GRC AI Suggestion",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": "",
+   "idx": 169
   },
   {
    "hidden": 0,
@@ -2329,7 +2377,7 @@
    "only_for": ""
   }
  ],
- "modified": "2026-12-20 11:00:00.000000",
+ "modified": "2026-12-21 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Setup",
  "name": "GRC",

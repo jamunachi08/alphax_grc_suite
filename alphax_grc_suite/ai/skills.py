@@ -71,6 +71,9 @@ SKILLS = [
 	("committee_questions", "Anticipated committee questions", "Audit Committee", "Confidential", "JSON",
 	 "Anticipate the questions committee members are likely to ask given the pack and prior minutes, and draft short evidence-based answers with record references.",
 	 '{"questions": [{"question": "", "draft_answer": "", "evidence_reference": ""}]}'),
+	("ia_dashboard_brief", "Internal audit dashboard briefing", "Audit Committee", "Confidential", "JSON",
+	 "Brief the Chief Audit Executive from the dashboard figures: plan delivery against the year, high-risk areas not covered, the findings and actions that need attention (oldest overdue, repeats, critical and high), draft observations waiting for review, and monitoring alerts. End with up to five actions for this week. Use only the numbers given and name the records.",
+	 '{"headline": "", "summary_html": "", "attention": [{"item": "", "why": "", "record": ""}], "actions_this_week": [""]}'),
 	("gias_commentary", "Conformance statement", "Quality Assurance", "Confidential", "JSON",
 	 "Draft the CAE's conformance statement for this review in simple HTML and list the highest-priority gaps to fix.",
 	 '{"statement_html": "", "priority_gaps": [""]}'),
@@ -92,6 +95,50 @@ SKILLS = [
 	("email_draft", "Stakeholder email", "GRC Assistant", "Internal", "JSON",
 	 "Draft a short, polite email to the record's owner about what is needed from them and by when.",
 	 '{"subject": "", "body": ""}'),
+]
+
+
+
+AUTO = "Also return confidence (0-100: how sure you are overall), a one-sentence summary and a short rationale. Use only values listed in 'allowed_values' for those fields. Leave a key out when the data does not support a value; never guess personal details. If 'feedback_from_reviewers' is present, follow the patterns reviewers kept and avoid what they rejected, giving their reasons weight."
+
+# Automation skills: run by AI automations (ai/automation.py), never by a person's button. Each returns confidence, summary, rationale.
+SKILLS += [
+	("auto_incident_triage", "Incident triage", "Continuous Monitoring", "Confidential", "JSON",
+	 "Triage this newly reported incident. Classify its type and severity, say whether personal data is involved and whether SDAIA (PDPL, 72 hours) or NCA must be notified, list the data categories, and give the first containment steps in advice_html (simple HTML). Set urgent to true when a notifiable breach or a critical incident is likely. " + AUTO,
+	 '{"incident_type": "", "severity": "", "personal_data_involved": 0, "regulator_notify_required": 0, "nca_notify_required": 0, "data_categories": "", "urgent": false, "advice_html": "", "confidence": 0, "summary": "", "rationale": ""}'),
+	("auto_risk_enrich", "Risk statement enrichment", "Risk Assessment", "Confidential", "JSON",
+	 "Complete this newly identified risk: cause, event and consequence in one sentence each, the best category, inherent likelihood and impact (names from the levels given), a treatment, short treatment notes and an Arabic title. If it duplicates an open risk in 'possible_duplicates', say which in advice_html and lower your confidence. " + AUTO,
+	 '{"cause": "", "event": "", "consequence": "", "category": "", "inherent_likelihood": "", "inherent_impact": "", "treatment": "", "treatment_notes": "", "title_ar": "", "advice_html": "", "confidence": 0, "summary": "", "rationale": ""}'),
+	("auto_action_closure", "Action closure check", "Follow-up", "Confidential", "JSON",
+	 "An owner says this remediation action is done. Judge whether the completion notes, evidence and attachments show the underlying issue is fixed. Return closure_evidence_review (Sufficient or Insufficient), closure_recommendation (Close, Reject or Extend) and recommendation_reason, and in advice_html list what is still missing. " + AUTO,
+	 '{"closure_evidence_review": "", "closure_recommendation": "", "recommendation_reason": "", "advice_html": "", "confidence": 0, "summary": "", "rationale": ""}'),
+	("auto_alert_triage", "Monitoring alert triage", "Continuous Monitoring", "Confidential", "JSON",
+	 "Triage this new monitoring alert using the transactions, prior alerts and open findings. Classify it (False Positive, Known Issue Recurrence or New Issue), suggest the decision (No Action, Raise Draft Observation, Feed Risk Assessment or Add to Audit Plan), and explain the evidence in advice_html. " + AUTO,
+	 '{"classification": "", "decision": "", "advice_html": "", "confidence": 0, "summary": "", "rationale": ""}'),
+	("auto_vendor_review", "Vendor assessment review", "GRC Assistant", "Confidential", "JSON",
+	 "Review this third-party assessment: weak or evasive answers, missing evidence, answers that contradict the vendor profile, and Saudi requirements (in-Kingdom hosting, PDPL data processing agreement, right to audit). Write a recommendation and, in advice_html, the follow-up questions to send. " + AUTO,
+	 '{"recommendation": "", "advice_html": "", "confidence": 0, "summary": "", "rationale": ""}'),
+	("auto_dsr_triage", "Data subject request triage", "GRC Assistant", "Confidential", "JSON",
+	 "Triage this data subject request under PDPL: confirm the request type, link the most likely processing activity, and draft a short response_summary describing what will be done. In advice_html give the steps, identity checks and the deadline. " + AUTO,
+	 '{"request_type": "", "processing_activity": "", "response_summary": "", "advice_html": "", "confidence": 0, "summary": "", "rationale": ""}'),
+	("auto_third_party_profile", "Third-party profiling", "GRC Assistant", "Confidential", "JSON",
+	 "Profile this new third party from its services and details: criticality, data access, system access and hosting location. In advice_html list missing contract protections (NDA, data processing agreement, right to audit) and the assessment to send. " + AUTO,
+	 '{"criticality": "", "data_access": "", "system_access": "", "hosting_location": "", "advice_html": "", "confidence": 0, "summary": "", "rationale": ""}'),
+	("auto_exception_review", "Exception request review", "GRC Assistant", "Confidential", "JSON",
+	 "Advise the approver on this exception request: is the justification specific, is the compensating control adequate, is the validity period proportionate, and has this check had repeated exceptions. Give a recommendation (approve, approve with a shorter period, or reject) with reasons in advice_html. " + AUTO,
+	 '{"advice_html": "", "confidence": 0, "summary": "", "rationale": ""}'),
+	("auto_policy_review", "Policy review preparation", "GRC Assistant", "Confidential", "JSON",
+	 "This policy is due for review. Compare it with the regulatory changes of the last year and its linked controls. Draft change_summary (what should change and why) and, in advice_html, the sections to update. Say plainly if no change is needed. " + AUTO,
+	 '{"change_summary": "", "advice_html": "", "confidence": 0, "summary": "", "rationale": ""}'),
+	("auto_check_remediation", "Failed check remediation", "Continuous Monitoring", "Confidential", "JSON",
+	 "This automated control check failed. Using the check definition, the message and recent runs, explain the likely cause and give remediation steps in advice_html, noting whether it is a new failure, a repeat, or a broken check (errors rather than violations). " + AUTO,
+	 '{"advice_html": "", "confidence": 0, "summary": "", "rationale": ""}'),
+	("auto_finding_actions", "Remediation plan for a finding", "Follow-up", "Confidential", "JSON",
+	 "Propose a remediation plan for this confirmed finding: up to five specific actions that fix the cause, not just the symptom. Learn from 'what_worked_before'. Each item has title, description, priority (Critical/High/Medium/Low) and due_in_days. Also suggest root_cause_category and theme if missing. " + AUTO,
+	 '{"items": [{"title": "", "description": "", "priority": "", "due_in_days": 30}], "root_cause_category": "", "theme": "", "advice_html": "", "confidence": 0, "summary": "", "rationale": ""}'),
+	("auto_weekly_digest", "Weekly GRC briefing", "GRC Assistant", "Confidential", "JSON",
+	 "Write the weekly GRC briefing for the GRC managers from the metrics: what got worse, what needs a decision this week, and the five most important actions, naming records. Keep it under 250 words, in simple HTML in advice_html. " + AUTO,
+	 '{"advice_html": "", "confidence": 0, "summary": "", "rationale": ""}'),
 ]
 
 

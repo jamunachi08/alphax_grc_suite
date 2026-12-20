@@ -4,6 +4,10 @@ Ships as **Rasekh GRC / راسخ للحوكمة** by default. Every customer can
 
 Governance, risk, compliance, audit, privacy, third-party and AI governance for **ERP versions 15 and 16**, built for KSA and GCC organisations.
 
+## AI automations (2.13)
+
+AI that works by itself: when an incident, risk, third party, data subject request, exception, finding, alert or failed check is created or changes, or on a schedule, an automation runs an AI skill and leaves a suggestion on the record. People accept or reject it field by field, and the automation learns from those decisions. Twelve automations come built in; add your own in **AI Automations** and watch them in the **AI Automation Centre**. Nothing runs until an AI provider is set up in GRC Settings.
+
 ## White-label
 
 Open **GRC Settings → Brand**. Set the product name (English and Arabic), tagline, logo, browser icon, company name, city, contact details and two colours. The new brand shows up straight away on:
@@ -16,7 +20,7 @@ To show a "powered by" line, turn it on in the same tab.
 
 The python package is still `alphax_grc_suite`, so installs and upgrades keep working. Control codes such as `AXC-…` are internal IDs and are not shown as a brand.
 
-**Publisher:** Neotec Integrated Solutions · **Version:** 2.12.0 · **Licence:** Commercial
+**Publisher:** Neotec Integrated Solutions · **Version:** 2.13.0 · **Licence:** Commercial
 
 2.0 is the master app: it replaces GRC Suite, GRC Pathway and GRC Suite AI, and adds a full internal audit lifecycle (universe → plan → engagement → fieldwork → report → follow-up → monitoring → QA → audit committee) with an AI assistant that only ever produces drafts for an auditor to accept.
 
@@ -41,7 +45,7 @@ The whole app is translated into Arabic. Each user picks a language in **My Sett
 | **Cockpit** | One page with 12 KPIs, inherent/residual heat map with appetite overlay, per-framework readiness score (assessment, evidence, findings, policy health), top risks, check status with "Run now", and incident notification clocks. |
 | **Decision engine (1.1)** | Deterministic finding priority (0-100) with its formula on every record, remediation what-if simulator, tamper-evident hash-chained decision ledger, time-boxed exceptions that suppress known check violations, per-category risk appetite, CVSS 3.1 calculator, reproducible audit sampling, evidence pre-review (duplicate files, dates, optional AI), control narrative maturity scoring, change assessments, tabletop exercises, recurring obligations with a compliance calendar, and two-level escalation. |
 | **Quantification & resilience (1.2)** | FAIR + Monte Carlo loss scenarios in SAR (expected annual loss, P90/P95, loss-exceedance curve, ROSI), business impact analysis with dependency-gap detection, DPIA with prior-consultation flag, daily posture snapshots with cockpit trends, KPIs, recent-record checks and a board-pack print format. |
-| **Internal audit (2.0)** | Audit universe tree with weighted, evidence-cited risk factors, assurance map and rotation; risk-based annual or multi-year plans generated from the universe with rationale, capacity and change control; engagement set-up with a launch checkpoint (objectives, scope, criteria, risks, independent team, letter, CAE approval); work programme and evidence requests built from controls; statistical sampling; workpapers with completeness QA, review notes and locked sign-off; full-population ERP analytics (exceptions, duplicates, weekend postings, round amounts, Benford); reports with manager review, CAE approval and issue; follow-up that closes only on verified evidence; monitoring alerts investigated and classified; control self-assessments; GIAS 2024 QA with 15 automated engagement tests; audit committee pack from live data with board-oversight tracking. |
+| **Internal audit (2.0)** | Audit universe tree with weighted, evidence-cited risk factors, assurance map and rotation; risk-based annual or multi-year plans generated from the universe with rationale, capacity and change control; engagement set-up with a launch checkpoint (objectives, scope, criteria, risks, independent team, letter, CAE approval); work programme and evidence requests built from controls; statistical sampling; workpapers with completeness QA, review notes and locked sign-off; full-population ERP analytics (exceptions, duplicates, weekend postings, round amounts, Benford); reports with manager review, CAE approval and issue; follow-up that closes only on verified evidence; monitoring alerts investigated and classified; control self-assessments; GIAS 2024 QA with 15 automated engagement tests; audit committee pack from live data with board-oversight tracking. **2.12.1:** draft observations raised automatically from exceptions and inadequate designs (AI-written when configured), and an Internal Audit Dashboard with an AI briefing for the CAE. |
 | **AI assistant (2.0)** | Provider-agnostic gateway (OpenAI-compatible incl. Gemini/Ollama/vLLM, Anthropic, Azure OpenAI) with data-classification ceilings and routing (e.g. Confidential → in-Kingdom model); 25 editable skills across the audit lifecycle; every call logged with the auditor's accept/edit/reject decision. |
 | **Consulting & KSA packs (2.0)** | Client profiles, phased consulting engagements (NCA, Aramco CCC, PDPL, GDPR), project plans on the KSA working week, implementation tasks, timesheets, KPIs, board reports, questionnaire library; Aramco SACS-002, SAMA CSF (36 sub-domains, 108 deliverables, waivers), NCA ECC documents, tool mappings, review calendar and template libraries; evidence rules, 83-policy global library, ISMS document register. |
 | **Trust & assurance** | Provided by the optional **AlphaX Trust** app (when installed): public bilingual Trust Center, NDA document access, answer library and customer questionnaire automation. The Suite feeds the Trust Center live framework readiness, control areas with controls in operation, policies marked "Show on Trust Center" and third parties marked as public sub-processors; GRC Managers, Analysts and Viewers get access to AlphaX Trust records. The **auditor portal** (`/audit-portal`) stays in the Suite: external auditors get scoped, time-limited, logged evidence download, accept/return with feedback and auditor-raised requests. |
@@ -79,6 +83,8 @@ Your public product page is at **/grc**. Then open **/app/grc-process-map** (sta
 ```bash
 bench --site <test-site> execute alphax_grc_suite.tests.smoke.run      # Suite, 177 checks
 bench --site <test-site> execute alphax_grc_suite.tests.ia_flow.run    # Internal audit lifecycle, 54 checks
+bench --site <test-site> execute alphax_grc_suite.tests.v2121_flow.run # Automatic draft observations and IA dashboard, 35 checks
+bench --site <test-site> execute alphax_grc_suite.tests.v213_flow.run  # AI automations, 61 checks
 bench --site <test-site> execute alphax_grc_suite.tests.v21_flow.run   # 2.1 additions, 30 checks
 bench --site <test-site> execute alphax_grc_suite.tests.v28_flow.run   # 2.8 insights and KSA catalogues, 46 checks
 bench --site <test-site> execute alphax_grc_suite.tests.v29_flow.run   # 2.9 regulatory change management, 72 checks

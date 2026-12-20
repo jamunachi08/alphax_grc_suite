@@ -23,7 +23,7 @@ def seed_all():
 	steps = (_roles, _settings, _levels, _categories, _classifications, _frameworks, _controls,
 		_threats, _checks, _questionnaire, _policies, _category_appetite, _obligations,
 		_extra_catalogs, _new_controls, _extra_mappings, _checks, _v13_roles, _ingest_mappings, _courses,
-		_trust_link, _v15_mappings, _risk_library, _policy_pack, _consulting_packs, _internal_audit, _optional_trust_sidebar, _policy_categories, _report_definitions, _v26, _v28, _v29, _v210)
+		_trust_link, _v15_mappings, _risk_library, _policy_pack, _consulting_packs, _internal_audit, _optional_trust_sidebar, _policy_categories, _report_definitions, _v26, _v28, _v29, _v210, _v213)
 	for step in steps:
 		try:
 			step()
@@ -476,6 +476,13 @@ def _v28():
 def _v29():
 	"""2.9: regulators, concurrence templates and the regulatory change management AI skill."""
 	from alphax_grc_suite.setup.v29_seed import seed_all as seed
+
+	seed()
+
+
+def _v213():
+	"""2.13: built-in AI automations."""
+	from alphax_grc_suite.ai.automation_seed import seed
 
 	seed()
 
