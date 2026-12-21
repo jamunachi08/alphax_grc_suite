@@ -75,6 +75,13 @@
   "col_ai_auto",
   "ai_automation_monthly_budget",
   "ai_automation_daily_cap",
+  "sec_ai_protect",
+  "ai_engine",
+  "ai_mask_personal",
+  "ai_injection_guard",
+  "col_ai_protect",
+  "ai_breaker_failures",
+  "ai_breaker_minutes",
   "tab_ia",
   "sec_ia_cycle",
   "ia_cycle_critical",
@@ -535,6 +542,50 @@
    "label": "Maximum automation runs a day (all automations)"
   },
   {
+   "fieldname": "sec_ai_protect",
+   "fieldtype": "Section Break",
+   "label": "AI protection"
+  },
+  {
+   "fieldname": "ai_engine",
+   "fieldtype": "Select",
+   "label": "AI engine",
+   "options": "Built-in\nNeotec AI",
+   "default": "Built-in",
+   "description": "Neotec AI (when installed on this site) sends every GRC AI call through its governed gateway: its providers, routes, budgets, residency rules, masking and call log apply."
+  },
+  {
+   "fieldname": "ai_mask_personal",
+   "fieldtype": "Select",
+   "label": "Mask personal data before it is sent",
+   "options": "Outside the Kingdom\nAlways\nOff",
+   "default": "Outside the Kingdom",
+   "description": "Saudi ID and Iqama numbers, IBANs, mobile numbers, e-mail addresses and card numbers are replaced by placeholders and put back in the answer. Outside the Kingdom = for providers not hosted in KSA or on-premises (PDPL cross-border rules). Secrets are always masked."
+  },
+  {
+   "fieldname": "ai_injection_guard",
+   "fieldtype": "Check",
+   "label": "Guard against instructions hidden in records",
+   "default": "1",
+   "description": "Tells the model that record text is data, flags phrases that try to instruct it, and stops automations applying anything on their own when such phrases are found."
+  },
+  {
+   "fieldname": "col_ai_protect",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ai_breaker_failures",
+   "fieldtype": "Int",
+   "label": "Pause a provider after this many failures in a row",
+   "default": "3"
+  },
+  {
+   "fieldname": "ai_breaker_minutes",
+   "fieldtype": "Int",
+   "label": "Pause for (minutes)",
+   "default": "5"
+  },
+  {
    "fieldname": "tab_ia",
    "fieldtype": "Tab Break",
    "label": "Internal Audit"
@@ -881,7 +932,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-20 15:00:00.000000",
+ "modified": "2026-12-21 08:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC Setup",
  "name": "GRC Settings",

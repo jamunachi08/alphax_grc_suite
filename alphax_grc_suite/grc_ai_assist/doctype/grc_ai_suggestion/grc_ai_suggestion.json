@@ -15,6 +15,8 @@
   "dedupe_key",
   "assigned_to",
   "urgent",
+  "injection_suspected",
+  "injection_notes",
   "s_ai",
   "summary",
   "rationale",
@@ -27,7 +29,8 @@
   "c2",
   "reject_reason",
   "created_records",
-  "invocation"
+  "invocation",
+  "context_json"
  ],
  "fields": [
   {
@@ -102,6 +105,20 @@
    "label": "Urgent",
    "read_only": 1,
    "in_standard_filter": 1
+  },
+  {
+   "fieldname": "injection_suspected",
+   "fieldtype": "Check",
+   "label": "Possible prompt injection",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "injection_notes",
+   "fieldtype": "Small Text",
+   "label": "Phrases found in the record",
+   "read_only": 1,
+   "depends_on": "injection_suspected"
   },
   {
    "fieldname": "s_ai",
@@ -180,10 +197,18 @@
    "label": "AI call",
    "options": "GRC AI Invocation",
    "read_only": 1
+  },
+  {
+   "fieldname": "context_json",
+   "fieldtype": "Code",
+   "options": "JSON",
+   "label": "Data given to the AI",
+   "read_only": 1,
+   "hidden": 1
   }
  ],
  "links": [],
- "modified": "2026-12-20 15:00:00.000000",
+ "modified": "2026-12-21 08:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC AI Assist",
  "name": "GRC AI Suggestion",

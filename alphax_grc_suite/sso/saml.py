@@ -146,7 +146,7 @@ def acs(SAMLResponse=None, RelayState=None):
 		email, attrs, in_resp = verify_response(SAMLResponse or "", s)
 		if not in_resp or in_resp != RelayState:
 			raise ValueError(_("The response does not answer a sign-in started here."))
-		relay = frappe.cache.get_value(f"axg_saml_req:{in_resp}")
+		relay = frappe.cache.get_value(f"axg_saml_req:{in_resp}", expires=True)
 		if relay is None:
 			raise ValueError(_("The sign-in request has expired. Start again."))
 		frappe.cache.delete_value(f"axg_saml_req:{in_resp}")

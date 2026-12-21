@@ -235,6 +235,12 @@ msgstr "لا يمكن إصدار التقرير حتى يكون لكل ملاح�
 msgid "A requirement cannot be its own parent."
 msgstr "لا يمكن أن يكون المتطلب أبًا لنفسه."
 
+msgid "A reviewer accepted these values for this record: {0}. A good answer reaches the same conclusions."
+msgstr "قبل مراجع هذه القيم لهذا السجل: {0}. الإجابة الجيدة تصل إلى الاستنتاجات نفسها."
+
+msgid "A reviewer rejected this answer: {0}. Reason: {1}. A good answer avoids that mistake."
+msgstr "رفض مراجع هذه الإجابة: {0}. السبب: {1}. الإجابة الجيدة تتجنب هذا الخطأ."
+
 msgid "A System Manager can override using \"Force Advance\" in the Admin menu."
 msgstr "يمكن لمدير النظام التجاوز باستخدام \"فرض الانتقال\" من قائمة المسؤول."
 
@@ -304,8 +310,14 @@ msgstr "نسبة القبول"
 msgid "Accepted"
 msgstr "مقبول"
 
+msgid "Accepted and rejected AI suggestions of automations that use this set become test cases."
+msgstr "تصبح اقتراحات الذكاء الاصطناعي المقبولة والمرفوضة للأتمتة التي تستخدم هذه المجموعة حالات اختبار."
+
 msgid "Accepted Risk Escalated to Committee"
 msgstr "صُعّد الخطر المقبول إلى اللجنة"
+
+msgid "Accepted suggestion"
+msgstr "اقتراح مقبول"
 
 msgid "Access"
 msgstr "الوصول"
@@ -577,6 +589,9 @@ msgstr "أضف هدفاً واحداً على الأقل."
 msgid "Add Candidates from Risk Library"
 msgstr "إضافة مرشحين من مكتبة المخاطر"
 
+msgid "Add cases from reviewers' decisions"
+msgstr "إضافة حالات من قرارات المراجعين"
+
 msgid "Add Evidence"
 msgstr "إضافة دليل"
 
@@ -805,6 +820,9 @@ msgstr "إحاطة بالذكاء الاصطناعي"
 msgid "AI call"
 msgstr "استدعاء الذكاء الاصطناعي"
 
+msgid "AI calls go through Neotec AI; choose the provider there."
+msgstr "تمر استدعاءات الذكاء الاصطناعي عبر Neotec AI؛ اختر المزوّد هناك."
+
 msgid "AI changes undone: {0} ({1})"
 msgstr "تم التراجع عن تغييرات الذكاء الاصطناعي: {0} ({1})"
 
@@ -829,8 +847,14 @@ msgstr "مسودة ذكاء اصطناعي {0}. تحقق من الأرقام ق�
 msgid "AI drafts awaiting your review"
 msgstr "مسودات الذكاء الاصطناعي بانتظار مراجعتك"
 
+msgid "AI engine"
+msgstr "محرك الذكاء الاصطناعي"
+
 msgid "AI Evaluation"
 msgstr "تقييم ذكاء اصطناعي"
+
+msgid "AI Evaluation Runs"
+msgstr "تشغيلات تقييم الذكاء الاصطناعي"
 
 msgid "AI Evaluation Thresholds"
 msgstr "حدود تقييم الذكاء الاصطناعي"
@@ -859,14 +883,23 @@ msgstr "الذكاء الاصطناعي غير مُعدّ، أو مهارة مس
 msgid "AI is not set up. Add an AI provider in GRC Settings."
 msgstr "الذكاء الاصطناعي غير مُعدّ. أضف مزوّد ذكاء اصطناعي في إعدادات الحوكمة."
 
+msgid "AI judge"
+msgstr "حَكَم الذكاء الاصطناعي"
+
 msgid "AI not configured"
 msgstr "الذكاء الاصطناعي غير مُعد"
 
 msgid "AI output key"
 msgstr "مفتاح مخرج الذكاء الاصطناعي"
 
+msgid "AI paused"
+msgstr "الذكاء الاصطناعي موقوف مؤقتًا"
+
 msgid "AI Pre-Review"
 msgstr "مراجعة مبدئية بالذكاء الاصطناعي"
+
+msgid "AI protection"
+msgstr "حماية الذكاء الاصطناعي"
 
 msgid "AI provider {0} is disabled."
 msgstr "مزود الذكاء الاصطناعي {0} معطل."
@@ -919,6 +952,9 @@ msgstr "إنتاج نظام ذكاء اصطناعي لمخرجات خاطئة أ
 msgid "AI Systems"
 msgstr "أنظمة الذكاء الاصطناعي"
 
+msgid "AI Test Sets"
+msgstr "مجموعات اختبار الذكاء الاصطناعي"
+
 msgid "AI that works by itself when records change or on a schedule. Each automation has its own switch and limits. The agents' global pause stops these too."
 msgstr "ذكاء اصطناعي يعمل تلقائيًا عند تغيّر السجلات أو وفق جدول. لكل أتمتة مفتاح تشغيل وحدود خاصة بها. والإيقاف العام للوكلاء يوقفها أيضًا."
 
@@ -957,6 +993,9 @@ msgstr "جميع الأدلة تحقق منها شخص غير جامعها ({0} 
 
 msgid "All issues"
 msgstr "جميع المشكلات"
+
+msgid "all keys present"
+msgstr "جميع المفاتيح موجودة"
 
 msgid "All Organisations"
 msgstr "جميع المنشآت"
@@ -1005,6 +1044,9 @@ msgstr "يحقق أيضًا في {0}"
 
 msgid "Alternative Phrasings / Keywords"
 msgstr "صيغ بديلة / كلمات مفتاحية"
+
+msgid "Always"
+msgstr "دائمًا"
 
 msgid "Amber"
 msgstr "كهرماني"
@@ -1128,6 +1170,9 @@ msgstr "موعد الإجابة"
 
 msgid "Answer every question before submitting (rows {0})."
 msgstr "أجب عن جميع الأسئلة قبل الإرسال (الصفوف {0})."
+
+msgid "answer is not JSON"
+msgstr "الإجابة ليست بصيغة JSON"
 
 msgid "Answer Language"
 msgstr "لغة الإجابة"
@@ -2326,6 +2371,9 @@ msgstr "سياسة النسخ الاحتياطي والاسترجاع"
 msgid "Backup cannot be restored"
 msgstr "تعذر استعادة النسخ الاحتياطية"
 
+msgid "bad pattern: {0}"
+msgstr "نمط غير صحيح: {0}"
+
 msgid "Bad year (P90, summed)"
 msgstr "السنة السيئة (P90، مجمّعة)"
 
@@ -2742,6 +2790,24 @@ msgstr "الحالة"
 
 msgid "Case Study"
 msgstr "دراسة حالة"
+
+msgid "Case {0}"
+msgstr "الحالة {0}"
+
+msgid "Case {0}: give the expected value for the {1} check."
+msgstr "الحالة {0}: أدخل القيمة المتوقعة لفحص {1}."
+
+msgid "Case {0}: the data must be a JSON object, one key per section the skill reads."
+msgstr "الحالة {0}: يجب أن تكون البيانات كائن JSON، بمفتاح لكل قسم تقرؤه المهارة."
+
+msgid "Case {0}: the data must be valid JSON."
+msgstr "الحالة {0}: يجب أن تكون البيانات بصيغة JSON صحيحة."
+
+msgid "Cases"
+msgstr "الحالات"
+
+msgid "Cases passed"
+msgstr "الحالات الناجحة"
 
 msgid "Cast My Vote"
 msgstr "الإدلاء بصوتي"
@@ -3295,6 +3361,9 @@ msgstr "جمع الأدلة وتحديثها"
 msgid "Collect only what the stated purpose needs and do not reuse it for incompatible purposes."
 msgstr "تحديد الغرض وتقليل البيانات"
 
+msgid "Collect test cases in"
+msgstr "جمع حالات الاختبار في"
+
 msgid "Collected By"
 msgstr "جمعه"
 
@@ -3766,11 +3835,17 @@ msgstr "تم الاحتواء"
 msgid "Contained On"
 msgstr "تاريخ الاحتواء"
 
+msgid "Contains"
+msgstr "يحتوي"
+
 msgid "Contains Personal Data"
 msgstr "يحتوي بيانات شخصية"
 
 msgid "Contains Sensitive Personal Data"
 msgstr "يحتوي بيانات شخصية حساسة"
+
+msgid "contains {0}"
+msgstr "يحتوي على {0}"
 
 msgid "Content"
 msgstr "المحتوى"
@@ -4531,6 +4606,12 @@ msgstr "صمام البيانات أحادي الاتجاه"
 msgid "Data Gaps"
 msgstr "فجوات البيانات"
 
+msgid "Data given to the AI"
+msgstr "البيانات المعطاة للذكاء الاصطناعي"
+
+msgid "Data given to the skill"
+msgstr "البيانات المعطاة للمهارة"
+
 msgid "data hosted outside the Kingdom"
 msgstr "البيانات مستضافة خارج المملكة"
 
@@ -4903,6 +4984,12 @@ msgstr "كشفي"
 msgid "Detective/Corrective Effectiveness"
 msgstr "فعالية الضوابط الكاشفة/التصحيحية"
 
+msgid "different: {0}"
+msgstr "مختلف: {0}"
+
+msgid "differs"
+msgstr "مختلف"
+
 msgid "Digest"
 msgstr "الإحاطة"
 
@@ -5052,6 +5139,9 @@ msgstr "غير متوافق"
 
 msgid "Does Not Conform"
 msgstr "غير متوافق"
+
+msgid "Does not contain"
+msgstr "لا يحتوي"
 
 msgid "Does the AI policy address data quality, bias prevention, transparency, and explainability?"
 msgstr "هل تتناول سياسة الذكاء الاصطناعي جودة البيانات والوقاية من التحيز والشفافية وقابلية التفسير؟"
@@ -5497,6 +5587,12 @@ msgstr "فارغ"
 msgid "Empty = any classification the provider allows"
 msgstr "فارغ = أي تصنيف يسمح به المزود"
 
+msgid "Empty = the default provider."
+msgstr "فارغ = المزوّد الافتراضي."
+
+msgid "Empty = the provider the skill normally uses."
+msgstr "فارغ = المزوّد الذي تستخدمه المهارة عادة."
+
 msgid "Enable AI in GRC Settings → Automation first."
 msgstr "فعّل الذكاء الاصطناعي من إعدادات الحوكمة ← الأتمتة أولًا."
 
@@ -5625,6 +5721,9 @@ msgstr "المهام الجارية"
 
 msgid "Engagements late"
 msgstr "مهام متأخرة"
+
+msgid "Engine"
+msgstr "المحرك"
 
 msgid "English"
 msgstr "الإنجليزية"
@@ -5758,6 +5857,9 @@ msgstr "مورد في نظام تخطيط الموارد"
 msgid "Error"
 msgstr "خطأ"
 
+msgid "error: {0}"
+msgstr "خطأ: {0}"
+
 msgid "Errors"
 msgstr "أخطاء"
 
@@ -5863,8 +5965,14 @@ msgstr "منطق التقييم"
 msgid "Evaluation of Findings"
 msgstr "تقييم النتائج"
 
+msgid "Evaluation required"
+msgstr "التقييم مطلوب"
+
 msgid "Evaluation Type"
 msgstr "نوع التقييم"
+
+msgid "Evaluation {0} started"
+msgstr "بدأ التقييم {0}"
 
 msgid "Evaluations"
 msgstr "التقييمات"
@@ -5892,6 +6000,9 @@ msgstr "كل سنتين"
 
 msgid "Every 5 Years"
 msgstr "كل 5 سنوات"
+
+msgid "Every allowed AI provider is paused after repeated failures. Try again in a few minutes."
+msgstr "جميع مزوّدي الذكاء الاصطناعي المسموح بهم موقوفون مؤقتًا بعد إخفاقات متكررة. حاول بعد بضع دقائق."
 
 msgid "Every high-risk area is covered."
 msgstr "كل المجالات عالية المخاطر مغطاة."
@@ -6043,8 +6154,14 @@ msgstr "ينتهي الدليل {0} في {1}؛ اطلب من {2} تجديده"
 msgid "Evidence, tickmarks, conclusions (CP-05)"
 msgstr "الأدلة وعلامات التدقيق والاستنتاجات (CP-05)"
 
+msgid "Exact"
+msgstr "مطابق تمامًا"
+
 msgid "Exact ID, or a prefix ending in * (e.g. IAC-*)"
 msgstr "المعرّف الدقيق، أو بادئة تنتهي بـ * (مثل IAC-*)"
+
+msgid "exact match"
+msgstr "تطابق تام"
 
 msgid "Exactly one role or person"
 msgstr "دور أو شخص واحد فقط"
@@ -6157,6 +6274,9 @@ msgstr "خطة الخروج"
 msgid "Exit Plan in Place"
 msgstr "خطة خروج قائمة"
 
+msgid "Expected"
+msgstr "المتوقع"
+
 msgid "Expected Annual Loss"
 msgstr "الخسارة السنوية المتوقعة"
 
@@ -6192,6 +6312,9 @@ msgstr "مفاتيح JSON المتوقعة"
 
 msgid "Expected result"
 msgstr "النتيجة المتوقعة"
+
+msgid "expected text not found"
+msgstr "النص المتوقع غير موجود"
 
 msgid "Expected Value"
 msgstr "القيمة المتوقعة"
@@ -6420,6 +6543,9 @@ msgstr "المصادر"
 
 msgid "feeds the next cycle"
 msgstr "يغذي الدورة التالية"
+
+msgid "Fell back from"
+msgstr "تحوّل من"
 
 msgid "Field"
 msgstr "الحقل"
@@ -6723,6 +6849,9 @@ msgstr "نموذج"
 
 msgid "Form / Document Name"
 msgstr "اسم النموذج / المستند"
+
+msgid "found"
+msgstr "موجود"
 
 msgid "Found by the regulatory scanner ({0})."
 msgstr "عثر عليه ماسح الأنظمة ({0})."
@@ -7072,8 +7201,20 @@ msgstr "أتمتة الذكاء الاصطناعي"
 msgid "GRC AI Automation Field"
 msgstr "حقل أتمتة الذكاء الاصطناعي"
 
+msgid "GRC AI Eval Case"
+msgstr "حالة تقييم الذكاء الاصطناعي"
+
 msgid "GRC AI Eval Category"
 msgstr "فئة تقييم الذكاء الاصطناعي"
+
+msgid "GRC AI Eval Result"
+msgstr "نتيجة تقييم الذكاء الاصطناعي"
+
+msgid "GRC AI Eval Run"
+msgstr "تشغيل تقييم الذكاء الاصطناعي"
+
+msgid "GRC AI Eval Set"
+msgstr "مجموعة اختبار الذكاء الاصطناعي"
 
 msgid "GRC AI Evaluation"
 msgstr "تقييم نظام الذكاء الاصطناعي"
@@ -7947,6 +8088,9 @@ msgstr "حقل التجميع"
 
 msgid "Group Node"
 msgstr "عقدة مجموعة"
+
+msgid "Guard against instructions hidden in records"
+msgstr "الحماية من التعليمات المخفية في السجلات"
 
 msgid "Guardrails and learning"
 msgstr "الضوابط والتعلّم"
@@ -9295,6 +9439,15 @@ msgstr "قوالب المسارات"
 msgid "Journeys"
 msgstr "المسارات"
 
+msgid "JSON has keys"
+msgstr "مفاتيح JSON موجودة"
+
+msgid "JSON value"
+msgstr "قيمة JSON"
+
+msgid "Judge with provider"
+msgstr "التحكيم بواسطة المزوّد"
+
 msgid "Judgmental"
 msgstr "تقديرية"
 
@@ -9312,6 +9465,9 @@ msgstr "مبرر الإدراج / الاستبعاد"
 
 msgid "Keep a register of processing activities and make it available to SDAIA on request."
 msgstr "سجل أنشطة المعالجة"
+
+msgid "Keep at most this many collected cases"
+msgstr "الاحتفاظ بهذا العدد كحد أقصى من الحالات المجمعة"
 
 msgid "Keep continuity plans tested"
 msgstr "إبقاء خطط الاستمرارية مختبرة"
@@ -9598,8 +9754,14 @@ msgstr "آخر تشغيل"
 msgid "Last run"
 msgstr "آخر تشغيل"
 
+msgid "Last run failed with {0}%"
+msgstr "أخفق آخر تشغيل بنسبة {0}%"
+
 msgid "Last Run On"
 msgstr "آخر تشغيل"
+
+msgid "Last run passed with {0}%"
+msgstr "نجح آخر تشغيل بنسبة {0}%"
 
 msgid "Last seen"
 msgstr "آخر ظهور"
@@ -10225,6 +10387,9 @@ msgstr "وسمته الأتمتة بأنه عاجل."
 msgid "Market & Economic"
 msgstr "السوق والاقتصاد"
 
+msgid "Mask personal data before it is sent"
+msgstr "إخفاء البيانات الشخصية قبل إرسالها"
+
 msgid "Master Register Item"
 msgstr "بند السجل الرئيسي"
 
@@ -10501,6 +10666,9 @@ msgstr "مفقود"
 msgid "Missing Mitigations"
 msgstr "التخفيفات الناقصة"
 
+msgid "missing: {0}"
+msgstr "ناقص: {0}"
+
 msgid "Mitigate"
 msgstr "تخفيف"
 
@@ -10758,6 +10926,9 @@ msgstr "يحتاج تحسينًا بسيطًا"
 
 msgid "Needs Review"
 msgstr "يحتاج مراجعة"
+
+msgid "Neotec AI (when installed on this site) sends every GRC AI call through its governed gateway: its providers, routes, budgets, residency rules, masking and call log apply."
+msgstr "عند تثبيت Neotec AI على هذا الموقع، تمر كل استدعاءات الحوكمة عبر بوابته المحكومة: تنطبق مزوّداته ومساراته وميزانياته وقواعد إقامة البيانات والإخفاء وسجل الاستدعاءات."
 
 msgid "Neotec Standard"
 msgstr "معيار نيوتك"
@@ -11233,6 +11404,9 @@ msgstr "غير مخطط: {0}"
 msgid "Not Prepared"
 msgstr "غير مستعد"
 
+msgid "not present"
+msgstr "غير موجود"
+
 msgid "Not ready to launch:"
 msgstr "غير جاهزة للإطلاق:"
 
@@ -11301,6 +11475,9 @@ msgstr "لا شيء بالانتظار. تظهر هنا مسودات الذكا�
 
 msgid "Nothing waiting. Suggestions appear here and on the record itself."
 msgstr "لا شيء بانتظار المراجعة. تظهر الاقتراحات هنا وفي السجل نفسه."
+
+msgid "Nothing was applied automatically. Check each value against the record."
+msgstr "لم يُطبّق أي شيء تلقائيًا. تحقق من كل قيمة مقابل السجل."
 
 msgid "Notifiable incidents whose regulator deadline passed with no notification recorded."
 msgstr "حوادث واجبة الإبلاغ انقضى موعدها النظامي دون تسجيل الإبلاغ."
@@ -11422,6 +11599,9 @@ msgstr "مراقب"
 msgid "Obtain consent for marketing communications and give a simple way to opt out."
 msgstr "التسويق المباشر"
 
+msgid "Off"
+msgstr "إيقاف"
+
 msgid "Off Track"
 msgstr "خارج المسار"
 
@@ -11529,6 +11709,9 @@ msgstr "يشغّل الوكلاء مدير الحوكمة فقط."
 
 msgid "Only a GRC Manager can run connectors."
 msgstr "يشغّل الموصلات مدير الحوكمة فقط."
+
+msgid "Only a GRC manager can run evaluations."
+msgstr "يمكن لمدير الحوكمة فقط تشغيل التقييمات."
 
 msgid "Only a GRC Manager or the agent's accountable person can decide."
 msgstr "يقرر مدير الحوكمة أو الشخص المسؤول عن الوكيل فقط."
@@ -11836,6 +12019,9 @@ msgstr "الاستقلال التنظيمي"
 msgid "Origin"
 msgstr "المصدر"
 
+msgid "Original"
+msgstr "الأصل"
+
 msgid "Original Due Date"
 msgstr "تاريخ الاستحقاق الأصلي"
 
@@ -11903,6 +12089,9 @@ msgid "Outside Appetite"
 msgstr "خارج الرغبة في المخاطرة"
 
 msgid "Outside Kingdom"
+msgstr "خارج المملكة"
+
+msgid "Outside the Kingdom"
 msgstr "خارج المملكة"
 
 msgid "Outsourced Infrastructure"
@@ -12202,6 +12391,9 @@ msgstr "ناجح"
 msgid "Pass Count"
 msgstr "عدد النجاح"
 
+msgid "Pass mark"
+msgstr "درجة النجاح"
+
 msgid "Pass Rate"
 msgstr "نسبة النجاح"
 
@@ -12241,8 +12433,20 @@ msgstr "التحديث وإعادة الفحص والإغلاق بالدليل"
 msgid "Pattern matched"
 msgstr "النمط المطابق"
 
+msgid "pattern matched"
+msgstr "النمط مطابق"
+
+msgid "pattern not matched"
+msgstr "النمط غير مطابق"
+
+msgid "Pause a provider after this many failures in a row"
+msgstr "إيقاف المزوّد مؤقتًا بعد هذا العدد من الإخفاقات المتتالية"
+
 msgid "Pause all AI agents"
 msgstr "إيقاف جميع وكلاء الذكاء الاصطناعي"
+
+msgid "Pause for (minutes)"
+msgstr "مدة الإيقاف (دقائق)"
 
 msgid "Pause if acceptance falls below"
 msgstr "الإيقاف إذا انخفض القبول عن"
@@ -12252,6 +12456,9 @@ msgstr "إيقاف الموصلات المجدولة"
 
 msgid "Paused"
 msgstr "موقوف مؤقتًا"
+
+msgid "Paused after repeated failures until {0}. Calls go to the next allowed provider."
+msgstr "موقوف مؤقتًا بعد إخفاقات متكررة حتى {0}. تذهب الاستدعاءات إلى المزوّد المسموح التالي."
 
 msgid "Paused on {0}: reviewers accepted {1}% of {2} suggestions, below the {3}% floor. Check the skill prompt and the field mapping, then switch it back on."
 msgstr "أُوقفت مؤقتًا في {0}: قبل المراجعون {1}% من {2} اقتراحًا، وهو أقل من الحد الأدنى {3}%. راجع تعليمات المهارة وربط الحقول ثم أعد تشغيلها."
@@ -12415,6 +12622,9 @@ msgstr "سياسة حماية البيانات الشخصية"
 msgid "Personal data transferred outside the Kingdom without basis"
 msgstr "نقل البيانات الشخصية خارج المملكة دون مسوغ نظامي"
 
+msgid "Personal values masked"
+msgstr "القيم الشخصية المخفية"
+
 msgid "Personal-data breaches"
 msgstr "اختراقات البيانات الشخصية"
 
@@ -12498,6 +12708,12 @@ msgstr "اختراق الحسابات عبر التصيد الاحتيالي"
 
 msgid "Phone"
 msgstr "الهاتف"
+
+msgid "Phrases found"
+msgstr "العبارات المكتشفة"
+
+msgid "Phrases found in the record"
+msgstr "العبارات المكتشفة في السجل"
 
 msgid "Physical"
 msgstr "مادي"
@@ -12723,6 +12939,12 @@ msgstr "زيارات البوابة"
 
 msgid "Possible"
 msgstr "محتمل"
+
+msgid "Possible prompt injection"
+msgstr "احتمال حقن تعليمات"
+
+msgid "Possible prompt injection in the data"
+msgstr "احتمال حقن تعليمات في البيانات"
 
 msgid "Post-Implementation Verification"
 msgstr "التحقق بعد التنفيذ"
@@ -13156,11 +13378,23 @@ msgstr "اسم المزود"
 msgid "Provider replied: {0}"
 msgstr "ردّ المزود: {0}"
 
+msgid "Provider tested"
+msgstr "المزوّد المُختبَر"
+
+msgid "Provider to test"
+msgstr "المزوّد المراد اختباره"
+
 msgid "Provider Type"
 msgstr "نوع المزود"
 
+msgid "Provider {0} has not passed the test set {1} in the last 90 days. Run the evaluation on it first."
+msgstr "المزوّد {0} لم يجتز مجموعة الاختبار {1} خلال آخر 90 يومًا. شغّل التقييم عليه أولًا."
+
 msgid "Provider {0} may not receive {1} data (allowed up to {2}). Add a route to an approved provider."
 msgstr "لا يجوز أن يتلقى المزود {0} بيانات {1} (المسموح حتى {2}). أضف مسارًا إلى مزود معتمد."
+
+msgid "Provider {0} may not receive {1} data."
+msgstr "لا يجوز للمزوّد {0} استقبال بيانات بتصنيف {1}."
 
 msgid "Provisionally Accredited"
 msgstr "معتمدة مؤقتًا"
@@ -13392,6 +13626,9 @@ msgstr "الاستبيانات والتصنيف والمراجعات"
 
 msgid "Questions"
 msgstr "الأسئلة"
+
+msgid "Queued"
+msgstr "في الانتظار"
 
 msgid "Quorum (% of voting members)"
 msgstr "النصاب (% من الأعضاء المصوتين)"
@@ -13870,6 +14107,9 @@ msgstr "تحديث التجميع"
 msgid "Reg. changes"
 msgstr "التغييرات التنظيمية"
 
+msgid "Regex"
+msgstr "تعبير نمطي"
+
 msgid "Region"
 msgstr "المنطقة"
 
@@ -13992,6 +14232,9 @@ msgstr "مرفوض"
 
 msgid "Rejected or undone"
 msgstr "مرفوض أو متراجع عنه"
+
+msgid "Rejected suggestion"
+msgstr "اقتراح مرفوض"
 
 msgid "Related Doctype"
 msgstr "نوع المستند المرتبط"
@@ -14191,6 +14434,18 @@ msgstr "استبدال الروابط الحالية؟ اختر \"لا\" للإ�
 msgid "Replaced by consent to wording version {0}"
 msgstr "استُبدلت بالموافقة على إصدار الصياغة {0}"
 
+msgid "Replay"
+msgstr "إعادة التشغيل"
+
+msgid "Replay on another provider"
+msgstr "إعادة التشغيل على مزوّد آخر"
+
+msgid "Replay: {0}% similar"
+msgstr "إعادة التشغيل: تشابه {0}%"
+
+msgid "Replaying..."
+msgstr "جارٍ إعادة التشغيل..."
+
 msgid "Report"
 msgstr "التقرير"
 
@@ -14313,6 +14568,9 @@ msgstr "مقدم الطلب"
 
 msgid "Requests above this classification are refused for this provider."
 msgstr "تُرفض الطلبات فوق هذا التصنيف لهذا المزود."
+
+msgid "Require a pass on test set"
+msgstr "اشتراط النجاح في مجموعة اختبار"
 
 msgid "Require two-factor sign-in for GRC roles"
 msgstr "إلزام الدخول بعاملين لأدوار GRC"
@@ -14608,6 +14866,9 @@ msgstr "نتائج نشرها المجمّع {0}."
 msgid "Resume"
 msgstr "استئناف"
 
+msgid "Resume now"
+msgstr "استئناف الآن"
+
 msgid "Retainer"
 msgstr "اتفاقية استشارية مستمرة"
 
@@ -14730,6 +14991,9 @@ msgstr "ملاحظة المراجع (اختيارية)"
 
 msgid "Reviewer Result"
 msgstr "نتيجة المراجع"
+
+msgid "Reviewers' accepted and rejected suggestions become test cases in this set."
+msgstr "تصبح اقتراحات المراجعين المقبولة والمرفوضة حالات اختبار في هذه المجموعة."
 
 msgid "Reviews"
 msgstr "المراجعات"
@@ -15049,6 +15313,9 @@ msgstr "مبالغ مقربة"
 msgid "Route"
 msgstr "المسار"
 
+msgid "Route change"
+msgstr "تغيير المسار"
+
 msgid "Route Name"
 msgstr "اسم المسار"
 
@@ -15181,6 +15448,9 @@ msgstr "القواعد التي بها مشكلات"
 msgid "Run"
 msgstr "تشغيل"
 
+msgid "Run a test set"
+msgstr "تشغيل مجموعة اختبار"
+
 msgid "Run AI automations"
 msgstr "تشغيل أتمتة الذكاء الاصطناعي"
 
@@ -15198,6 +15468,9 @@ msgstr "تشغيل الفحوص الآلية وقراءات مؤشرات الم�
 
 msgid "Run connector {0} to refresh evidence"
 msgstr "تشغيل الموصل {0} لتحديث الأدلة"
+
+msgid "Run evaluation"
+msgstr "تشغيل التقييم"
 
 msgid "Run History"
 msgstr "سجل التشغيل"
@@ -15238,11 +15511,17 @@ msgstr "تعمل عند تغيّر هذه الحقول"
 msgid "Run {0}; its last result is older than 7 days"
 msgstr "تشغيل {0}؛ آخر نتيجة له أقدم من 7 أيام"
 
+msgid "Running"
+msgstr "قيد التشغيل"
+
 msgid "Running checks"
 msgstr "جارٍ تشغيل الفحوص"
 
 msgid "Running checks..."
 msgstr "جارٍ تشغيل الفحوص..."
+
+msgid "Running..."
+msgstr "جارٍ التشغيل..."
 
 msgid "Runs"
 msgstr "التشغيلات"
@@ -15298,6 +15577,9 @@ msgstr "استثناءات ساما"
 msgid "Same File Already Used In"
 msgstr "الملف نفسه مستخدم في"
 
+msgid "Same values."
+msgstr "القيم نفسها."
+
 msgid "SAML addresses"
 msgstr "عناوين SAML"
 
@@ -15351,6 +15633,9 @@ msgstr "مُرضٍ"
 
 msgid "Saudi Arabia"
 msgstr "المملكة العربية السعودية"
+
+msgid "Saudi ID and Iqama numbers, IBANs, mobile numbers, e-mail addresses and card numbers are replaced by placeholders and put back in the answer. Outside the Kingdom = for providers not hosted in KSA or on-premises (PDPL cross-border rules). Secrets are always masked."
+msgstr "تُستبدل أرقام الهوية والإقامة وأرقام الآيبان والجوال والبريد الإلكتروني والبطاقات بعلامات بديلة ثم تُعاد في الإجابة. خارج المملكة = للمزوّدين غير المستضافين في المملكة أو داخل المنشأة (قواعد النقل عبر الحدود في نظام حماية البيانات الشخصية). تُخفى الأسرار دائمًا."
 
 msgid "Saudi Personal Data Protection Law (PDPL) — key obligations"
 msgstr "نظام حماية البيانات الشخصية — الالتزامات الرئيسة"
@@ -16174,6 +16459,12 @@ msgstr "بدء تشغيل استبيان"
 msgid "Started"
 msgstr "بدأت"
 
+msgid "Started by"
+msgstr "بدأه"
+
+msgid "Starting..."
+msgstr "جارٍ البدء..."
+
 msgid "Statement"
 msgstr "البيان"
 
@@ -16690,6 +16981,9 @@ msgstr "سياسة الخصوصية عند الجمع"
 msgid "Tell the control owner that {0} started failing"
 msgstr "إبلاغ مالك الضابط بأن {0} بدأ يخفق"
 
+msgid "Tells the model that record text is data, flags phrases that try to instruct it, and stops automations applying anything on their own when such phrases are found."
+msgstr "تُبلغ النموذج بأن نص السجلات بيانات، وتُعلّم العبارات التي تحاول توجيهه، وتمنع الأتمتة من تطبيق أي شيء تلقائيًا عند وجودها."
+
 msgid "Temperature"
 msgstr "درجة العشوائية"
 
@@ -16774,6 +17068,9 @@ msgstr "صف الاختبار {0} معتمد ولا يمكن تعديله."
 msgid "Test row {0}: use Sign Off Test."
 msgstr "صف الاختبار {0}: استخدم «اعتماد الاختبار»."
 
+msgid "Test set"
+msgstr "مجموعة الاختبار"
+
 msgid "Test Signed Off"
 msgstr "اعتماد الاختبار"
 
@@ -16815,6 +17112,9 @@ msgstr "الاختبارات المعتمدة"
 
 msgid "Text"
 msgstr "النص"
+
+msgid "Text or pattern; for JSON has keys a comma list; for JSON value key=value."
+msgstr "نص أو نمط؛ لمفاتيح JSON قائمة مفصولة بفواصل؛ لقيمة JSON صيغة مفتاح=قيمة."
 
 msgid "Text shown to the person"
 msgstr "النص المعروض على الشخص"
@@ -16881,6 +17181,9 @@ msgstr "مهمة العميل التي يتبع لها هذا السجل."
 
 msgid "The condition is not a valid expression: {0}"
 msgstr "الشرط ليس تعبيرًا صحيحًا: {0}"
+
+msgid "The data sent in this call contained text that tries to instruct the AI: {0}"
+msgstr "تضمنت البيانات المرسلة في هذا الاستدعاء نصًا يحاول توجيه الذكاء الاصطناعي: {0}"
 
 msgid "The design review of procedure {0} ({1}) concluded the control is inadequately designed."
 msgstr "انتهت مراجعة تصميم الإجراء {0} ({1}) إلى أن تصميم الضابط غير كافٍ."
@@ -16972,6 +17275,9 @@ msgstr "يعتمد مالك العملية أو مدير الحوكمة تحلي
 msgid "The quality scan must show no errors before compliance is reported to management."
 msgstr "يجب ألا يُظهر فحص الجودة أي أخطاء قبل رفع تقرير الامتثال إلى الإدارة."
 
+msgid "The record contains text that tries to instruct the AI."
+msgstr "يحتوي السجل على نص يحاول توجيه الذكاء الاصطناعي."
+
 msgid "The report is not awaiting manager review."
 msgstr "التقرير ليس بانتظار مراجعة المدير."
 
@@ -16993,6 +17299,9 @@ msgstr "الاستجابة لا تخص عملية دخول بدأت هنا."
 msgid "The response was sent to a different address."
 msgstr "أُرسلت الاستجابة إلى عنوان مختلف."
 
+msgid "The route only switches to a provider that passed this test set in the last 90 days."
+msgstr "لا يتحول المسار إلا إلى مزوّد اجتاز مجموعة الاختبار هذه خلال آخر 90 يومًا."
+
 msgid "The sample can only be drawn on a draft test."
 msgstr "لا يمكن سحب العينة إلا على اختبار في حالة مسودة."
 
@@ -17004,6 +17313,9 @@ msgstr "تعذرت قراءة شهادة التوقيع."
 
 msgid "The target assessment must be for {0}."
 msgstr "يجب أن يكون التقييم الهدف لإطار {0}."
+
+msgid "The test set has no cases yet."
+msgstr "لا توجد حالات في مجموعة الاختبار بعد."
 
 msgid "The tester cannot sign off their own test."
 msgstr "لا يمكن لمنفذ الاختبار اعتماد اختباره."
@@ -17608,6 +17920,9 @@ msgstr "فحص مدمج غير معروف {0}. المتاح: {1}"
 msgid "Unknown built-in report {0}"
 msgstr "تقرير مدمج غير معروف {0}"
 
+msgid "unknown check"
+msgstr "فحص غير معروف"
+
 msgid "Unknown decision."
 msgstr "قرار غير معروف."
 
@@ -17829,6 +18144,9 @@ msgstr "القيمة قبل التطبيق"
 
 msgid "Values"
 msgstr "القيم"
+
+msgid "values match"
+msgstr "القيم متطابقة"
 
 msgid "Values sampled"
 msgstr "القيم المفحوصة"
@@ -18087,6 +18405,9 @@ msgstr "عوامل خطر موزونة بأدلة موثقة، وخريطة ال
 
 msgid "What"
 msgstr "ماذا"
+
+msgid "What a good answer does (AI judge)"
+msgstr "ما تفعله الإجابة الجيدة (حَكَم الذكاء الاصطناعي)"
 
 msgid "What changes"
 msgstr "ما الذي يتغير"
@@ -18588,6 +18909,9 @@ msgstr "{0} ملاحظات، {1} إجراءات منفذة، {2} بانتظار 
 
 msgid "{0} of {1} approved"
 msgstr "اعتُمد {0} من {1}"
+
+msgid "{0} of {1} cases passed, score {2}% (pass mark {3}%)"
+msgstr "نجحت {0} من {1} حالة، الدرجة {2}% (درجة النجاح {3}%)"
 
 msgid "{0} of {1} engagement reviews conform"
 msgstr "{0} من {1} من مراجعات المهام متوافقة"

@@ -69,7 +69,20 @@ AUTOMATIONS = [
 ]
 
 
+def _eval_set(spec):
+	name = f"Automation: {spec['title']}"[:140]
+	if not frappe.db.exists("GRC AI Eval Set", name):
+		frappe.get_doc({"doctype": "GRC AI Eval Set", "set_name": name, "skill": spec["skill"], "threshold": 75,
+			"collect_from_reviews": 1, "max_cases": 60}).insert(ignore_permissions=True)
+	return name
+
+
 def seed():
+	for spec in AUTOMATIONS:
+		code = spec["automation_code"]
+		if frappe.db.exists("GRC AI Automation", code) and not frappe.db.get_value("GRC AI Automation", code, "eval_set") \
+			and frappe.db.exists("GRC AI Skill", spec["skill"]):
+			frappe.db.set_value("GRC AI Automation", code, "eval_set", _eval_set(spec), update_modified=False)
 	for spec in AUTOMATIONS:
 		if frappe.db.exists("GRC AI Automation", spec["automation_code"]):
 			continue
@@ -77,5 +90,5 @@ def seed():
 			continue
 		if spec.get("reference_doctype") and not frappe.db.exists("DocType", spec["reference_doctype"]):
 			continue
-		doc = frappe.get_doc({"doctype": "GRC AI Automation", "enabled": 1, **spec})
+		doc = frappe.get_doc({"doctype": "GRC AI Automation", "enabled": 1, "eval_set": _eval_set(spec), **spec})
 		doc.insert(ignore_permissions=True)

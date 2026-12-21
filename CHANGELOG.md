@@ -1,5 +1,33 @@
 # Changelog
 
+## 2.14.0 - 2026-12-21
+
+- **Personal data masking for every AI call.** Saudi national ID and Iqama numbers (check digit verified), Saudi IBANs, Saudi mobile numbers, e-mail addresses and card numbers (Luhn verified) are replaced by placeholders before the prompt leaves the site and put back in the answer. Default: mask for providers hosted outside the Kingdom (PDPL cross-border rules); options *Always* and *Off*. API keys, tokens and passwords are always masked, in the call and in the log. The AI call log shows what actually left the site and how many values were masked
+- **Prompt-injection guard.** Every system prompt now states that record text is data, never instructions. Phrases that try to instruct the model (English and Arabic) are detected and flagged on the AI call and on the suggestion; automations never apply anything automatically on such a record and cap its confidence at 50%
+- **Evaluations.** Test sets per AI skill with rule checks (contains, does not contain, exact, regex, JSON keys, JSON value, Arabic-aware) or an AI judge; run on any provider as real logged calls; pass mark and history
+  - Reviewers' decisions become test cases: every automation has its own test set, and accepted and rejected suggestions (with the reviewer's reason) are added to it
+  - **Route gate:** a route with a test set only switches to a provider that passed it in the last 90 days
+  - **Replay:** run a past AI call again on another provider and compare the answers field by field
+- **Provider pause and fallback.** A provider that fails repeatedly (timeouts, connection errors, 5xx, 429) is paused for a few minutes; calls go to the next provider allowed for the data's classification, and the call log records the fallback. Automations skip while every provider is paused. Status and *Resume now* on the provider form
+- **Record-aware context fitting.** Lists of records are sent as compact tables; when context is too long, whole rows are dropped with a note of how many, instead of cutting a record in half
+- **Arabic-aware matching.** Alef, ya, ta marbuta and hamza variants, diacritics, tatweel, Arabic-Indic digits and attached prefixes are normalised in questionnaire answer matching, requirement and control search, and evaluation checks
+- **Neotec AI integration (optional).** When Neotec AI is installed on the site:
+  - *Connected app*: GRC Settings → AI engine = Neotec AI sends every GRC AI call through Neotec AI's governed gateway (its providers, routes, budgets, residency, masking and call log); the guard and secret masking still apply. When Neotec AI is switched off, GRC AI pauses with its message and never falls back to the GRC providers
+  - *Coworker tools*: the 19 GRC agent tools are offered to Neotec AI coworkers; applying a change is granted in Ask mode so a person confirms it
+  - Verified against Neotec AI 4.7.0 installed on a test site
+- **Fixes**
+  - Settings fields added by a release now get their defaults on migrate; previously the first save of GRC Settings stored new switches as off. A patch switches back on the 2.12.1 and 2.13 switches that were stored as off this way (AI automations, draft observations) and restores their limits
+  - Expiring cache values are now read correctly (affected the automation run counter and, within one request, proposal tokens and SAML requests)
+- Tests: new suite `v214_flow` (51 checks). 842 checks pass across 14 suites
+
+## 2.13.1 - 2026-12-20
+
+- GRC workspace realigned: every shortcut and card has the same width, in full rows of three
+  - Shortcuts regrouped: dashboards; AI (AI Automation Centre, AI Agents, Quality Scan); requirements; risk and controls; findings and incidents; audit
+  - New shortcuts: Internal Audit Dashboard and AI Automation Centre
+  - Cards ordered by topic; Privacy Consent merged into Privacy & Incidents (21 cards, seven full rows)
+- Patch `v2_13.workspace_grid` applies the layout on existing sites
+
 ## 2.13.0 - 2026-12-20
 
 - **AI automations**: AI that works by itself when records are created or change, or on a daily or weekly schedule

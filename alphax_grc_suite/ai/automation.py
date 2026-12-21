@@ -58,18 +58,28 @@ def _budget_left():
 	return flt(spent) < cap
 
 
+def _all_paused():
+	from alphax_grc_suite.ai import breaker
+	from alphax_grc_suite.integrations import neotec_ai
+
+	if neotec_ai.connected():
+		return False
+	names = frappe.get_all("GRC AI Provider", filters={"enabled": 1}, pluck="name")
+	return bool(names) and all(breaker.paused(n) for n in names)
+
+
 def _runs_today(automation=None):
 	f = {"creation": [">=", nowdate()]}
 	if automation:
 		f["automation"] = automation
-	return frappe.db.count("GRC AI Suggestion", f) + cint(frappe.cache.get_value(f"grc_ai_auto_empty:{automation or '*'}:{nowdate()}") or 0)
+	return frappe.db.count("GRC AI Suggestion", f) + cint(frappe.cache.get_value(f"grc_ai_auto_empty:{automation or '*'}:{nowdate()}", expires=True) or 0)
 
 
 def _bump_empty(automation):
 	for k in (automation, "*"):
 		key = f"grc_ai_auto_empty:{k}:{nowdate()}"
 		try:
-			frappe.cache.set_value(key, cint(frappe.cache.get_value(key) or 0) + 1, expires_in_sec=90000)
+			frappe.cache.set_value(key, cint(frappe.cache.get_value(key, expires=True) or 0) + 1, expires_in_sec=90000)
 		except Exception:
 			pass
 
@@ -84,6 +94,8 @@ def can_run(a, ref_doctype=None, ref_name=None, dedupe_key=None, ignore_cooldown
 		return "skill disabled"
 	if not _budget_left():
 		return "monthly AI budget reached"
+	if _all_paused():
+		return "AI providers paused after repeated failures"
 	if _runs_today() >= cint(_setting("ai_automation_daily_cap", 500) or 500):
 		return "daily cap for all automations reached"
 	if _runs_today(a.name) >= (cint(a.max_runs_per_day) or 50):
@@ -455,8 +467,10 @@ def run(automation, doctype=None, name=None, force=False):
 		_stat(a.name, runs=1)
 		return None
 	data = out.get("data") or {}
+	if out.get("injection"):
+		data["_injection"] = out["injection"]
 	cost = flt(frappe.db.get_value("GRC AI Invocation", out.get("invocation"), "cost_estimate"))
-	s = _suggestion(a, doc, data, out.get("invocation"))
+	s = _suggestion(a, doc, data, out.get("invocation"), ctx)
 	_stat(a.name, runs=1, cost=cost, suggestions=1 if s else 0)
 	if not s:
 		_bump_empty(a.name)
@@ -467,10 +481,13 @@ def run(automation, doctype=None, name=None, force=False):
 	return s.name
 
 
-def _suggestion(a, doc, data, invocation):
+def _suggestion(a, doc, data, invocation, ctx=None):
 	meta = frappe.get_meta(doc.doctype) if doc else None
 	conf = data.get("confidence")
 	conf = None if conf in (None, "") else max(0, min(100, flt(conf) * (100 if flt(conf) <= 1 and isinstance(conf, float) else 1)))
+	injection = data.get("_injection") or []
+	if injection and conf is not None:
+		conf = min(conf, 50)  # a record that tries to instruct the model never earns an automatic change
 	rows = []
 	if doc and a.apply_mode != "Advice only":
 		for m in a.mappings:
@@ -499,16 +516,25 @@ def _suggestion(a, doc, data, invocation):
 	s = frappe.get_doc({"doctype": "GRC AI Suggestion", "title": f"{a.title}: {label}"[:140] if doc else f"{a.title} {nowdate()}",
 		"automation": a.name, "status": "Pending", "confidence": conf, "reference_doctype": doc.doctype if doc else None,
 		"reference_name": doc.name if doc else None, "dedupe_key": _dedupe(a, doc), "assigned_to": assignee, "urgent": 1 if data.get("urgent") else 0,
+		"injection_suspected": 1 if injection else 0, "injection_notes": "; ".join(injection) or None,
 		"summary": (data.get("summary") or "")[:2000], "rationale": (data.get("rationale") or "")[:2000],
 		"advice": frappe.utils.sanitize_html(advice) if advice else None, "items_json": json.dumps(items, ensure_ascii=False, indent=1) if items else None,
-		"invocation": invocation, "fields": rows})
+		"invocation": invocation, "fields": rows, "context_json": _ctx_json(ctx)})
 	s.flags.ignore_permissions = True
 	s.insert()
-	if doc and rows and a.apply_mode == "Apply to empty fields when confident" and conf is not None and conf >= flt(a.min_confidence or 80):
+	if doc and rows and not injection and a.apply_mode == "Apply to empty fields when confident" and conf is not None and conf >= flt(a.min_confidence or 80):
 		empty = [r.fieldname for r in s.fields if _is_empty(doc, r.fieldname, meta)]
 		if empty:
 			_apply(s, empty, auto=True)
 	return s
+
+
+def _ctx_json(ctx):
+	if not ctx:
+		return None
+	from alphax_grc_suite.ai.fit import fit
+
+	return fit({k: v for k, v in ctx.items() if k != "feedback_from_reviewers"}, 20000)
 
 
 def _apply(s, fields, auto=False):
@@ -583,6 +609,7 @@ def suggestion_view(name):
 		"automation_title_ar": a.get("title_ar"), "handler": a.get("handler"), "confidence": s.confidence, "summary": s.summary,
 		"rationale": s.rationale, "advice": s.advice, "urgent": s.urgent, "items": json.loads(s.items_json) if s.items_json else [],
 		"reference_doctype": s.reference_doctype, "reference_name": s.reference_name, "creation": str(s.creation),
+		"injection_suspected": s.injection_suspected, "injection_notes": s.injection_notes,
 		"fields": [{"fieldname": r.fieldname, "label": r.label, "current": r.current_value, "suggested": r.suggested_value, "applied": cint(r.applied)} for r in s.fields]}
 
 
@@ -621,6 +648,7 @@ def decide(suggestion, accept=None, items=None, reason=None):
 	_stat(s.automation, **{{"Accepted": "accepted", "Partly Accepted": "partly_accepted", "Rejected": "rejected"}[status]: 1})
 	_review_invocation(s, status)
 	_learn(s.automation)
+	_collect(s, status)
 	return {"status": status, "applied": applied, "created": created}
 
 
@@ -656,7 +684,17 @@ def undo(suggestion, reason=None):
 	_stat(s.automation, rejected=1)
 	_review_invocation(s, "Rejected")
 	_learn(s.automation)
+	_collect(s, "Undone")
 	return restored
+
+
+def _collect(s, status):
+	try:
+		from alphax_grc_suite.ai import evals
+
+		evals.collect(s, status)
+	except Exception:
+		frappe.log_error(title=f"Could not add a test case from {s.name}")
 
 
 def _review_invocation(s, status):

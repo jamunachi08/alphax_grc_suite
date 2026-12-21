@@ -12,3 +12,6 @@ alphax_grc_suite.patches.v2_6.remove_product_name
 alphax_grc_suite.patches.v2_12.white_label
 alphax_grc_suite.patches.v2_12.ia_dashboard_nav
 alphax_grc_suite.patches.v2_13.ai_automation_nav
+alphax_grc_suite.patches.v2_13.workspace_grid
+alphax_grc_suite.patches.v2_14.ai_evals_nav
+alphax_grc_suite.patches.v2_14.restore_settings_defaults

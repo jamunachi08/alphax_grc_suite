@@ -86,18 +86,40 @@ def framework_readiness(framework):
 def search_requirements(query, framework=None, limit=20):
 	filters = {"framework": framework} if framework else {}
 	q = f"%{query}%"
-	return frappe.get_list("GRC Requirement", filters=filters,
+	n = min(cint(limit) or 20, 100)
+	rows = frappe.get_list("GRC Requirement", filters=filters,
 		or_filters={"title": ("like", q), "ref_id": ("like", q), "description": ("like", q)},
-		fields=["name", "framework", "ref_id", "title", "level"], limit=min(cint(limit) or 20, 100))
+		fields=["name", "framework", "ref_id", "title", "level"], limit=n)
+	return rows if len(rows) >= n else _merge(rows, _ranked("GRC Requirement", query, filters, ["name", "framework", "ref_id", "title", "level"], n), n)
+
+
+def _ranked(doctype, query, filters, fields, n):
+	"""Meaning-based matching across English and Arabic spelling variants, when plain text search finds too little."""
+	from alphax_grc_suite.utils.textmatch import Index
+
+	meta = frappe.get_meta(doctype)
+	text_fields = [f for f in ("title", "title_ar", "description", "description_ar", "domain", "objective") if meta.has_field(f) or f == "title"]
+	cands = frappe.get_list(doctype, filters=filters, fields=list(dict.fromkeys(fields + text_fields)), limit=3000)
+	if not cands:
+		return []
+	ix = Index([(c.name, " ".join(str(c.get(f) or "") for f in text_fields)) for c in cands])
+	by = {c.name: c for c in cands}
+	return [{**{f: by[k].get(f) for f in fields}, "match": score} for k, score in ix.search(query, top=n) if score >= 15]
+
+
+def _merge(first, more, n):
+	seen = {r.name if hasattr(r, "name") else r["name"] for r in first}
+	return list(first) + [r for r in more if r["name"] not in seen][: max(n - len(first), 0)]
 
 
 @tool("search_controls", "Search the internal control library, including which frameworks each control satisfies.",
 	{"query": {"type": "string"}, "limit": {"type": "integer"}}, ["query"])
 def search_controls(query, limit=20):
 	q = f"%{query}%"
-	return frappe.get_list("GRC Control", or_filters={"title": ("like", q), "name": ("like", q), "domain": ("like", q)},
-		fields=["name", "title", "status", "effectiveness_pct", "mapped_frameworks", "control_owner"],
-		limit=min(cint(limit) or 20, 100))
+	n = min(cint(limit) or 20, 100)
+	fields = ["name", "title", "status", "effectiveness_pct", "mapped_frameworks", "control_owner"]
+	rows = frappe.get_list("GRC Control", or_filters={"title": ("like", q), "name": ("like", q), "domain": ("like", q)}, fields=fields, limit=n)
+	return rows if len(rows) >= n else _merge(rows, _ranked("GRC Control", query, {}, fields, n), n)
 
 
 @tool("list_risks", "List risks with optional filters.",
@@ -183,7 +205,7 @@ def run_check(check):
 	{"token": {"type": "string"}}, ["token"], writes=True)
 def apply_proposal(token):
 	key = f"grc_proposal:{token}"
-	p = frappe.cache.get_value(key)
+	p = frappe.cache.get_value(key, expires=True)
 	if not p:
 		frappe.throw(_("Proposal expired or unknown. Preview the change again."))
 	if p["user"] != frappe.session.user:

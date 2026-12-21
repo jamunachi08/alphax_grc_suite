@@ -8,6 +8,10 @@ Governance, risk, compliance, audit, privacy, third-party and AI governance for 
 
 AI that works by itself: when an incident, risk, third party, data subject request, exception, finding, alert or failed check is created or changes, or on a schedule, an automation runs an AI skill and leaves a suggestion on the record. People accept or reject it field by field, and the automation learns from those decisions. Twelve automations come built in; add your own in **AI Automations** and watch them in the **AI Automation Centre**. Nothing runs until an AI provider is set up in GRC Settings.
 
+## AI protection and quality (2.14)
+
+Every AI call is protected: personal data (Saudi IDs, Iqama numbers, IBANs, mobiles, e-mails, cards) is masked before it leaves for a provider outside the Kingdom and restored in the answer; secrets are always masked; record text is treated as data, and attempts to instruct the AI are flagged and never auto-applied. A failing provider is paused and the next allowed one answers. Test sets check a skill or a new provider before you trust it, routes can require a pass, and reviewers' decisions become test cases automatically. With Neotec AI on the same site, GRC can send its AI calls through Neotec AI and offer its tools to Neotec AI coworkers.
+
 ## White-label
 
 Open **GRC Settings → Brand**. Set the product name (English and Arabic), tagline, logo, browser icon, company name, city, contact details and two colours. The new brand shows up straight away on:
@@ -20,7 +24,7 @@ To show a "powered by" line, turn it on in the same tab.
 
 The python package is still `alphax_grc_suite`, so installs and upgrades keep working. Control codes such as `AXC-…` are internal IDs and are not shown as a brand.
 
-**Publisher:** Neotec Integrated Solutions · **Version:** 2.13.0 · **Licence:** Commercial
+**Publisher:** Neotec Integrated Solutions · **Version:** 2.14.0 · **Licence:** Commercial
 
 2.0 is the master app: it replaces GRC Suite, GRC Pathway and GRC Suite AI, and adds a full internal audit lifecycle (universe → plan → engagement → fieldwork → report → follow-up → monitoring → QA → audit committee) with an AI assistant that only ever produces drafts for an auditor to accept.
 
@@ -85,6 +89,7 @@ bench --site <test-site> execute alphax_grc_suite.tests.smoke.run      # Suite, 
 bench --site <test-site> execute alphax_grc_suite.tests.ia_flow.run    # Internal audit lifecycle, 54 checks
 bench --site <test-site> execute alphax_grc_suite.tests.v2121_flow.run # Automatic draft observations and IA dashboard, 35 checks
 bench --site <test-site> execute alphax_grc_suite.tests.v213_flow.run  # AI automations, 61 checks
+bench --site <test-site> execute alphax_grc_suite.tests.v214_flow.run  # AI protection, evaluations, Neotec AI link, 51 checks
 bench --site <test-site> execute alphax_grc_suite.tests.v21_flow.run   # 2.1 additions, 30 checks
 bench --site <test-site> execute alphax_grc_suite.tests.v28_flow.run   # 2.8 insights and KSA catalogues, 46 checks
 bench --site <test-site> execute alphax_grc_suite.tests.v29_flow.run   # 2.9 regulatory change management, 72 checks

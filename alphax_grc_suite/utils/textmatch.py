@@ -19,8 +19,9 @@ _AR_NORM = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ة": "ه", "ى": 
 
 
 def tokens(text):
-	text = (text or "").lower().translate(_AR_NORM)
-	text = re.sub(r"[ً-ْ]", "", text)  # Arabic diacritics
+	from alphax_grc_suite.ai.arabic import normalize
+
+	text = normalize(text)  # alef/ya/ta marbuta variants, diacritics, tatweel, Arabic-Indic digits
 	out = []
 	for t in re.findall(r"[a-z0-9\-]+|[؀-ۿ]+", text):
 		t = SYN.get(t, t)
@@ -28,8 +29,10 @@ def tokens(text):
 			continue
 		if re.match(r"^[a-z]+$", t) and len(t) > 4:
 			t = re.sub(r"(ing|ed|es|s)$", "", t)
-		if re.match(r"^[؀-ۿ]+$", t) and t.startswith("ال") and len(t) > 4:
-			t = t[2:]
+		if re.match(r"^[؀-ۿ]+$", t):
+			from alphax_grc_suite.ai.arabic import strip_al
+
+			t = strip_al(t)
 		out.append(t)
 	return out
 

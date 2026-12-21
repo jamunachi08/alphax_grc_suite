@@ -42,6 +42,7 @@
   "auto_pause_below",
   "auto_pause_after",
   "minutes_saved",
+  "eval_set",
   "s_stats",
   "runs",
   "suggestions",
@@ -283,6 +284,13 @@
    "default": "10"
   },
   {
+   "fieldname": "eval_set",
+   "fieldtype": "Link",
+   "options": "GRC AI Eval Set",
+   "label": "Collect test cases in",
+   "description": "Reviewers' accepted and rejected suggestions become test cases in this set."
+  },
+  {
    "fieldname": "s_stats",
    "fieldtype": "Section Break",
    "label": "Performance",
@@ -350,7 +358,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-20 15:00:00.000000",
+ "modified": "2026-12-21 08:00:00.000000",
  "modified_by": "Administrator",
  "module": "GRC AI Assist",
  "name": "GRC AI Automation",

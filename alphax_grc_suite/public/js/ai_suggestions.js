@@ -34,6 +34,7 @@ axg.ai_auto = {
 		});
 		d.fields_dict.body.$wrapper.html(`<div class="axai">
 			${v.urgent ? `<div class="alert alert-danger" style="margin-bottom:8px">${__("Marked urgent by the automation.")}</div>` : ""}
+			${v.injection_suspected ? `<div class="alert alert-warning" style="margin-bottom:8px"><b>${__("The record contains text that tries to instruct the AI.")}</b> ${__("Nothing was applied automatically. Check each value against the record.")}<div class="text-muted">${e(v.injection_notes || "")}</div></div>` : ""}
 			<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px">${conf}
 				${v.reference_name ? `<a href="/app/${frappe.router.slug(v.reference_doctype)}/${encodeURIComponent(v.reference_name)}">${e(__(v.reference_doctype))} ${e(v.reference_name)}</a>` : ""}
 				<span class="text-muted">${e(v.name)}</span></div>

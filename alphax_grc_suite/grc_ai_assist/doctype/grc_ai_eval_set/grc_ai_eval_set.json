@@ -1,0 +1,192 @@
+{
+ "actions": [],
+ "creation": "2026-12-21 08:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "set_name",
+  "skill",
+  "threshold",
+  "c1",
+  "judge_provider",
+  "collect_from_reviews",
+  "max_cases",
+  "s_cases",
+  "cases",
+  "s_last",
+  "last_run",
+  "last_provider",
+  "c2",
+  "last_score",
+  "last_passed"
+ ],
+ "fields": [
+  {
+   "fieldname": "set_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "skill",
+   "fieldtype": "Link",
+   "label": "AI skill",
+   "options": "GRC AI Skill",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "threshold",
+   "fieldtype": "Percent",
+   "label": "Pass mark",
+   "default": "80"
+  },
+  {
+   "fieldname": "c1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "judge_provider",
+   "fieldtype": "Link",
+   "label": "Judge with provider",
+   "options": "GRC AI Provider",
+   "description": "Empty = the default provider."
+  },
+  {
+   "fieldname": "collect_from_reviews",
+   "fieldtype": "Check",
+   "label": "Add cases from reviewers' decisions",
+   "default": "1",
+   "description": "Accepted and rejected AI suggestions of automations that use this set become test cases."
+  },
+  {
+   "fieldname": "max_cases",
+   "fieldtype": "Int",
+   "label": "Keep at most this many collected cases",
+   "default": "60"
+  },
+  {
+   "fieldname": "s_cases",
+   "fieldtype": "Section Break",
+   "label": "Test cases"
+  },
+  {
+   "fieldname": "cases",
+   "fieldtype": "Table",
+   "label": "Cases",
+   "options": "GRC AI Eval Case"
+  },
+  {
+   "fieldname": "s_last",
+   "fieldtype": "Section Break",
+   "label": "Last run"
+  },
+  {
+   "fieldname": "last_run",
+   "fieldtype": "Link",
+   "label": "Run",
+   "options": "GRC AI Eval Run",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_provider",
+   "fieldtype": "Link",
+   "label": "Provider",
+   "options": "GRC AI Provider",
+   "read_only": 1
+  },
+  {
+   "fieldname": "c2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_score",
+   "fieldtype": "Percent",
+   "label": "Score",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "last_passed",
+   "fieldtype": "Check",
+   "label": "Passed",
+   "read_only": 1,
+   "in_list_view": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-21 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC AI Assist",
+ "name": "GRC AI Eval Set",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "GRC Analyst",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Internal Auditor",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "GRC Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:set_name",
+ "title_field": "set_name"
+}

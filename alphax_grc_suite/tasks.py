@@ -75,7 +75,7 @@ def incident_deadlines():
 			"status": ("!=", "Closed"), "notify_deadline": ("<=", horizon)},
 			fields=["name", "title", "notify_deadline", "incident_lead", "deadline_breached"]):
 		key = f"grc_inc_alert:{inc.name}:{'breached' if inc.notify_deadline < now_datetime() else 'soon'}"
-		if frappe.cache.get_value(key):
+		if frappe.cache.get_value(key, expires=True):
 			continue
 		frappe.cache.set_value(key, 1, expires_in_sec=6 * 3600)
 		_notify([inc.incident_lead] + _role_users("Data Protection Officer") + _role_users("GRC Manager"),

@@ -1,0 +1,77 @@
+{
+ "actions": [],
+ "creation": "2026-12-21 08:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "check_type",
+  "expected",
+  "criteria",
+  "context_json",
+  "source",
+  "source_suggestion"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Case",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "check_type",
+   "fieldtype": "Select",
+   "label": "Check",
+   "options": "AI judge\nContains\nDoes not contain\nExact\nRegex\nJSON has keys\nJSON value",
+   "default": "AI judge",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "expected",
+   "fieldtype": "Small Text",
+   "label": "Expected",
+   "in_list_view": 1,
+   "description": "Text or pattern; for JSON has keys a comma list; for JSON value key=value."
+  },
+  {
+   "fieldname": "criteria",
+   "fieldtype": "Small Text",
+   "label": "What a good answer does (AI judge)"
+  },
+  {
+   "fieldname": "context_json",
+   "fieldtype": "Code",
+   "label": "Data given to the skill",
+   "options": "JSON",
+   "reqd": 1
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "From",
+   "options": "Manual\nAccepted suggestion\nRejected suggestion",
+   "default": "Manual",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "source_suggestion",
+   "fieldtype": "Link",
+   "label": "Suggestion",
+   "options": "GRC AI Suggestion",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-21 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GRC AI Assist",
+ "name": "GRC AI Eval Case",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

@@ -75,6 +75,8 @@ A regulatory change cannot be marked implemented while its actions are still ope
 "A regulatory requirement moves one stage at a time and only when its gate passes. Not Applicable needs a compliance head's approval; department decisions, test sign-offs and evidence checks come from someone other than the maker. Closure is certified by a compliance head after a passed monitoring run, and a failed run reopens the requirement.",ينتقل المتطلب التنظيمي مرحلة واحدة في كل مرة وفقط عند استيفاء بوابتها. يحتاج عدم الانطباق إلى اعتماد رئيس الامتثال؛ وتصدر قرارات الإدارات واعتماد الاختبارات والتحقق من الأدلة من شخص غير المُنشئ. يصادق رئيس الامتثال على الإغلاق بعد نجاح دورة مراقبة، وتعيد الدورة الفاشلة فتح المتطلب.
 A report cannot be issued until every finding has an agreed management action or a recorded risk acceptance.,لا يمكن إصدار التقرير حتى يكون لكل ملاحظة إجراء إداري متفق عليه أو قبول خطر مسجل.
 A requirement cannot be its own parent.,لا يمكن أن يكون المتطلب أبًا لنفسه.
+A reviewer accepted these values for this record: {0}. A good answer reaches the same conclusions.,قبل مراجع هذه القيم لهذا السجل: {0}. الإجابة الجيدة تصل إلى الاستنتاجات نفسها.
+A reviewer rejected this answer: {0}. Reason: {1}. A good answer avoids that mistake.,رفض مراجع هذه الإجابة: {0}. السبب: {1}. الإجابة الجيدة تتجنب هذا الخطأ.
 "A System Manager can override using ""Force Advance"" in the Admin menu.","يمكن لمدير النظام التجاوز باستخدام ""فرض الانتقال"" من قائمة المسؤول."
 A test with exceptions cannot be a clean Pass.,لا يمكن أن يكون اختبار به استثناءات ناجحًا دون تحفظ.
 "A User field on the record, for example risk_owner.",حقل مستخدم في السجل، مثل risk_owner.
@@ -98,7 +100,9 @@ Acceptance Approved,اعتُمد قبول خطر
 Acceptance Expired,انتهى قبول خطر
 Acceptance rate,نسبة القبول
 Accepted,مقبول
+Accepted and rejected AI suggestions of automations that use this set become test cases.,تصبح اقتراحات الذكاء الاصطناعي المقبولة والمرفوضة للأتمتة التي تستخدم هذه المجموعة حالات اختبار.
 Accepted Risk Escalated to Committee,صُعّد الخطر المقبول إلى اللجنة
+Accepted suggestion,اقتراح مقبول
 Access,الوصول
 Access Control,التحكم في الوصول
 Access Control Policy,سياسة التحكم في الوصول
@@ -189,6 +193,7 @@ Add agenda items first.,أضف بنود جدول الأعمال أولاً.
 Add at least one activity.,أضف نشاطاً واحداً على الأقل.
 Add at least one target.,أضف هدفاً واحداً على الأقل.
 Add Candidates from Risk Library,إضافة مرشحين من مكتبة المخاطر
+Add cases from reviewers' decisions,إضافة حالات من قرارات المراجعين
 Add Evidence,إضافة دليل
 Add findings or an overall conclusion first.,أضف ملاحظات أو استنتاجًا عامًا أولًا.
 "Add or strengthen controls, or accept the risk",إضافة ضوابط أو تقويتها، أو قبول الخطر
@@ -265,6 +270,7 @@ AI automations,أتمتة الذكاء الاصطناعي
 AI automations are switched off or paused in GRC Settings.,أتمتة الذكاء الاصطناعي متوقفة أو موقوفة مؤقتًا في إعدادات الحوكمة.
 AI Briefing,إحاطة بالذكاء الاصطناعي
 AI call,استدعاء الذكاء الاصطناعي
+AI calls go through Neotec AI; choose the provider there.,تمر استدعاءات الذكاء الاصطناعي عبر Neotec AI؛ اختر المزوّد هناك.
 AI changes undone: {0} ({1}),تم التراجع عن تغييرات الذكاء الاصطناعي: {0} ({1})
 AI cost (USD),تكلفة الذكاء الاصطناعي (دولار)
 AI Draft,مسودة الذكاء الاصطناعي
@@ -273,7 +279,9 @@ AI draft awaiting your review,مسودة ذكاء اصطناعي بانتظار 
 AI draft is ready in {0}; not applied because the observation has been edited.,مسودة الذكاء الاصطناعي جاهزة في {0}؛ لم تُطبّق لأن الملاحظة عُدّلت.
 AI draft {0}. Check the figures before sharing.,مسودة ذكاء اصطناعي {0}. تحقق من الأرقام قبل المشاركة.
 AI drafts awaiting your review,مسودات الذكاء الاصطناعي بانتظار مراجعتك
+AI engine,محرك الذكاء الاصطناعي
 AI Evaluation,تقييم ذكاء اصطناعي
+AI Evaluation Runs,تشغيلات تقييم الذكاء الاصطناعي
 AI Evaluation Thresholds,حدود تقييم الذكاء الاصطناعي
 AI Evaluations,تقييمات الذكاء الاصطناعي
 AI Evidence Pre-Review (advisory),المراجعة المبدئية للأدلة بالذكاء الاصطناعي (استشارية)
@@ -283,9 +291,12 @@ AI Governance Policy,سياسة حوكمة الذكاء الاصطناعي
 AI Governance Questionnaire,استبيان حوكمة الذكاء الاصطناعي
 "AI is not set up, or the Draft observation skill is disabled.",الذكاء الاصطناعي غير مُعدّ، أو مهارة مسودة الملاحظة معطّلة.
 AI is not set up. Add an AI provider in GRC Settings.,الذكاء الاصطناعي غير مُعدّ. أضف مزوّد ذكاء اصطناعي في إعدادات الحوكمة.
+AI judge,حَكَم الذكاء الاصطناعي
 AI not configured,الذكاء الاصطناعي غير مُعد
 AI output key,مفتاح مخرج الذكاء الاصطناعي
+AI paused,الذكاء الاصطناعي موقوف مؤقتًا
 AI Pre-Review,مراجعة مبدئية بالذكاء الاصطناعي
+AI protection,حماية الذكاء الاصطناعي
 AI provider {0} is disabled.,مزود الذكاء الاصطناعي {0} معطل.
 AI Providers,مزودو الذكاء الاصطناعي
 AI Routes,مسارات الذكاء الاصطناعي
@@ -303,6 +314,7 @@ AI System,نظام ذكاء اصطناعي
 AI system,نظام الذكاء الاصطناعي
 AI system produces harmful or wrong output,إنتاج نظام ذكاء اصطناعي لمخرجات خاطئة أو ضارة
 AI Systems,أنظمة الذكاء الاصطناعي
+AI Test Sets,مجموعات اختبار الذكاء الاصطناعي
 AI that works by itself when records change or on a schedule. Each automation has its own switch and limits. The agents' global pause stops these too.,ذكاء اصطناعي يعمل تلقائيًا عند تغيّر السجلات أو وفق جدول. لكل أتمتة مفتاح تشغيل وحدود خاصة بها. والإيقاف العام للوكلاء يوقفها أيضًا.
 AI Triage (draft),فرز بالذكاء الاصطناعي (مسودة)
 "AI triage (relevance, summary, impact)",فرز بالذكاء الاصطناعي (الصلة، الملخص، الأثر)
@@ -316,6 +328,7 @@ All changes done,جميع التغييرات منجزة
 All days,جميع الأيام
 All evidence verified by someone other than its collector ({0} of {1}),جميع الأدلة تحقق منها شخص غير جامعها ({0} من {1})
 All issues,جميع المشكلات
+all keys present,جميع المفاتيح موجودة
 All Organisations,جميع المنشآت
 All report definitions,جميع تعريفات التقارير
 All required departments concurred,وافقت جميع الإدارات المطلوبة
@@ -332,6 +345,7 @@ already prepared ({0}),مُعد مسبقًا ({0})
 Also notify role,إشعار الدور أيضًا
 Also satisfies in {0},يحقق أيضًا في {0}
 Alternative Phrasings / Keywords,صيغ بديلة / كلمات مفتاحية
+Always,دائمًا
 Amber,كهرماني
 Amber At,كهرماني عند
 Amber or Red,أصفر أو أحمر
@@ -373,6 +387,7 @@ Answer changed: it returns to Draft until re-approved.,تغيرت الإجابة
 Answer Column,عمود الإجابات
 Answer Due,موعد الإجابة
 Answer every question before submitting (rows {0}).,أجب عن جميع الأسئلة قبل الإرسال (الصفوف {0}).
+answer is not JSON,الإجابة ليست بصيغة JSON
 Answer Language,لغة الإجابة
 Answer Library,مكتبة الإجابات
 Answer Option,خيار الإجابة
@@ -772,6 +787,7 @@ Backup and Recovery Management,إدارة النسخ الاحتياطية
 Backup and Recovery Standard,معيار النسخ الاحتياطي والاستعادة
 Backup and Restoration Policy,سياسة النسخ الاحتياطي والاسترجاع
 Backup cannot be restored,تعذر استعادة النسخ الاحتياطية
+bad pattern: {0},نمط غير صحيح: {0}
 "Bad year (P90, summed)",السنة السيئة (P90، مجمّعة)
 Bahrain,البحرين
 Bank,بنك
@@ -911,6 +927,12 @@ Capacity Hours per Auditor,الساعات المتاحة لكل مدقق
 Carried into any plan created from this template,يُنقل إلى أي خطة تُنشأ من هذا القالب
 Case,الحالة
 Case Study,دراسة حالة
+Case {0},الحالة {0}
+Case {0}: give the expected value for the {1} check.,الحالة {0}: أدخل القيمة المتوقعة لفحص {1}.
+"Case {0}: the data must be a JSON object, one key per section the skill reads.",الحالة {0}: يجب أن تكون البيانات كائن JSON، بمفتاح لكل قسم تقرؤه المهارة.
+Case {0}: the data must be valid JSON.,الحالة {0}: يجب أن تكون البيانات بصيغة JSON صحيحة.
+Cases,الحالات
+Cases passed,الحالات الناجحة
 Cast My Vote,الإدلاء بصوتي
 "Categories that group policies, standards and procedures.",فئات تجمع السياسات والمعايير والإجراءات.
 Category,الفئة
@@ -1095,6 +1117,7 @@ Cockpit,لوحة القيادة
 Code,الرمز
 Collect and refresh evidence,جمع الأدلة وتحديثها
 Collect only what the stated purpose needs and do not reuse it for incompatible purposes.,تحديد الغرض وتقليل البيانات
+Collect test cases in,جمع حالات الاختبار في
 Collected By,جمعه
 Collected by,جمعه
 Collected On,تاريخ الجمع
@@ -1252,8 +1275,10 @@ Contact phone,هاتف التواصل
 "Contain, eradicate and recover",الاحتواء والاستئصال والتعافي
 Contained,تم الاحتواء
 Contained On,تاريخ الاحتواء
+Contains,يحتوي
 Contains Personal Data,يحتوي بيانات شخصية
 Contains Sensitive Personal Data,يحتوي بيانات شخصية حساسة
+contains {0},يحتوي على {0}
 Content,المحتوى
 Content (Arabic),المحتوى (بالعربية)
 Content (English),المحتوى (بالإنجليزية)
@@ -1507,6 +1532,8 @@ Data Classifications,تصنيفات البيانات
 Data Cybersecurity,الأمن السيبراني للبيانات
 Data Diode,صمام البيانات أحادي الاتجاه
 Data Gaps,فجوات البيانات
+Data given to the AI,البيانات المعطاة للذكاء الاصطناعي
+Data given to the skill,البيانات المعطاة للمهارة
 data hosted outside the Kingdom,البيانات مستضافة خارج المملكة
 Data Hosting,استضافة البيانات
 Data Involved,البيانات المعنية
@@ -1631,6 +1658,8 @@ Detection Source,مصدر الكشف
 Detection Type,نوع الكشف
 Detective,كشفي
 Detective/Corrective Effectiveness,فعالية الضوابط الكاشفة/التصحيحية
+different: {0},مختلف: {0}
+differs,مختلف
 Digest,الإحاطة
 Dimension,البُعد
 Direct,مباشر
@@ -1681,6 +1710,7 @@ documentation,التوثيق
 Documents Granted (empty = all NDA documents),المستندات الممنوحة (فارغ = جميع مستندات اتفاقية عدم الإفصاح)
 Does Not,غير متوافق
 Does Not Conform,غير متوافق
+Does not contain,لا يحتوي
 "Does the AI policy address data quality, bias prevention, transparency, and explainability?",هل تتناول سياسة الذكاء الاصطناعي جودة البيانات والوقاية من التحيز والشفافية وقابلية التفسير؟
 "Does the BCP cover people (remote work, alternate facilities) as well as technology?",هل تغطي خطة استمرارية الأعمال الأفراد (العمل عن بُعد، المرافق البديلة) إلى جانب التقنية؟
 "Does the RoPA include purpose, legal basis, categories, retention, and recipients for each activity?",هل يشمل سجل الأنشطة الغرض والأساس القانوني والفئات وفترة الاحتفاظ والمستلمين لكل نشاط؟
@@ -1829,6 +1859,8 @@ Employees and Third Parties,الموظفون والأطراف الخارجية
 Employment,التوظيف
 empty,فارغ
 Empty = any classification the provider allows,فارغ = أي تصنيف يسمح به المزود
+Empty = the default provider.,فارغ = المزوّد الافتراضي.
+Empty = the provider the skill normally uses.,فارغ = المزوّد الذي تستخدمه المهارة عادة.
 Enable AI in GRC Settings → Automation first.,فعّل الذكاء الاصطناعي من إعدادات الحوكمة ← الأتمتة أولًا.
 Enable AI Pre-Review,تفعيل المراجعة المبدئية بالذكاء الاصطناعي
 Enable SAML sign-in,تفعيل الدخول عبر SAML
@@ -1872,6 +1904,7 @@ Engagements by stage,المهام حسب المرحلة
 Engagements by type,المهام حسب النوع
 Engagements in progress,المهام الجارية
 Engagements late,مهام متأخرة
+Engine,المحرك
 English,الإنجليزية
 Enter a valid business email address.,أدخل عنوان بريد إلكتروني صالح للعمل.
 Enter exception filters.,أدخل عوامل تصفية الاستثناءات.
@@ -1916,6 +1949,7 @@ ERP data tested on schedule,اختبار بيانات نظام تخطيط الم
 "ERP doctype to evaluate, e.g. Employee, Sales Invoice, Asset",نوع مستند نظام تخطيط الموارد المراد تقييمه، مثل الموظف أو فاتورة المبيعات أو الأصل
 ERP Supplier,مورد في نظام تخطيط الموارد
 Error,خطأ
+error: {0},خطأ: {0}
 Errors,أخطاء
 Errors and Omissions,الأخطاء والسهو
 Escalate,تصعيد
@@ -1951,7 +1985,9 @@ Evaluation Date,تاريخ التقييم
 Evaluation Log,سجل التقييم
 Evaluation Logic,منطق التقييم
 Evaluation of Findings,تقييم النتائج
+Evaluation required,التقييم مطلوب
 Evaluation Type,نوع التقييم
+Evaluation {0} started,بدأ التقييم {0}
 Evaluations,التقييمات
 Event,الحدث
 Event (there is a risk that...),الحدث (هناك خطر أن...)
@@ -1961,6 +1997,7 @@ Event-Driven,مدفوع بالأحداث
 Events,الأحداث
 Every 2 Years,كل سنتين
 Every 5 Years,كل 5 سنوات
+Every allowed AI provider is paused after repeated failures. Try again in a few minutes.,جميع مزوّدي الذكاء الاصطناعي المسموح بهم موقوفون مؤقتًا بعد إخفاقات متكررة. حاول بعد بضع دقائق.
 Every high-risk area is covered.,كل المجالات عالية المخاطر مغطاة.
 Every obligation implemented,كل التزام منفذ
 Every obligation mapped to a control,كل التزام مرتبط بضابط
@@ -2011,7 +2048,9 @@ Evidence verified,الأدلة المتحقق منها
 Evidence was collected more than a year ago and has no expiry date,جُمع الدليل قبل أكثر من سنة وليس له تاريخ انتهاء
 Evidence {0} expires on {1}; ask {2} to renew it,ينتهي الدليل {0} في {1}؛ اطلب من {2} تجديده
 "Evidence, tickmarks, conclusions (CP-05)",الأدلة وعلامات التدقيق والاستنتاجات (CP-05)
+Exact,مطابق تمامًا
 "Exact ID, or a prefix ending in * (e.g. IAC-*)",المعرّف الدقيق، أو بادئة تنتهي بـ * (مثل IAC-*)
+exact match,تطابق تام
 Exactly one role or person,دور أو شخص واحد فقط
 Examples,أمثلة
 Examples: {0},أمثلة: {0}
@@ -2049,6 +2088,7 @@ Existing Risk,خطر قائم
 Exit Meeting Date,تاريخ الاجتماع الختامي
 Exit Plan,خطة الخروج
 Exit Plan in Place,خطة خروج قائمة
+Expected,المتوقع
 Expected Annual Loss,الخسارة السنوية المتوقعة
 Expected annual loss,الخسارة السنوية المتوقعة
 Expected Annual Loss (quantified),الخسارة السنوية المتوقعة (محددة كميًا)
@@ -2061,6 +2101,7 @@ Expected Duration (days),المدة المتوقعة (أيام)
 Expected Evidence,الأدلة المتوقعة
 Expected JSON Keys,مفاتيح JSON المتوقعة
 Expected result,النتيجة المتوقعة
+expected text not found,النص المتوقع غير موجود
 Expected Value,القيمة المتوقعة
 Expense Date,تاريخ المصروف
 Expenses,المصروفات
@@ -2137,6 +2178,7 @@ Featured,مميز
 Feed Risk Assessment,تغذية تقييم المخاطر
 Feeds,المصادر
 feeds the next cycle,يغذي الدورة التالية
+Fell back from,تحوّل من
 Field,الحقل
 Field mapping,ربط الحقول
 Field Must Be Set,يجب تعبئة الحقل
@@ -2238,6 +2280,7 @@ For Scheduled posts: goes live automatically at this time (checked every hour).,
 Force-advance ignores blocking criteria. This will be logged in the Decision Log. Continue?,فرض الانتقال يتجاهل المعايير المعيقة. سيُسجل ذلك في سجل القرارات. متابعة؟
 Form,نموذج
 Form / Document Name,اسم النموذج / المستند
+found,موجود
 Found by the regulatory scanner ({0}).,عثر عليه ماسح الأنظمة ({0}).
 Fourth Parties,الأطراف الرابعة
 Fourth Parties (Subcontractors),الأطراف الرابعة (المتعاقدون من الباطن)
@@ -2354,7 +2397,11 @@ GRC AI Agent Register,سجل وكلاء الذكاء الاصطناعي GRC
 GRC AI Assist,مساعد الذكاء الاصطناعي
 GRC AI Automation,أتمتة الذكاء الاصطناعي
 GRC AI Automation Field,حقل أتمتة الذكاء الاصطناعي
+GRC AI Eval Case,حالة تقييم الذكاء الاصطناعي
 GRC AI Eval Category,فئة تقييم الذكاء الاصطناعي
+GRC AI Eval Result,نتيجة تقييم الذكاء الاصطناعي
+GRC AI Eval Run,تشغيل تقييم الذكاء الاصطناعي
+GRC AI Eval Set,مجموعة اختبار الذكاء الاصطناعي
 GRC AI Evaluation,تقييم نظام الذكاء الاصطناعي
 GRC AI Governance,حوكمة الذكاء الاصطناعي
 GRC AI Invocation,استدعاء الذكاء الاصطناعي
@@ -2646,6 +2693,7 @@ Green,أخضر
 Group By,التجميع حسب
 Group By Field,حقل التجميع
 Group Node,عقدة مجموعة
+Guard against instructions hidden in records,الحماية من التعليمات المخفية في السجلات
 Guardrails and learning,الضوابط والتعلّم
 Guest Auditor,مدقق ضيف
 Guidance,الإرشاد
@@ -3095,12 +3143,16 @@ Joint Controller,جهة تحكم مشتركة
 Jordan,الأردن
 Journey Templates,قوالب المسارات
 Journeys,المسارات
+JSON has keys,مفاتيح JSON موجودة
+JSON value,قيمة JSON
+Judge with provider,التحكيم بواسطة المزوّد
 Judgmental,تقديرية
 Jurisdiction,الاختصاص القضائي
 Justification,المبرر
 Justification / Note,المبرر / ملاحظة
 Justification for inclusion / exclusion,مبرر الإدراج / الاستبعاد
 Keep a register of processing activities and make it available to SDAIA on request.,سجل أنشطة المعالجة
+Keep at most this many collected cases,الاحتفاظ بهذا العدد كحد أقصى من الحالات المجمعة
 Keep continuity plans tested,إبقاء خطط الاستمرارية مختبرة
 Keep links matching (regular expression),الاحتفاظ بالروابط المطابقة (تعبير نمطي)
 "Keep personal data accurate, complete and up to date before using or disclosing it.",دقة البيانات
@@ -3196,7 +3248,9 @@ Last reviewed,آخر مراجعة
 Last Roll-up,آخر تجميع
 Last Run,آخر تشغيل
 Last run,آخر تشغيل
+Last run failed with {0}%,أخفق آخر تشغيل بنسبة {0}%
 Last Run On,آخر تشغيل
+Last run passed with {0}%,نجح آخر تشغيل بنسبة {0}%
 Last seen,آخر ظهور
 Last Simulated,آخر محاكاة
 Last Status,آخر حالة
@@ -3405,6 +3459,7 @@ Mark Reviewed,تمت المراجعة
 Mark the review Completed first.,"اجعل حالة المراجعة ""مكتملة"" أولًا."
 Marked urgent by the automation.,وسمته الأتمتة بأنه عاجل.
 Market & Economic,السوق والاقتصاد
+Mask personal data before it is sent,إخفاء البيانات الشخصية قبل إرسالها
 Master Register Item,بند السجل الرئيسي
 Match Confidence,ثقة المطابقة
 "Matches GRC Engagement types, so the right template is offered on a plan",يطابق أنواع المهام، ليُعرض القالب المناسب على الخطة
@@ -3497,6 +3552,7 @@ Minutes saved per accepted suggestion,الدقائق الموفّرة لكل ا�
 Mirrors GRC Policy.policy_category so adopted policies map 1:1,يطابق policy_category في السياسة لتُربط السياسات المعتمدة واحدًا لواحد
 Missing,مفقود
 Missing Mitigations,التخفيفات الناقصة
+missing: {0},ناقص: {0}
 Mitigate,تخفيف
 Mitigating Controls,الضوابط المخففة
 Mitigating Measures,تدابير التخفيف
@@ -3583,6 +3639,7 @@ Needs Improvement,يحتاج تحسينًا
 Needs Major Improvement,يحتاج تحسينًا جوهريًا
 Needs Minor Improvement,يحتاج تحسينًا بسيطًا
 Needs Review,يحتاج مراجعة
+"Neotec AI (when installed on this site) sends every GRC AI call through its governed gateway: its providers, routes, budgets, residency rules, masking and call log apply.",عند تثبيت Neotec AI على هذا الموقع، تمر كل استدعاءات الحوكمة عبر بوابته المحكومة: تنطبق مزوّداته ومساراته وميزانياته وقواعد إقامة البيانات والإخفاء وسجل الاستدعاءات.
 Neotec Standard,معيار نيوتك
 Network,الشبكات
 Network Connectivity,الاتصال الشبكي
@@ -3741,6 +3798,7 @@ Not permitted.,غير مسموح.
 Not Personal Data,ليست بيانات شخصية
 Not planned: {0},غير مخطط: {0}
 Not Prepared,غير مستعد
+not present,غير موجود
 Not ready to launch:,غير جاهزة للإطلاق:
 Not Related,غير مرتبط
 Not Relied Upon,غير معتمد عليه
@@ -3764,6 +3822,7 @@ Nothing to apply.,لا شيء للتطبيق.
 Nothing to show,لا يوجد ما يُعرض
 "Nothing waiting. AI drafts you request from findings, engagements and risks appear here for your decision.",لا شيء بالانتظار. تظهر هنا مسودات الذكاء الاصطناعي التي تطلبها من الملاحظات والمهام والمخاطر لتتخذ قرارك.
 Nothing waiting. Suggestions appear here and on the record itself.,لا شيء بانتظار المراجعة. تظهر الاقتراحات هنا وفي السجل نفسه.
+Nothing was applied automatically. Check each value against the record.,لم يُطبّق أي شيء تلقائيًا. تحقق من كل قيمة مقابل السجل.
 Notifiable incidents whose regulator deadline passed with no notification recorded.,حوادث واجبة الإبلاغ انقضى موعدها النظامي دون تسجيل الإبلاغ.
 Notification,الإبلاغ
 Notification Deadline,مهلة الإبلاغ
@@ -3804,6 +3863,7 @@ Observations,المشاهدات
 Observed,تمت ملاحظته
 Observer,مراقب
 Obtain consent for marketing communications and give a simple way to opt out.,التسويق المباشر
+Off,إيقاف
 Off Track,خارج المسار
 Offboarded,تم إنهاء التعامل
 Official Downloads,التنزيلات الرسمية
@@ -3840,6 +3900,7 @@ Only a GRC Manager can approve a risk acceptance.,لا يعتمد قبول ال�
 Only a GRC Manager can approve an exception.,لا يعتمد الاستثناء إلا مدير الحوكمة.
 Only a GRC Manager can run agents.,يشغّل الوكلاء مدير الحوكمة فقط.
 Only a GRC Manager can run connectors.,يشغّل الموصلات مدير الحوكمة فقط.
+Only a GRC manager can run evaluations.,يمكن لمدير الحوكمة فقط تشغيل التقييمات.
 Only a GRC Manager or the agent's accountable person can decide.,يقرر مدير الحوكمة أو الشخص المسؤول عن الوكيل فقط.
 Only a passed test can be signed off.,يُعتمد الاختبار الناجح فقط.
 Only a planned meeting can be marked as held.,يُعلَّم الاجتماع المخطط فقط بأنه انعقد.
@@ -3942,6 +4003,7 @@ Organization Size,حجم المنشأة
 Organization's Ethical Expectations,التوقعات الأخلاقية للمنظمة
 Organizational Independence,الاستقلال التنظيمي
 Origin,المصدر
+Original,الأصل
 Original Due Date,تاريخ الاستحقاق الأصلي
 Original Values,القيم الأصلية
 OT / ICS,التقنيات التشغيلية / أنظمة التحكم الصناعي
@@ -3965,6 +4027,7 @@ Outputs,المخرجات
 Outside appetite,خارج نطاق القبول
 Outside Appetite,خارج الرغبة في المخاطرة
 Outside Kingdom,خارج المملكة
+Outside the Kingdom,خارج المملكة
 Outsourced Infrastructure,بنية تحتية مسندة لجهة خارجية
 Outsourcing,الإسناد
 Outsourcing and Managed Services Policy,سياسة الإسناد والخدمات المُدارة
@@ -4064,6 +4127,7 @@ Partly Prepared,مستعد جزئيًا
 Partner Facing,مكشوف للشركاء
 Pass,ناجح
 Pass Count,عدد النجاح
+Pass mark,درجة النجاح
 Pass Rate,نسبة النجاح
 Pass Rate %,نسبة النجاح %
 Pass with Exceptions,ناجح مع استثناءات
@@ -4077,10 +4141,15 @@ Patch Compliance,الامتثال للتحديثات الأمنية
 Patch Management,إدارة التحديثات والإصلاحات
 "Patch, re-scan, close with evidence",التحديث وإعادة الفحص والإغلاق بالدليل
 Pattern matched,النمط المطابق
+pattern matched,النمط مطابق
+pattern not matched,النمط غير مطابق
+Pause a provider after this many failures in a row,إيقاف المزوّد مؤقتًا بعد هذا العدد من الإخفاقات المتتالية
 Pause all AI agents,إيقاف جميع وكلاء الذكاء الاصطناعي
+Pause for (minutes),مدة الإيقاف (دقائق)
 Pause if acceptance falls below,الإيقاف إذا انخفض القبول عن
 Pause scheduled connectors,إيقاف الموصلات المجدولة
 Paused,موقوف مؤقتًا
+Paused after repeated failures until {0}. Calls go to the next allowed provider.,موقوف مؤقتًا بعد إخفاقات متكررة حتى {0}. تذهب الاستدعاءات إلى المزوّد المسموح التالي.
 "Paused on {0}: reviewers accepted {1}% of {2} suggestions, below the {3}% floor. Check the skill prompt and the field mapping, then switch it back on.",أُوقفت مؤقتًا في {0}: قبل المراجعون {1}% من {2} اقتراحًا، وهو أقل من الحد الأدنى {3}%. راجع تعليمات المهارة وربط الحقول ثم أعد تشغيلها.
 Payload,البيانات المرسلة
 PCI DSS,PCI DSS
@@ -4135,6 +4204,7 @@ Personal data may be involved,قد تكون بيانات شخصية متأثرة
 Personal Data Protection (PDPL) Essentials,أساسيات حماية البيانات الشخصية
 Personal Data Protection Policy,سياسة حماية البيانات الشخصية
 Personal data transferred outside the Kingdom without basis,نقل البيانات الشخصية خارج المملكة دون مسوغ نظامي
+Personal values masked,القيم الشخصية المخفية
 Personal-data breaches,اختراقات البيانات الشخصية
 Personal-data breaches (12m),اختراقات البيانات الشخصية (12 شهرًا)
 Personnel Cybersecurity Requirements,متطلبات الأمن السيبراني للموظفين
@@ -4163,6 +4233,8 @@ Phishing Simulation,محاكاة التصيد
 Phishing Simulation Follow-up,متابعة محاكاة التصيد
 Phishing-led account compromise,اختراق الحسابات عبر التصيد الاحتيالي
 Phone,الهاتف
+Phrases found,العبارات المكتشفة
+Phrases found in the record,العبارات المكتشفة في السجل
 Physical,مادي
 Physical and Environmental Security Policy,سياسة الأمن المادي والبيئي
 Physical Asset Protection Requirements,متطلبات الحماية المادية للأصول
@@ -4238,6 +4310,8 @@ Population Value (SAR),قيمة المجتمع (ريال)
 "Population {0}, exceptions {1} ({2}%). {3}",المجتمع {0}، الاستثناءات {1} ({2}%). {3}
 Portal Visits,زيارات البوابة
 Possible,محتمل
+Possible prompt injection,احتمال حقن تعليمات
+Possible prompt injection in the data,احتمال حقن تعليمات في البيانات
 Post-Implementation Verification,التحقق بعد التنفيذ
 Posture Snapshot,لقطة الوضع العام
 Posture Snapshots,لقطات الوضع العام
@@ -4382,8 +4456,12 @@ Provider / Model,المزود / النموذج
 Provider / Platform,المزود / المنصة
 Provider Name,اسم المزود
 Provider replied: {0},ردّ المزود: {0}
+Provider tested,المزوّد المُختبَر
+Provider to test,المزوّد المراد اختباره
 Provider Type,نوع المزود
+Provider {0} has not passed the test set {1} in the last 90 days. Run the evaluation on it first.,المزوّد {0} لم يجتز مجموعة الاختبار {1} خلال آخر 90 يومًا. شغّل التقييم عليه أولًا.
 Provider {0} may not receive {1} data (allowed up to {2}). Add a route to an approved provider.,لا يجوز أن يتلقى المزود {0} بيانات {1} (المسموح حتى {2}). أضف مسارًا إلى مزود معتمد.
+Provider {0} may not receive {1} data.,لا يجوز للمزوّد {0} استقبال بيانات بتصنيف {1}.
 Provisionally Accredited,معتمدة مؤقتًا
 Proxy,الخادم الوكيل
 Public,عام
@@ -4461,6 +4539,7 @@ Questionnaire Template,قالب استبيان
 Questionnaires,الاستبيانات
 "Questionnaires, tiering, reviews",الاستبيانات والتصنيف والمراجعات
 Questions,الأسئلة
+Queued,في الانتظار
 Quorum (% of voting members),النصاب (% من الأعضاء المصوتين)
 Quorum met,النصاب مكتمل
 Quorum met: {0},النصاب مكتمل: {0}
@@ -4620,6 +4699,7 @@ Refresh Board Pack,تحديث حزمة المجلس
 Refresh Controls & Evidence,تحديث الضوابط والأدلة
 Refresh Roll-up,تحديث التجميع
 Reg. changes,التغييرات التنظيمية
+Regex,تعبير نمطي
 Region,المنطقة
 Register / Log,سجل
 Register on SDAIA's National Data Governance Platform where the regulations require it.,تسجيل جهة التحكم
@@ -4661,6 +4741,7 @@ Reject steps,رفض الخطوات
 Reject Steps,رفض الخطوات
 Rejected,مرفوض
 Rejected or undone,مرفوض أو متراجع عنه
+Rejected suggestion,اقتراح مرفوض
 Related Doctype,نوع المستند المرتبط
 Related Framework,الإطار ذو الصلة
 Related Record,السجل المرتبط
@@ -4727,6 +4808,10 @@ repeat finding,ملاحظة متكررة
 Repeat Findings,الملاحظات المتكررة
 Replace the existing mappings? Choose No to add to them.,"استبدال الروابط الحالية؟ اختر ""لا"" للإضافة إليها."
 Replaced by consent to wording version {0},استُبدلت بالموافقة على إصدار الصياغة {0}
+Replay,إعادة التشغيل
+Replay on another provider,إعادة التشغيل على مزوّد آخر
+Replay: {0}% similar,إعادة التشغيل: تشابه {0}%
+Replaying...,جارٍ إعادة التشغيل...
 Report,التقرير
 Report an Incident,الإبلاغ عن حادثة
 Report Date,تاريخ التقرير
@@ -4768,6 +4853,7 @@ Request Type,نوع الطلب
 Requested By,طلبه
 Requester,مقدم الطلب
 Requests above this classification are refused for this provider.,تُرفض الطلبات فوق هذا التصنيف لهذا المزود.
+Require a pass on test set,اشتراط النجاح في مجموعة اختبار
 Require two-factor sign-in for GRC roles,إلزام الدخول بعاملين لأدوار GRC
 Required,مطلوب
 Required Action,الإجراء المطلوب
@@ -4866,6 +4952,7 @@ results,النتائج
 Results arrive through the ingest API from this collector; the check is never run by the scheduler.,تصل النتائج عبر واجهة الاستيراد من هذا المجمّع؛ ولا يشغّل المجدول الفحص أبدًا.
 Results posted by the {0} collector.,نتائج نشرها المجمّع {0}.
 Resume,استئناف
+Resume now,استئناف الآن
 Retainer,اتفاقية استشارية مستمرة
 Retention Period,مدة الاحتفاظ
 Retest,إعادة الاختبار
@@ -4907,6 +4994,7 @@ Reviewer,المراجع
 Reviewer Note,ملاحظة المراجع
 Reviewer note (optional),ملاحظة المراجع (اختيارية)
 Reviewer Result,نتيجة المراجع
+Reviewers' accepted and rejected suggestions become test cases in this set.,تصبح اقتراحات المراجعين المقبولة والمرفوضة حالات اختبار في هذه المجموعة.
 Reviews,المراجعات
 reviews closure evidence,يراجع أدلة الإغلاق
 Reviews Since,المراجعات منذ
@@ -5013,6 +5101,7 @@ Rotation,التدوير
 Rotation Status,حالة دورة التدقيق
 Round Amounts,مبالغ مقربة
 Route,المسار
+Route change,تغيير المسار
 Route Name,اسم المسار
 Route to Internal Audit,إحالة إلى التدقيق الداخلي
 Routed to\ninternal audit?,هل أُحيلت إلى\nالتدقيق الداخلي؟
@@ -5057,12 +5146,14 @@ Rules,القواعد
 Rules passing,القواعد الناجحة
 Rules with issues,القواعد التي بها مشكلات
 Run,تشغيل
+Run a test set,تشغيل مجموعة اختبار
 Run AI automations,تشغيل أتمتة الذكاء الاصطناعي
 Run all daily checks,تشغيل جميع الفحوص اليومية
 Run an analytic,تشغيل تحليل
 Run Automated Checks,تشغيل الفحوص الآلية
 Run automated checks and KRI readings,تشغيل الفحوص الآلية وقراءات مؤشرات المخاطر
 Run connector {0} to refresh evidence,تشغيل الموصل {0} لتحديث الأدلة
+Run evaluation,تشغيل التقييم
 Run History,سجل التشغيل
 Run ID,معرّف التشغيل
 Run Now,تشغيل الآن
@@ -5076,8 +5167,10 @@ Run the quality scan,تشغيل فحص الجودة
 "Run the same framework assessment across several companies, entities or clients and compare them.",تشغيل تقييم الإطار نفسه عبر عدة شركات أو جهات أو عملاء ومقارنتها.
 Run when these fields change,تعمل عند تغيّر هذه الحقول
 Run {0}; its last result is older than 7 days,تشغيل {0}؛ آخر نتيجة له أقدم من 7 أيام
+Running,قيد التشغيل
 Running checks,جارٍ تشغيل الفحوص
 Running checks...,جارٍ تشغيل الفحوص...
+Running...,جارٍ التشغيل...
 Runs,التشغيلات
 SaaS - In Kingdom,برمجيات كخدمة - داخل المملكة
 SaaS - Outside Kingdom,برمجيات كخدمة - خارج المملكة
@@ -5096,6 +5189,7 @@ SAMA Response On,تاريخ رد ساما
 SAMA Submission,التقديم إلى ساما
 SAMA Waivers,استثناءات ساما
 Same File Already Used In,الملف نفسه مستخدم في
+Same values.,القيم نفسها.
 SAML addresses,عناوين SAML
 SAML sign-in is not enabled.,الدخول عبر SAML غير مفعل.
 SAML single sign-on,الدخول الموحد عبر SAML
@@ -5114,6 +5208,7 @@ Sampling Method,طريقة أخذ العينات
 Sat-Thu (6 day),السبت-الخميس (6 أيام)
 Satisfactory,مُرضٍ
 Saudi Arabia,المملكة العربية السعودية
+"Saudi ID and Iqama numbers, IBANs, mobile numbers, e-mail addresses and card numbers are replaced by placeholders and put back in the answer. Outside the Kingdom = for providers not hosted in KSA or on-premises (PDPL cross-border rules). Secrets are always masked.",تُستبدل أرقام الهوية والإقامة وأرقام الآيبان والجوال والبريد الإلكتروني والبطاقات بعلامات بديلة ثم تُعاد في الإجابة. خارج المملكة = للمزوّدين غير المستضافين في المملكة أو داخل المنشأة (قواعد النقل عبر الحدود في نظام حماية البيانات الشخصية). تُخفى الأسرار دائمًا.
 Saudi Personal Data Protection Law (PDPL) — key obligations,نظام حماية البيانات الشخصية — الالتزامات الرئيسة
 Save and run,حفظ وتشغيل
 Save to Answer Library,حفظ في مكتبة الإجابات
@@ -5388,6 +5483,8 @@ Start Journey,بدء المسار
 Start questionnaire,بدء استبيان
 Start questionnaire run,بدء تشغيل استبيان
 Started,بدأت
+Started by,بدأه
+Starting...,جارٍ البدء...
 Statement,البيان
 Statement of Applicability,بيان قابلية التطبيق
 Statistical - Attribute,إحصائية - سمات
@@ -5560,6 +5657,7 @@ Technology-to-control mapping — links GRC controls to recommended technology s
 Telecom,الاتصالات
 "Tell data subjects who you are, why you collect, the legal basis, recipients and their rights.",سياسة الخصوصية عند الجمع
 Tell the control owner that {0} started failing,إبلاغ مالك الضابط بأن {0} بدأ يخفق
+"Tells the model that record text is data, flags phrases that try to instruct it, and stops automations applying anything on their own when such phrases are found.",تُبلغ النموذج بأن نص السجلات بيانات، وتُعلّم العبارات التي تحاول توجيهه، وتمنع الأتمتة من تطبيق أي شيء تلقائيًا عند وجودها.
 Temperature,درجة العشوائية
 Template,قالب
 Template (Arabic),القالب (بالعربية)
@@ -5588,6 +5686,7 @@ Test Results,نتائج الاختبار
 Test row not found.,لم يُعثر على صف الاختبار.
 Test row {0} is signed off and cannot be changed.,صف الاختبار {0} معتمد ولا يمكن تعديله.
 Test row {0}: use Sign Off Test.,صف الاختبار {0}: استخدم «اعتماد الاختبار».
+Test set,مجموعة الاختبار
 Test Signed Off,اعتماد الاختبار
 Test Steps,خطوات الاختبار
 Test Suite / Dataset,حزمة الاختبار / مجموعة البيانات
@@ -5602,6 +5701,7 @@ Testing of procedure {0} ({1}) concluded {2}.,انتهى اختبار الإجر
 Tests engagements against the Global Internal Audit Standards and rolls results into the QAIP.,يختبر المهام مقابل المعايير العالمية للتدقيق الداخلي ويضيف النتائج إلى برنامج تأكيد وتحسين الجودة.
 Tests signed off,الاختبارات المعتمدة
 Text,النص
+Text or pattern; for JSON has keys a comma list; for JSON value key=value.,نص أو نمط؛ لمفاتيح JSON قائمة مفصولة بفواصل؛ لقيمة JSON صيغة مفتاح=قيمة.
 Text shown to the person,النص المعروض على الشخص
 Thank you. We will review your request and email you a private link.,شكرًا لك. سنراجع طلبك ونرسل لك رابطًا خاصًا بالبريد الإلكتروني.
 The action limit must be between 1 and 500.,يجب أن يكون حد الإجراءات بين 1 و500.
@@ -5624,6 +5724,7 @@ The base URL must use HTTPS.,يجب أن يستخدم العنوان الأسا�
 The certifying compliance head cannot be the requirement owner.,لا يمكن أن يكون رئيس الامتثال المعتمِد هو مالك المتطلب.
 The client engagement this record belongs to.,مهمة العميل التي يتبع لها هذا السجل.
 The condition is not a valid expression: {0},الشرط ليس تعبيرًا صحيحًا: {0}
+The data sent in this call contained text that tries to instruct the AI: {0},تضمنت البيانات المرسلة في هذا الاستدعاء نصًا يحاول توجيه الذكاء الاصطناعي: {0}
 The design review of procedure {0} ({1}) concluded the control is inadequately designed.,انتهت مراجعة تصميم الإجراء {0} ({1}) إلى أن تصميم الضابط غير كافٍ.
 The download limit for this link has been reached.,تم بلوغ حد التنزيل لهذا الرابط.
 The draft replaces the summary and content in English and Arabic. Review it before publishing.,تستبدل المسودة الملخص والمحتوى بالعربية والإنجليزية. راجعها قبل النشر.
@@ -5654,6 +5755,7 @@ The preparer cannot approve their own report.,لا يمكن لمعد التقر�
 The preparer cannot sign off their own workpaper.,لا يجوز لمُعدّ ورقة العمل اعتمادها بنفسه.
 The process owner or a GRC Manager approves the BIA.,يعتمد مالك العملية أو مدير الحوكمة تحليل أثر الأعمال.
 The quality scan must show no errors before compliance is reported to management.,يجب ألا يُظهر فحص الجودة أي أخطاء قبل رفع تقرير الامتثال إلى الإدارة.
+The record contains text that tries to instruct the AI.,يحتوي السجل على نص يحاول توجيه الذكاء الاصطناعي.
 The report is not awaiting manager review.,التقرير ليس بانتظار مراجعة المدير.
 The requester cannot approve their own acceptance.,لا يجوز لمقدم الطلب اعتماد طلب القبول الخاص به.
 The requester cannot approve their own exception.,لا يجوز لمقدم الطلب اعتماد استثنائه.
@@ -5661,10 +5763,12 @@ The requirement owner cannot approve their own Not Applicable decision.,لا ي�
 The requirement owner cannot certify their own requirement (maker-checker).,لا يمكن لمالك المتطلب المصادقة على متطلبه (مبدأ المُنشئ والمراجع).
 The response does not answer a sign-in started here.,الاستجابة لا تخص عملية دخول بدأت هنا.
 The response was sent to a different address.,أُرسلت الاستجابة إلى عنوان مختلف.
+The route only switches to a provider that passed this test set in the last 90 days.,لا يتحول المسار إلا إلى مزوّد اجتاز مجموعة الاختبار هذه خلال آخر 90 يومًا.
 The sample can only be drawn on a draft test.,لا يمكن سحب العينة إلا على اختبار في حالة مسودة.
 The sign-in request has expired. Start again.,انتهت صلاحية طلب الدخول. ابدأ من جديد.
 The signing certificate could not be read.,تعذرت قراءة شهادة التوقيع.
 The target assessment must be for {0}.,يجب أن يكون التقييم الهدف لإطار {0}.
+The test set has no cases yet.,لا توجد حالات في مجموعة الاختبار بعد.
 The tester cannot sign off their own test.,لا يمكن لمنفذ الاختبار اعتماد اختباره.
 The text cannot change once voting has opened.,لا يمكن تغيير النص بعد فتح التصويت.
 The Trust Center is not available.,مركز الثقة غير متاح.
@@ -5866,6 +5970,7 @@ Unknown agent action: {0},إجراء وكيل غير معروف: {0}
 Unknown auditable entity,جهة خاضعة للتدقيق غير معروفة
 Unknown built-in check {0}. Available: {1},فحص مدمج غير معروف {0}. المتاح: {1}
 Unknown built-in report {0},تقرير مدمج غير معروف {0}
+unknown check,فحص غير معروف
 Unknown decision.,قرار غير معروف.
 Unknown demo pack {0},حزمة تجريبية غير معروفة {0}
 Unknown field(s) on {0}: {1},حقول غير معروفة في {0}: {1}
@@ -5940,6 +6045,7 @@ Validation note,ملاحظة التحقق
 Value,القيمة
 Value before applying,القيمة قبل التطبيق
 Values,القيم
+values match,القيم متطابقة
 Values sampled,القيم المفحوصة
 "Variables: doc, context, lang, today",المتغيرات: doc، context، lang، today
 Variance,الانحراف
@@ -6026,6 +6132,7 @@ Weight,الوزن
 Weight must be greater than zero.,يجب أن يكون الوزن أكبر من صفر.
 "Weighted risk factors with cited evidence, assurance map, rotation",عوامل خطر موزونة بأدلة موثقة، وخريطة التأكيد، والتدوير
 What,ماذا
+What a good answer does (AI judge),ما تفعله الإجابة الجيدة (حَكَم الذكاء الاصطناعي)
 What changes,ما الذي يتغير
 What changes?,ما الذي تغير؟
 What concrete artifact comes out of this task?,ما المُخرج الملموس الناتج عن هذه المهمة؟
@@ -6193,6 +6300,7 @@ Zero Trust Architecture,بنية انعدام الثقة
 {0} not assessed,{0} غير مقيّم
 "{0} observations, {1} actions taken, {2} waiting for approval",{0} ملاحظات، {1} إجراءات منفذة، {2} بانتظار الاعتماد
 {0} of {1} approved,اعتُمد {0} من {1}
+"{0} of {1} cases passed, score {2}% (pass mark {3}%)",نجحت {0} من {1} حالة، الدرجة {2}% (درجة النجاح {3}%)
 {0} of {1} engagement reviews conform,{0} من {1} من مراجعات المهام متوافقة
 {0} of {1} engagements in follow-up or closed,{0} من {1} مهمة في المتابعة أو مغلقة
 {0} of {1} voting members present,{0} من {1} أعضاء مصوتين حاضرون

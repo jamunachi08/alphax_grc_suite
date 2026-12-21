@@ -207,3 +207,7 @@ jinja = {"methods": ["alphax_grc_suite.utils.brand.brand"]}
 boot_session = ["alphax_grc_suite.utils.brand.boot_session", "alphax_grc_suite.ai.automation.boot_session"]
 
 website_route_rules = [{"from_route": "/grc-insights/<slug>", "to_route": "grc-insights-post"}]
+
+# Neotec AI (optional, when installed on the same site): connected app and coworker tools
+neotec_ai_integrations = ["alphax_grc_suite.integrations.neotec_ai.spec"]
+neotec_ai_tools = ["alphax_grc_suite.integrations.neotec_ai.coworker_tools"]

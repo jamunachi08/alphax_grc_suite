@@ -23,7 +23,7 @@ def seed_all():
 	steps = (_roles, _settings, _levels, _categories, _classifications, _frameworks, _controls,
 		_threats, _checks, _questionnaire, _policies, _category_appetite, _obligations,
 		_extra_catalogs, _new_controls, _extra_mappings, _checks, _v13_roles, _ingest_mappings, _courses,
-		_trust_link, _v15_mappings, _risk_library, _policy_pack, _consulting_packs, _internal_audit, _optional_trust_sidebar, _policy_categories, _report_definitions, _v26, _v28, _v29, _v210, _v213)
+		_trust_link, _v15_mappings, _risk_library, _policy_pack, _consulting_packs, _internal_audit, _optional_trust_sidebar, _policy_categories, _report_definitions, _v26, _v28, _v29, _v210, _v213, _single_defaults)
 	for step in steps:
 		try:
 			step()
@@ -478,6 +478,24 @@ def _v29():
 	from alphax_grc_suite.setup.v29_seed import seed_all as seed
 
 	seed()
+
+
+SINGLES = ("GRC Settings", "GRC Identity Settings", "GRC Trust Center Settings")
+
+
+def _single_defaults():
+	"""A field added to a settings page in a release has no stored value on existing sites, so the form shows it empty and the
+	first save stores it as off or 0. Fill every such field with its default (only where nothing is stored yet)."""
+	for dt in SINGLES:
+		if not frappe.db.exists("DocType", dt):
+			continue
+		stored = set(frappe.db.sql_list("select field from `tabSingles` where doctype=%s", dt))
+		for df in frappe.get_meta(dt).fields:
+			if df.default in (None, "") or df.fieldname in stored or df.fieldtype in ("Section Break", "Column Break", "Tab Break", "Table", "HTML", "Button"):
+				continue
+			if str(df.default).startswith(("eval:", "__", ":")) or df.default == "Today":
+				continue
+			frappe.db.set_single_value(dt, df.fieldname, df.default)
 
 
 def _v213():

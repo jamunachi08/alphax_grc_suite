@@ -21,7 +21,17 @@ def _rank(c):
 	return CLASS_ORDER.index(c) if c in CLASS_ORDER else 1
 
 
+def _via_neotec():
+	from alphax_grc_suite.integrations import neotec_ai
+
+	return neotec_ai.connected()
+
+
 def is_enabled():
+	if _via_neotec():
+		from alphax_grc_suite.integrations import neotec_ai
+
+		return neotec_ai.ready()
 	if frappe.db.exists("GRC AI Provider", {"enabled": 1}):
 		return True
 	s = frappe.get_cached_doc("GRC Settings")
@@ -133,19 +143,106 @@ def parse_json(text):
 
 
 def _clip(value, limit):
-	s = value if isinstance(value, str) else json.dumps(value, default=str, ensure_ascii=False, indent=1)
-	return s if len(s) <= limit else s[:limit] + "\n...[truncated]"
+	from alphax_grc_suite.ai.fit import fit
+
+	return fit(value, limit)
 
 
-def run_skill(skill_code, context, reference=None, client=None, lang="en", classification=None):
-	"""Run a seeded or custom GRC AI Skill. Returns {"text", "data", "invocation", "requires_review"}."""
+IN_KINGDOM = ("KSA (in-Kingdom)", "On-Premises")
+
+
+def _mask_personal_for(provider):
+	mode = frappe.db.get_single_value("GRC Settings", "ai_mask_personal") or "Outside the Kingdom"
+	if mode == "Off":
+		return False
+	if mode == "Always":
+		return True
+	return (provider.get("hosting_region") if provider else None) not in IN_KINGDOM
+
+
+def _guard_on():
+	v = frappe.db.get_single_value("GRC Settings", "ai_injection_guard")
+	return True if v is None else bool(cint(v))
+
+
+def _candidates(first, classification):
+	"""The chosen provider, then other enabled providers allowed for this classification (default first)."""
+	out = [first]
+	if not first.get("name"):
+		return out
+	for name in frappe.get_all("GRC AI Provider", filters={"enabled": 1, "name": ["!=", first.name]}, pluck="name", order_by="is_default desc, name asc"):
+		p = frappe.get_cached_doc("GRC AI Provider", name)
+		if _rank(classification) <= _rank(p.max_classification or "Internal"):
+			out.append(p)
+	return out
+
+
+def send(provider, prompt, system="", json_mode=True, classification="Confidential", feature=None, reference=None):
+	"""The one protected call. Returns (text, usage, meta).
+
+	meta: engine, provider (name used), model, masked (count), fell_back_from, injection (phrases found in the prompt data).
+	Built-in engine: secrets always masked; personal data masked when the provider is outside the Kingdom (setting);
+	a provider that keeps failing is paused and the next allowed provider answers. Neotec AI engine: Neotec AI's own routing,
+	residency and masking apply; secrets are still masked here.
+	"""
+	from alphax_grc_suite.ai import breaker, shield
+	from alphax_grc_suite.integrations import neotec_ai
+
+	meta = {"engine": "Built-in", "provider": provider.get("name") if provider else None, "model": provider.model if provider else None,
+		"masked": 0, "fell_back_from": None}
+	system = ((shield.GUARD + "\n\n") if _guard_on() else "") + (system or "")
+	if neotec_ai.connected():
+		text, usage, pname, model = neotec_ai.complete(system, shield.mask_secrets(prompt), feature, json_mode, reference, classification)
+		meta.update({"engine": "Neotec AI", "provider": None, "provider_label": pname, "model": model})
+		return text, usage, meta
+	last_error, tried = None, []
+	for cand in _candidates(provider, classification):
+		name = cand.get("name")
+		if breaker.paused(name):
+			tried.append(name)
+			continue
+		vault = shield.Vault()
+		masked_prompt = shield.protect(prompt, _mask_personal_for(cand), vault)
+		masked_system = shield.mask_secrets(system)
+		try:
+			text, usage = complete(cand, masked_prompt, masked_system, json_mode=json_mode)
+		except Exception as e:
+			last_error = e
+			if breaker.counts(e):
+				breaker.failed(name, str(e))
+				tried.append(name)
+				continue
+			raise
+		breaker.succeeded(name)
+		meta.update({"provider": name, "model": cand.model, "masked": len(vault), "sent_prompt": masked_prompt,
+			"fell_back_from": ", ".join(t for t in tried if t) or None})
+		return shield.unmask(text, vault), usage, meta
+	if last_error:
+		raise last_error
+	frappe.throw(_("Every allowed AI provider is paused after repeated failures. Try again in a few minutes."), title=_("AI paused"))
+
+
+def run_skill(skill_code, context, reference=None, client=None, lang="en", classification=None, provider_override=None):
+	"""Run a seeded or custom GRC AI Skill. Returns {"text", "data", "invocation", "requires_review", "injection"}."""
+	from alphax_grc_suite.ai import shield
+
 	skill = frappe.get_cached_doc("GRC AI Skill", skill_code)
 	if not cint(skill.enabled):
 		frappe.throw(_("AI skill {0} is disabled.").format(skill_code))
 	classification = classification or skill.data_classification or "Confidential"
-	provider, route = resolve_provider(skill.name, skill.agent, classification, client)
+	if provider_override:
+		provider, route = frappe.get_doc("GRC AI Provider", provider_override), None
+		if _via_neotec():
+			frappe.throw(_("AI calls go through Neotec AI; choose the provider there."))
+		if _rank(classification) > _rank(provider.max_classification or "Internal"):
+			frappe.throw(_("Provider {0} may not receive {1} data.").format(provider.name, classification))
+	elif _via_neotec():
+		provider, route = frappe._dict(name=None, model=None, hosting_region=None), None
+	else:
+		provider, route = resolve_provider(skill.name, skill.agent, classification, client)
 	limit = cint(frappe.db.get_single_value("GRC Settings", "ai_max_chars")) or 24000
 	ctx = {k: _clip(v, limit) if not isinstance(v, (int, float)) else v for k, v in (context or {}).items()}
+	injection = shield.detect("\n".join(str(v) for k, v in ctx.items() if k != "feedback_from_reviewers"))
 	prompt = frappe.render_template(skill.user_prompt or "{{ context }}", {"context": ctx, "doc": ctx.get("doc"),
 		"lang": "Arabic" if lang == "ar" else "English", "today": nowdate(), **ctx})
 	system = (skill.system_prompt or "") + ("\nWrite all narrative values in Arabic (Modern Standard Arabic)." if lang == "ar" else "")
@@ -153,11 +250,13 @@ def run_skill(skill_code, context, reference=None, client=None, lang="en", class
 		"review_status": "Draft" if cint(skill.requires_review) else "Not Required",
 		"reference_doctype": reference[0] if reference else None, "reference_name": reference[1] if reference else None,
 		"client": client, "user": frappe.session.user, "provider": provider.get("name"), "model": provider.model, "route": route,
-		"data_classification": classification, "language": lang, "prompt": (system + "\n\n" + prompt)[:200000]})
+		"data_classification": classification, "language": lang, "injection_suspected": 1 if injection else 0,
+		"injection_notes": "; ".join(injection) or None, "prompt": shield.mask_secrets(system + "\n\n" + prompt)[:200000]})
 	inv.insert(ignore_permissions=True)
 	start = time.time()
 	try:
-		text, usage = complete(provider, prompt, system, json_mode=skill.output_format == "JSON")
+		text, usage, meta = send(provider, prompt, system, json_mode=skill.output_format == "JSON", classification=classification,
+			feature=skill.name, reference=reference)
 	except Exception as e:
 		inv.db_set({"status": "Failed", "error": str(e)[:1000], "duration_ms": int((time.time() - start) * 1000)})
 		frappe.db.commit()
@@ -165,20 +264,25 @@ def run_skill(skill_code, context, reference=None, client=None, lang="en", class
 		frappe.throw(_("The AI provider returned an error: {0}").format(str(e)[:300]))
 	data = parse_json(text) if skill.output_format == "JSON" else None
 	cost = 0
-	if provider.get("name"):
-		cost = (usage["input"] * flt(provider.cost_per_m_input) + usage["output"] * flt(provider.cost_per_m_output)) / 1_000_000
-	inv.db_set({"status": "Success", "response": text[:200000], "parsed": json.dumps(data, ensure_ascii=False, indent=1) if data is not None else None,
+	used = frappe.get_cached_doc("GRC AI Provider", meta["provider"]) if meta.get("provider") else None
+	if used:
+		cost = (usage["input"] * flt(used.cost_per_m_input) + usage["output"] * flt(used.cost_per_m_output)) / 1_000_000
+	upd = {"status": "Success", "response": text[:200000], "parsed": json.dumps(data, ensure_ascii=False, indent=1) if data is not None else None,
 		"input_tokens": usage["input"], "output_tokens": usage["output"], "duration_ms": int((time.time() - start) * 1000),
-		"cost_estimate": round(cost, 6)})
-	return {"text": text, "data": data, "invocation": inv.name, "requires_review": cint(skill.requires_review)}
+		"cost_estimate": round(cost, 6), "engine": meta["engine"], "masked_values": meta.get("masked") or 0,
+		"fell_back_from": meta.get("fell_back_from"), "provider": meta.get("provider"), "model": meta.get("model") or provider.model}
+	if meta.get("masked"):
+		upd["prompt"] = shield.mask_secrets(system + "\n\n" + meta["sent_prompt"])[:200000]  # the log shows what left the site
+	inv.db_set(upd)
+	return {"text": text, "data": data, "invocation": inv.name, "requires_review": cint(skill.requires_review), "injection": injection}
 
 
 def chat(messages, json_mode=True, timeout=90):
 	"""Compatibility shim for callers written against utils.llm.chat (evidence pre-review, questionnaire drafts)."""
-	provider, _route = resolve_provider(None, "GRC Assistant", "Confidential")
+	provider = frappe._dict(name=None, model=None) if _via_neotec() else resolve_provider(None, "GRC Assistant", "Confidential")[0]
 	system = "\n".join(m["content"] for m in messages if m["role"] == "system")
 	user = "\n\n".join(m["content"] for m in messages if m["role"] != "system")
-	text, _usage = complete(provider, user, system, json_mode=json_mode)
+	text, _usage, _meta = send(provider, user, system, json_mode=json_mode, classification="Confidential", feature="assistant")
 	return text
 
 
